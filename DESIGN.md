@@ -1,0 +1,44 @@
+# Design: Desert Night
+
+The rules every page and section follows. The identity itself (story, mark, colors, type) lives in the profile repo at `brand/README.md`. This file turns it into rules for the site.
+
+## Story in one line
+A calm desert sky with warm lights below: scattered points of data joined into something you can navigate by. Hozaifa grew up in KSA and lives in Alexandria. *Risho* means feathers.
+
+## Tokens (see `src/app/globals.css`)
+| Token | Hex | Use |
+|---|---|---|
+| `night` | `#13162e` | Page background |
+| `night-deep` | `#0c0e20` | Deepest sky, behind 3D scenes |
+| `night-raised` | `#1a1e3d` | Cards, raised surfaces |
+| `line` | `#2a2f57` | Borders, dividers |
+| `starlight` | `#f4efe2` | Primary text, the H |
+| `muted` | `#a3a5c6` | Secondary text |
+| `dim` | `#6f72a0` | Labels, captions |
+| `dust` | `#5c5f8f` | Background stars |
+| `feather` | `#4f86e0` | **The only accent**: links, key numbers, the feather |
+| `feather-soft` | `#6f9bea` | Accent text on night (better contrast) |
+| `dune` | `#d9c7a0` | Rare secondary detail (charts, second data series) |
+
+Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). The site is dark only, because it's a night identity.
+
+## Type
+- **Fraunces** 500–700 for display and headings. Large, tight leading (1.05), sentence case.
+- **Inter** for body text, 16–18 px, lines under 70 characters.
+- **JetBrains Mono** only for code, stack names and data values. Never for eyebrows or labels.
+
+## Motion (GSAP + ScrollTrigger + Lenis)
+- Motion explains something: data travelling, stars assembling, a path being drawn. No decorative bouncing.
+- Use ease `power3.out` for entrances and `none` for scrubbed scroll. Durations 0.6–1.2 s.
+- One pinned scroll story per page at most.
+- `prefers-reduced-motion`: every animation has a static end state that is shown instead.
+- Animate only `transform` and `opacity`. Never animate filters or blurs on large areas.
+
+## 3D (React Three Fiber)
+- Two scenes only: the **constellation hero** and the **night sky of work**.
+- Lazy-loaded with `next/dynamic` (`ssr: false`), with a static SVG poster first so the page never waits on WebGL.
+- Cap the device pixel ratio at 2, pause when off screen, and show the static poster on low-power devices.
+
+## Content honesty
+- Reviews, numbers and student work are real and approved, or the section shows a designed empty state. Never sample testimonials or invented metrics.
+- Student names and photos appear only with consent.

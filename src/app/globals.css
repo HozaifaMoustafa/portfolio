@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Desert Night tokens. Source of truth: DESIGN.md */
+:root {
+  --night: #13162e;
+  --night-deep: #0c0e20;
+  --night-raised: #1a1e3d;
+  --line: #2a2f57;
+  --starlight: #f4efe2;
+  --muted: #a3a5c6;
+  --dim: #6f72a0;
+  --dust: #5c5f8f;
+  --feather: #4f86e0;
+  --feather-soft: #6f9bea;
+  --feather-deep: #2f62b8;
+  --dune: #d9c7a0;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+  --color-night-raised: var(--night-raised);
+  --color-line: var(--line);
+  --color-starlight: var(--starlight);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-dust: var(--dust);
+  --color-feather: var(--feather);
+  --color-feather-soft: var(--feather-soft);
+  --color-feather-deep: var(--feather-deep);
+  --color-dune: var(--dune);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--night-deep);
+}
+
+body {
+  background: var(--night);
+  color: var(--starlight);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--feather);
+  color: var(--starlight);
+}
+
+:focus-visible {
+  outline: 2px solid var(--feather-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
