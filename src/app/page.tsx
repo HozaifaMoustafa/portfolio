@@ -1,14 +1,18 @@
-import Image from "next/image";
+import Nav from "@/components/Nav";
+import SmoothScroll from "@/components/SmoothScroll";
+import Hero from "@/components/hero/Hero";
+import Intro from "@/components/Intro";
 
 export default function Home() {
   return (
-    <main className="grid min-h-dvh place-items-center px-6">
-      <div className="flex flex-col items-center gap-6 text-center">
-        <Image src="/brand/mark-night.svg" alt="" width={160} height={160} priority />
-        <h1 className="font-serif text-5xl font-semibold tracking-tight">Hozaifa Moustafa</h1>
-        <p className="text-lg text-feather-soft">Data, from pipeline to production.</p>
-        <p className="text-muted">The new portfolio is being built.</p>
-      </div>
-    </main>
+    <>
+      <SmoothScroll />
+      <Nav />
+      <main>
+        <Hero />
+        <Intro />
+        <div className="h-[60vh] bg-night" aria-hidden />
+      </main>
+    </>
   );
 }
