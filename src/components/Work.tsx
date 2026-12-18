@@ -11,7 +11,7 @@ import { PROJECTS, type Project } from "@/content/projects";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
- * Production work: up to 3 featured projects. Cards link to each public repo
+ * Production work: up to 4 featured projects in a 2×2 grid. Cards link to each public repo
  * until /work/[slug] case-study pages exist. Live star counts come from page.tsx.
  * Until real projects exist in src/content/projects.ts, a designed empty state
  * shows instead: three unlit stars waiting to be joined.
@@ -19,7 +19,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Work({ stars = {} }: { stars?: Record<string, number> }) {
   const root = useRef<HTMLElement>(null);
-  const featured = PROJECTS.slice(0, 3);
+  const featured = PROJECTS.slice(0, 4);
 
   useGSAP(
     () => {
@@ -58,7 +58,7 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
         </h2>
 
         {featured.length > 0 ? (
-          <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-14 grid gap-6 md:grid-cols-2">
             {featured.map((p) => (
               <li key={p.slug} data-rise>
                 <ProjectCard project={p} stars={stars[p.repo]} />
@@ -114,7 +114,7 @@ function ProjectCard({ project, stars }: { project: Project; stars?: number }) {
         <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.summary}</p>
         {project.done && (
           <p className="mt-4 border-l-2 border-line pl-3 text-sm leading-relaxed text-muted">
-            <span className="font-medium text-starlight">Done so far: </span>
+            <span className="font-medium text-starlight">{project.building ? "Done so far: " : "Highlights: "}</span>
             {project.done}
           </p>
         )}

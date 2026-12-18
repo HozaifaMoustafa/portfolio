@@ -16,7 +16,7 @@ export type Project = {
   building?: boolean;
   /** Two or three sentences: the problem and what it does. */
   summary: string;
-  /** What exists today, stated plainly. */
+  /** What exists today (labelled "Done so far" while building, "Highlights" otherwise). */
   done?: string;
   /** Tools and stack, shown in mono. Planned tools go in `planned`. */
   stack: string[];
@@ -42,6 +42,16 @@ export const PROJECTS: Project[] = [
     stack: ["Bash", "Python", "BigQuery"],
     planned: ["dbt", "Airflow", "PySpark", "Docker"],
     repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
+  },
+  {
+    slug: "stc-tv",
+    title: "STC TV viewing analytics",
+    status: "Internship at STC · rebuilt 2026",
+    summary:
+      "On STC's TV streaming service I analysed a million viewing sessions, forecast daily watch time and helped build a recommender. Rebuilding it, an audit found the data cut off at Excel's row limit, 34 missing days behind a supposed decline, and 471,589 episode views counted as movies. So I rebuilt the forecast and recommender with proper baselines and evaluation.",
+    done: "Movies reach 3× more viewers, but series viewers watch 7× more each (65 h vs 9 h). A tested Python package with CI. The raw data is gone, so every figure is traced to the saved 2024 outputs.",
+    stack: ["Python", "pandas", "statsmodels", "scikit-learn", "Matplotlib"],
+    repo: "HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System",
   },
   {
     slug: "personal-os",

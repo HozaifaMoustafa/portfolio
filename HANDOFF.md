@@ -92,13 +92,21 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-18 (cloud, STC case study)**
+- Hozaifa couldn't find the STC data or the Samsung research. Samsung is skipped for now.
+- STC repo rebuilt and pushed to its `main` (commit f768512, CI green): original notebooks kept unchanged in `archive/2024-internship/`; new `src/stc_tv` package (loaders with truncation/gap checks, cleaning rules, analysis, backtested forecasting vs baselines, item-kNN recommender vs popularity on a time split), 17 tests on synthetic data, 5 figures in the Desert Night palette, README written as a case study. Every reported number comes from `results/recorded_2024.json` (copied from the saved notebook outputs, with cell references).
+- Key findings: sessions cut at Excel's 1,048,575-row limit (row ids to 1,247,852, ~16% missing); daily file has 86 of 120 days, so the 2024 "decline" isn't supported; 471,589 episode views counted as movies in the 2024 recommender; movies 11,355 viewers at 9.1 h each vs series 3,901 at 65.4 h each; HD is 68% of movie sessions, 13% of series sessions; merging a trailing-space duplicate moves The Amazing Spider-Man to #3.
+- Portfolio: STC card added (2nd); Work section now shows up to 4 cards in a 2×2 grid; "Done so far" shows only on cards marked `building`, others say "Highlights".
+- To confirm with Hozaifa: the internship year (notebook path says Jul 2024; Hozaifa remembered 2023), and the credits line in the STC README (team project; descriptive analysis and forecasting Hozaifa's, contributed to the recommender).
+- Hozaifa to do on GitHub (this session can't change repo settings): set the STC repo description and topics; optionally rename the repo (it says "Entanglement", meant "Engagement").
+
 **2026-12-18 (cloud, first three projects)**
 - Production work now shows three cards from `src/content/projects.ts`: NYC taxi × weather (Building now · week 2 of 23), personal-os (Building now · v0.1), Resume LaTeX (Open source · maintained, live star count). Wording approved by Hozaifa.
 - Cards link to each GitHub repo (new tab) until `/work/[slug]` pages exist. New fields: `status`, `building` (live dot), `done`, `planned` (dashed chips), `repo`, `license`, `stars` (fallback).
 - `src/lib/github.ts` fetches star counts with `"use cache"` + `cacheLife("days")`; the home page now revalidates daily. This supersedes the earlier "skip the star field" decision: Hozaifa wants the Resume stars shown.
 - Hozaifa approved an MIT licence for personal-os; added to that repo (`LICENSE` + README section, commit bc3fac6).
 - Possible copy change to raise with Hozaifa: the heading "Work that people use to decide things." fits client work better than in-progress projects.
-- Next: project 2, the Samsung CX research (Hozaifa is looking for it).
+- Next: project 2, the Samsung CX research (later: not found, skipped).
 
 **2026-12-18 (cloud)**
 - Hozaifa's laptop is dead: all work is in cloud sessions from now on. Removed the laptop load rules from `CLAUDE.md`; kept "Always commit and push".
@@ -180,7 +188,7 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | # | Project | Repo (to confirm) | Visibility | Meant to show | Status |
 |---|---|---|---|---|---|
 | 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | on site (Building now) |
-| 2 | Samsung products CX research on Amazon | unknown, maybe not on GitHub | ? | Data science | next: Hozaifa is searching for it |
+| 2 | Samsung products CX research on Amazon | not found | ? | Data science | skipped: Hozaifa couldn't find it |
 | 3 | Media Station (scraping, media, microservices) | maybe `Profiling-Political-People/*` | private | Scraping, microservices architecture | waiting |
 | 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | waiting |
 | 5 | Studio (Arcay): an architectural-engineer AI agent | maybe `HozaifaMoustafa/arcay` | private | AI agents, product | waiting |
@@ -188,9 +196,11 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |
 | 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | on site (Building now, MIT added) |
 | 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | waiting |
-| 10 | STC TV viewing analytics + recommender (internship) | `HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System` | public | Data analytics | blocked: waiting for the data files |
+| 10 | STC TV viewing analytics + recommender (internship) | `HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System` | public | Data analytics | on site (rebuilt from recorded outputs; data lost) |
 
 ### STC internship project (added 2026-12-18)
+
+**Done (2026-12-18):** rebuilt from the saved notebook outputs, since the data is lost; see the session log. The notes below are the original audit.
 
 Hozaifa asked for this repo to be rebuilt end to end so it shows data analytics well. It holds 3 Colab notebooks only (T1 viewing EDA, T2 daily watch-time forecasting, T3 recommender); **the .xlsb data files are not in the repo** (they lived in Hozaifa's Google Drive `MyDrive/STC tv/` and on the dead laptop). The Drive connector in this session found nothing. Hozaifa is looking for them. Whether the data may be public is unknown: treat it as private (publish code, charts and aggregates only, keep raw data out of git).
 
