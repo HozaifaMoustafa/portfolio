@@ -6,10 +6,10 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 
 | | |
 |---|---|
-| Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
+| Branch | `claude/portfolio-v1` (all new work). `master` = the live site (fast-forwarded on 2026-12-18). |
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
-| Deploy | **Vercel project created 2026-12-18:** `portfolio` (id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`), preset Next.js. Its first build used `master` and failed (expected: no Next.js there). Every push to `claude/portfolio-v1` builds a preview. To do in the dashboard: Settings → Environments → Production → branch `claude/portfolio-v1`. URL: _not recorded yet_. |
+| Deploy | **Live:** https://portfolio-chi-ebon-21.vercel.app (Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
 | Last updated | 2026-12-18 (cloud session: header, 404, README) |
 
@@ -82,7 +82,7 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 Work happens in **cloud Claude sessions** from now on; Hozaifa views results on the Vercel link. In order:
 1. ~~Header~~ ✅ (soft background after scroll, Process/Work/Contact links, Skip to content)
 2. ~~404 page and README fix~~ ✅
-3. **Vercel:** walk Hozaifa through the import if it isn't done yet. After that, every push shows up on the Vercel link within about a minute.
+3. ~~Vercel~~ ✅ live at https://portfolio-chi-ebon-21.vercel.app
 
 ## Session log
 
@@ -105,7 +105,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 
 **Risk first**
 - [x] **[code]** Production build: passed in a cloud session on 2026-12-18 at `baedf97` (`tsc`, `eslint` and `npm run build` all clean; full-page screenshots on desktop and phone with no console errors). Run it again before merging to `master`.
-- [ ] **[me]** Vercel project imported; set Production Branch to `claude/portfolio-v1` in the dashboard. Import the repo in Vercel (it can deploy the `claude/portfolio-v1` branch as a preview before you merge).
+- [x] **[me]** Deployed on Vercel (live from `master`).
 - [x] **[code]** `README.md` said the site is "deployed on Vercel". Not true yet.
 
 **Waiting on content [me]**
