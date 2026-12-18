@@ -1,6 +1,6 @@
 # Hozaifa Moustafa: portfolio
 
-Personal portfolio in the Desert Night identity. Built with Next.js (App Router, TypeScript), Tailwind CSS v4, GSAP with ScrollTrigger, Lenis and React Three Fiber, and deployed on Vercel.
+Personal portfolio in the Desert Night identity. Built with Next.js (App Router, TypeScript), Tailwind CSS v4, GSAP with ScrollTrigger, Lenis and React Three Fiber. Planned hosting: Vercel (not deployed yet).
 
 ```bash
 npm install

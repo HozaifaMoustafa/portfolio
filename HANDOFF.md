@@ -11,7 +11,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | Not deployed yet. **Plan: Vercel**, so Hozaifa can see every push in a browser (the laptop can't run the site). Hozaifa imports the repo at vercel.com, keeps the default settings and sets **Production Branch = `claude/portfolio-v1`**. Once the URL exists, record it here. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
-| Last updated | 2026-12-18 (cloud session: build check) |
+| Last updated | 2026-12-18 (cloud session: header, 404, README) |
 
 ## Stack
 
@@ -34,11 +34,12 @@ npx tsc --noEmit
 ```
 src/app/
   layout.tsx          fonts, metadata, theme color
+  not-found.tsx       404 page
   page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work, Contact
   globals.css         Desert Night tokens, reduced-motion rules
   icon.svg, apple-icon.png
 src/components/
-  Nav.tsx             fixed header; exports EMAIL
+  Nav.tsx             client header: scroll background, section links, skip link; exports EMAIL
   SmoothScroll.tsx    Lenis + ScrollTrigger sync (off under reduced motion)
   Intro.tsx           word-by-word scrubbed sentence
   Pipeline.tsx        pinned scroll story: source → pipeline → model → product
@@ -79,8 +80,8 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 ## Next up (agreed 2026-12-18)
 
 Work happens in **cloud Claude sessions** from now on; Hozaifa views results on the Vercel link. In order:
-1. **Header:** a soft night background once the page scrolls (headings currently show through the clear nav on desktop and phone), links to the sections, and a "Skip to content" link.
-2. **404 page** (`src/app/not-found.tsx`) in the Desert Night style, and fix `README.md` (it wrongly says the site is deployed).
+1. ~~Header~~ ✅ (soft background after scroll, Process/Work/Contact links, Skip to content)
+2. ~~404 page and README fix~~ ✅
 3. **Vercel:** walk Hozaifa through the import if it isn't done yet. After that, every push shows up on the Vercel link within about a minute.
 
 ## Session log
@@ -94,6 +95,9 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 - Cloud session check: first production build passed. Screenshots confirm the header gap: page headings scroll visibly under the clear nav on desktop and phone.
 - Rule added to `CLAUDE.md`: commit and push after every update, and update this file in the same push, because work may move to another chat or account at any time.
 
+- Cloud session: header (client component, bg after 24px scroll, links to `/#pipeline`, `/#work`, `/#contact`, skip link to `#main`), `not-found.tsx`, README fix. Checked with screenshots on desktop and phone. Phone shows links only (no name text or Get in touch button) to fit.
+- Tip: if `tsc` says `LayoutProps` is missing, run `npx next typegen` first.
+
 ## Gaps and next steps (audit, 2026-12-18)
 
 Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be done without new content.
@@ -101,7 +105,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 **Risk first**
 - [x] **[code]** Production build: passed in a cloud session on 2026-12-18 at `baedf97` (`tsc`, `eslint` and `npm run build` all clean; full-page screenshots on desktop and phone with no console errors). Run it again before merging to `master`.
 - [ ] **[me]** Not deployed. Import the repo in Vercel (it can deploy the `claude/portfolio-v1` branch as a preview before you merge).
-- [ ] **[code]** `README.md` says the site is "deployed on Vercel". Not true yet.
+- [x] **[code]** `README.md` said the site is "deployed on Vercel". Not true yet.
 
 **Waiting on content [me]**
 - [ ] Production projects → fills Production work and unlocks the Night sky of work (section 5) and `/work/[slug]` pages
@@ -115,9 +119,9 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 
 **Code gaps [code]**
 - [ ] Sharing and SEO: `metadataBase`, an Open Graph image, `sitemap.ts`, `robots.ts` (need the domain)
-- [ ] Nav: no links to sections; on phones, page text shows through the clear header as you scroll
-- [ ] No custom 404 page (`not-found.tsx`)
-- [ ] Accessibility: no skip link; no full audit yet (only the contact button's contrast was checked)
+- [x] Nav: section links and scrolled background done
+- [x] Custom 404 page done
+- [ ] Accessibility: skip link done; no full audit yet (only the contact button's contrast was checked)
 - [ ] Performance: no Lighthouse run; the WebGL hero hasn't been tried on a real low-end phone
 - [ ] Pages not started: `/work`, `/work/[slug]`, `/about`, `/contact` (form with a server action)
 - [ ] Optional: the GitHub contribution star field in Contact (skipped on 2026-12-18; needs a GitHub token)

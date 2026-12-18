@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <SmoothScroll />
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Intro />
         <Pipeline />
