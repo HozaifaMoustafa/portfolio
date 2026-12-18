@@ -9,7 +9,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
-| Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
+| Deploy | Not deployed yet. **Plan: Vercel**, so Hozaifa can see every push in a browser (the laptop can't run the site). Hozaifa imports the repo at vercel.com, keeps the default settings and sets **Production Branch = `claude/portfolio-v1`**. Once the URL exists, record it here. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
 | Last updated | 2026-12-18 (cloud session: build check) |
 
@@ -75,6 +75,13 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 - **Phone:** not pinned. A vertical rail grows with scroll (`scaleY`) and each step fades up.
 - **Reduced motion:** the finished state (full path, lit Product star, all steps visible).
 - The step text describes the process only. No tools, clients or numbers are claimed; add real ones only when Hozaifa supplies them.
+
+## Next up (agreed 2026-12-18)
+
+Work happens in **cloud Claude sessions** from now on; Hozaifa views results on the Vercel link. In order:
+1. **Header:** a soft night background once the page scrolls (headings currently show through the clear nav on desktop and phone), links to the sections, and a "Skip to content" link.
+2. **404 page** (`src/app/not-found.tsx`) in the Desert Night style, and fix `README.md` (it wrongly says the site is deployed).
+3. **Vercel:** walk Hozaifa through the import if it isn't done yet. After that, every push shows up on the Vercel link within about a minute.
 
 ## Session log
 
