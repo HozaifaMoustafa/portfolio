@@ -1,0 +1,114 @@
+# Portfolio handoff
+
+Where the portfolio stands, how it's built and what comes next. Read this with `DESIGN.md` (the design rules) and `AGENTS.md` (Next.js version notes) before changing anything.
+
+## Status
+
+| | |
+|---|---|
+| Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
+| Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav |
+| Next | Landing page section 2: **Pipeline to production** (pinned scroll story) |
+| Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
+
+## Stack
+
+- **Next.js 16.5** (App Router, TypeScript, Turbopack), **React 19.3**
+- **Tailwind CSS v4**: tokens live in `src/app/globals.css` under `@theme inline`
+- **GSAP 3.15** + `@gsap/react` (`useGSAP`) + ScrollTrigger
+- **Lenis** smooth scroll, driven by the GSAP ticker (`src/components/SmoothScroll.tsx`)
+- **three 0.187**, **@react-three/fiber 9.8**, **drei 10.7**
+- Fonts via `next/font`: Fraunces (headings), Inter (body), JetBrains Mono (code and data only)
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # must pass before every push
+npx tsc --noEmit
+```
+
+## File map
+
+```
+src/app/
+  layout.tsx          fonts, metadata, theme color
+  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro (+ spacer until section 2 exists)
+  globals.css         Desert Night tokens, reduced-motion rules
+  icon.svg, apple-icon.png
+src/components/
+  Nav.tsx             fixed header; exports EMAIL
+  SmoothScroll.tsx    Lenis + ScrollTrigger sync (off under reduced motion)
+  Intro.tsx           word-by-word scrubbed sentence
+  hero/Hero.tsx       DOM side: copy, GSAP timeline, scroll scrub, poster, measuring
+  hero/HeroScene.tsx  WebGL side: star field + the 3D mark
+src/lib/
+  heroState.ts        shared mutable numbers GSAP writes and the scene reads
+  markGeometry.ts     the brand mark's points (vane, shaft, quill, stems, nodes)
+public/brand/         mark SVGs, favicon
+scripts/screenshot-hero.js   Playwright check of the hero (desktop + phone)
+```
+
+## How the hero works
+
+1. `Hero.tsx` loads `HeroScene` with `next/dynamic({ ssr: false })`. A static `mark-night.svg` poster shows until the canvas is ready, and stays if WebGL never starts.
+2. A GSAP timeline tweens plain numbers on `heroState`: `assemble` (stars fly in), `stems` (stems grow), `feather` (the feather sweeps in and its shaft becomes the crossbar). The text then rises in.
+3. `HeroScene.tsx` reads `heroState` in `useFrame` every frame. React state is never updated per frame.
+4. ScrollTrigger scrubs `heroState.scroll` 0 → 1 across the hero. The sky flies forward, the mark lifts and tilts, and the copy fades out by 40 % of the hero's height.
+5. **Portrait screens:** `Hero.tsx` measures the free band between the nav and the copy (`bandTop`, `bandBottom`), and the scene scales the mark to fit inside it.
+6. An IntersectionObserver sets `frameloop="never"` when the hero is off screen. `prefers-reduced-motion` calls `settleHero()`, which shows the finished state with no animation.
+
+`markGeometry.ts` was generated from the brand geometry in the profile repo (`brand/source/geo.json`, 600 grid). Units are grid ÷ 100, centered on (305, 313), y up. Regenerate it if the mark ever changes; don't hand-edit it.
+
+## Landing page plan (in order)
+
+1. ~~Hero (3D constellation)~~ ✅
+2. ~~Intro line~~ ✅
+3. **Pipeline to production**: a pinned section where one dataset travels through *source → pipeline → model → product*, drawn as a path between stars
+4. **Production work**: 2–3 featured projects as cards linking to `/work/[slug]`
+5. **Night sky of work** (the second and last 3D scene): every project as a star; hover shows its name
+6. **Teaching & impact**: the student gallery teaser and real numbers
+7. **Reviews**: real, approved quotes only (empty state until they exist)
+8. **Contact**, plus a live GitHub contribution star field
+
+Later pages: `/work` (production + student gallery), `/work/[slug]` (case study), `/about`, `/contact` (server action for the form).
+
+## Content still needed from Hozaifa
+
+Never invent any of these (see "Content honesty" in `DESIGN.md`):
+
+- [ ] Production projects to feature. Are the old Power BI and SQL projects (on `master`, in `assets/`) real work to keep?
+- [ ] Student projects: how many, what form (dashboards, notebooks, reports), where you taught, consent to show them
+- [ ] Reviews, each with name and role
+- [ ] Teaching numbers (students, cohorts, hours)
+- [ ] Is `assets/1to1.jpg` (on `master`) a photo of you, and should it go on About?
+
+The old site's "ABC Corp / XYZ Solutions" experience entries were placeholders. Don't carry them over.
+
+## Checking visual work
+
+```bash
+npm run build && npx next start -p 3100 &
+node scripts/screenshot-hero.js ./shots     # writes h1–h5.png (desktop timeline + scroll) and m1.png (iPhone 13)
+```
+
+It needs Playwright (`npm i -D playwright && npx playwright install chromium`). Look at the screenshots before you call a visual change done.
+
+## Continue on your own computer
+
+Your local copy of this repo is still at the old site, from before this work. Paste this into Claude Code, started in your local `portfolio` folder, and it will do the sync for you:
+
+> Sync this folder with GitHub and get it running. Run `git status`, and if there are local changes, `git stash` them and tell me. Then `git fetch origin`, `git checkout claude/portfolio-v1`, `git pull`, and `npm install`. Then read HANDOFF.md, DESIGN.md and AGENTS.md, start `npm run dev`, and tell me where we are and what's next.
+
+Or do it by hand:
+
+```bash
+cd path/to/portfolio
+git status                     # if it lists changes: git stash
+git fetch origin
+git checkout claude/portfolio-v1
+git pull
+npm install
+npm run dev
+```
+
+To push from your computer: `git add -A && git commit -m "..." && git push`. You're already on `claude/portfolio-v1`, so it goes there. When you're ready to make it the main site, run `git checkout master && git merge claude/portfolio-v1 && git push`.
