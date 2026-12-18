@@ -7,8 +7,8 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | | |
 |---|---|
 | Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
-| Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav |
-| Next | Landing page section 2: **Pipeline to production** (pinned scroll story) |
+| Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production** |
+| Next | Landing page: **Production work** (needs real projects from Hozaifa first, see below) |
 | Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
 
 ## Stack
@@ -32,20 +32,22 @@ npx tsc --noEmit
 ```
 src/app/
   layout.tsx          fonts, metadata, theme color
-  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro (+ spacer until section 2 exists)
+  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline (+ spacer until the next section exists)
   globals.css         Desert Night tokens, reduced-motion rules
   icon.svg, apple-icon.png
 src/components/
   Nav.tsx             fixed header; exports EMAIL
   SmoothScroll.tsx    Lenis + ScrollTrigger sync (off under reduced motion)
   Intro.tsx           word-by-word scrubbed sentence
+  Pipeline.tsx        pinned scroll story: source → pipeline → model → product
   hero/Hero.tsx       DOM side: copy, GSAP timeline, scroll scrub, poster, measuring
   hero/HeroScene.tsx  WebGL side: star field + the 3D mark
 src/lib/
   heroState.ts        shared mutable numbers GSAP writes and the scene reads
   markGeometry.ts     the brand mark's points (vane, shaft, quill, stems, nodes)
 public/brand/         mark SVGs, favicon
-scripts/screenshot-hero.js   Playwright check of the hero (desktop + phone)
+scripts/screenshot-hero.js       Playwright check of the hero (desktop + phone)
+scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scroll states, reduced motion, phone)
 ```
 
 ## How the hero works
@@ -59,11 +61,20 @@ scripts/screenshot-hero.js   Playwright check of the hero (desktop + phone)
 
 `markGeometry.ts` was generated from the brand geometry in the profile repo (`brand/source/geo.json`, 600 grid). Units are grid ÷ 100, centered on (305, 313), y up. Regenerate it if the mark ever changes; don't hand-edit it.
 
+## How the pipeline section works
+
+`Pipeline.tsx` is plain SVG + GSAP, no WebGL. Four stars sit at the centres of a 4-column grid, so the SVG and the step text line up.
+
+- **Desktop (≥ 768 px):** the section pins for 250 % of the viewport. One scrubbed tween drives `t` from 0 → 3; `place(t)` draws the path (stroke-dashoffset), moves the nine-point "dataset" along it and morphs its shape: scattered → grid → fitted curve → merged into the Product star, which then lights up. Each step's text brightens as the points arrive.
+- **Phone:** not pinned. A vertical rail grows with scroll (`scaleY`) and each step fades up.
+- **Reduced motion:** the finished state (full path, lit Product star, all steps visible).
+- The step text describes the process only. No tools, clients or numbers are claimed; add real ones only when Hozaifa supplies them.
+
 ## Landing page plan (in order)
 
 1. ~~Hero (3D constellation)~~ ✅
 2. ~~Intro line~~ ✅
-3. **Pipeline to production**: a pinned section where one dataset travels through *source → pipeline → model → product*, drawn as a path between stars
+3. ~~Pipeline to production~~ ✅
 4. **Production work**: 2–3 featured projects as cards linking to `/work/[slug]`
 5. **Night sky of work** (the second and last 3D scene): every project as a star; hover shows its name
 6. **Teaching & impact**: the student gallery teaser and real numbers
@@ -87,11 +98,14 @@ The old site's "ABC Corp / XYZ Solutions" experience entries were placeholders. 
 ## Checking visual work
 
 ```bash
-npm run build && npx next start -p 3100 &
+npm run build && npx next start -p 3100 &   # or, lighter on the laptop: npx next dev -p 3100
 node scripts/screenshot-hero.js ./shots     # writes h1–h5.png (desktop timeline + scroll) and m1.png (iPhone 13)
+PW_CHANNEL=chrome node scripts/screenshot-pipeline.js ./shots   # p0–p4, pr, pm1–pm2
 ```
 
-It needs Playwright (`npm i -D playwright && npx playwright install chromium`). Look at the screenshots before you call a visual change done.
+`PW_CHANNEL=chrome` uses the installed Google Chrome, so no Playwright browser download is needed.
+
+Playwright is a dev dependency. Without `PW_CHANNEL=chrome`, it also needs `npx playwright install chromium`. Look at the screenshots before you call a visual change done.
 
 ## Continue on your own computer
 
