@@ -188,6 +188,19 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |
 | 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | on site (Building now, MIT added) |
 | 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | waiting |
+| 10 | STC TV viewing analytics + recommender (internship) | `HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System` | public | Data analytics | blocked: waiting for the data files |
+
+### STC internship project (added 2026-12-18)
+
+Hozaifa asked for this repo to be rebuilt end to end so it shows data analytics well. It holds 3 Colab notebooks only (T1 viewing EDA, T2 daily watch-time forecasting, T3 recommender); **the .xlsb data files are not in the repo** (they lived in Hozaifa's Google Drive `MyDrive/STC tv/` and on the dead laptop). The Drive connector in this session found nothing. Hozaifa is looking for them. Whether the data may be public is unknown: treat it as private (publish code, charts and aggregates only, keep raw data out of git).
+
+Problems found in the current notebooks (fix in the rebuild, never paper over):
+- T1 has exactly 1,048,575 rows = Excel's row limit, so the export is probably truncated. Say so.
+- T1 charts put hours and user counts on one axis; Excel serial dates converted by hand.
+- T2: the ARIMA cell fits on the *test* set and errors; `ad_test` prints data values instead of ADF stats; training metrics compare train actuals with test forecasts; ARIMA(12,1,12) on 86 daily points overfits; seasonal period 12 on daily data (weekly = 7 fits). The "views are declining" claim rests on Jan–Mar 2018 only.
+- T3: "content-based" uses genre alone, so recommendations are just same-genre lists; series detected by the substring "Ep"; no evaluation.
+
+Rebuild plan (once the data arrives): a `src/` package with a loader (xlsb → parquet, typed, validated), one analytics story in a clean notebook/report, forecasting with time-based backtests against naive and seasonal-naive baselines, a collaborative-filtering recommender from the user × program watch matrix (T1 has user IDs and durations) scored with precision@k / recall@k on a time split, a static HTML or Streamlit dashboard, tests and CI, and a README case study. Credit it honestly: "built during the STC internship (the notebook path says Jul 2024; Hozaifa remembered 2023, so confirm), rebuilt and extended in 2026."
 
 ## Content still needed from Hozaifa
 
