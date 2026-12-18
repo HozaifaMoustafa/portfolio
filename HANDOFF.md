@@ -10,6 +10,8 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
+| Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
+| Last updated | 2026-12-18 |
 
 ## Stack
 
@@ -73,6 +75,15 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 - **Phone:** not pinned. A vertical rail grows with scroll (`scaleY`) and each step fades up.
 - **Reduced motion:** the finished state (full path, lit Product star, all steps visible).
 - The step text describes the process only. No tools, clients or numbers are claimed; add real ones only when Hozaifa supplies them.
+
+## Session log
+
+**2026-12-18**
+- Built Pipeline to production (pinned SVG scroll story), Production work (data file + empty state) and Contact (email, copy button, GitHub, footer).
+- Decisions by Hozaifa: the old `master` projects were placeholders, so drop them. Skip the GitHub star field for now. The contact email is `hozaifa.dev@gmail.com`.
+- Added `scripts/screenshot-pipeline.js` and Playwright as a dev dependency. Visual checks ran on the dev server, not a production build.
+- Ran a gap audit (see **Gaps and next steps**). Suggested next: Vercel preview import (first real build), then nav section links + phone header background, and a 404 page.
+- Tip: if `next dev` says another dev server is already running, use that one (port 3000) instead of starting a second.
 
 ## Gaps and next steps (audit, 2026-12-18)
 
