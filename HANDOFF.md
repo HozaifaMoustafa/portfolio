@@ -11,7 +11,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | **Live:** https://hozaifamoustafa.vercel.app (added 2026-12-18 at Hozaifa's request; the auto address `portfolio-chi-ebon-21.vercel.app` still works, and a redirect to the main one can only be set in the dashboard: Settings → Domains → Edit → Redirect to. Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. **Decision (2026-12-18): push every change to both `claude/portfolio-v1` and `master`** (`git push origin claude/portfolio-v1 && git push origin claude/portfolio-v1:master`), so each change goes live at once. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
-| Last updated | 2026-12-18 (cloud session: SEO and sharing) |
+| Last updated | 2026-12-18 (cloud session: accessibility + performance pass) |
 
 ## Stack
 
@@ -65,8 +65,8 @@ scripts/make-og-image.js         draws src/app/opengraph-image.png from the bran
 
 ## How the hero works
 
-1. `Hero.tsx` loads `HeroScene` with `next/dynamic({ ssr: false })`. A static `mark-night.svg` poster shows until the canvas is ready, and stays if WebGL never starts.
-2. A GSAP timeline tweens plain numbers on `heroState`: `assemble` (stars fly in), `stems` (stems grow), `feather` (the feather sweeps in and its shaft becomes the crossbar). The text then rises in.
+1. `Hero.tsx` decides after the page is idle (`requestIdleCallback`) whether to load the 3D scene. `canRun3D()` says no for software renderers (SwiftShader, llvmpipe: no real GPU) and data-saver mode; those devices get `mark-night-transparent.svg` fading in instead. Otherwise `HeroScene` loads with `next/dynamic({ ssr: false })`. Add **`?3d=1`** to the URL to force 3D (headless browsers and Lighthouse use software rendering).
+2. The text rises in straight away. A paused GSAP timeline tweens plain numbers on `heroState` (`assemble`: stars fly in, `stems`: stems grow, `feather`: the feather sweeps in and its shaft becomes the crossbar) and starts when the scene reports ready.
 3. `HeroScene.tsx` reads `heroState` in `useFrame` every frame. React state is never updated per frame.
 4. ScrollTrigger scrubs `heroState.scroll` 0 → 1 across the hero. The sky flies forward, the mark lifts and tilts, and the copy fades out by 40 % of the hero's height.
 5. **Portrait screens:** `Hero.tsx` measures the free band between the nav and the copy (`bandTop`, `bandBottom`), and the scene scales the mark to fit inside it.
@@ -91,6 +91,12 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-18 (cloud, accessibility + performance)**
+- Lighthouse on a production build (`npx -y lighthouse@12 http://localhost:3100 --chrome-flags="--headless=new --no-sandbox"`, `CHROME_PATH=/opt/pw-browsers/chromium` in cloud sessions). Before: phone 70 / a11y 96. After: phone 91, desktop 100, accessibility, best practices and SEO 100 on both.
+- Hero: 3D loads after idle and only with real GPU (`canRun3D`, `?3d=1` to force); text no longer waits for the stars; new `public/brand/mark-night-transparent.svg` (the night mark without its square background) for the still version, preloaded.
+- Contrast fixes: `dim` token, intro start opacity, pipeline dimming (see Gaps → Accessibility).
+- Screenshot scripts now show the still mark by default (headless = software rendering); append `?3d=1` to their URL to capture the 3D.
 
 **2026-12-18 (cloud, SEO and sharing)**
 - Added `src/lib/site.ts`, full metadata in `layout.tsx`, canonical + Person JSON-LD on the home page, `robots.ts` (previews blocked), `sitemap.ts`, and the share image via `scripts/make-og-image.js`. Checked with a production build: tags render, `/robots.txt`, `/sitemap.xml` and the image return 200, the 404 gets its own title.
@@ -135,8 +141,8 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [x] Sharing and SEO (2026-12-18): `metadataBase`, page titles and description, Open Graph + Twitter tags, share image, canonical link on the home page, Person JSON-LD, `robots.ts`, `sitemap.ts`. All use `SITE.url` (the Vercel URL) from `src/lib/site.ts`; switch it when a domain is connected. New pages need their own `alternates.canonical` and a sitemap entry.
 - [x] Nav: section links and scrolled background done
 - [x] Custom 404 page done
-- [ ] Accessibility: skip link done; no full audit yet (only the contact button's contrast was checked)
-- [ ] Performance: no Lighthouse run; the WebGL hero hasn't been tried on a real low-end phone
+- [x] Accessibility (2026-12-18): Lighthouse 100 on phone and desktop. `dim` lightened to `#8285b3`; intro words start at 0.4 opacity; upcoming pipeline steps at 0.8; phone step fade-ups start fully hidden. Rules in DESIGN.md → Accessibility.
+- [x] Performance (2026-12-18): Lighthouse phone 91 (was 70; blocking time 1.2 s → 0.14 s), desktop 100, CLS 0. 3D loads after idle and is skipped without a real GPU. Still to do: try the 3D on a real low-end phone. Phone LCP (3.3 s simulated) is the still mark appearing after idle.
 - [ ] Pages not started: `/work`, `/work/[slug]`, `/about`, `/contact` (form with a server action)
 - [ ] Optional: the GitHub contribution star field in Contact (skipped on 2026-12-18; needs a GitHub token)
 

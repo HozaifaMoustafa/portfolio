@@ -109,7 +109,8 @@ export default function Pipeline() {
         const proxy = { t: 0 };
         place(0);
         gsap.set(stars.slice(1), { opacity: 0.35 });
-        gsap.set(stages.slice(1), { opacity: 0.3 });
+        // Upcoming steps stay readable (≥ 4.5:1 contrast at 0.8); the active step and the path carry the focus.
+        gsap.set(stages.slice(1), { opacity: 0.8 });
         gsap.set("[data-glow]", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
 
         const tl = gsap.timeline({
@@ -128,7 +129,7 @@ export default function Pipeline() {
           const at = 0.2 + i - 0.15;
           tl.to(stars[i], { opacity: 1, duration: 0.15 }, at);
           tl.to(stages[i], { opacity: 1, duration: 0.15 }, at);
-          tl.to(stages[i - 1], { opacity: 0.55, duration: 0.15 }, at);
+          tl.to(stages[i - 1], { opacity: 0.85, duration: 0.15 }, at);
         }
         tl.to("[data-glow]", { opacity: 1, scale: 1, duration: 0.25 }, 3.1);
         tl.to("[data-packet-wrap]", { opacity: 0, duration: 0.15 }, 3.15);
@@ -150,7 +151,7 @@ export default function Pipeline() {
         );
         gsap.utils.toArray<HTMLElement>("[data-item]", el).forEach((item) => {
           gsap.from(item, {
-            opacity: 0.2,
+            opacity: 0,
             y: 16,
             duration: 0.8,
             ease: "power3.out",
@@ -214,7 +215,7 @@ export default function Pipeline() {
           <ol className="mt-4 grid grid-cols-4 gap-8">
             {STAGES.map((s, i) => (
               <li key={s.name} data-stage>
-                <p className="text-sm text-dim">Step {i + 1}</p>
+                <p className="text-sm text-muted">Step {i + 1}</p>
                 <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{s.name}</h3>
                 <p className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-muted">{s.text}</p>
               </li>

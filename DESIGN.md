@@ -14,7 +14,7 @@ A calm desert sky with warm lights below: scattered points of data joined into s
 | `line` | `#2a2f57` | Borders, dividers |
 | `starlight` | `#f4efe2` | Primary text, the H |
 | `muted` | `#a3a5c6` | Secondary text |
-| `dim` | `#6f72a0` | Labels, captions |
+| `dim` | `#8285b3` | Labels, captions |
 | `dust` | `#5c5f8f` | Background stars |
 | `feather` | `#4f86e0` | **The only accent**: links, key numbers, the feather |
 | `feather-soft` | `#6f9bea` | Accent text on night (better contrast) |
@@ -38,6 +38,11 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - Two scenes only: the **constellation hero** and the **night sky of work**.
 - Lazy-loaded with `next/dynamic` (`ssr: false`), with a static SVG poster first so the page never waits on WebGL.
 - Cap the device pixel ratio at 2, pause when off screen, and show the static poster on low-power devices.
+
+## Accessibility
+- Text contrast meets WCAG AA: 4.5:1 for body and labels, 3:1 for large headings, including text dimmed by scroll effects. `dim` was lightened to `#8285b3` for this.
+- Scroll-reveal start states are either fully hidden (opacity 0) or readable; never faint-but-visible text.
+- Lighthouse (2026-12-18): accessibility 100 target; re-run after visual changes.
 
 ## Content honesty
 - Reviews, numbers and student work are real and approved, or the section shows a designed empty state. Never sample testimonials or invented metrics.

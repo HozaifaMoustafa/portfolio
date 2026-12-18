@@ -8,7 +8,7 @@
   --line: #2a2f57;
   --starlight: #f4efe2;
   --muted: #a3a5c6;
-  --dim: #6f72a0;
+  --dim: #8285b3; /* 5:1 on night: readable for small labels (was #6f72a0, 3.9:1) */
   --dust: #5c5f8f;
   --feather: #4f86e0;
   --feather-soft: #6f9bea;
@@ -65,4 +65,10 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Used by the hero's still mark on devices without 3D. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

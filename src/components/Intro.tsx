@@ -17,7 +17,7 @@ export default function Intro() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.fromTo(
         "[data-word]",
-        { opacity: 0.15 },
+        { opacity: 0.4 }, // 0.4 keeps unread words at 3.5:1 contrast (readable large text)
         {
           opacity: 1,
           stagger: 0.08,
