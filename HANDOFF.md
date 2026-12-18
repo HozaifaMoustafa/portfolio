@@ -7,8 +7,8 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | | |
 |---|---|
 | Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
-| Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production** |
-| Next | Landing page: **Production work** (needs real projects from Hozaifa first, see below) |
+| Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist) |
+| Next | Landing page: **Night sky of work** (needs projects) or **Contact** (needs no new content) |
 | Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
 
 ## Stack
@@ -32,7 +32,7 @@ npx tsc --noEmit
 ```
 src/app/
   layout.tsx          fonts, metadata, theme color
-  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline (+ spacer until the next section exists)
+  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work (+ spacer until the next section exists)
   globals.css         Desert Night tokens, reduced-motion rules
   icon.svg, apple-icon.png
 src/components/
@@ -40,6 +40,9 @@ src/components/
   SmoothScroll.tsx    Lenis + ScrollTrigger sync (off under reduced motion)
   Intro.tsx           word-by-word scrubbed sentence
   Pipeline.tsx        pinned scroll story: source → pipeline → model → product
+  Work.tsx            featured projects from src/content/projects.ts, or the empty state
+src/content/
+  projects.ts         featured production projects (empty: add real, approved work only)
   hero/Hero.tsx       DOM side: copy, GSAP timeline, scroll scrub, poster, measuring
   hero/HeroScene.tsx  WebGL side: star field + the 3D mark
 src/lib/
@@ -75,7 +78,7 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 1. ~~Hero (3D constellation)~~ ✅
 2. ~~Intro line~~ ✅
 3. ~~Pipeline to production~~ ✅
-4. **Production work**: 2–3 featured projects as cards linking to `/work/[slug]`
+4. ~~Production work~~ ✅ (shows a designed empty state; add projects to `src/content/projects.ts` and create `/work/[slug]` for each)
 5. **Night sky of work** (the second and last 3D scene): every project as a star; hover shows its name
 6. **Teaching & impact**: the student gallery teaser and real numbers
 7. **Reviews**: real, approved quotes only (empty state until they exist)
@@ -87,7 +90,7 @@ Later pages: `/work` (production + student gallery), `/work/[slug]` (case study)
 
 Never invent any of these (see "Content honesty" in `DESIGN.md`):
 
-- [ ] Production projects to feature. Are the old Power BI and SQL projects (on `master`, in `assets/`) real work to keep?
+- [ ] Production projects to feature. (The old Power BI and SQL projects on `master` were placeholders. Hozaifa confirmed on 2026-12-18: don't carry them over.)
 - [ ] Student projects: how many, what form (dashboards, notebooks, reports), where you taught, consent to show them
 - [ ] Reviews, each with name and role
 - [ ] Teaching numbers (students, cohorts, hours)

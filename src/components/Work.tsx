@@ -113,9 +113,9 @@ function EmptyState() {
   return (
     <div
       data-rise
-      className="mt-14 grid items-center gap-10 rounded-2xl border border-line bg-night-raised p-8 md:grid-cols-[1fr_1.1fr] md:p-12"
+      className="mt-14 grid items-center gap-6 rounded-2xl md:gap-10 border border-line bg-night-raised p-8 md:grid-cols-[1fr_1.1fr] md:p-12"
     >
-      <svg viewBox="0 0 360 160" className="w-full max-w-md" aria-hidden>
+      <svg viewBox="0 0 360 160" className="mx-auto w-full max-w-[260px] md:mx-0 md:max-w-md" aria-hidden>
         <path
           d="M40,110 C100,110 120,50 180,50 C240,50 260,120 320,100"
           fill="none"
