@@ -92,6 +92,10 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-18 (cloud, project covers)**
+- Each project card now has a 1600 × 1000 cover in `public/work/<slug>.png`, drawn by `scripts/make-project-covers.js` (HTML/SVG rendered with Playwright: `PW_EXECUTABLE=/opt/pw-browsers/chromium node scripts/make-project-covers.js [slug]`). No AI image generation; each cover shows something true: Taxi's planned pipeline with the built stage lit, STC's recorded hours per viewer, personal-os's inbox → triage → lanes flow, Resume LaTeX's agent prompts and an illustrated page (no personal details). The Resume cover's "★ 109" is fixed at render time; re-run after big star changes.
+- Flagged to Hozaifa: the resume says the STC recommender used "hybrid TF-IDF… driving a 28% increase in content personalization metrics". The notebooks show a genre-only model with no evaluation and no 28% figure, so the resume and the STC case study disagree. Hozaifa to decide how to reword the resume.
+
 **2026-12-18 (cloud, STC case study)**
 - Hozaifa couldn't find the STC data or the Samsung research. Samsung is skipped for now.
 - STC repo rebuilt and pushed to its `main` (commit f768512, CI green): original notebooks kept unchanged in `archive/2024-internship/`; new `src/stc_tv` package (loaders with truncation/gap checks, cleaning rules, analysis, backtested forecasting vs baselines, item-kNN recommender vs popularity on a time split), 17 tests on synthetic data, 5 figures in the Desert Night palette, README written as a case study. Every reported number comes from `results/recorded_2024.json` (copied from the saved notebook outputs, with cell references).

@@ -26,13 +26,14 @@ export type Project = {
   license?: string;
   /** Fallback star count when GitHub can't be reached. Only shown when above zero. */
   stars?: number;
-  /** Optional cover image under /public, e.g. "/work/sales-dashboard.png". */
+  /** Cover image under /public/work, drawn by scripts/make-project-covers.js (1600 × 1000). */
   image?: string;
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "nyc-taxi-weather",
+    image: "/work/nyc-taxi-weather.png",
     title: "NYC taxi × weather pipeline",
     status: "Building now · week 2 of 23",
     building: true,
@@ -45,6 +46,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "stc-tv",
+    image: "/work/stc-tv.png",
     title: "STC TV viewing analytics",
     status: "Internship at STC · rebuilt 2026",
     summary:
@@ -55,6 +57,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "personal-os",
+    image: "/work/personal-os.png",
     title: "personal-os",
     status: "Building now · v0.1",
     building: true,
@@ -67,6 +70,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "resume-latex",
+    image: "/work/resume-latex.png",
     title: "Resume LaTeX",
     status: "Open source · maintained",
     summary:
