@@ -92,6 +92,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-18 (cloud, Media Station + RAG drafts)**
+- Read the Media Station repos (private client work) and the UpHeal RAG repo. Draft cards were sent to Hozaifa for approval; **nothing about Media Station goes public until approved** (no client name, brand, people's names, data or screenshots). Its product brand appears in the UI, so the public title may need to be generic.
+- Both repos contain committed credentials; Hozaifa was told privately (details are deliberately not written in this public file).
+- UpHeal RAG facts that limit the wording: the agents are a typed sequential pipeline run by a custom orchestrator (no agent framework, agents don't converse); no LLM generation at request time (LLMs only in the offline Formatter: gpt-4o-mini / gemini-2.0-flash / qwen2.5:7b); embeddings all-mpnet-base-v2 in ChromaDB (HNSW, cosine); 539 tests with CI; no retrieval evaluation recorded. The Hozaifa (data layer) / Yahya (agent layer) plan with the A-HOZ-06 gate is documented in its `docs/implementation/`.
+
 **2026-12-18 (cloud, project covers)**
 - Each project card now has a 1600 × 1000 cover in `public/work/<slug>.png`, drawn by `scripts/make-project-covers.js` (HTML/SVG rendered with Playwright: `PW_EXECUTABLE=/opt/pw-browsers/chromium node scripts/make-project-covers.js [slug]`). No AI image generation; each cover shows something true: Taxi's planned pipeline with the built stage lit, STC's recorded hours per viewer, personal-os's inbox → triage → lanes flow, Resume LaTeX's agent prompts and an illustrated page (no personal details). The Resume cover's "★ 109" is fixed at render time; re-run after big star changes.
 - Flagged to Hozaifa: the resume says the STC recommender used "hybrid TF-IDF… driving a 28% increase in content personalization metrics". The notebooks show a genre-only model with no evaluation and no 28% figure, so the resume and the STC case study disagree. Hozaifa to decide how to reword the resume.
@@ -193,13 +198,13 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 |---|---|---|---|---|---|
 | 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | on site (Building now) |
 | 2 | Samsung products CX research on Amazon | not found | ? | Data science | skipped: Hozaifa couldn't find it |
-| 3 | Media Station (scraping, media, microservices) | maybe `Profiling-Political-People/*` | private | Scraping, microservices architecture | waiting |
+| 3 | Media Station (scraping, media, microservices) | private client repos (backend + frontend) | private | Scraping, microservices architecture | draft sent, waiting for approval |
 | 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | waiting |
 | 5 | Studio (Arcay): an architectural-engineer AI agent | maybe `HozaifaMoustafa/arcay` | private | AI agents, product | waiting |
 | 6 | Booking (Arcay) | ? | private | Product | waiting |
 | 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |
 | 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | on site (Building now, MIT added) |
-| 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | waiting |
+| 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | draft sent, waiting for approval |
 | 10 | STC TV viewing analytics + recommender (internship) | `HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System` | public | Data analytics | on site (rebuilt from recorded outputs; data lost) |
 
 ### STC internship project (added 2026-12-18)
