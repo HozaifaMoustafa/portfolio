@@ -9,7 +9,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Branch | `claude/portfolio-v1` (all new work). `master` = the live site (fast-forwarded on 2026-12-18). |
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
-| Deploy | **Live:** https://portfolio-chi-ebon-21.vercel.app (Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. **Decision (2026-12-18): push every change to both `claude/portfolio-v1` and `master`** (`git push origin claude/portfolio-v1 && git push origin claude/portfolio-v1:master`), so each change goes live at once. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
+| Deploy | **Live:** https://hozaifamoustafa.vercel.app (added 2026-12-18 at Hozaifa's request; the auto address `portfolio-chi-ebon-21.vercel.app` still works, and a redirect to the main one can only be set in the dashboard: Settings → Domains → Edit → Redirect to. Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. **Decision (2026-12-18): push every change to both `claude/portfolio-v1` and `master`** (`git push origin claude/portfolio-v1 && git push origin claude/portfolio-v1:master`), so each change goes live at once. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
 | Last updated | 2026-12-18 (cloud session: SEO and sharing) |
 
@@ -88,7 +88,7 @@ scripts/make-og-image.js         draws src/app/opengraph-image.png from the bran
 Work happens in **cloud Claude sessions** from now on; Hozaifa views results on the Vercel link. In order:
 1. ~~Header~~ ✅ (soft background after scroll, Process/Work/Contact links, Skip to content)
 2. ~~404 page and README fix~~ ✅
-3. ~~Vercel~~ ✅ live at https://portfolio-chi-ebon-21.vercel.app
+3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
 
@@ -128,7 +128,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [ ] Is `Soft Skills and Personal Branding for Data Analysts.pdf` (on `master`) your teaching material, and should it appear?
 - [ ] Approve the copy lines: Work "Work that people use to decide things.", Contact "Have data that should be doing more? Let's talk.", and the four pipeline step texts
 - [ ] LinkedIn or other links for the footer (only GitHub is there now)
-- [ ] The domain the site will live on (needed for sharing previews and the sitemap)
+- [x] Domain: `hozaifamoustafa.vercel.app` (use it for `metadataBase`, sitemap and robots)
 
 **Code gaps [code]**
 - [x] Sharing and SEO (2026-12-18): `metadataBase`, page titles and description, Open Graph + Twitter tags, share image, canonical link on the home page, Person JSON-LD, `robots.ts`, `sitemap.ts`. All use `SITE.url` (the Vercel URL) from `src/lib/site.ts`; switch it when a domain is connected. New pages need their own `alternates.canonical` and a sitemap entry.
