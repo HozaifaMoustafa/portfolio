@@ -92,6 +92,12 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-18 (cloud, SalaryTracker draft)**
+- Read `tracking-bad-managers-salary-payment` (private; product name PayTrack). It began as Hozaifa's Python CLI (Google Calendar hours vs. late, partial salary) and became an Express + React SaaS with a teammate. 62 commits; Hozaifa's own work: the original app, ICS import, UX phase (dark mode, PWA, onboarding), smart ICS import, payment due windows, and QA phases 0–5.
+- Checks: 359 tests pass (306 backend, 53 frontend; Playwright e2e not run). No CI. No real secrets in history (only placeholders). A clean `npm install` fails: the lockfile pins `node-ical` 0.20.1, which is gone from npm (tests ran with 0.20.0 in a scratch copy).
+- Before it goes public: `payments.csv` with real salary rows was removed in May but is still in git history.
+- Don't name the teammate on the card (Hozaifa asked the same for the RAG card).
+
 **2026-12-18 (cloud, RAG lead card, Media Station on site, taxi week 5)**
 - Hozaifa: UpHeal RAG is one of the most important projects, more than STC. It is now the first card in `PROJECTS` with `featured: true` (wide card, cover left, text right on `lg`).
 - Hozaifa approved Media Station under the generic title **"Arabic media-monitoring platform"**. Private, so `repo` is left out: the card renders as an `<article>` with no link and says "Private code · happy to walk through it". Its cover shows architecture only (no names, data or brand).
@@ -208,7 +214,7 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | on site (Building now) |
 | 2 | Samsung products CX research on Amazon | not found | ? | Data science | skipped: Hozaifa couldn't find it |
 | 3 | Media Station (scraping, media, microservices) | private client repos (backend + frontend) | private | Scraping, microservices architecture | on site as "Arabic media-monitoring platform" (approved; no link, private) |
-| 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | next: Hozaifa sent the link ("for fun") |
+| 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | draft sent ("for fun"), waiting for approval |
 | 5 | Studio (Arcay): an architectural-engineer AI agent | maybe `HozaifaMoustafa/arcay` | private | AI agents, product | waiting |
 | 6 | Booking (Arcay) | ? | private | Product | waiting |
 | 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |
