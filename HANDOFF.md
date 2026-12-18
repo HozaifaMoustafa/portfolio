@@ -9,7 +9,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
-| Deploy | Not deployed yet. **Plan: Vercel**, so Hozaifa can see every push in a browser (the laptop can't run the site). Hozaifa imports the repo at vercel.com, keeps the default settings and sets **Production Branch = `claude/portfolio-v1`**. Once the URL exists, record it here. |
+| Deploy | Not deployed yet. **Blocker (2026-12-18):** the Vercel connector works (team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`), but Vercel's GitHub app is only installed on the `Profiling-Political-People` org, not on `HozaifaMoustafa`, so linking the repo fails. Once Hozaifa installs it, a session can run `create_git_project` (repo `HozaifaMoustafa/portfolio`); the Production Branch still has to be set to `claude/portfolio-v1` in the dashboard. **Plan: Vercel**, so Hozaifa can see every push in a browser (the laptop can't run the site). Hozaifa imports the repo at vercel.com, keeps the default settings and sets **Production Branch = `claude/portfolio-v1`**. Once the URL exists, record it here. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
 | Last updated | 2026-12-18 (cloud session: header, 404, README) |
 
@@ -96,6 +96,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 - Rule added to `CLAUDE.md`: commit and push after every update, and update this file in the same push, because work may move to another chat or account at any time.
 
 - Cloud session: header (client component, bg after 24px scroll, links to `/#pipeline`, `/#work`, `/#contact`, skip link to `#main`), `not-found.tsx`, README fix. Checked with screenshots on desktop and phone. Phone shows links only (no name text or Get in touch button) to fit.
+- 404 double-check: returns a real 404 status with noindex and the title "Page not found"; fixed its text lining up with the logo on desktop; skip link works on it too.
 - Tip: if `tsc` says `LayoutProps` is missing, run `npx next typegen` first.
 
 ## Gaps and next steps (audit, 2026-12-18)

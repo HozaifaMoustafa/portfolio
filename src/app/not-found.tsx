@@ -9,7 +9,8 @@ export default function NotFound() {
       <Nav />
       <main
         id="main"
-        className="relative flex min-h-[100svh] items-center overflow-hidden bg-[radial-gradient(120%_90%_at_70%_40%,var(--night)_0%,var(--night-deep)_75%)] px-[max(5vw,16px)]"
+        tabIndex={-1}
+        className="relative flex min-h-[100svh] items-center overflow-hidden bg-[radial-gradient(120%_90%_at_70%_40%,var(--night)_0%,var(--night-deep)_75%)] outline-none"
       >
         <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
           {[
@@ -18,7 +19,7 @@ export default function NotFound() {
             <circle key={i} cx={`${x}%`} cy={`${y}%`} r={i % 3 === 0 ? 2 : 1.2} fill="var(--dust)" />
           ))}
         </svg>
-        <div className="relative mx-auto w-full max-w-7xl">
+        <div className="relative mx-auto w-full max-w-7xl px-[max(5vw,16px)]">
           <p className="text-sm text-dim">Error 404</p>
           <h1 className="mt-4 max-w-[14ch] font-serif text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[1.05] tracking-tight">
             This star isn&apos;t on the map.
