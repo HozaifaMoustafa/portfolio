@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export const EMAIL = "hozaifamoustafa@gmail.com";
+export const EMAIL = "hozaifa.dev@gmail.com";
 
 export default function Nav() {
   return (

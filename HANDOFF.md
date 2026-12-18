@@ -8,7 +8,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 |---|---|
 | Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
-| Next | Waiting on content: projects (Production work, Night sky), teaching numbers, reviews. See "Content still needed". |
+| Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
 
 ## Stack
@@ -73,6 +73,34 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 - **Phone:** not pinned. A vertical rail grows with scroll (`scaleY`) and each step fades up.
 - **Reduced motion:** the finished state (full path, lit Product star, all steps visible).
 - The step text describes the process only. No tools, clients or numbers are claimed; add real ones only when Hozaifa supplies them.
+
+## Gaps and next steps (audit, 2026-12-18)
+
+Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be done without new content.
+
+**Risk first**
+- [ ] **[code]** No production build has run since the hero commits. `npm run build` is avoided on this laptop, so the first real build will be on Vercel or in a cloud session. Run one before merging to `master`.
+- [ ] **[me]** Not deployed. Import the repo in Vercel (it can deploy the `claude/portfolio-v1` branch as a preview before you merge).
+- [ ] **[code]** `README.md` says the site is "deployed on Vercel". Not true yet.
+
+**Waiting on content [me]**
+- [ ] Production projects → fills Production work and unlocks the Night sky of work (section 5) and `/work/[slug]` pages
+- [ ] Teaching: where, how many students and cohorts, student work and consent → section 6
+- [ ] Reviews with name, role and OK to publish → section 7
+- [ ] About: short bio; is `assets/1to1.jpg` (on `master`) you?
+- [ ] Is `Soft Skills and Personal Branding for Data Analysts.pdf` (on `master`) your teaching material, and should it appear?
+- [ ] Approve the copy lines: Work "Work that people use to decide things.", Contact "Have data that should be doing more? Let's talk.", and the four pipeline step texts
+- [ ] LinkedIn or other links for the footer (only GitHub is there now)
+- [ ] The domain the site will live on (needed for sharing previews and the sitemap)
+
+**Code gaps [code]**
+- [ ] Sharing and SEO: `metadataBase`, an Open Graph image, `sitemap.ts`, `robots.ts` (need the domain)
+- [ ] Nav: no links to sections; on phones, page text shows through the clear header as you scroll
+- [ ] No custom 404 page (`not-found.tsx`)
+- [ ] Accessibility: no skip link; no full audit yet (only the contact button's contrast was checked)
+- [ ] Performance: no Lighthouse run; the WebGL hero hasn't been tried on a real low-end phone
+- [ ] Pages not started: `/work`, `/work/[slug]`, `/about`, `/contact` (form with a server action)
+- [ ] Optional: the GitHub contribution star field in Contact (skipped on 2026-12-18; needs a GitHub token)
 
 ## Landing page plan (in order)
 
