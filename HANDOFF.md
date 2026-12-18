@@ -163,6 +163,23 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 
 Later pages: `/work` (production + student gallery), `/work/[slug]` (case study), `/about`, `/contact` (server action for the form).
 
+## Project list (from Hozaifa, 2026-12-18)
+
+Hozaifa chose these. Collect each one in turn: read the repo, draft the card, get approval, then add it to `src/content/projects.ts`.
+Private repos: show only what Hozaifa approves (description, screenshots), never code or client data.
+
+| # | Project | Repo (to confirm) | Visibility | Meant to show | Status |
+|---|---|---|---|---|---|
+| 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | in progress |
+| 2 | Samsung products CX research on Amazon | unknown, maybe not on GitHub | ? | Data science | waiting |
+| 3 | Media Station (scraping, media, microservices) | maybe `Profiling-Political-People/*` | private | Scraping, microservices architecture | waiting |
+| 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | waiting |
+| 5 | Studio (Arcay): an architectural-engineer AI agent | maybe `HozaifaMoustafa/arcay` | private | AI agents, product | waiting |
+| 6 | Booking (Arcay) | ? | private | Product | waiting |
+| 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | waiting |
+| 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | waiting |
+| 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | waiting |
+
 ## Content still needed from Hozaifa
 
 Never invent any of these (see "Content honesty" in `DESIGN.md`):
