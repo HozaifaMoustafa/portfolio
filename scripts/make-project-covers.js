@@ -67,7 +67,7 @@ function taxi() {
       <text x="${s.x}" y="${y + 168}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="${s.done ? C.soft : C.dim}">${s.sub}</text>`;
   }).join("");
   return page(`
-    <div class="eyebrow">Week 2 of 23 · built in public</div>
+    <div class="eyebrow">Week 5 of 23 · built in public</div>
     <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Rain, cabs<br>and fares.</div>
     <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
       <path d="M230 ${y + 230} H1370" stroke="${C.line}" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
@@ -176,7 +176,80 @@ function resume() {
     </svg>`, 53);
 }
 
-const COVERS = { "nyc-taxi-weather": taxi, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
+
+// ---------- UpHeal RAG: the real agent chain, and the data/agent layer split from the plan ----------
+function upheal() {
+  const steps = [
+    { x: 200, t: "Profiler", s: "Bayesian update" },
+    { x: 500, t: "Retrieval", s: "ChromaDB · mpnet" },
+    { x: 800, t: "Architect", s: "rerank · 90 days" },
+    { x: 1100, t: "Auditor", s: "EN / AR safety" },
+  ];
+  const y = 560;
+  const node = (st, i) => `
+    ${i < steps.length - 1 ? `<line x1="${st.x + 118}" y1="${y}" x2="${steps[i + 1].x - 118}" y2="${y}" stroke="${C.feather}" stroke-width="4"/>
+      <path d="M${steps[i + 1].x - 130} ${y - 10} L${steps[i + 1].x - 118} ${y} L${steps[i + 1].x - 130} ${y + 10}" fill="none" stroke="${C.feather}" stroke-width="4"/>` : ""}
+    <rect x="${st.x - 118}" y="${y - 78}" width="236" height="156" rx="30" fill="${i === 1 ? "rgba(79,134,224,.16)" : C.raised}" stroke="${i === 1 ? C.feather : C.line}" stroke-width="3"/>
+    <text x="${st.x}" y="${y - 6}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" fill="${C.star}">${st.t}</text>
+    <text x="${st.x}" y="${y + 40}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="${i === 1 ? C.soft : C.muted}">${st.s}</text>`;
+  const statuses = [["GREEN", C.feather], ["YELLOW", C.dune], ["RED", C.star]];
+  return page(`
+    <div class="eyebrow">UpHeal · mental-health RAG · team of 4</div>
+    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Agents that hand<br>off, then check.</div>
+    <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
+      <text x="82" y="${y - 108}" font-family="JetBrains Mono, monospace" font-size="22" fill="${C.dim}">GAD-7 · PHQ-9 · screen time</text>
+      ${steps.map(node).join("")}
+      <line x1="1218" y1="${y}" x2="1290" y2="${y}" stroke="${C.feather}" stroke-width="4"/>
+      ${statuses.map(([label, col], i) => `
+        <rect x="1300" y="${y - 78 + i * 56}" width="200" height="44" rx="22" fill="none" stroke="${col}" stroke-width="3"/>
+        <text x="1400" y="${y - 48 + i * 56}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="${col}">${label}</text>`).join("")}
+      <!-- the plan: who built which layer -->
+      <path d="M82 ${y + 140} H618" stroke="${C.feather}" stroke-width="3"/>
+      <path d="M82 ${y + 128} V${y + 152} M618 ${y + 128} V${y + 152}" stroke="${C.feather}" stroke-width="3"/>
+      <text x="350" y="${y + 196}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="28" fill="${C.star}">Data layer · my part</text>
+      <text x="350" y="${y + 234}" text-anchor="middle" font-family="Inter" font-size="23" fill="${C.muted}">26,538 passages · 24 clinical texts</text>
+      <path d="M682 ${y + 140} H1218" stroke="${C.dust}" stroke-width="3"/>
+      <path d="M682 ${y + 128} V${y + 152} M1218 ${y + 128} V${y + 152}" stroke="${C.dust}" stroke-width="3"/>
+      <text x="950" y="${y + 196}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="28" fill="${C.star}">Agent layer · teammate</text>
+      <text x="650" y="${y + 120}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="${C.dune}">gate</text>
+      <circle cx="650" cy="${y + 140}" r="9" fill="${C.dune}"/>
+    </svg>`, 71);
+}
+
+// ---------- Arabic media monitoring (private client work): architecture only, no names, no data ----------
+function media() {
+  const box = (x, y, w, h, title, sub, lit) => `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="${lit ? "rgba(79,134,224,.16)" : C.raised}" stroke="${lit ? C.feather : C.line}" stroke-width="3"/>
+    <text x="${x + w / 2}" y="${y + h / 2 - 4}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="34" fill="${C.star}">${title}</text>
+    <text x="${x + w / 2}" y="${y + h / 2 + 36}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="21" fill="${lit ? C.soft : C.muted}">${sub}</text>`;
+  const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.feather}" stroke-width="4"/>
+    <path d="M${x2 - 12} ${y2 - 10} L${x2} ${y2} L${x2 - 12} ${y2 + 10}" fill="none" stroke="${C.feather}" stroke-width="4"/>`;
+  const y = 470;
+  return page(`
+    <div class="eyebrow">Client project · private · 800+ public figures</div>
+    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Arabic news, linked to<br>the people in it.</div>
+    <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
+      ${box(96, y, 250, 140, "Scheduler", "priority queue", false)}
+      ${arrow(346, y + 70, 404, y + 70)}
+      <rect x="424" y="${y + 16}" width="270" height="140" rx="26" fill="none" stroke="${C.line}" stroke-width="2"/>
+      <rect x="418" y="${y + 8}" width="270" height="140" rx="26" fill="none" stroke="${C.line}" stroke-width="2"/>
+      ${box(412, y, 270, 140, "Ingestion", "workers × N", false)}
+      ${arrow(694, y + 70, 752, y + 70)}
+      ${box(760, y, 380, 140, "NLP workers", "GLiNER · SetFit · BERT", true)}
+      ${arrow(1140, y + 70, 1198, y + 70)}
+      ${box(1206, y, 300, 140, "FastAPI", "+ Gemini co-pilot", false)}
+      <text x="950" y="${y - 24}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="21" fill="${C.dim}">Redis events</text>
+      <line x1="1356" y1="${y + 140}" x2="1356" y2="${y + 210}" stroke="${C.feather}" stroke-width="4"/>
+      <line x1="1180" y1="${y + 210}" x2="1460" y2="${y + 210}" stroke="${C.feather}" stroke-width="4"/>
+      <text x="1180" y="${y + 262}" text-anchor="middle" font-family="Inter" font-size="26" fill="${C.star}">Dashboard</text>
+      <text x="1460" y="${y + 262}" text-anchor="middle" font-family="Inter" font-size="26" fill="${C.star}">PDF reports</text>
+      <text x="96" y="${y + 230}" font-family="Inter" font-weight="600" font-size="28" fill="${C.star}">News · YouTube · Facebook</text>
+      <text x="96" y="${y + 270}" font-family="Inter" font-size="23" fill="${C.muted}">one Docker image, every service</text>
+    </svg>`, 37);
+}
+
+const COVERS = {
+  "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });

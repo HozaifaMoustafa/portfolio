@@ -25,7 +25,7 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const stars = await getRepoStars(PROJECTS.map((p) => p.repo));
+  const stars = await getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : [])));
   return (
     <>
       <script

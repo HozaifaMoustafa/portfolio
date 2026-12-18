@@ -11,15 +11,17 @@ import { PROJECTS, type Project } from "@/content/projects";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
- * Production work: up to 4 featured projects in a 2×2 grid. Cards link to each public repo
- * until /work/[slug] case-study pages exist. Live star counts come from page.tsx.
+ * Production work: the lead project as a wide card, then the rest in a two-column grid. If that leaves one card
+ * alone on the last row, it goes wide too. Cards link to each public repo until /work/[slug] case-study pages
+ * exist; private work has no link. Live star counts come from page.tsx.
  * Until real projects exist in src/content/projects.ts, a designed empty state
  * shows instead: three unlit stars waiting to be joined.
  */
 
 export default function Work({ stars = {} }: { stars?: Record<string, number> }) {
   const root = useRef<HTMLElement>(null);
-  const featured = PROJECTS.slice(0, 4);
+  const featured = PROJECTS;
+  const rest = featured.filter((p) => !p.featured).length;
 
   useGSAP(
     () => {
@@ -59,11 +61,14 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
 
         {featured.length > 0 ? (
           <ul className="mt-14 grid gap-6 md:grid-cols-2">
-            {featured.map((p) => (
-              <li key={p.slug} data-rise>
-                <ProjectCard project={p} stars={stars[p.repo]} />
-              </li>
-            ))}
+            {featured.map((p, i) => {
+              const wide = p.featured || (rest % 2 === 1 && i === featured.length - 1);
+              return (
+                <li key={p.slug} data-rise className={wide ? "md:col-span-2" : undefined}>
+                  <ProjectCard project={p} wide={wide} stars={p.repo ? stars[p.repo] : undefined} />
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <EmptyState />
@@ -73,24 +78,34 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
   );
 }
 
-function ProjectCard({ project, stars }: { project: Project; stars?: number }) {
+function ProjectCard({ project, wide, stars }: { project: Project; wide?: boolean; stars?: number }) {
   const starCount = stars ?? project.stars ?? 0;
-  return (
-    <a
-      href={`https://github.com/${project.repo}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-night-raised transition-colors hover:border-feather"
-    >
+  const url = project.href ?? (project.repo ? `https://github.com/${project.repo}` : undefined);
+  const className = `group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-night-raised transition-colors ${
+    url ? "hover:border-feather" : ""
+  } ${wide ? "lg:flex-row" : ""}`;
+  const body = (
+    <>
       {project.image && (
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
-          <Image
-            src={project.image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          />
+        <div
+          className={`shrink-0 overflow-hidden border-b border-line ${
+            wide ? "lg:flex lg:w-[55%] lg:items-center lg:border-b-0 lg:border-r lg:bg-[#0e1022]" : ""
+          }`}
+        >
+          {/* Wide cards keep the whole 16:10 cover, centred, with its top and bottom edges faded into the band. */}
+          <div
+            className={`relative aspect-[16/10] w-full ${
+              wide ? "lg:[mask-image:linear-gradient(transparent,black_10%,black_90%,transparent)]" : ""
+            }`}
+          >
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes={wide ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          </div>
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
@@ -137,14 +152,25 @@ function ProjectCard({ project, stars }: { project: Project; stars?: number }) {
           ))}
         </ul>
         <div className="mt-6 flex items-center justify-between gap-3 text-sm">
-          <span className="font-medium text-feather-soft">
-            View on GitHub <span aria-hidden>↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </span>
+          {url ? (
+            <span className="font-medium text-feather-soft">
+              View on GitHub <span aria-hidden>↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </span>
+          ) : (
+            <span className="text-dim">Private code · happy to walk through it</span>
+          )}
           {project.license && <span className="text-xs text-dim">{project.license} licence</span>}
         </div>
       </div>
+    </>
+  );
+  return url ? (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+      {body}
     </a>
+  ) : (
+    <article className={className}>{body}</article>
   );
 }
 

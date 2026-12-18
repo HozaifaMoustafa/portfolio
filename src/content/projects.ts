@@ -21,8 +21,13 @@ export type Project = {
   /** Tools and stack, shown in mono. Planned tools go in `planned`. */
   stack: string[];
   planned?: string[];
-  /** Public repo as "owner/name". The card links there. */
-  repo: string;
+  /** Public repo as "owner/name" (used for the live star count). The card links there unless `href` is set.
+   *  Leave it out for private work: the card then has no link and says so. */
+  repo?: string;
+  /** Link to a specific branch or page when the default branch isn't the latest work. */
+  href?: string;
+  /** The lead project: shown as a wide card above the others. */
+  featured?: boolean;
   license?: string;
   /** Fallback star count when GitHub can't be reached. Only shown when above zero. */
   stars?: number;
@@ -32,17 +37,40 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "upheal-rag",
+    image: "/work/upheal-rag.png",
+    featured: true,
+    title: "UpHeal: clinical RAG planner",
+    status: "Graduation project · team of 4",
+    summary:
+      "The backend of a mental-health app. A user's GAD-7 and PHQ-9 answers and screen time pass through a chain of specialised agents, run by a custom orchestrator that hands typed data from one to the next: a Profiler runs a Bayesian update over anxiety and depression paths; retrieval searches 26,538 passages from 24 clinical texts (all-mpnet-base-v2 embeddings in ChromaDB, filtered by tag and difficulty); an Architect reranks tasks with a weighted score and builds a 90-day plan; a Clinical Auditor flags crisis language in English and Arabic.",
+    done: "I planned the build: a data layer (mine) and an agent layer (a teammate's), with my ChromaDB adapter as the gate that unblocked retrieval for the agents. I built PDF extraction, semantic chunking, an LLM Formatter agent that tags every passage (gpt-4o-mini, Gemini or local Qwen 2.5), the Supabase schema and the deployment. 539 tests, CI, Docker.",
+    stack: ["Python", "FastAPI", "ChromaDB", "sentence-transformers", "Supabase", "Docker"],
+    repo: "Upheal1/Upheal-RAG-System",
+  },
+  {
+    slug: "media-monitoring",
+    image: "/work/media-monitoring.png",
+    title: "Arabic media-monitoring platform",
+    status: "Client project · private",
+    summary:
+      "A subscription platform that tracks how 800+ public figures are covered across Arabic news and social media. Event-driven services run from one Docker image: a scheduler queues jobs by priority; ingestion workers scale out to pull RSS feeds and extract articles; Redis events trigger NLP workers that link each article to the people it mentions (GLiNER), filter for relevance (SetFit, e5 embeddings) and score comment sentiment (Arabic BERT); a FastAPI service with a Gemini co-pilot feeds a Next.js dashboard and PDF reports sent on WhatsApp.",
+    done: "My part: the first engine and database schema, entity linking with role matching, the YouTube and Facebook scrapers, social scheduling and duplicate merging. 53 of 157 backend commits, the second-largest share.",
+    stack: ["Python", "FastAPI", "Redis/RQ", "Docker", "PostgreSQL + pgvector", "GLiNER", "Arabic BERT", "Gemini", "Next.js"],
+  },
+  {
     slug: "nyc-taxi-weather",
     image: "/work/nyc-taxi-weather.png",
     title: "NYC taxi × weather pipeline",
-    status: "Building now · week 2 of 23",
+    status: "Building now · week 5 of 23",
     building: true,
     summary:
       "How does weather change NYC taxi demand, trip length, fares and tips? An end-to-end data pipeline, built in public week by week: NYC trip records and Open-Meteo weather → data lake → BigQuery → dbt star schema → dashboard, run monthly by Airflow.",
-    done: "An idempotent download step with atomic writes and content checks, plus a public log of every design decision.",
-    stack: ["Bash", "Python", "BigQuery"],
-    planned: ["dbt", "Airflow", "PySpark", "Docker"],
+    done: "Weeks 1–4: a rerun-safe download script; a profiler that caught bad data in a 3.9M-row month (trips of 232,644 miles, negative fares, timestamps from 2009); and Docker with Postgres, pgAdmin and a scripts image that reproduces results byte for byte. Shared repo with a study partner; this is my branch.",
+    stack: ["Bash", "Python", "PyArrow", "Docker", "PostgreSQL"],
+    planned: ["BigQuery", "dbt", "Airflow", "PySpark"],
     repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
+    href: "https://github.com/HozaifaMoustafa/nyc-taxi-weather-pipeline/tree/hozaifa/main",
   },
   {
     slug: "stc-tv",
