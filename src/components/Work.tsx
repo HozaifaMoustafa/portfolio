@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -12,12 +11,13 @@ import { PROJECTS, type Project } from "@/content/projects";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
- * Production work: 2–3 featured projects as cards linking to /work/[slug].
+ * Production work: up to 3 featured projects. Cards link to each public repo
+ * until /work/[slug] case-study pages exist. Live star counts come from page.tsx.
  * Until real projects exist in src/content/projects.ts, a designed empty state
  * shows instead: three unlit stars waiting to be joined.
  */
 
-export default function Work() {
+export default function Work({ stars = {} }: { stars?: Record<string, number> }) {
   const root = useRef<HTMLElement>(null);
   const featured = PROJECTS.slice(0, 3);
 
@@ -61,7 +61,7 @@ export default function Work() {
           <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featured.map((p) => (
               <li key={p.slug} data-rise>
-                <ProjectCard project={p} />
+                <ProjectCard project={p} stars={stars[p.repo]} />
               </li>
             ))}
           </ul>
@@ -73,10 +73,13 @@ export default function Work() {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, stars }: { project: Project; stars?: number }) {
+  const starCount = stars ?? project.stars ?? 0;
   return (
-    <Link
-      href={`/work/${project.slug}`}
+    <a
+      href={`https://github.com/${project.repo}`}
+      target="_blank"
+      rel="noopener noreferrer"
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-night-raised transition-colors hover:border-feather"
     >
       {project.image && (
@@ -91,20 +94,57 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-serif text-2xl font-semibold tracking-tight">{project.title}</h3>
-        <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{project.summary}</p>
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Stack">
+        <div className="flex items-center justify-between gap-3 text-sm">
+          <span className="inline-flex items-center gap-2 font-medium text-muted">
+            {project.building && (
+              <span className="relative flex size-2" aria-hidden>
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-feather opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-feather" />
+              </span>
+            )}
+            {project.status}
+          </span>
+          {starCount > 0 && (
+            <span className="font-mono text-xs text-feather-soft" aria-label={`${starCount} stars on GitHub`}>
+              ★ {starCount}
+            </span>
+          )}
+        </div>
+        <h3 className="mt-4 font-serif text-2xl font-semibold tracking-tight">{project.title}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.summary}</p>
+        {project.done && (
+          <p className="mt-4 border-l-2 border-line pl-3 text-sm leading-relaxed text-muted">
+            <span className="font-medium text-starlight">Done so far: </span>
+            {project.done}
+          </p>
+        )}
+        <div className="flex-1" />
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Stack">
           {project.stack.map((s) => (
             <li key={s} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
               {s}
             </li>
           ))}
+          {project.planned?.map((s) => (
+            <li
+              key={s}
+              title="Planned"
+              className="rounded-full border border-dashed border-line px-3 py-1 font-mono text-xs text-dim"
+            >
+              {s}
+              <span className="sr-only"> (planned)</span>
+            </li>
+          ))}
         </ul>
-        <span className="mt-6 text-sm font-medium text-feather-soft">
-          Read the case study <span aria-hidden>→</span>
-        </span>
+        <div className="mt-6 flex items-center justify-between gap-3 text-sm">
+          <span className="font-medium text-feather-soft">
+            View on GitHub <span aria-hidden>↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </span>
+          {project.license && <span className="text-xs text-dim">{project.license} licence</span>}
+        </div>
       </div>
-    </Link>
+    </a>
   );
 }
 

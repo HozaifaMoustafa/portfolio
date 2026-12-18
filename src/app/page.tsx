@@ -7,6 +7,8 @@ import Pipeline from "@/components/Pipeline";
 import Work from "@/components/Work";
 import Contact from "@/components/Contact";
 import { SITE } from "@/lib/site";
+import { PROJECTS } from "@/content/projects";
+import { getRepoStars } from "@/lib/github";
 
 // Every copy of the site (Vercel's extra addresses, previews) points search engines to the live address.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -22,7 +24,8 @@ const personJsonLd = {
   sameAs: [SITE.github],
 };
 
-export default function Home() {
+export default async function Home() {
+  const stars = await getRepoStars(PROJECTS.map((p) => p.repo));
   return (
     <>
       <script
@@ -35,7 +38,7 @@ export default function Home() {
         <Hero />
         <Intro />
         <Pipeline />
-        <Work />
+        <Work stars={stars} />
         <Contact />
       </main>
     </>

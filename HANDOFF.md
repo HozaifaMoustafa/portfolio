@@ -44,9 +44,9 @@ src/components/
   Intro.tsx           word-by-word scrubbed sentence
   Pipeline.tsx        pinned scroll story: source → pipeline → model → product
   Contact.tsx         email + copy button, GitHub link, footer; exports GITHUB
-  Work.tsx            featured projects from src/content/projects.ts, or the empty state
+  Work.tsx            featured project cards (link to GitHub, live stars), or the empty state
 src/content/
-  projects.ts         featured production projects (empty: add real, approved work only)
+  projects.ts         featured projects (real, approved work only); stars via src/lib/github.ts
   hero/Hero.tsx       DOM side: copy, GSAP timeline, scroll scrub, poster, measuring
   hero/HeroScene.tsx  WebGL side: star field + the 3D mark
 src/lib/
@@ -91,6 +91,14 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-18 (cloud, first three projects)**
+- Production work now shows three cards from `src/content/projects.ts`: NYC taxi × weather (Building now · week 2 of 23), personal-os (Building now · v0.1), Resume LaTeX (Open source · maintained, live star count). Wording approved by Hozaifa.
+- Cards link to each GitHub repo (new tab) until `/work/[slug]` pages exist. New fields: `status`, `building` (live dot), `done`, `planned` (dashed chips), `repo`, `license`, `stars` (fallback).
+- `src/lib/github.ts` fetches star counts with `"use cache"` + `cacheLife("days")`; the home page now revalidates daily. This supersedes the earlier "skip the star field" decision: Hozaifa wants the Resume stars shown.
+- Hozaifa approved an MIT licence for personal-os; added to that repo (`LICENSE` + README section, commit bc3fac6).
+- Possible copy change to raise with Hozaifa: the heading "Work that people use to decide things." fits client work better than in-progress projects.
+- Next: project 2, the Samsung CX research (Hozaifa is looking for it).
 
 **2026-12-18 (cloud)**
 - Hozaifa's laptop is dead: all work is in cloud sessions from now on. Removed the laptop load rules from `CLAUDE.md`; kept "Always commit and push".
@@ -167,18 +175,18 @@ Later pages: `/work` (production + student gallery), `/work/[slug]` (case study)
 
 Hozaifa chose these. Collect each one in turn: read the repo, draft the card, get approval, then add it to `src/content/projects.ts`.
 Private repos: show only what Hozaifa approves (description, screenshots), never code or client data.
-**Decision (2026-12-18):** work in progress is shown with a **"Building now"** label on its card (option A), updated as it advances. Hozaifa is actively building **personal-os, Resume LaTeX and Taxi**, so all three carry it.
+**Decision (2026-12-18):** work in progress is shown with a **"Building now"** label on its card (option A), updated as it advances. Hozaifa is actively building **personal-os, Resume LaTeX and Taxi**, so all three carry it. Hozaifa later agreed Resume LaTeX shows **\"Open source · maintained\"** instead, since it's finished and starred.
 
 | # | Project | Repo (to confirm) | Visibility | Meant to show | Status |
 |---|---|---|---|---|---|
-| 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | in progress |
-| 2 | Samsung products CX research on Amazon | unknown, maybe not on GitHub | ? | Data science | waiting |
+| 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | on site (Building now) |
+| 2 | Samsung products CX research on Amazon | unknown, maybe not on GitHub | ? | Data science | next: Hozaifa is searching for it |
 | 3 | Media Station (scraping, media, microservices) | maybe `Profiling-Political-People/*` | private | Scraping, microservices architecture | waiting |
 | 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | waiting |
 | 5 | Studio (Arcay): an architectural-engineer AI agent | maybe `HozaifaMoustafa/arcay` | private | AI agents, product | waiting |
 | 6 | Booking (Arcay) | ? | private | Product | waiting |
-| 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | waiting |
-| 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | waiting |
+| 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |
+| 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | on site (Building now, MIT added) |
 | 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | waiting |
 
 ## Content still needed from Hozaifa
