@@ -1,0 +1,246 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+/*
+ * Pipeline to production: one small dataset (nine points) travels the path
+ * source → pipeline → model → product. At each star the points take a new
+ * shape: scattered, then a tidy grid, then a fitted curve, then they merge
+ * into the product star, which lights up.
+ *
+ * Desktop: pinned, scrubbed by scroll. Phone: vertical list, not pinned.
+ * Reduced motion: the finished state, shown statically.
+ */
+
+const STAGES = [
+  {
+    name: "Source",
+    text: "Raw data where it lives: databases, exported files, APIs. Messy and incomplete, but real.",
+  },
+  {
+    name: "Pipeline",
+    text: "Cleaned, checked and reshaped on a schedule, so the same input always gives the same table.",
+  },
+  {
+    name: "Model",
+    text: "Questions turned into measures, forecasts or a trained model, tested on data it hasn't seen.",
+  },
+  {
+    name: "Product",
+    text: "A dashboard, report or service people use to decide something, kept running after launch.",
+  },
+] as const;
+
+// Star positions in a 1000 × 320 viewBox, one per column of a 4-column grid.
+const STARS = [
+  { x: 125, y: 190 },
+  { x: 375, y: 120 },
+  { x: 625, y: 200 },
+  { x: 875, y: 110 },
+];
+
+// Gentle curves between neighbouring stars.
+const SEGMENTS = STARS.slice(1).map((b, i) => {
+  const a = STARS[i];
+  const dx = (b.x - a.x) * 0.45;
+  return `M${a.x},${a.y} C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`;
+});
+
+// The dataset's shape at each star, as offsets from the packet's centre.
+const N = 9;
+const SCATTER = [
+  [-26, -14], [18, -24], [-8, 6], [27, 10], [-22, 22], [6, -6], [14, 26], [-30, -2], [2, 18],
+];
+const GRID = Array.from({ length: N }, (_, i) => [((i % 3) - 1) * 14, (Math.floor(i / 3) - 1) * 14]);
+const CURVE = Array.from({ length: N }, (_, i) => {
+  const x = (i - 4) * 7.5;
+  return [x, 14 - 0.012 * (x + 30) ** 2]; // a rising fit, sorted left to right
+});
+const MERGED = Array.from({ length: N }, () => [0, 0]);
+const SHAPES = [SCATTER, GRID, CURVE, MERGED];
+
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+export default function Pipeline() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const el = root.current!;
+      const segs = gsap.utils.toArray<SVGPathElement>("[data-seg]", el);
+      const lengths = segs.map((p) => p.getTotalLength());
+      const packet = el.querySelector<SVGGElement>("[data-packet]")!;
+      const dots = gsap.utils.toArray<SVGCircleElement>("[data-dot]", el);
+      const stars = gsap.utils.toArray<SVGGElement>("[data-star]", el);
+      const stages = gsap.utils.toArray<HTMLElement>("[data-stage]", el);
+
+      segs.forEach((p, i) => {
+        p.style.strokeDasharray = `${lengths[i]}`;
+        p.style.strokeDashoffset = `${lengths[i]}`;
+      });
+
+      // t runs 0 → 3: the integer part is the segment, the fraction is progress along it.
+      const place = (t: number) => {
+        const i = Math.min(Math.floor(t), 2);
+        const f = Math.min(t - i, 1);
+        segs.forEach((p, j) => {
+          const drawn = j < i ? 1 : j === i ? f : 0;
+          p.style.strokeDashoffset = `${lengths[j] * (1 - drawn)}`;
+        });
+        const pt = segs[i].getPointAtLength(lengths[i] * f);
+        packet.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+        const from = SHAPES[i];
+        const to = SHAPES[i + 1];
+        const k = smooth(f);
+        dots.forEach((d, n) => {
+          d.setAttribute("cx", `${from[n][0] + (to[n][0] - from[n][0]) * k}`);
+          d.setAttribute("cy", `${from[n][1] + (to[n][1] - from[n][1]) * k}`);
+        });
+      };
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        const proxy = { t: 0 };
+        place(0);
+        gsap.set(stars.slice(1), { opacity: 0.35 });
+        gsap.set(stages.slice(1), { opacity: 0.3 });
+        gsap.set("[data-glow]", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "+=250%",
+            pin: true,
+            scrub: true,
+          },
+        });
+        tl.from("[data-packet-wrap]", { opacity: 0, duration: 0.2 }, 0);
+        tl.to(proxy, { t: 3, duration: 3, onUpdate: () => place(proxy.t) }, 0.2);
+        for (let i = 1; i < 4; i++) {
+          const at = 0.2 + i - 0.15;
+          tl.to(stars[i], { opacity: 1, duration: 0.15 }, at);
+          tl.to(stages[i], { opacity: 1, duration: 0.15 }, at);
+          tl.to(stages[i - 1], { opacity: 0.55, duration: 0.15 }, at);
+        }
+        tl.to("[data-glow]", { opacity: 1, scale: 1, duration: 0.25 }, 3.1);
+        tl.to("[data-packet-wrap]", { opacity: 0, duration: 0.15 }, 3.15);
+        tl.to(stages[3], { opacity: 1, duration: 0.01 }, 3.4); // hold the end state
+
+        return () => place(3);
+      });
+
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "[data-rail]",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            transformOrigin: "50% 0%",
+            scrollTrigger: { trigger: "[data-list]", start: "top 70%", end: "bottom 60%", scrub: true },
+          },
+        );
+        gsap.utils.toArray<HTMLElement>("[data-item]", el).forEach((item) => {
+          gsap.from(item, {
+            opacity: 0.2,
+            y: 16,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: { trigger: item, start: "top 75%", toggleActions: "play none none reverse" },
+          });
+        });
+      });
+
+      // Reduced motion: the finished state, no animation.
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        place(3);
+        gsap.set("[data-packet-wrap]", { opacity: 0 });
+      });
+    },
+    { scope: root },
+  );
+
+  return (
+    <section
+      id="pipeline"
+      ref={root}
+      aria-labelledby="pipeline-title"
+      className="relative bg-night px-[max(5vw,16px)] py-[clamp(72px,10vw,120px)] md:flex md:min-h-svh md:flex-col md:justify-center"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <p className="text-sm font-medium text-dim">Pipeline to production</p>
+        <h2
+          id="pipeline-title"
+          className="mt-3 max-w-3xl font-serif text-[clamp(34px,4.4vw,56px)] font-semibold leading-[1.05] tracking-tight"
+        >
+          One dataset, all the way from source to the people who use it.
+        </h2>
+
+        {/* Desktop: the constellation path */}
+        <div className="mt-[clamp(32px,5vh,64px)] hidden md:block">
+          <svg viewBox="0 0 1000 320" className="block w-full overflow-visible" aria-hidden>
+            {SEGMENTS.map((d, i) => (
+              <path key={`ghost-${i}`} d={d} fill="none" stroke="var(--line)" strokeWidth={1.5} strokeDasharray="2 7" />
+            ))}
+            {SEGMENTS.map((d, i) => (
+              <path key={`seg-${i}`} data-seg d={d} fill="none" stroke="var(--feather)" strokeWidth={2} strokeLinecap="round" />
+            ))}
+            {STARS.map((s, i) => (
+              <g key={i} data-star transform={`translate(${s.x} ${s.y})`}>
+                {i === 3 && (
+                  <circle data-glow r={30} fill="var(--feather)" fillOpacity={0.18} stroke="var(--feather-soft)" strokeOpacity={0.5} />
+                )}
+                <circle r={11} fill="var(--night)" stroke="var(--starlight)" strokeOpacity={0.35} />
+                <circle r={4.5} fill="var(--starlight)" />
+              </g>
+            ))}
+            <g data-packet-wrap>
+              <g data-packet transform={`translate(${STARS[0].x} ${STARS[0].y})`}>
+                {SCATTER.map(([x, y], n) => (
+                  <circle key={n} data-dot cx={x} cy={y} r={3} fill="var(--feather-soft)" />
+                ))}
+              </g>
+            </g>
+          </svg>
+
+          <ol className="mt-6 grid grid-cols-4 gap-8">
+            {STAGES.map((s, i) => (
+              <li key={s.name} data-stage>
+                <p className="text-sm text-dim">Step {i + 1}</p>
+                <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{s.name}</h3>
+                <p className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-muted">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Phone: a vertical path */}
+        <ol data-list className="relative mt-12 md:hidden">
+          <span className="absolute top-2 bottom-2 left-[7px] w-px bg-line" aria-hidden />
+          <span data-rail className="absolute top-2 bottom-2 left-[7px] w-px bg-feather" aria-hidden />
+          {STAGES.map((s, i) => (
+            <li key={s.name} data-item className="relative pb-10 pl-10 last:pb-0">
+              <span
+                className={`absolute top-1.5 left-0 size-[15px] rounded-full border ${
+                  i === 3 ? "border-feather-soft bg-feather" : "border-starlight/40 bg-night"
+                }`}
+                aria-hidden
+              />
+              <p className="text-sm text-dim">Step {i + 1}</p>
+              <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{s.name}</h3>
+              <p className="mt-2 text-base leading-relaxed text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
