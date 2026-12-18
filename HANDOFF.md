@@ -21,7 +21,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 - Fonts via `next/font`: Fraunces (headings), Inter (body), JetBrains Mono (code and data only)
 
 ```bash
-npm install
+npm install --maxsockets=2 --no-audit --no-fund
 npm run dev      # http://localhost:3000
 npm run build    # must pass before every push
 npx tsc --noEmit
@@ -107,7 +107,7 @@ git status                     # if it lists changes: git stash
 git fetch origin
 git checkout claude/portfolio-v1
 git pull
-npm install
+npm install --maxsockets=2 --no-audit --no-fund
 npm run dev
 ```
 

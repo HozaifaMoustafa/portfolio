@@ -101,9 +101,10 @@ function StarField({ count = 1800 }: { count?: number }) {
   }, [count]);
 
   useFrame((state, delta) => {
-    material.uniforms.uTime.value = state.clock.elapsedTime;
-    material.uniforms.uPixelRatio.value = dpr;
     const p = ref.current!;
+    const u = (p.material as THREE.ShaderMaterial).uniforms;
+    u.uTime.value = state.clock.elapsedTime;
+    u.uPixelRatio.value = dpr;
     p.rotation.y += delta * 0.006;
     p.rotation.z += delta * 0.002;
     // Scrolling flies the camera forward through the sky.
@@ -124,9 +125,12 @@ function Mark() {
   const feather = useRef<THREE.Group>(null);
   const nodes = useRef<(THREE.Group | null)[]>([]);
   const stems = useRef<(THREE.Mesh | null)[]>([]);
+  // Materials are changed every frame, so reach them through the meshes' refs.
+  const vane = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>>(null);
+  const shaft = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>>(null);
   const { size, viewport } = useThree();
 
-  const glow = useMemo(glowTexture, []);
+  const glow = useMemo(() => glowTexture(), []);
   const vaneGeo = useMemo(() => shapeFrom(VANE), []);
   const shaftGeo = useMemo(() => shapeFrom(SHAFT), []);
   const vaneMat = useMemo(() => new THREE.MeshBasicMaterial({ color: FEATHER, transparent: true, opacity: 0, depthWrite: false }), []);
@@ -201,15 +205,15 @@ function Mark() {
     const fg = feather.current!;
     fg.position.set((1 - f) * -5, (1 - f) * -3.2 + Math.sin(t * 0.7) * 0.012 * f, (1 - f) * 1.5);
     fg.rotation.z = (1 - f) * 0.55 + Math.sin(t * 0.6) * 0.006 * f;
-    vaneMat.opacity = 0.62 * clamp01(f * 1.6);
-    shaftMat.opacity = clamp01(f * 2 - 0.2);
+    vane.current!.material.opacity = 0.62 * clamp01(f * 1.6);
+    shaft.current!.material.opacity = clamp01(f * 2 - 0.2); // shared with the quill
   });
 
   return (
     <group ref={group}>
       <group ref={feather}>
-        <mesh geometry={vaneGeo} material={vaneMat} renderOrder={1} />
-        <mesh geometry={shaftGeo} material={shaftMat} position-z={0.01} renderOrder={2} />
+        <mesh ref={vane} geometry={vaneGeo} material={vaneMat} renderOrder={1} />
+        <mesh ref={shaft} geometry={shaftGeo} material={shaftMat} position-z={0.01} renderOrder={2} />
         <mesh material={shaftMat} position={[QUILL.center[0], QUILL.center[1], 0.01]} renderOrder={2}>
           <circleGeometry args={[QUILL.radius, 24]} />
         </mesh>
