@@ -109,6 +109,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 - Cloud session: header (client component, bg after 24px scroll, links to `/#pipeline`, `/#work`, `/#contact`, skip link to `#main`), `not-found.tsx`, README fix. Checked with screenshots on desktop and phone. Phone shows links only (no name text or Get in touch button) to fit.
 - 404 double-check: returns a real 404 status with noindex and the title "Page not found"; fixed its text lining up with the logo on desktop; skip link works on it too.
+- Main address switched to `hozaifamoustafa.vercel.app` (Vercel domain added via the connector; `SITE.url` in `src/lib/site.ts` updated to match).
 - Tip: if `tsc` says `LayoutProps` is missing, run `npx next typegen` first.
 
 ## Gaps and next steps (audit, 2026-12-18)
