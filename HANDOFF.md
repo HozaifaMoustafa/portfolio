@@ -7,8 +7,8 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | | |
 |---|---|
 | Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
-| Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist) |
-| Next | Landing page: **Night sky of work** (needs projects) or **Contact** (needs no new content) |
+| Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
+| Next | Waiting on content: projects (Production work, Night sky), teaching numbers, reviews. See "Content still needed". |
 | Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
 
 ## Stack
@@ -32,7 +32,7 @@ npx tsc --noEmit
 ```
 src/app/
   layout.tsx          fonts, metadata, theme color
-  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work (+ spacer until the next section exists)
+  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work, Contact
   globals.css         Desert Night tokens, reduced-motion rules
   icon.svg, apple-icon.png
 src/components/
@@ -40,6 +40,7 @@ src/components/
   SmoothScroll.tsx    Lenis + ScrollTrigger sync (off under reduced motion)
   Intro.tsx           word-by-word scrubbed sentence
   Pipeline.tsx        pinned scroll story: source → pipeline → model → product
+  Contact.tsx         email + copy button, GitHub link, footer; exports GITHUB
   Work.tsx            featured projects from src/content/projects.ts, or the empty state
 src/content/
   projects.ts         featured production projects (empty: add real, approved work only)
@@ -82,7 +83,7 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 5. **Night sky of work** (the second and last 3D scene): every project as a star; hover shows its name
 6. **Teaching & impact**: the student gallery teaser and real numbers
 7. **Reviews**: real, approved quotes only (empty state until they exist)
-8. **Contact**, plus a live GitHub contribution star field
+8. ~~Contact~~ ✅ (the live GitHub contribution star field was skipped on 2026-12-18; add it later if wanted, it needs a GitHub token)
 
 Later pages: `/work` (production + student gallery), `/work/[slug]` (case study), `/about`, `/contact` (server action for the form).
 
