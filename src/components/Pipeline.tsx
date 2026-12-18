@@ -36,12 +36,12 @@ const STAGES = [
   },
 ] as const;
 
-// Star positions in a 1000 × 320 viewBox, one per column of a 4-column grid.
+// Star positions in a 1000 × 240 viewBox, one per column of a 4-column grid.
 const STARS = [
-  { x: 125, y: 190 },
-  { x: 375, y: 120 },
-  { x: 625, y: 200 },
-  { x: 875, y: 110 },
+  { x: 125, y: 150 },
+  { x: 375, y: 85 },
+  { x: 625, y: 160 },
+  { x: 875, y: 75 },
 ];
 
 // Gentle curves between neighbouring stars.
@@ -173,20 +173,20 @@ export default function Pipeline() {
       id="pipeline"
       ref={root}
       aria-labelledby="pipeline-title"
-      className="relative bg-night px-[max(5vw,16px)] py-[clamp(72px,10vw,120px)] md:flex md:min-h-svh md:flex-col md:justify-center"
+      className="relative bg-night px-[max(5vw,16px)] py-[clamp(72px,10vw,120px)] md:flex md:min-h-svh md:flex-col md:justify-center md:pt-24 md:pb-10"
     >
       <div className="mx-auto w-full max-w-6xl">
         <p className="text-sm font-medium text-dim">Pipeline to production</p>
         <h2
           id="pipeline-title"
-          className="mt-3 max-w-3xl font-serif text-[clamp(34px,4.4vw,56px)] font-semibold leading-[1.05] tracking-tight"
+          className="mt-3 max-w-4xl font-serif text-[clamp(32px,min(4.2vw,6.5vh),54px)] font-semibold leading-[1.05] tracking-tight"
         >
-          One dataset, all the way from source to the people who use it.
+          One dataset, from raw source to the people who use it.
         </h2>
 
         {/* Desktop: the constellation path */}
-        <div className="mt-[clamp(32px,5vh,64px)] hidden md:block">
-          <svg viewBox="0 0 1000 320" className="block w-full overflow-visible" aria-hidden>
+        <div className="mt-[clamp(24px,4vh,56px)] hidden md:block">
+          <svg viewBox="0 0 1000 240" className="block w-full overflow-visible" aria-hidden>
             {SEGMENTS.map((d, i) => (
               <path key={`ghost-${i}`} d={d} fill="none" stroke="var(--line)" strokeWidth={1.5} strokeDasharray="2 7" />
             ))}
@@ -211,7 +211,7 @@ export default function Pipeline() {
             </g>
           </svg>
 
-          <ol className="mt-6 grid grid-cols-4 gap-8">
+          <ol className="mt-4 grid grid-cols-4 gap-8">
             {STAGES.map((s, i) => (
               <li key={s.name} data-stage>
                 <p className="text-sm text-dim">Step {i + 1}</p>
