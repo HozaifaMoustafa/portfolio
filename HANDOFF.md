@@ -23,7 +23,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 - Fonts via `next/font`: Fraunces (headings), Inter (body), JetBrains Mono (code and data only)
 
 ```bash
-npm install --maxsockets=2 --no-audit --no-fund
+npm install
 npm run dev      # http://localhost:3000
 npm run build    # must pass before every push
 npx tsc --noEmit
@@ -91,6 +91,10 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-18 (cloud)**
+- Hozaifa's laptop is dead: all work is in cloud sessions from now on. Removed the laptop load rules from `CLAUDE.md`; kept "Always commit and push".
+- Content collection started, one question at a time (projects first).
 
 **2026-12-18 (cloud, accessibility + performance)**
 - Lighthouse on a production build (`npx -y lighthouse@12 http://localhost:3100 --chrome-flags="--headless=new --no-sandbox"`, `CHROME_PATH=/opt/pw-browsers/chromium` in cloud sessions). Before: phone 70 / a11y 96. After: phone 91, desktop 100, accessibility, best practices and SEO 100 on both.
@@ -197,7 +201,7 @@ git status                     # if it lists changes: git stash
 git fetch origin
 git checkout claude/portfolio-v1
 git pull
-npm install --maxsockets=2 --no-audit --no-fund
+npm install
 npm run dev
 ```
 

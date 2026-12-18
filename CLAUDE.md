@@ -3,19 +3,10 @@
 @HANDOFF.md
 
 ## Working rules
-- Run `npx tsc --noEmit` and `npx eslint src` before every commit (a full `npm run build` only when the load rules below allow it).
-- Check visual changes in a real browser or with `scripts/screenshot-hero.js` before calling them done.
+- All work happens in cloud sessions; Hozaifa has no local computer and views the site on Vercel. Run `npx tsc --noEmit`, `npx eslint .` and `npm run build` before every push.
+- Check visual changes with Playwright screenshots (desktop and phone) and look at them before calling them done. Headless browsers have no GPU, so the hero shows its still mark; add `?3d=1` to the URL to capture the 3D.
 - Never invent reviews, metrics, student work or experience. Use a designed empty state until real content exists.
 - Keep `HANDOFF.md` current: update Status and the landing plan when a section ships.
-
-## This laptop: keep the load light
-The laptop (Dell G3 3500) has a hardware fault and can freeze hard under heavy load. Until it is repaired:
-- **Keep the Docker containers `WinApps` and `sql1` stopped** unless Hozaifa asks for them. Never start them yourself.
-- **npm installs:** always `npm install --maxsockets=2 --no-audit --no-fund`. Never run an install, a build and the dev server at the same time.
-- Prefer short steps over long jobs. Do not run `npm run build` locally unless asked; let Vercel or the cloud session build.
-- **Save often:** commit and push after every small working step, so a freeze loses nothing. Remind Hozaifa to do the same.
-- If the project sits on the **Work drive** (NTFS, /dev/sda5), remind Hozaifa to run `umount-work` before shutting down. After a freeze, `mount-work` clears the dirty flag.
-- **Never** suggest NVIDIA drivers, GPU acceleration, or commands that probe the GPU (lspci -v, lshw, nvidia-smi, nvtop, sensors-detect). The GTX 1650 has failed and is switched off on purpose.
 
 ## Always commit and push
 Work may continue in a different chat, session or Claude account at any time, with no memory of this one. GitHub is the only shared memory, so:
