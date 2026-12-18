@@ -4,6 +4,7 @@ import Hero from "@/components/hero/Hero";
 import Intro from "@/components/Intro";
 import Pipeline from "@/components/Pipeline";
 import Work from "@/components/Work";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
@@ -15,7 +16,7 @@ export default function Home() {
         <Intro />
         <Pipeline />
         <Work />
-        <div className="h-[60vh] bg-night" aria-hidden />
+        <Contact />
       </main>
     </>
   );

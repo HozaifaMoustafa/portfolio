@@ -1,0 +1,93 @@
+"use client";
+
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { EMAIL } from "@/components/Nav";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+export const GITHUB = "https://github.com/HozaifaMoustafa";
+
+/*
+ * Contact: the email front and centre, with a copy button, plus GitHub.
+ * The planned live GitHub contribution star field is left out for now.
+ */
+
+export default function Contact() {
+  const root = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-rise]", {
+          opacity: 0,
+          y: 28,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.12,
+          scrollTrigger: { trigger: root.current, start: "top 70%" },
+        });
+      });
+    },
+    { scope: root },
+  );
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: the mailto link still works.
+    }
+  };
+
+  return (
+    <section
+      id="contact"
+      ref={root}
+      aria-labelledby="contact-title"
+      className="bg-[linear-gradient(to_bottom,var(--night),var(--night-deep))] px-[max(5vw,16px)] pt-[clamp(96px,12vw,160px)] pb-10"
+    >
+      <div className="mx-auto max-w-6xl">
+        <p data-rise className="text-sm font-medium text-dim">
+          Contact
+        </p>
+        <h2
+          data-rise
+          id="contact-title"
+          className="mt-3 max-w-3xl font-serif text-[clamp(38px,5.4vw,72px)] font-semibold leading-[1.05] tracking-tight"
+        >
+          Have data that should be doing more? Let&apos;s talk.
+        </h2>
+
+        <div data-rise className="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${EMAIL}`}
+            className="rounded-full bg-feather-deep px-6 py-3.5 text-base font-medium text-starlight transition-colors hover:bg-feather"
+          >
+            {EMAIL}
+          </a>
+          <button
+            type="button"
+            onClick={copy}
+            className="rounded-full border border-line px-5 py-3.5 text-sm font-medium text-muted transition-colors hover:border-feather hover:text-feather-soft"
+          >
+            <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+          </button>
+        </div>
+
+        <footer className="mt-[clamp(96px,12vw,160px)] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm text-dim">
+          <p>Hozaifa Moustafa · Alexandria, Egypt</p>
+          <a href={GITHUB} className="transition-colors hover:text-feather-soft" target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden>↗</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+  );
+}
