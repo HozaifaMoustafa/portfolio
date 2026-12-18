@@ -11,7 +11,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | **Live:** https://portfolio-chi-ebon-21.vercel.app (Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. **Decision (2026-12-18): push every change to both `claude/portfolio-v1` and `master`** (`git push origin claude/portfolio-v1 && git push origin claude/portfolio-v1:master`), so each change goes live at once. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
-| Last updated | 2026-12-18 (cloud session: header, 404, README) |
+| Last updated | 2026-12-18 (cloud session: SEO and sharing) |
 
 ## Stack
 
@@ -52,9 +52,15 @@ src/content/
 src/lib/
   heroState.ts        shared mutable numbers GSAP writes and the scene reads
   markGeometry.ts     the brand mark's points (vane, shaft, quill, stems, nodes)
+  site.ts             SITE: live URL, name, tagline, description, GitHub. Change the URL here when a domain is connected.
+src/app/ (SEO)
+  opengraph-image.png the link-preview image (1200 × 630), made by scripts/make-og-image.js; alt text in opengraph-image.alt.txt
+  robots.ts           allows crawling on the live site, blocks Vercel preview deployments
+  sitemap.ts          list of pages for search engines (add new pages here)
 public/brand/         mark SVGs, favicon
 scripts/screenshot-hero.js       Playwright check of the hero (desktop + phone)
 scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scroll states, reduced motion, phone)
+scripts/make-og-image.js         draws src/app/opengraph-image.png from the brand mark (re-run if name, tagline or mark change)
 ```
 
 ## How the hero works
@@ -85,6 +91,12 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://portfolio-chi-ebon-21.vercel.app
 
 ## Session log
+
+**2026-12-18 (cloud, SEO and sharing)**
+- Added `src/lib/site.ts`, full metadata in `layout.tsx`, canonical + Person JSON-LD on the home page, `robots.ts` (previews blocked), `sitemap.ts`, and the share image via `scripts/make-og-image.js`. Checked with a production build: tags render, `/robots.txt`, `/sitemap.xml` and the image return 200, the 404 gets its own title.
+- `npm run lint` covered `scripts/` and failed on `require()` there; `eslint.config.mjs` now allows it in `scripts/**/*.js` only. Lint is clean project-wide.
+- Scripts accept `PW_EXECUTABLE=/opt/pw-browsers/chromium` in cloud sessions, where the project's Playwright version doesn't match the installed browser.
+- After pushing, test the preview with LinkedIn Post Inspector or opengraph.xyz using the live URL.
 
 **2026-12-18**
 - Built Pipeline to production (pinned SVG scroll story), Production work (data file + empty state) and Contact (email, copy button, GitHub, footer).
@@ -119,7 +131,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [ ] The domain the site will live on (needed for sharing previews and the sitemap)
 
 **Code gaps [code]**
-- [ ] Sharing and SEO: `metadataBase`, an Open Graph image, `sitemap.ts`, `robots.ts` (need the domain)
+- [x] Sharing and SEO (2026-12-18): `metadataBase`, page titles and description, Open Graph + Twitter tags, share image, canonical link on the home page, Person JSON-LD, `robots.ts`, `sitemap.ts`. All use `SITE.url` (the Vercel URL) from `src/lib/site.ts`; switch it when a domain is connected. New pages need their own `alternates.canonical` and a sitemap entry.
 - [x] Nav: section links and scrolled background done
 - [x] Custom 404 page done
 - [ ] Accessibility: skip link done; no full audit yet (only the contact button's contrast was checked)
