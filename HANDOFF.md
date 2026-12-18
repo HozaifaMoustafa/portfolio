@@ -167,6 +167,7 @@ Later pages: `/work` (production + student gallery), `/work/[slug]` (case study)
 
 Hozaifa chose these. Collect each one in turn: read the repo, draft the card, get approval, then add it to `src/content/projects.ts`.
 Private repos: show only what Hozaifa approves (description, screenshots), never code or client data.
+**Decision (2026-12-18):** work in progress is shown with a **"Building now"** label on its card (option A), updated as it advances. Hozaifa is actively building **personal-os, Resume LaTeX and Taxi**, so all three carry it.
 
 | # | Project | Repo (to confirm) | Visibility | Meant to show | Status |
 |---|---|---|---|---|---|
