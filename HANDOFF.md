@@ -11,7 +11,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | Not deployed yet. Planned on Vercel. Merge to `master` once you're happy, then import the repo in Vercel. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
-| Last updated | 2026-12-18 |
+| Last updated | 2026-12-18 (cloud session: build check) |
 
 ## Stack
 
@@ -84,13 +84,15 @@ scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scrol
 - Added `scripts/screenshot-pipeline.js` and Playwright as a dev dependency. Visual checks ran on the dev server, not a production build.
 - Ran a gap audit (see **Gaps and next steps**). Suggested next: Vercel preview import (first real build), then nav section links + phone header background, and a 404 page.
 - Tip: if `next dev` says another dev server is already running, use that one (port 3000) instead of starting a second.
+- Cloud session check: first production build passed. Screenshots confirm the header gap: page headings scroll visibly under the clear nav on desktop and phone.
+- Rule added to `CLAUDE.md`: commit and push after every update, and update this file in the same push, because work may move to another chat or account at any time.
 
 ## Gaps and next steps (audit, 2026-12-18)
 
 Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be done without new content.
 
 **Risk first**
-- [ ] **[code]** No production build has run since the hero commits. `npm run build` is avoided on this laptop, so the first real build will be on Vercel or in a cloud session. Run one before merging to `master`.
+- [x] **[code]** Production build: passed in a cloud session on 2026-12-18 at `baedf97` (`tsc`, `eslint` and `npm run build` all clean; full-page screenshots on desktop and phone with no console errors). Run it again before merging to `master`.
 - [ ] **[me]** Not deployed. Import the repo in Vercel (it can deploy the `claude/portfolio-v1` branch as a preview before you merge).
 - [ ] **[code]** `README.md` says the site is "deployed on Vercel". Not true yet.
 
