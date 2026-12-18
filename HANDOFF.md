@@ -9,7 +9,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Branch | `claude/portfolio-v1` (all new work). `master` still holds the old single-page site. |
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
-| Deploy | Not deployed yet. **Blocker (2026-12-18):** the Vercel connector works (team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`), but Vercel's GitHub app is only installed on the `Profiling-Political-People` org, not on `HozaifaMoustafa`, so linking the repo fails. Once Hozaifa installs it, a session can run `create_git_project` (repo `HozaifaMoustafa/portfolio`); the Production Branch still has to be set to `claude/portfolio-v1` in the dashboard. **Plan: Vercel**, so Hozaifa can see every push in a browser (the laptop can't run the site). Hozaifa imports the repo at vercel.com, keeps the default settings and sets **Production Branch = `claude/portfolio-v1`**. Once the URL exists, record it here. |
+| Deploy | **Vercel project created 2026-12-18:** `portfolio` (id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`), preset Next.js. Its first build used `master` and failed (expected: no Next.js there). Every push to `claude/portfolio-v1` builds a preview. To do in the dashboard: Settings → Environments → Production → branch `claude/portfolio-v1`. URL: _not recorded yet_. |
 | Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
 | Last updated | 2026-12-18 (cloud session: header, 404, README) |
 
@@ -105,7 +105,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 
 **Risk first**
 - [x] **[code]** Production build: passed in a cloud session on 2026-12-18 at `baedf97` (`tsc`, `eslint` and `npm run build` all clean; full-page screenshots on desktop and phone with no console errors). Run it again before merging to `master`.
-- [ ] **[me]** Not deployed. Import the repo in Vercel (it can deploy the `claude/portfolio-v1` branch as a preview before you merge).
+- [ ] **[me]** Vercel project imported; set Production Branch to `claude/portfolio-v1` in the dashboard. Import the repo in Vercel (it can deploy the `claude/portfolio-v1` branch as a preview before you merge).
 - [x] **[code]** `README.md` said the site is "deployed on Vercel". Not true yet.
 
 **Waiting on content [me]**
