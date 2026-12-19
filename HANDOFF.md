@@ -56,6 +56,7 @@ src/components/
   Pipeline.tsx        pinned scroll story: source → pipeline → model → product
   Contact.tsx         email + copy button, GitHub link, footer; exports GITHUB
   Work.tsx            featured project cards (link to GitHub, live stars), or the empty state
+  Reviews.tsx         home-page reviews; hidden until 3 approved quotes in src/content/reviews.ts
 src/content/
   projects.ts         featured projects (real, approved work only); stars via src/lib/github.ts
   hero/Hero.tsx       DOM side: copy, GSAP timeline, scroll scrub, poster, measuring
@@ -95,6 +96,14 @@ scripts/make-og-image.js         draws src/app/opengraph-image.png from the bran
 - **Reduced motion:** the finished state (full path, lit Product star, all steps visible).
 - The step text describes the process only. No tools, clients or numbers are claimed; add real ones only when Hozaifa supplies them.
 
+## How reviews work
+
+`src/components/Reviews.tsx` sits on the home page between Teaching and Contact. It renders nothing until `REVIEWS` in `src/content/reviews.ts` has at least `MIN_REVIEWS` (3) entries.
+
+To add one: `quote` (their words; trim, never rewrite), `name`, `role`, `org`, `relation` (Colleague, Manager, Teacher, Student, Client, Teammate), optional `link` (LinkedIn), and `consent: { date, via }`: when and how they agreed (never shown). An Arabic quote needs the person to approve the English translation. Hozaifa has the request message in Arabic and English (in the chat of 2026-12-19); people should send a quote, name as it should appear, role and organisation, how they know Hozaifa, and a clear yes to publishing.
+
+Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews of a person and can flag them.
+
 ## How the student showcase works
 
 Phase 1 is a curated showcase on this site. Students send their project by email (the "Submit a project by email" button opens a prefilled mailto to `SITE.email`). Hozaifa approves, and one entry goes into `SHOWCASE` in `src/content/showcase.ts`.
@@ -119,6 +128,10 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-19 (cloud, reviews section ready)**
+- Built the Reviews section (see "How reviews work"). It stays hidden until 3 real quotes are in. Checked with temporary sample data on desktop and phone, then removed it.
+- Tidied the gap lists (projects, teaching, About and photo are done).
 
 **2026-12-19 (cloud, Lighthouse pass on the new pages)**
 - Phone Lighthouse (lab): home 74 → 89, `/work` 92, `/about` 93, case studies 92–95, `/showcase` 92. Accessibility, best practices and SEO 100 on every page.
@@ -272,10 +285,10 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [x] **[code]** `README.md` said the site is "deployed on Vercel". Not true yet.
 
 **Waiting on content [me]**
-- [ ] Production projects → fills Production work and unlocks the Night sky of work (section 5) and `/work/[slug]` pages
-- [ ] Teaching: where, how many students and cohorts, student work and consent → section 6
-- [ ] Reviews with name, role and OK to publish → section 7
-- [ ] About: short bio; is `assets/1to1.jpg` (on `master`) you?
+- [x] Projects → Selected work, the night sky on `/work` and `/work/[slug]` pages (2026-12-19)
+- [x] Teaching: places and numbers (2026-12-19). Student work goes to `/showcase`, with consent
+- [ ] Reviews with name, role and OK to publish → section 7 (code ready, see "How reviews work")
+- [x] About: bio done (2026-12-19). No personal photo anywhere on the site (Hozaifa's call)
 - [ ] Is `Soft Skills and Personal Branding for Data Analysts.pdf` (on `master`) your teaching material, and should it appear?
 - [ ] Approve the copy lines: Work "Work that people use to decide things.", Contact "Have data that should be doing more? Let's talk.", and the four pipeline step texts
 - [x] LinkedIn in the footer and About (2026-12-19)
@@ -300,7 +313,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 4. ~~Selected work + side projects~~ ✅ (3 case studies at `/work/[slug]`, side-project shelf, `/work` index)
 5. ~~Night sky of work~~ ✅ (2026-12-19) built at the top of **`/work`**, not on the home page, to keep home short (Hozaifa found it overwhelming). `src/components/sky/WorkSky.tsx` + `SkyBackdrop.tsx`
 6. ~~Teaching~~ ✅ (numbers and places; student gallery later, with consent)
-7. **Reviews**: real, approved quotes only (empty state until they exist)
+7. **Reviews**: built 2026-12-19 (`Reviews.tsx`), hidden until 3 real, approved quotes are in `src/content/reviews.ts`
 8. ~~Contact~~ ✅ (the live GitHub contribution star field was skipped on 2026-12-18; add it later if wanted, it needs a GitHub token)
 
 Later pages: `/work` (production + student gallery), `/work/[slug]` (case study), `/about`, `/contact` (server action for the form).
@@ -342,11 +355,11 @@ Rebuild plan (once the data arrives): a `src/` package with a loader (xlsb → p
 
 Never invent any of these (see "Content honesty" in `DESIGN.md`):
 
-- [ ] Production projects to feature. (The old Power BI and SQL projects on `master` were placeholders. Hozaifa confirmed on 2026-12-18: don't carry them over.)
-- [ ] Student projects: how many, what form (dashboards, notebooks, reports), where you taught, consent to show them
+- [x] Projects to feature (done 2026-12-19). The old Power BI and SQL placeholder projects were not carried over.
+- [ ] Student projects for `/showcase`, each with the team's consent
 - [ ] Reviews, each with name and role
 - [x] Teaching numbers: 400+ graduates at Arabian Academy; a class of 25 at EraaSoft (Arabic and English)
-- [ ] Is `assets/1to1.jpg` (on `master`) a photo of you, and should it go on About?
+- [x] No personal photo on the site (decided 2026-12-19).
 
 The old site's "ABC Corp / XYZ Solutions" experience entries were placeholders. Don't carry them over.
 
