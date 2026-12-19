@@ -109,7 +109,7 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 
 ## How the student showcase works
 
-Phase 1 is a curated showcase on this site. Students send their project by email (the "Submit a project by email" button opens a prefilled mailto to `SITE.email`). Hozaifa approves, and one entry goes into `SHOWCASE` in `src/content/showcase.ts`.
+Phase 1 is a curated showcase on this site. Students submit through the Google Form (`SITE.showcaseForm`; responses land in a sheet in Hozaifa's Drive), or by the prefilled email fallback. Hozaifa approves, and one entry goes into `SHOWCASE` in `src/content/showcase.ts`.
 
 **To add an entry:**
 1. Check consent first. Each entry needs `consent: { by, date }`: who said yes, and when. Names go in `team` only if each student agreed. No photos of students.
@@ -133,7 +133,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 ## Session log
 
 **2026-12-19 (cloud, showcase form + next plan)**
-- `scripts/showcase-form.gs`: a Google Apps Script that builds the student submission form (bilingual help text, domain/tool choices, credit choice, consent + fictional-data checkboxes, responses sheet). Hozaifa runs it once at script.google.com. **When he sends the form link:** point the "Submit a project" button on `/showcase` at it and keep email as the fallback. (The Drive connector can only create an empty form, hence the script.)
+- `scripts/showcase-form.gs`: a Google Apps Script that builds the student submission form (bilingual help text, domain/tool choices, credit choice, consent + fictional-data checkboxes, responses sheet). Hozaifa ran it on 2026-12-19: the form is `SITE.showcaseForm` (https://forms.gle/7BsCx6xnZJpspFTv6); responses go to a Google Sheet in Hozaifa's Drive. `/showcase` now opens the form, with email as the fallback. (The Drive connector can only create an empty form, hence the script.)
 - Resumes (technical + instructor) sent to Hozaifa as files; site copies match the repo.
 - Proposed next (waiting on Hozaifa's pick): Notes/articles (`/notes`, MDX), a Lab of small in-browser tools (first: a CSV data-quality checker), per-page preview cards, a `/now` page, interactive figures in case studies, later an "Ask my work" AI assistant (needs an API key) and an Arabic version.
 

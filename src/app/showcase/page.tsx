@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/showcase" },
 };
 
-// What a student sends. Kept as a mailto template until a submission form exists.
+// Fallback for students who can't use the Google Form (SITE.showcaseForm, built by scripts/showcase-form.gs).
 const SUBMIT_BODY = `Project title:
 Team members (names exactly as you want them shown, or a team name):
 Domain and company (e.g. Retail, Oasis Fashion & Footwear):
@@ -26,7 +26,7 @@ We agree that this project, our names and the screenshot can be published on hoz
 const STEPS = [
   "Finish your capstone.",
   "Publish it: Power BI \"Publish to web\", Tableau Public, or a GitHub or Kaggle link for SQL and Python.",
-  "Send the link, a screenshot, your names and your team's OK to publish.",
+  "Fill in the submission form: the link, a screenshot, your names and your team's OK to publish.",
   "I review it. Approved projects get their own page you can share on LinkedIn.",
 ];
 
@@ -56,12 +56,20 @@ export default function ShowcasePage() {
               <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-muted">
                 Open to teams from my courses for now. Later it will open to strong data projects from across the region.
               </p>
-              <a
-                href={mailto}
-                className="mt-6 inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather"
-              >
-                Submit a project by email
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a
+                  href={SITE.showcaseForm}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather"
+                >
+                  Submit your project <span aria-hidden>↗</span>
+                  <span className="sr-only"> (Google Form, opens in a new tab)</span>
+                </a>
+                <a href={mailto} className="text-sm text-muted underline-offset-4 transition-colors hover:text-starlight hover:underline">
+                  or send it by email
+                </a>
+              </div>
             </div>
             <ol className="grid gap-4">
               {STEPS.map((s, i) => (
