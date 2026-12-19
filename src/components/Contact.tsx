@@ -17,7 +17,7 @@ export const GITHUB = "https://github.com/HozaifaMoustafa";
  * The planned live GitHub contribution star field is left out for now.
  */
 
-export default function Contact() {
+export default function Contact({ showNow = false }: { showNow?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -89,6 +89,11 @@ export default function Contact() {
             <Link href="/about#resume" className="transition-colors hover:text-feather-soft">
               Resume
             </Link>
+            {showNow && (
+              <Link href="/now" className="transition-colors hover:text-feather-soft">
+                Now
+              </Link>
+            )}
             <Link href="/notes" className="transition-colors hover:text-feather-soft">
               Notes
             </Link>

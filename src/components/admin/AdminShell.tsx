@@ -14,6 +14,7 @@ import { logout } from "@/app/admin/actions";
 const TABS = [
   { key: "submissions", label: "Submissions", href: "/admin" },
   { key: "notes", label: "Notes", href: "/admin/notes" },
+  { key: "now", label: "Now", href: "/admin/now" },
 ] as const;
 
 export type AdminTab = (typeof TABS)[number]["key"];

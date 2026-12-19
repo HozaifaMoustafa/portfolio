@@ -11,6 +11,7 @@ import Contact from "@/components/Contact";
 import LabTeaser from "@/components/home/LabTeaser";
 import LatestNotes from "@/components/home/LatestNotes";
 import { getShowcase } from "@/lib/showcase-db";
+import { getNow } from "@/lib/now-db";
 import { getPublishedNotes } from "@/lib/notes-db";
 import { hasDb } from "@/lib/db";
 import { SITE } from "@/lib/site";
@@ -32,10 +33,11 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const [stars, showcase, notes] = await Promise.all([
+  const [stars, showcase, notes, now] = await Promise.all([
     getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : []))),
     getShowcase(),
     getPublishedNotes(),
+    getNow(),
   ]);
   return (
     <>
@@ -54,7 +56,7 @@ export default async function Home() {
         <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
         <Reviews />
         <LatestNotes notes={notes} />
-        <Contact />
+        <Contact showNow={Boolean(now)} />
       </main>
     </>
   );

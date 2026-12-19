@@ -1,0 +1,28 @@
+/*
+ * The /now page's fallback text, used until a version is published from /admin/now.
+ * Drafted only from facts already on the site (about page, projects). It stays hidden until Hozaifa
+ * approves it: set `approved: true` only after they say so. Update `updated` whenever the text changes.
+ */
+export const NOW_DRAFT = {
+  approved: false,
+  updated: "2026-12-19",
+  body: `## Work
+
+Operation and automation engineer at **Arcay** since June 2026, remote. I built the AI-agent booking system for Arcay Studio, an AI agent for architectural engineering.
+
+## Teaching
+
+Teaching data analysis at **EraaSoft** since September 2026: Excel, Power BI, SQL and Python for a class of 25, in Arabic and English. With their consent, students' capstone projects go into the [student showcase](/showcase).
+
+## Building
+
+The [NYC taxi × weather pipeline](/work/nyc-taxi-weather), in public, on a 23-week data engineering roadmap. The download script, the profiler and the Docker stack are done. Next: a data lake, BigQuery and dbt.
+
+## On this site
+
+Writing [notes](/notes) and building the [Lab](/lab): small data tools that run in your browser, starting with a CSV data-quality checker.
+
+## Where
+
+Alexandria, Egypt.`,
+};
