@@ -8,6 +8,11 @@ import Work from "@/components/Work";
 import Teaching from "@/components/Teaching";
 import Reviews from "@/components/Reviews";
 import Contact from "@/components/Contact";
+import LabTeaser from "@/components/home/LabTeaser";
+import LatestNotes from "@/components/home/LatestNotes";
+import { getShowcase } from "@/lib/showcase-db";
+import { getPublishedNotes } from "@/lib/notes-db";
+import { hasDb } from "@/lib/db";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/content/projects";
 import { getRepoStars } from "@/lib/github";
@@ -27,7 +32,11 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const stars = await getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : [])));
+  const [stars, showcase, notes] = await Promise.all([
+    getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : []))),
+    getShowcase(),
+    getPublishedNotes(),
+  ]);
   return (
     <>
       <script
@@ -41,8 +50,10 @@ export default async function Home() {
         <Intro />
         <Pipeline />
         <Work stars={stars} />
-        <Teaching />
+        <LabTeaser />
+        <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
         <Reviews />
+        <LatestNotes notes={notes} />
         <Contact />
       </main>
     </>

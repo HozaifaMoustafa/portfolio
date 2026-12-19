@@ -9,8 +9,9 @@ export const EMAIL = SITE.email;
 
 // Section links use "/#id" so they also work from other pages (like the 404).
 const LINKS = [
-  { href: "/#pipeline", label: "Process" },
   { href: "/work", label: "Work" },
+  { href: "/notes", label: "Notes" },
+  { href: "/lab", label: "Lab" },
   { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -46,12 +47,12 @@ export default function Nav() {
             <Image src="/brand/mark-small-night.svg" alt="" width={36} height={36} loading="eager" fetchPriority="high" className="rounded-lg" />
             <span className="hidden font-serif text-lg font-semibold tracking-tight sm:inline">Hozaifa Moustafa</span>
           </Link>
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center sm:gap-1 lg:gap-2">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-starlight sm:px-4"
+                className="rounded-full px-2 py-2 text-sm text-muted transition-colors hover:text-starlight sm:px-3 lg:px-4"
               >
                 {l.label}
               </Link>

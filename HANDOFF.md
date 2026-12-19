@@ -118,7 +118,7 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 
 **`/lab`** lists practical tools (`src/content/lab.ts`); each has a page under `src/app/lab/<slug>/`. Everything runs in the visitor's browser: no uploads, no logging.
 
-- **CSV data-quality checker** (`/lab/data-quality`): drop a CSV (≤ 50 MB; the first 300,000 rows are checked) or "Try a sample" (`public/lab/sample-orders.csv`, fictional, made for the tool with planted problems). Shows a score out of 100, problems ordered "Fix first / Should fix / Worth a look", each with steps for Excel/Power Query and a pandas line, plus column-by-column details. Downloads the report as Markdown.
+- **CSV data-quality checker** (`/lab/data-quality`): drop a CSV (≤ 50 MB; the first 300,000 rows are checked) or "Try a sample" (`src/content/lab-sample.ts`, served at `/lab/sample-orders.csv`; fictional, made for the tool with planted problems). Shows a score out of 100, problems ordered "Fix first / Should fix / Worth a look", each with steps for Excel/Power Query and a pandas line, plus column-by-column details. Downloads the report as Markdown.
 - **Code:** `src/lib/lab/profile.ts` (all checks and the score; pure, no DOM), `analyze.ts` (Papa Parse), `profile.worker.ts` (Web Worker, main-thread fallback), `fixes.ts` (fix texts), `src/components/lab/QualityChecker.tsx`.
 - **Checks:** blanks hiding as NA/null/-, empty share ≥ 5%, stray spaces, casing variants, numbers with commas/currency/%, mixed types, several date formats, dates readable two ways, extreme values (outside 3× IQR *and* far from the median, so normal skew isn't flagged), constant columns, duplicate/blank/spaced headers, duplicate rows, rows with the wrong number of cells, broken characters.
 - To test the profiler alone: copy `profile.ts` to a scratch folder and run it with `node --experimental-strip-types` on the sample (see the 2026-12-19 session log).
@@ -168,7 +168,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Round 2 plan (approved 2026-12-19)
 
-Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–2 done** (2026-12-19); Phase 3 (home previews + nav) next.
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–3 done** (2026-12-19); Phase 4 (preview cards) next.
 
 ### Context
 The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
@@ -313,6 +313,7 @@ Rules that apply throughout:
 - Notes: editor, publish flow, image upload, `/notes`, note pages with JSON-LD, RSS, sitemap. See "How notes work".
 - Fixed: a just-approved showcase project (and a just-published note) showed "not found" on its first visit. Both detail pages now use per-slug cached lookups.
 - Images moved to `/media/[id]` (`/showcase/media/[id]` still works).
+- Phase 3: home order is now Hero, Intro, Pipeline, Work, **Lab teaser** (`src/components/home/LabTeaser.tsx`: the checker's real output on the sample, computed at build), Teaching (+ the 2 newest showcase projects, or links to the showcase and the submit form), Reviews, **Latest notes** (`LatestNotes.tsx`, hidden until a note is published), Contact. Nav: Work, Notes, Lab, About, Contact ("Process" dropped; the pipeline is on home). Footer adds Notes and Lab. The sample CSV now lives in `src/content/lab-sample.ts`, served by the route `/lab/sample-orders.csv`.
 - Phase 2: the Lab and the CSV data-quality checker (see "How the Lab works"). Lighthouse /lab/data-quality: 87 / 100 / 100 / 100.
 - MongoDB driver upgraded 6 → 7.10 (critical advisory GHSA-qmhq-mh7j-xr7c); notes and showcase tests pass on it.
 - Tested on local MongoDB 7: 22 notes checks (draft privacy, publish, XSS stripped, unpublish, RSS, sitemap, phone layout) and the showcase flow again.

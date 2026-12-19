@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DOMAINS, TOOLS } from "@/content/showcase";
+import { DOMAINS, TOOLS, type ShowcaseEntry } from "@/content/showcase";
 
 /*
  * Teaching: closes the intro's promise ("...and I teach others to do the same").
@@ -16,7 +16,8 @@ const PLACES = [
 ];
 
 
-export default function Teaching() {
+export default function Teaching({ showcase = [], submitHref = "/showcase" }: { showcase?: ShowcaseEntry[]; submitHref?: string }) {
+  const latest = showcase.slice(-2).reverse();
   return (
     <section
       id="teaching"
@@ -67,9 +68,36 @@ export default function Teaching() {
               ))}
             </dd>
           </dl>
-          <Link href="/showcase" className="mt-8 inline-block text-sm font-medium text-feather-soft hover:underline">
-            See the student showcase <span aria-hidden>→</span>
-          </Link>
+          {latest.length > 0 ? (
+            <div className="mt-10">
+              <p className="text-sm font-medium text-dim">From the student showcase</p>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {latest.map((e) => (
+                  <li key={e.slug}>
+                    <Link href={`/showcase/${e.slug}`} className="block h-full rounded-2xl border border-line p-4 transition-colors hover:border-feather">
+                      <span className="text-xs text-dim">
+                        {e.tool} · {e.domain}
+                      </span>
+                      <span className="mt-1 block font-serif text-lg font-semibold leading-snug tracking-tight">{e.title}</span>
+                      <span className="mt-1 block text-sm text-muted">By {e.team.join(", ")}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/showcase" className="mt-5 inline-block text-sm font-medium text-feather-soft hover:underline">
+                See all {showcase.length} project{showcase.length > 1 ? "s" : ""} <span aria-hidden>→</span>
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+              <Link href="/showcase" className="text-feather-soft hover:underline">
+                See the student showcase <span aria-hidden>→</span>
+              </Link>
+              <a href={submitHref} className="text-muted hover:text-starlight">
+                Students: submit your capstone
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </section>
