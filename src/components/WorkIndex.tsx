@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { DISCIPLINES, SELECTED, SIDE, type Discipline } from "@/content/projects";
 import { SelectedCard, SideRow } from "@/components/Work";
+import WorkSky from "@/components/sky/WorkSky";
 
 /*
  * /work: every project, filterable by discipline. Case studies first, then side projects.
@@ -17,6 +18,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
 
   return (
     <>
+      <WorkSky filter={filter} />
       <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter by discipline">
         {(["All", ...DISCIPLINES] as const).map((d) => (
           <button

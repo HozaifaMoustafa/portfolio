@@ -9,25 +9,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { heroState, settleHero } from "@/lib/heroState";
 import { EMAIL } from "@/components/Nav";
+import { canRun3D } from "@/lib/canRun3D";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
-
-// The 3D hero needs real graphics hardware. Software renderers (no GPU) and data-saver mode get the still mark.
-// Add ?3d=1 to the URL to force the 3D scene (useful for testing in headless browsers).
-function canRun3D() {
-  if (new URLSearchParams(window.location.search).get("3d") === "1") return true;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (conn?.saveData) return false;
-  const canvas = document.createElement("canvas");
-  const gl = (canvas.getContext("webgl2") || canvas.getContext("webgl")) as WebGLRenderingContext | null;
-  if (!gl) return false;
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
-}
 
 export default function Hero() {
   // Fetch the still mark early (it is small) so devices without 3D can show it the moment they decide.

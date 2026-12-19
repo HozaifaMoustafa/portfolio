@@ -38,6 +38,10 @@ src/app/
   page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work, Teaching, Contact
   about/page.tsx      About: short bio, experience timeline, leadership and education, resume downloads
   work/               /work index and /work/[slug] case studies
+src/components/sky/
+  WorkSky.tsx         night sky of work (on /work): SVG + DOM star map along the 4 pipeline stages, detail panel, filter highlight
+  SkyBackdrop.tsx     the 3D depth layer behind it (R3F star field, pointer parallax), lazy and GPU-gated like the hero
+src/lib/canRun3D.ts   shared check: real GPU, no data-saver (?3d=1 forces it)
   globals.css         Desert Night tokens, reduced-motion rules
   icon.svg, apple-icon.png
 src/components/
@@ -94,6 +98,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-19 (cloud, night sky of work)**
+- `/work` opens with the **night sky of work**: each project is a star above the pipeline stage it mainly shows (Data engineering → Analysis → Data science & AI → Product, the home page's order), with a solid line to that stage and dashed lines to the others it touches. Case studies are the big stars. Hover, tap or Tab to a star to see it in the panel below (link to the case study, the live app or GitHub). The discipline filter dims the other stars.
+- Built as SVG + DOM buttons (keyboard, screen reader, reduced motion and no-WebGL all work). The 3D layer behind is depth only, loads after idle on a real GPU, and pauses off screen. To add a project to the sky: a position in `POS` (desktop and phone) and a name in `SHORT` in `WorkSky.tsx`.
+- Arcay title decided: **Operation & Automation Engineer** everywhere (resumes, site; Hozaifa to update LinkedIn from "COO"). No personal photo on the site (Hozaifa's choice). Resume LaTeX now mentions the 512 LinkedIn reactions on its launch post (site + teaching resume).
 
 **2026-12-19 (cloud, About page + LinkedIn banner)**
 - New `/about` (in the nav and sitemap): bio, experience timeline (Arcay, EraaSoft, Arabian Academy, Zewail City, STC with a link to its case study, Pharos volunteer teaching), leadership and education, and resume downloads.
@@ -243,7 +252,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 2. ~~Intro line~~ ✅
 3. ~~Pipeline to production~~ ✅
 4. ~~Selected work + side projects~~ ✅ (3 case studies at `/work/[slug]`, side-project shelf, `/work` index)
-5. **Night sky of work** (the second and last 3D scene): every project as a star; hover shows its name
+5. ~~Night sky of work~~ ✅ (2026-12-19) built at the top of **`/work`**, not on the home page, to keep home short (Hozaifa found it overwhelming). `src/components/sky/WorkSky.tsx` + `SkyBackdrop.tsx`
 6. ~~Teaching~~ ✅ (numbers and places; student gallery later, with consent)
 7. **Reviews**: real, approved quotes only (empty state until they exist)
 8. ~~Contact~~ ✅ (the live GitHub contribution star field was skipped on 2026-12-18; add it later if wanted, it needs a GitHub token)

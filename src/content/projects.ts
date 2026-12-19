@@ -184,7 +184,8 @@ export const PROJECTS: Project[] = [
     title: "Resume LaTeX",
     tier: "side",
     status: "Open source · maintained",
-    oneLiner: "An open-source LaTeX resume template set up for AI agents, with a guide written from the HR side.",
+    oneLiner:
+      "An open-source LaTeX resume template set up for AI agents, with a guide written from the HR side. Its launch post on LinkedIn drew 512 reactions.",
     disciplines: ["Product"],
     stack: ["LaTeX", "Claude Code"],
     repo: "HozaifaMoustafa/hozaifamoustafa-resume-latex",
