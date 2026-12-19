@@ -92,9 +92,14 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-19 (cloud, email + EraaSoft course)**
+- Decided: one email everywhere, **hozaifa.dev@gmail.com** (site already used it; resumes switched, commit 91279ae). Arcay is "Arcay" only: "(formerly Alshaya AI)" removed.
+- Teaching section now has "How the EraaSoft course is built": Excel, Power BI, SQL, Python; each tool ends in a capstone; 6 domains (retail, engineering, medical, finance, e-commerce, sports), each a fictional company with a brief, a self-built messy dataset and an answer key. Source: Hozaifa's **private** repo `HozaifaMoustafa/roadmaps`, co-written with a co-instructor. Don't link it (it holds answer keys) and don't name the co-instructor without asking.
+- Arcay-Ai repos: Hozaifa doesn't have admin rights to grant access; they'll try. Until then the site and resumes describe Booking and Studio from what Hozaifa said.
+
 **2026-12-19 (cloud, resume answers applied)**
 - Resume repo (`HozaifaMoustafa/hozaifamoustafa-resume-latex`, commit c12a11a): Arcay starts **Jun 2026** in every version. EraaSoft line now says a class of 25 taught in Arabic and English. New **managerial** version `hozaifamoustafa_resume_managerial.tex` (Operations Manager at Arcay: operations system, meetings, vision, the booking system and Arcay Studio; Paradox Academy co-founder; IEEE leadership). All three are one page.
-- Still waiting on Hozaifa: Zewail City "Applied ML Researcher" dates (goes on the technical resume once known); which email the site and resumes share (site uses gmail, resumes use outlook); whether to keep "(formerly Alshaya AI)" and what Dec 2025 – May 2026 was.
+- Still waiting on Hozaifa: Zewail City "Applied ML Researcher" dates (Hozaifa will take them from LinkedIn; goes on the technical resume once known).
 - Arcay-Ai repos (`Arcay-Studio`, `booking-product-`) are still not readable from the cloud session; the Booking case study waits on that.
 
 **2026-12-19 (cloud, story restructure: built)**
@@ -104,7 +109,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 - Nav "Work" now goes to `/work`. Sitemap lists `/work` and each case study. `SITE.email` lives in `src/lib/site.ts` (server pages can't import constants from a client file like `Nav.tsx`).
 - With `cacheComponents`, `dynamicParams` isn't allowed; an unknown `/work/<slug>` shows the 404 page with `noindex` (first byte can be 200 because it streams).
 - Pinned "How I work" must fit one screen on desktop: the path viewBox is cropped (y 35–205), and below 800 px tall each step shows one proof line. Checked at 1366×768 and 1280×720.
-- The site's email (hozaifa.dev@gmail.com) differs from the resume's (Hozaifa.dev@outlook.com): asked Hozaifa which to use.
+- Email settled 2026-12-19: hozaifa.dev@gmail.com everywhere.
 
 **2026-12-19 (cloud, targeted resumes)**
 - Alshaya AI is now **Arcay** (same company). There Hozaifa built the AI-agent **booking system** and ran operations for **Arcay Studio**, an AI agent for architectural engineering (`Arcay-Ai/Arcay-Studio`). Neither Arcay repo is open to this session yet. Hozaifa's LinkedIn also lists COO at Arcay (company name is "Arcay", not "Arcay AI"; Jun 2026–now), EraaSoft Data Analysis Instructor (Sep 2026–now) and Paradox Academy (don't mention Paradox, except maybe in a managerial resume later).

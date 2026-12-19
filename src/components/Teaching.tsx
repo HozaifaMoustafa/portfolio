@@ -2,6 +2,8 @@
  * Teaching: closes the intro's promise ("...and I teach others to do the same").
  * Numbers and places are from Hozaifa's resume and LinkedIn, approved for the site on 2026-12-19.
  * Student work and reviews come later, only with consent (see "Content honesty" in DESIGN.md).
+ * The EraaSoft course design is from Hozaifa's private teaching-materials repo (HozaifaMoustafa/roadmaps,
+ * co-written with a co-instructor). Don't link it: it holds answer keys. Every company in it is fictional.
  */
 
 const PLACES = [
@@ -9,6 +11,9 @@ const PLACES = [
   { where: "Arabian Academy", role: "Data analysis instructor", when: "Sep 2025 – Oct 2026", note: "400+ graduates" },
   { where: "Pharos University", role: "Volunteer programming instructor", when: "Summers 2023 – 2025", note: "Three cohorts" },
 ];
+
+const TOOLS = ["Excel", "Power BI", "SQL", "Python"];
+const DOMAINS = ["Retail", "Engineering", "Medical", "Finance", "E-commerce", "Sports"];
 
 export default function Teaching() {
   return (
@@ -40,6 +45,28 @@ export default function Teaching() {
             </li>
           ))}
         </ul>
+        <div className="md:col-start-2">
+          <h3 className="font-serif text-xl font-semibold tracking-tight">How the EraaSoft course is built</h3>
+          <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted">
+            Four tools, and each one ends in a capstone. Every team picks a business domain and keeps it for the whole
+            course. Each domain is a fictional company with a client question, a messy dataset we built so every
+            technique has real work to do, and an exact answer key. Designed with a co-instructor.
+          </p>
+          <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6">
+            <dt className="text-dim">Tools</dt>
+            <dd className="flex flex-wrap gap-2">
+              {TOOLS.map((t) => (
+                <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{t}</span>
+              ))}
+            </dd>
+            <dt className="text-dim">Domains</dt>
+            <dd className="flex flex-wrap gap-2">
+              {DOMAINS.map((d) => (
+                <span key={d} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{d}</span>
+              ))}
+            </dd>
+          </dl>
+        </div>
       </div>
     </section>
   );
