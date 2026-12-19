@@ -99,6 +99,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-19 (cloud, taxi gets its own page)**
+- Hozaifa asked why the taxi project didn't show under data engineering. Only case studies had proof links in "How I work" and their own pages (so Google had no taxi page to index).
+- Now any project with a `caseStudy` gets `/work/[slug]` (`WITH_PAGE` in `projects.ts`) and a sitemap entry. The taxi project has one (facts from its `docs/progress.md`, weeks 1–4; update as weeks land). It stays a side project on the home page, but its row links to its page, and it's the second proof in the Pipeline stage ("Rerun-safe ingestion, reproduced byte for byte in Docker").
+- Google: the site went live on 2026-12-18, so it isn't indexed yet. Hozaifa needs Google Search Console (verify the site, submit `/sitemap.xml`). If they send the verification code, add it as `verification.google` in `layout.tsx` metadata.
+
 **2026-12-19 (cloud, night sky of work)**
 - `/work` opens with the **night sky of work**: each project is a star above the pipeline stage it mainly shows (Data engineering → Analysis → Data science & AI → Product, the home page's order), with a solid line to that stage and dashed lines to the others it touches. Case studies are the big stars. Hover, tap or Tab to a star to see it in the panel below (link to the case study, the live app or GitHub). The discipline filter dims the other stars.
 - Built as SVG + DOM buttons (keyboard, screen reader, reduced motion and no-WebGL all work). The 3D layer behind is depth only, loads after idle on a real GPU, and pauses off screen. To add a project to the sky: a position in `POS` (desktop and phone) and a name in `SHORT` in `WorkSky.tsx`.

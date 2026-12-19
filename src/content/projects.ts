@@ -166,6 +166,30 @@ export const PROJECTS: Project[] = [
     planned: ["BigQuery", "dbt", "Airflow"],
     repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
     href: "https://github.com/HozaifaMoustafa/nyc-taxi-weather-pipeline/tree/hozaifa/main",
+    headline: { value: "3.9M", label: "trips profiled in a single month" },
+    image: "/work/nyc-taxi-weather.png",
+    // Facts from the repo's docs/progress.md (weeks 1-4). Update as weeks land.
+    caseStudy: {
+      question: "How do rain, temperature and wind change NYC taxi demand, trip length, fares and tips across zones and hours?",
+      data: [
+        "NYC TLC yellow-taxi trips (monthly Parquet, 60–67 MB each), the taxi zone lookup and hourly weather from the Open-Meteo archive. All free, with no API keys.",
+        "A rerun-safe download script: each file is staged, checked (Parquet markers, CSV header) and only then moved into a year/month partition. Files it already has are skipped.",
+        "Profiling the September 2026 file (3,876,044 trips, 21 columns) caught trips dated back to 2009, a 232,644-mile trip and fares from −$1,800 to $9,999.70.",
+      ],
+      method: [
+        "Raw files are never edited. Cleaning happens in code, driven by what the profiling found.",
+        "Postgres and pgAdmin run in Docker Compose, and a scripts image reproduces the profiling sample byte for byte (same sha256).",
+        "Next on the roadmap: a data lake, BigQuery, dbt staging and star-schema marts with tests, PySpark backfills and monthly Airflow runs.",
+      ],
+      shipped: [
+        "So far: the download script, the profiler and the Docker stack, each merged through its own pull request.",
+        "A public progress log with every week's checks, findings and decisions, such as CloudFront answering 403, not 404, for a month that isn't published yet.",
+        "The goal is a dashboard that answers the weather question, refreshed every month.",
+      ],
+      role: [
+        "My build, week by week, on my own branch of a 23-week data engineering roadmap.",
+      ],
+    },
   },
   {
     slug: "personal-os",
@@ -216,6 +240,8 @@ export const PROJECTS: Project[] = [
 
 export const SELECTED = PROJECTS.filter((p) => p.tier === "selected");
 export const SIDE = PROJECTS.filter((p) => p.tier === "side");
+/** Every project with its own page at /work/[slug]: the case studies, plus side projects that have one. */
+export const WITH_PAGE = PROJECTS.filter((p) => p.caseStudy);
 
 /** The outbound link for a project, if it has one. */
 export function projectLink(p: Project): { url: string; label: string } | undefined {

@@ -36,7 +36,7 @@ const STAGES = [
     text: "Cleaned, checked and reshaped on a schedule, so the same input always gives the same table.",
     proof: [
       { text: "24 clinical texts chunked into 26,538 passages", slug: "upheal-rag" },
-      { text: "Scale-out ingestion workers, queued by priority", slug: "media-monitoring" },
+      { text: "Rerun-safe ingestion, reproduced byte for byte in Docker", slug: "nyc-taxi-weather" },
     ],
   },
   {

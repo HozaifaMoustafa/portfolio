@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
 import { SelectedCard } from "@/components/Work";
-import { SELECTED, projectLink } from "@/content/projects";
+import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
 
 /*
  * A case study. Every one uses the same structure as "How I work" on the home page:
@@ -14,12 +14,12 @@ import { SELECTED, projectLink } from "@/content/projects";
 
 // Unknown slugs fall through to notFound() below (dynamicParams can't be used with cacheComponents).
 export function generateStaticParams() {
-  return SELECTED.map((p) => ({ slug: p.slug }));
+  return WITH_PAGE.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const p = SELECTED.find((x) => x.slug === slug);
+  const p = WITH_PAGE.find((x) => x.slug === slug);
   if (!p) return {};
   return {
     title: p.title,
@@ -31,11 +31,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const p = SELECTED.find((x) => x.slug === slug);
+  const p = WITH_PAGE.find((x) => x.slug === slug);
   if (!p?.caseStudy) notFound();
   const cs = p.caseStudy;
   const link = projectLink(p);
-  const others = SELECTED.filter((x) => x.slug !== p.slug);
+  const others = SELECTED.filter((x) => x.slug !== p.slug).slice(0, 2);
 
   const steps = [
     { n: 1, title: "The data", stage: "Source and pipeline", items: cs.data },

@@ -290,7 +290,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
           <p className="mt-1 font-serif text-xl font-semibold tracking-tight">{project.title}</p>
           <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-muted">{project.oneLiner}</p>
         </div>
-        {project.tier === "selected" ? (
+        {project.caseStudy ? (
           <Link
             href={`/work/${project.slug}`}
             className="shrink-0 text-sm font-medium text-feather-soft hover:underline"

@@ -196,7 +196,11 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
             ★ {starCount}
           </span>
         )}
-        {link ? (
+        {project.caseStudy ? (
+          <span className="font-medium text-feather-soft">
+            Read more <span aria-hidden>→</span>
+          </span>
+        ) : link ? (
           <span className="font-medium text-feather-soft">
             {link.label} <span aria-hidden>↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -208,6 +212,12 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
     </>
   );
   const className = "flex flex-col gap-3 border-b border-line py-6 md:flex-row md:items-center md:gap-8";
+  if (project.caseStudy)
+    return (
+      <Link href={`/work/${project.slug}`} className={`group ${className} hover:bg-night-raised/40`}>
+        {inner}
+      </Link>
+    );
   return link ? (
     <a href={link.url} target="_blank" rel="noopener noreferrer" className={`group ${className} hover:bg-night-raised/40`}>
       {inner}
