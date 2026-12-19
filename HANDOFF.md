@@ -92,6 +92,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-19 (cloud, resume answers applied)**
+- Resume repo (`HozaifaMoustafa/hozaifamoustafa-resume-latex`, commit c12a11a): Arcay starts **Jun 2026** in every version. EraaSoft line now says a class of 25 taught in Arabic and English. New **managerial** version `hozaifamoustafa_resume_managerial.tex` (Operations Manager at Arcay: operations system, meetings, vision, the booking system and Arcay Studio; Paradox Academy co-founder; IEEE leadership). All three are one page.
+- Still waiting on Hozaifa: Zewail City "Applied ML Researcher" dates (goes on the technical resume once known); which email the site and resumes share (site uses gmail, resumes use outlook); whether to keep "(formerly Alshaya AI)" and what Dec 2025 – May 2026 was.
+- Arcay-Ai repos (`Arcay-Studio`, `booking-product-`) are still not readable from the cloud session; the Booking case study waits on that.
+
 **2026-12-19 (cloud, story restructure: built)**
 - Hozaifa approved the story structure. Home now reads: Hero → Intro → **How I work** (the 4 pipeline steps, each with 2 proof links to case studies) → **Selected work** (3 case studies: UpHeal, media monitoring, STC; the first wide) → **Side projects** shelf (one row each: Taxi, personal-os, Resume LaTeX, PayTrack, Samsung reviews research) → **Teaching** (400+ graduates; EraaSoft 25 students in Arabic & English; Arabian Academy; Pharos) → Contact.
 - New pages: `/work` (everything, filter by discipline: `WorkIndex.tsx`) and `/work/[slug]` for each `tier: "selected"` project. Every case study has the same structure: the question → the data (source & pipeline) → the method (model) → what shipped (product) → my part.
@@ -269,7 +274,7 @@ Never invent any of these (see "Content honesty" in `DESIGN.md`):
 - [ ] Production projects to feature. (The old Power BI and SQL projects on `master` were placeholders. Hozaifa confirmed on 2026-12-18: don't carry them over.)
 - [ ] Student projects: how many, what form (dashboards, notebooks, reports), where you taught, consent to show them
 - [ ] Reviews, each with name and role
-- [ ] Teaching numbers (students, cohorts, hours)
+- [x] Teaching numbers: 400+ graduates at Arabian Academy; a class of 25 at EraaSoft (Arabic and English)
 - [ ] Is `assets/1to1.jpg` (on `master`) a photo of you, and should it go on About?
 
 The old site's "ABC Corp / XYZ Solutions" experience entries were placeholders. Don't carry them over.
