@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 /*
  * About: who Hozaifa is, the experience timeline and the resume downloads.
  * Every line comes from Hozaifa's resumes and LinkedIn (checked 2026-12-19). No photo until Hozaifa sends one.
- * Ventures (co-founder of Arcay, Paradox Academy, Novatech) are listed but kept small: Hozaifa wants them present, not the focus.
+ * Ventures (co-founder of Arcay, Paradox Academy, NOVA Solutions) are listed but kept small: Hozaifa wants them present, not the focus.
  * The managerial resume isn't offered here (Hozaifa: skip it for now).
  */
 
@@ -60,7 +60,7 @@ const EXPERIENCE: Role[] = [
 
 const ALSO: Role[] = [
   {
-    where: "Arcay, Paradox Academy and Novatech",
+    where: "Arcay, Paradox Academy and NOVA Solutions",
     role: "Co-founder",
     when: "Now",
     note: "I put my time and network into early-stage startups and help them grow.",
