@@ -143,6 +143,146 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 2. ~~404 page and README fix~~ ✅
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
+## Round 2 plan (approved 2026-12-19)
+
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); Phase 1 next.
+
+### Context
+The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
+- Notes (articles)
+- the Lab (practical tools)
+- /now
+- preview cards
+- interactive figures
+- newsletter and contact form
+- GitHub stars in Contact
+- an "Ask my work" AI
+
+It also adds home sections that preview the new pages.
+
+Hozaifa's answers:
+- Ignore the photo for now. No photo work in this round.
+- Notes are written in /admin and saved in MongoDB.
+- In scope: newsletter and contact form, Ask my work AI, GitHub stars.
+- Arabic version stays for later.
+
+Rules that apply throughout:
+- Never invent content (DESIGN.md "Content honesty").
+- Never name the third startup.
+- Every phase ends with tsc, eslint, build, a Playwright check, then commit and push to `claude/portfolio-v1` and `master`, plus a HANDOFF update.
+- Everything must still build and work without the new env vars. Each feature hides itself or falls back.
+
+### Phase 0: finish what's in progress (mostly Hozaifa)
+- MongoDB: Hozaifa finishes the Atlas and Vercel steps. Then I check the deploy, and we do one live test submission (submit, approve, delete).
+- Reviews and Google indexing: Hozaifa's side. I'll send the list of pages to request in Search Console.
+- Google Form styling: later, as a separate identity form.
+
+### Phase 1: Admin shell + Notes
+- Split `/admin` into tabs: Submissions (today's queue), Notes, Now, Messages, Subscribers, Questions.
+  - Keep the `Gate` and auth from `src/lib/admin-auth.ts` and `src/app/admin/actions.ts`.
+- `notes` collection with these fields: title, slug, summary, body (Markdown), tags, status (draft/published), publishedAt, updatedAt, readingMinutes, cover imageId.
+  - New `src/lib/notes-db.ts`, following the pattern of `src/lib/showcase-db.ts`: `"use cache"`, `cacheTag("notes")`, `updateTag` on save. Reuse `slugify` and the `uniqueSlug` logic.
+- Editor in admin, with live preview:
+  - Markdown textarea, `dir="auto"` for Arabic.
+  - Save draft and Publish.
+  - Image upload into `images`, using the client-side WebP shrink from `SubmitForm.tsx`.
+- Extend `src/app/showcase/media/[id]/route.ts` (or add `/media/[id]`) so note images are public once the note is published.
+- Public pages:
+  - `/notes`: list, tag filter, reading time.
+  - `/notes/[slug]`: rendered with `react-markdown` + `remark-gfm`. No raw HTML. Code highlighting through `rehype-highlight`, styled with the night tokens.
+  - `/notes/rss.xml` route.
+  - Sitemap entries.
+  - JSON-LD `Article`.
+- Without a DB, `/notes` shows "First notes coming soon" and the home preview hides.
+
+### Phase 2: Lab, starting with the CSV data-quality checker
+- `/lab` index (one card per tool) and `/lab/data-quality`.
+- 100% in the browser, so no file leaves the device. Parse with `papaparse`, in a Web Worker for large files.
+- Report:
+  - rows and columns
+  - inferred type per column
+  - missing % (blank, "NA", "null")
+  - duplicate rows
+  - unique counts
+  - mixed types
+  - leading and trailing spaces
+  - dates that don't parse
+  - numeric outliers (IQR)
+  - a score with plain-language fixes
+- Small per-column bar charts built with the dataviz method (validated palette, tooltips, table view).
+- "Try a sample" button using a small fictional CSV made for the tool, labelled as fictional.
+- Export the report as Markdown.
+
+### Phase 3: Home previews and navigation
+- New home order: Hero, Intro, Pipeline, Work, **Lab teaser**, Teaching (+ **Student showcase teaser**: approved count + latest cards, or a "Submit your project" call to action when empty), Reviews, **Latest notes** (3 cards, hidden when none), Contact (+ newsletter).
+- Nav: Work, Notes, Lab, About, Contact (mobile menu included). Footer links: /now, /showcase, RSS.
+- New components go in `src/components/home/`: `LabTeaser.tsx`, `ShowcaseTeaser.tsx`, `LatestNotes.tsx`.
+- Data comes from `getShowcase()` and the notes cache.
+
+### Phase 4: Preview cards for each page
+- `opengraph-image.tsx` (next/og) for `/work/[slug]`, `/notes/[slug]`, `/showcase/[slug]`, `/about`, `/lab`, `/notes`.
+- Desert Night card: the mark, the title in embedded Fraunces (from the existing font files), and a one-line subtitle.
+- Keep the current site card as the fallback.
+
+### Phase 5: Interactive figures in case studies
+- Add an optional `figures` field to `CaseStudy` in `src/content/projects.ts`.
+- Use only numbers already recorded in the repos or the case-study text: STC notebook outputs, RAG evaluation numbers, taxi pipeline counts. No made-up series.
+- `src/components/figures/` holds an SVG line chart and a bar chart with hover tooltips, keyboard focus, a table view and dark/light tokens, all following the dataviz skill.
+- If a project has no real data, it gets no figure.
+
+### Phase 6: /now
+- Single `now` document edited in admin (text + "updated on" date). Fallback: a static draft in `src/content/now.ts`.
+- I draft it only from facts we already have (what's "Building now", current teaching), and Hozaifa approves it before it goes live.
+
+### Phase 7: Contact form, newsletter, email alerts (Resend)
+- Env var `RESEND_API_KEY`. Hozaifa signs up at resend.com with hozaifa.dev@gmail.com.
+  - Without a verified domain, Resend only sends to that account email. Alerts to Hozaifa work now; emails to subscribers wait for the domain (end of month).
+- Contact form on home and `/contact`:
+  - server action, zod, honeypot, rate limit (`underLimit`)
+  - saved to `messages`, emailed to Hozaifa
+  - shown in the admin Messages tab
+  - the mailto button stays
+- Newsletter:
+  - "Get new notes by email" box, saved to `subscribers` with double opt-in, token, and an unsubscribe link
+  - "Email subscribers" button on a published note, turned on once the domain is verified
+- New showcase submission sends Hozaifa an alert email.
+- Without the key: the forms still save to MongoDB and show in admin. Without the DB: back to mailto only.
+
+### Phase 8: GitHub contribution stars in Contact
+- Env var `GITHUB_TOKEN`: a fine-grained token, public read only.
+- GraphQL contribution calendar: the same query as `scripts/render_profile.py` in the profile repo, in `src/lib/github.ts`, cached daily.
+- Drawn as a quiet canvas/SVG star field (one star per day, brightness by count), with the year total and streak. Hidden without the token. Reduced motion means static.
+
+### Phase 9: "Ask my work" AI
+- Load the `claude-api` skill before writing any code (SDK, model and streaming details).
+- Env var `ANTHROPIC_API_KEY`. A small, cheap model (Haiku class).
+- `/ask` page plus an entry from home and the case studies.
+- Streaming route handler.
+- The system prompt is built only from site content: `PROJECTS`, about, teaching, published notes, showcase entries.
+  - It answers only about Hozaifa's work, links to the page it used, and says "I don't know" otherwise.
+  - Never private repos, the third startup, or names not on the site.
+- Limits:
+  - 15 questions/hour per visitor hash plus a daily global cap
+  - short max output
+- Questions are logged (no IP) in the admin Questions tab, so Hozaifa can see what people ask.
+- Hidden without the key.
+
+### Env vars Hozaifa will add in Vercel (never in chat)
+`MONGODB_URI`, `ADMIN_PASSWORD` (Phase 0) · `RESEND_API_KEY` (7) · `GITHUB_TOKEN` (8) · `ANTHROPIC_API_KEY` (9)
+
+### Verification (every phase)
+- `npx tsc --noEmit`, `npx eslint src`, and `npm run build`, both with and without env vars.
+- Local MongoDB 7 in Docker (`sudo dockerd`, `docker run mongo:7`). Playwright e2e for the phase's flow:
+  - note publish → /notes, home preview, RSS, sitemap
+  - Lab with the sample CSV and a messy CSV
+  - contact form → Messages tab
+  - subscribe → confirm token
+- Check that private data (emails, drafts, pending images) never appears in public HTML.
+- Screenshots at desktop and phone width: no horizontal scroll, reduced motion respected.
+- Lighthouse on home, /notes and /lab: accessibility, best practices and SEO stay at 100, and performance stays at or above today's numbers.
+- After pushing: Vercel commit status is `success`.
+- Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
+
 ## Session log
 
 **2026-12-19 (cloud, showcase database)**
