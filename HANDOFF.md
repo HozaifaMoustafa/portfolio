@@ -92,6 +92,17 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-19 (cloud, answers + story rethink)**
+- Hozaifa's answers: PayTrack card OK and the app is live (https://paytrack.vercel.app). Fix the resume: yes. Arcay: show **Booking only**, as proof of AI agents in a real company (repo `Arcay-Ai/booking-product-`; access not granted to this session yet).
+- Resume (`hozaifamoustafa-resume-latex`, commit aa3b323): STC "28%" removed and replaced with verified findings; UpHeal, Media Station (now "Arabic Media-Monitoring Platform") and PayTrack lines match the code. The STC date still says Aug 2024 (Hozaifa said "2023 I think"); not changed until confirmed. The original STC notebooks did use TF-IDF and SVD.
+- From the resume, useful for later sections: Data Analysis Instructor at Arabian Academy (400+ graduates, Sep 2025–now); Operation & Automation Engineer at Alshaya AI; "Amazon Reviews Sentiment Analysis" (Oct 2024, presented at ESPC IEEE) may be the Samsung research Hozaifa couldn't find.
+- PayTrack repo: branch `fix/node-ical-lock` (cf1da3b) upgrades node-ical to ^0.27.7 so clean installs work again, and keeps the 400 for broken repeat rules. 359 tests pass. Not merged; no PR opened.
+- `payments.csv` was **not** scrubbed from PayTrack history: GitHub keeps the 22 merged PRs' commits under `refs/pull/*`, which a force-push can't change. Options: accept it (5 rows of Hozaifa's own pay), ask GitHub Support to purge after a rewrite, or publish a fresh repo with clean history.
+- **Hozaifa's feedback on the site:** too many project cards side by side, it feels like scrolling, not a story. It should show the daily data analysis, data science and data engineering process behind "full-stack data scientist", and scale to many side projects. Proposal sent (below); waiting for a go-ahead before building.
+  - Home tells one story along the existing 4 pipeline stages, with real proof from projects at each stage.
+  - Home shows 3 selected case studies only; side projects become a compact shelf (one line each, no images).
+  - `/work` lists everything with discipline filters; `/work/[slug]` case studies all follow the same stages.
+
 **2026-12-18 (cloud, SalaryTracker draft)**
 - Read `tracking-bad-managers-salary-payment` (private; product name PayTrack). It began as Hozaifa's Python CLI (Google Calendar hours vs. late, partial salary) and became an Express + React SaaS with a teammate. 62 commits; Hozaifa's own work: the original app, ICS import, UX phase (dark mode, PWA, onboarding), smart ICS import, payment due windows, and QA phases 0–5.
 - Checks: 359 tests pass (306 backend, 53 frontend; Playwright e2e not run). No CI. No real secrets in history (only placeholders). A clean `npm install` fails: the lockfile pins `node-ical` 0.20.1, which is gone from npm (tests ran with 0.20.0 in a scratch copy).
@@ -214,9 +225,9 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | on site (Building now) |
 | 2 | Samsung products CX research on Amazon | not found | ? | Data science | skipped: Hozaifa couldn't find it |
 | 3 | Media Station (scraping, media, microservices) | private client repos (backend + frontend) | private | Scraping, microservices architecture | on site as "Arabic media-monitoring platform" (approved; no link, private) |
-| 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | draft sent ("for fun"), waiting for approval |
-| 5 | Studio (Arcay): an architectural-engineer AI agent | maybe `HozaifaMoustafa/arcay` | private | AI agents, product | waiting |
-| 6 | Booking (Arcay) | ? | private | Product | waiting |
+| 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | card approved; live at https://paytrack.vercel.app; goes in the side-projects shelf |
+| 5 | Studio (Arcay): an architectural-engineer AI agent | `HozaifaMoustafa/arcay` is empty | private | AI agents, product | dropped: Hozaifa chose Booking only |
+| 6 | Booking (Arcay) | `Arcay-Ai/booking-product-` | private | AI agents in a real company | waiting: this session has no access to the Arcay-Ai org |
 | 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |
 | 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | on site (Building now, MIT added) |
 | 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | on site, **lead (featured) card**: Hozaifa ranks it above STC |
