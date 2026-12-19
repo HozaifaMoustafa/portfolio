@@ -14,15 +14,11 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: SITE.name,
-    title: SITE.name,
-    description: SITE.tagline,
-  },
-  twitter: { card: "summary_large_image", title: SITE.name, description: SITE.tagline },
+  // No title, description or url here: each page's own title and description fill the social tags,
+  // and every page has its own share card (opengraph-image files). Hard-coding them made every shared
+  // link look like the home page.
+  openGraph: { type: "website", locale: "en_US", siteName: SITE.name },
+  twitter: { card: "summary_large_image" },
   // Google Search Console ownership check (not a secret). Keep it, or Search Console loses access.
   verification: { google: "SELOO6viJ6Z1v3A2N14NREqj2zPkhuSxBrvnis0k8RM" },
 };

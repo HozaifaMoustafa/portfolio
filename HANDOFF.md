@@ -168,7 +168,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Round 2 plan (approved 2026-12-19)
 
-Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–3 done** (2026-12-19); Phase 4 (preview cards) next.
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–4 done** (2026-12-19); Phase 5 (interactive figures) next.
 
 ### Context
 The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
@@ -313,6 +313,7 @@ Rules that apply throughout:
 - Notes: editor, publish flow, image upload, `/notes`, note pages with JSON-LD, RSS, sitemap. See "How notes work".
 - Fixed: a just-approved showcase project (and a just-published note) showed "not found" on its first visit. Both detail pages now use per-slug cached lookups.
 - Images moved to `/media/[id]` (`/showcase/media/[id]` still works).
+- Phase 4: every page type has its own share card (`opengraph-image.tsx` in about, work, work/[slug], lab, lab/data-quality, notes, notes/[slug], showcase, showcase/[slug]) drawn by `src/lib/og/card.tsx` (mark, eyebrow, Fraunces title, subtitle; fonts are Latin subsets in `src/lib/og/fonts`, SIL OFL). Home keeps `src/app/opengraph-image.png`. Font loading is a `"use cache"` function, or cards for notes/projects added after the build fail as uncached IO. **Fixed a sharing bug:** the layout hard-coded `og:title`, `og:description` and `og:url` to the home page, so every shared link looked like home; social tags now come from each page's own title and description.
 - Phase 3: home order is now Hero, Intro, Pipeline, Work, **Lab teaser** (`src/components/home/LabTeaser.tsx`: the checker's real output on the sample, computed at build), Teaching (+ the 2 newest showcase projects, or links to the showcase and the submit form), Reviews, **Latest notes** (`LatestNotes.tsx`, hidden until a note is published), Contact. Nav: Work, Notes, Lab, About, Contact ("Process" dropped; the pipeline is on home). Footer adds Notes and Lab. The sample CSV now lives in `src/content/lab-sample.ts`, served by the route `/lab/sample-orders.csv`.
 - Phase 2: the Lab and the CSV data-quality checker (see "How the Lab works"). Lighthouse /lab/data-quality: 87 / 100 / 100 / 100.
 - MongoDB driver upgraded 6 → 7.10 (critical advisory GHSA-qmhq-mh7j-xr7c); notes and showcase tests pass on it.

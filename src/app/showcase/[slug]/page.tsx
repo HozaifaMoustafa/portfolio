@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: PageProps<"/showcase/[slug]">
     title: `${e.title} · Student showcase`,
     description: e.summary,
     alternates: { canonical: `/showcase/${e.slug}` },
-    openGraph: e.cover ? { images: [e.cover] } : undefined,
   };
 }
 

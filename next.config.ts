@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Student showcase screenshots are shrunk in the browser (max 1.5 MB) and sent through a Server Action.
   experimental: { serverActions: { bodySizeLimit: "2mb" } },
+  // Share cards (src/lib/og/card.tsx) read these at runtime for notes and projects added after the build.
+  outputFileTracingIncludes: {
+    "/notes/[slug]/opengraph-image": ["./src/lib/og/fonts/*.ttf", "./public/brand/mark-night-transparent.svg"],
+    "/showcase/[slug]/opengraph-image": ["./src/lib/og/fonts/*.ttf", "./public/brand/mark-night-transparent.svg"],
+  },
   turbopack: {
     rules: {
       "*.css": {
