@@ -41,7 +41,10 @@ src/app/
   showcase/           /showcase (student projects, filters, how to submit) and /showcase/[slug] entry pages
 src/content/showcase.ts   SHOWCASE entries, DOMAINS, TOOLS, embedSrc() allowlist (see "How the student showcase works")
 src/components/showcase/
-  ShowcaseIndex.tsx   domain/tool filter chips + card grid, or the empty state
+  ShowcaseIndex.tsx   domain/tool filter chips + card grid, or the empty state (entries passed in from getShowcase)
+  SubmitForm.tsx      the student submission form (/showcase/submit)
+src/app/admin/        private review page for submissions (password: ADMIN_PASSWORD)
+src/lib/db.ts, showcase-db.ts, admin-auth.ts   MongoDB client, showcase data, admin session + rate limits
   Embed.tsx           click-to-load sandboxed iframe with optional cover image
 src/components/sky/
   WorkSky.tsx         night sky of work (on /work): SVG + DOM star map along the 4 pipeline stages, detail panel, filter highlight
@@ -109,19 +112,29 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 
 ## How the student showcase works
 
-Phase 1 is a curated showcase on this site. Students submit through the Google Form (`SITE.showcaseForm`; responses land in a sheet in Hozaifa's Drive), or by the prefilled email fallback. Hozaifa approves, and one entry goes into `SHOWCASE` in `src/content/showcase.ts`.
+Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atlas**). Hozaifa reviews at **`/admin`** and approves; approved projects appear on `/showcase` with their own page `/showcase/<slug>` and a sitemap entry, automatically. The Google Form (`SITE.showcaseForm`) stays as a fallback link and is used for the submit button when the database isn't configured.
 
-**To add an entry:**
-1. Check consent first. Each entry needs `consent: { by, date }`: who said yes, and when. Names go in `team` only if each student agreed. No photos of students.
-2. Fill `slug`, `title`, `team`, `cohort` (e.g. "EraaSoft 2026"), `domain` (one of `DOMAINS`), `tool` (one of `TOOLS`), `company` (the fictional client from the brief), `summary`, optional `findings` (2–4 short lines), `links` and `cover` (put the image in `public/showcase/`).
-3. `embed: { kind, url }` takes only these: Power BI "Publish to web" (`app.powerbi.com/view?r=`), Tableau Public, Looker Studio, `*.streamlit.app`, `*.hf.space`. `embedSrc()` rejects anything else (the entry shows its cover instead). SQL and Python work goes in `links` (GitHub, Kaggle).
-4. Build. The entry gets `/showcase/<slug>`, a card on `/showcase` and a sitemap entry. Every entry page says the company and data are fictional.
+**Setup (Vercel → portfolio → Settings → Environment Variables, all environments):**
+- `MONGODB_URI`: the Atlas connection string (`mongodb+srv://…`). Database name defaults to `portfolio` (override with `MONGODB_DB`). Atlas cluster: free M0, AWS us-east-1 (next to Vercel's iad1); Network Access must allow 0.0.0.0/0. Free M0 clusters pause after ~60 days with no connections; resume them in Atlas.
+- `ADMIN_PASSWORD`: the only login for `/admin`. Changing it logs out every session. Never put either value in chat or git.
+- Without `MONGODB_URI` everything degrades safely: the site builds, `/showcase` shows only `SHOWCASE` from `src/content/showcase.ts`, and the submit button goes to the Google Form.
 
-Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking. Power BI "Publish to web" is fine here because the course data is fictional (Hozaifa confirmed). Embeds load only on click, in a sandboxed iframe.
+**Code:**
+- `src/lib/db.ts`: Mongo client singleton + indexes (`submissions` by status/date, unique `slug`; `ratelimits` with a 1-hour TTL).
+- `src/lib/showcase-db.ts`: `SubmissionDoc`, `toEntry()` (DB doc → `ShowcaseEntry`; credit choice → names; link → embed kind), `getShowcase()` = hand-added `SHOWCASE` + approved DB entries, cached with `"use cache"` + `cacheTag("showcase")`.
+- `src/app/showcase/submit/actions.ts`: server action with zod validation, honeypot field, 4-second minimum fill time, 5 submissions/hour per hashed IP, screenshot ≤ 1.5 MB (PNG/JPG/WebP; the browser shrinks it to WebP ≤ 1600 px first). `next.config.ts` raises the action body limit to 2 MB.
+- `src/components/showcase/SubmitForm.tsx`: the form (submits via `startTransition`, not `<form action>`, so answers survive a validation error). `dir="auto"` on text fields for Arabic.
+- `src/app/admin/`: password login (signed httpOnly cookie, 14 days, 10 tries/hour), queue of pending / live / rejected with Approve, Reject, Unpublish, Delete. Approving assigns a unique slug (never `submit`, `media` or `_`) and calls `updateTag("showcase")`, which refreshes `/showcase`, entry pages and the sitemap.
+- `src/app/showcase/media/[id]/route.ts`: serves screenshots from the `images` collection; public only when the project is approved, otherwise admin-only (404 for everyone else).
+- Emails are stored for replies and shown only on `/admin`; IPs are stored only as salted hashes for rate limits and expire after an hour.
 
-With no entries, `/showcase` shows "The first projects are on their way" and `/showcase/_` is a noindex 404 placeholder (cacheComponents needs at least one static param).
+**Tested (2026-12-19, local MongoDB 7 in Docker):** validation error keeps answers; pending entries hidden; wrong/right password; screenshot shrunk to 1600 px WebP; approve → card on `/showcase`, entry page with embed and "By Mona, Karim" (first-names credit), sitemap entry; email never in public HTML; pending screenshot 404 without login; `/admin` noindex and disallowed in robots.txt. To rerun: `sudo dockerd &`, `sudo docker run -d -p 27017:27017 mongo:7`, build with `MONGODB_URI=mongodb://localhost:27017 MONGODB_DB=portfolio_test ADMIN_PASSWORD=…`.
 
-Phase 2 (later): a regional platform on a subdomain, with accounts, uploads, moderation and a database. Needs the domain first.
+**Adding an entry by hand** (rare, e.g. an older project): still possible in `SHOWCASE` in `src/content/showcase.ts` with a consent record; the rules below apply to both paths.
+
+Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking. Power BI "Publish to web" is fine because the course data is fictional (Hozaifa confirmed). Embeds load only on click, in a sandboxed iframe. Every entry page says the company and data are fictional.
+
+Phase 2 (later): accounts for students, open submissions from across the region, a subdomain. The submissions model and review flow here are the base for it.
 
 ## Next up (agreed 2026-12-18)
 
@@ -131,6 +144,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-19 (cloud, showcase database)**
+- Hozaifa chose MongoDB. Built our own submission system: `/showcase/submit` form → MongoDB → `/admin` review → automatic `/showcase` pages (see "How the student showcase works"). Tested end to end against a local MongoDB.
+- **Waiting on Hozaifa:** create the Atlas cluster (free M0, AWS us-east-1, no sample data, network 0.0.0.0/0) and add `MONGODB_URI` + `ADMIN_PASSWORD` in Vercel, then redeploy. Until then the site behaves as before (submit button → Google Form).
+- Next after this: Notes (articles), then the Lab (data-quality checker), then newsletter/contact.
 
 **2026-12-19 (cloud, showcase form + next plan)**
 - `scripts/showcase-form.gs`: a Google Apps Script that builds the student submission form (bilingual help text, domain/tool choices, credit choice, consent + fictional-data checkboxes, responses sheet). Hozaifa ran it on 2026-12-19: the form is `SITE.showcaseForm` (https://forms.gle/7BsCx6xnZJpspFTv6); responses go to a Google Sheet in Hozaifa's Drive. `/showcase` now opens the form, with email as the fallback. (The Drive connector can only create an empty form, hence the script.)

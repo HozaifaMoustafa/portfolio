@@ -3,6 +3,8 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import ShowcaseIndex from "@/components/showcase/ShowcaseIndex";
 import { SITE } from "@/lib/site";
+import { getShowcase } from "@/lib/showcase-db";
+import { hasDb } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Student showcase",
@@ -30,7 +32,9 @@ const STEPS = [
   "I review it. Approved projects get their own page you can share on LinkedIn.",
 ];
 
-export default function ShowcasePage() {
+export default async function ShowcasePage() {
+  const entries = await getShowcase();
+  const submitHref = hasDb() ? "/showcase/submit" : SITE.showcaseForm;
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent("Showcase submission")}&body=${encodeURIComponent(SUBMIT_BODY)}`;
   return (
     <>
@@ -46,7 +50,7 @@ export default function ShowcasePage() {
             domains. The companies and datasets are fictional, built for the course. The analysis is the students&apos; own.
           </p>
 
-          <ShowcaseIndex />
+          <ShowcaseIndex entries={entries} />
 
           <section aria-labelledby="submit-title" className="mt-20 grid gap-10 border-t border-line pt-12 md:grid-cols-[1fr_1.2fr]">
             <div>
@@ -57,15 +61,24 @@ export default function ShowcasePage() {
                 Open to teams from my courses for now. Later it will open to strong data projects from across the region.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <a
-                  href={SITE.showcaseForm}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather"
-                >
-                  Submit your project <span aria-hidden>↗</span>
-                  <span className="sr-only"> (Google Form, opens in a new tab)</span>
-                </a>
+                {submitHref.startsWith("/") ? (
+                  <Link
+                    href={submitHref}
+                    className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather"
+                  >
+                    Submit your project
+                  </Link>
+                ) : (
+                  <a
+                    href={submitHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather"
+                  >
+                    Submit your project <span aria-hidden>↗</span>
+                    <span className="sr-only"> (Google Form, opens in a new tab)</span>
+                  </a>
+                )}
                 <a href={mailto} className="text-sm text-muted underline-offset-4 transition-colors hover:text-starlight hover:underline">
                   or send it by email
                 </a>

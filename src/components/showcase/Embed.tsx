@@ -28,7 +28,7 @@ export default function Embed({ kind, src, title, cover }: { kind: EmbedKind; sr
           onClick={() => setOn(true)}
           className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-center"
         >
-          {cover && <Image src={cover} alt="" fill sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover opacity-40" />}
+          {cover && <Image src={cover} alt="" fill sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover opacity-40" unoptimized={cover.startsWith("/showcase/media/")} />}
           <span className="relative rounded-full border border-line bg-night/80 px-6 py-3 text-sm font-medium text-starlight transition-colors group-hover:border-feather group-hover:text-feather-soft">
             Load the live {EMBED_LABEL[kind]}
           </span>

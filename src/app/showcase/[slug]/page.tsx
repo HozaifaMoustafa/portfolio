@@ -4,18 +4,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Embed from "@/components/showcase/Embed";
-import { SHOWCASE, embedSrc } from "@/content/showcase";
+import { embedSrc } from "@/content/showcase";
+import { getShowcase } from "@/lib/showcase-db";
 
 /* One page per approved student project, so each team has a link to share. */
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   // Next needs at least one param when cacheComponents is on; the placeholder renders the 404 page.
-  return SHOWCASE.length ? SHOWCASE.map((e) => ({ slug: e.slug })) : [{ slug: "_" }];
+  // Projects approved after the build render on their first visit (getShowcase is cached by tag).
+  const entries = await getShowcase();
+  return entries.length ? entries.map((e) => ({ slug: e.slug })) : [{ slug: "_" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/showcase/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const e = SHOWCASE.find((x) => x.slug === slug);
+  const e = (await getShowcase()).find((x) => x.slug === slug);
   if (!e) return { title: "Not found", robots: { index: false } };
   return {
     title: `${e.title} · Student showcase`,
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/showcase/[slug]">
 
 export default async function ShowcaseEntryPage({ params }: PageProps<"/showcase/[slug]">) {
   const { slug } = await params;
-  const e = SHOWCASE.find((x) => x.slug === slug);
+  const e = (await getShowcase()).find((x) => x.slug === slug);
   if (!e) notFound();
   const src = e.embed ? embedSrc(e.embed.kind, e.embed.url) : null;
 
@@ -54,7 +57,7 @@ export default async function ShowcaseEntryPage({ params }: PageProps<"/showcase
               <Embed kind={e.embed.kind} src={src} title={e.title} cover={e.cover} />
             ) : e.cover ? (
               <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line">
-                <Image src={e.cover} alt={`Screenshot of ${e.title}`} fill sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover" />
+                <Image src={e.cover} alt={`Screenshot of ${e.title}`} fill sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover" unoptimized={e.cover.startsWith("/showcase/media/")} />
               </div>
             ) : null}
           </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { DOMAINS, SHOWCASE, TOOLS, type Domain, type Tool } from "@/content/showcase";
+import { DOMAINS, TOOLS, type Domain, type ShowcaseEntry, type Tool } from "@/content/showcase";
 
 /* The showcase grid with domain and tool filters. Shows a designed empty state until real entries exist. */
 
@@ -38,12 +38,12 @@ function Chips<T extends string>({
   );
 }
 
-export default function ShowcaseIndex() {
+export default function ShowcaseIndex({ entries }: { entries: ShowcaseEntry[] }) {
   const [domain, setDomain] = useState<Domain | "All">("All");
   const [tool, setTool] = useState<Tool | "All">("All");
-  const items = SHOWCASE.filter((e) => (domain === "All" || e.domain === domain) && (tool === "All" || e.tool === tool));
+  const items = entries.filter((e) => (domain === "All" || e.domain === domain) && (tool === "All" || e.tool === tool));
 
-  if (SHOWCASE.length === 0) {
+  if (entries.length === 0) {
     return (
       <div className="mt-12 rounded-3xl border border-dashed border-line bg-night-raised/40 p-8 md:p-12">
         <p className="font-serif text-2xl font-semibold tracking-tight">The first projects are on their way.</p>
@@ -81,7 +81,7 @@ export default function ShowcaseIndex() {
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-night-raised transition-colors hover:border-feather"
               >
                 <div className="relative aspect-[16/10] bg-night-deep">
-                  {e.cover && <Image src={e.cover} alt="" fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />}
+                  {e.cover && <Image src={e.cover} alt="" fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" unoptimized={e.cover.startsWith("/showcase/media/")} />}
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-sm text-dim">
