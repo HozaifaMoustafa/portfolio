@@ -8,6 +8,8 @@ import Link from "next/link";
 import { EMAIL } from "@/components/Nav";
 import { SITE } from "@/lib/site";
 import ContactForm from "@/components/ContactForm";
+import ContribStars from "@/components/ContribStars";
+import type { Contributions } from "@/lib/github";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -18,7 +20,15 @@ export const GITHUB = "https://github.com/HozaifaMoustafa";
  * The form shows only when the database is set up (formEnabled); the email link always stays.
  */
 
-export default function Contact({ showNow = false, formEnabled = false }: { showNow?: boolean; formEnabled?: boolean }) {
+export default function Contact({
+  showNow = false,
+  formEnabled = false,
+  contributions = null,
+}: {
+  showNow?: boolean;
+  formEnabled?: boolean;
+  contributions?: Contributions | null;
+}) {
   const root = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -93,6 +103,8 @@ export default function Contact({ showNow = false, formEnabled = false }: { show
             </div>
           </div>
         )}
+
+        {contributions && <ContribStars data={contributions} />}
 
         <footer className="mt-[clamp(96px,12vw,160px)] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm text-dim">
           <p>Hozaifa Moustafa · Alexandria, Egypt</p>

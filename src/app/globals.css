@@ -117,3 +117,9 @@ body {
 .note-body .hljs-number, .note-body .hljs-literal { color: #c9b3f0; }
 .note-body .hljs-comment, .note-body .hljs-quote { color: var(--dim); font-style: italic; }
 .note-body .hljs-title, .note-body .hljs-function { color: var(--starlight); }
+
+/* Contact: the busiest days in the GitHub star field twinkle (static under reduced motion, see above). */
+.star-tw { animation: star-tw 3.6s ease-in-out infinite; }
+.star-tw-1 { animation-delay: 1.2s; }
+.star-tw-2 { animation-delay: 2.4s; }
+@keyframes star-tw { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }

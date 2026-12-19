@@ -16,7 +16,7 @@ import { getPublishedNotes } from "@/lib/notes-db";
 import { hasDb } from "@/lib/db";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/content/projects";
-import { getRepoStars } from "@/lib/github";
+import { getContributions, getRepoStars } from "@/lib/github";
 
 // Every copy of the site (Vercel's extra addresses, previews) points search engines to the live address.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -33,11 +33,12 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const [stars, showcase, notes, now] = await Promise.all([
+  const [stars, showcase, notes, now, contributions] = await Promise.all([
     getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : []))),
     getShowcase(),
     getPublishedNotes(),
     getNow(),
+    getContributions(),
   ]);
   return (
     <>
@@ -56,7 +57,7 @@ export default async function Home() {
         <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
         <Reviews />
         <LatestNotes notes={notes} />
-        <Contact showNow={Boolean(now)} formEnabled={hasDb()} />
+        <Contact showNow={Boolean(now)} formEnabled={hasDb()} contributions={contributions} />
       </main>
     </>
   );

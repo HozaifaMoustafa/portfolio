@@ -149,6 +149,14 @@ Notes are short articles. Hozaifa writes them at **`/admin/notes`** (same passwo
 - **Code:** `src/lib/notes-db.ts` (types, cached `getPublishedNotes()` + per-slug `getNoteBySlug()`, tag `notes`), `src/app/admin/notes/actions.ts` (create/save/publish/delete/upload), `src/components/admin/NoteEditor.tsx`, `src/components/notes/Markdown.tsx` (styles: `.note-body` in globals.css), `src/app/notes/`.
 - **Caching gotcha (fixed 2026-12-19):** a detail page that looks itself up in a cached *list* showed "not found" on the first visit after publishing (Next reused list data captured at build). Detail pages must use a per-slug cached lookup (`getNoteBySlug`, `getShowcaseEntry`). After **unpublishing**, the very next visitor can still get the old page once while it refreshes; after that it's gone.
 
+## How the GitHub star field works
+
+The Contact section shows GitHub contributions for the last year as stars: one per day, brighter means busier, with the total, current and longest streak and active days. Same query, levels, sizes and colours as the profile README's contributions panel (`scripts/render_profile.py` in the profile repo).
+
+- `getContributions()` in `src/lib/github.ts` (cached daily) calls GitHub GraphQL with **`GITHUB_TOKEN`**, set in Vercel: a fine-grained token, public repositories, read-only. Without the token, or on any error, the block is hidden.
+- `src/components/ContribStars.tsx`: plain SVG, a hover title per day, the last 22 weeks on phones, twinkle on the busiest days (static under reduced motion).
+- `GITHUB_GRAPHQL_URL` is only for local tests against a mock (the cloud sessions' proxy refuses GraphQL).
+
 ## How email works (contact form, newsletter, alerts)
 
 All email goes through Resend, called with `fetch` in `src/lib/email.ts` (no SDK). Env vars in Vercel:
@@ -199,7 +207,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Round 2 plan (approved 2026-12-19)
 
-Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–7 done** (2026-12-19); Phase 8 (GitHub stars in Contact) next. /now is waiting for Hozaifa's approval.
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–8 done** (2026-12-19); Phase 9 (Ask my work AI) next. /now is waiting for Hozaifa's approval.
 
 ### Context
 The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
@@ -338,6 +346,10 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-19 (cloud, round 2 / Phase 8: GitHub stars)**
+- Contribution star field in Contact (see "How the GitHub star field works"). Tested against a mock GraphQL API with made-up counts: desktop and phone screenshots, no sideways scroll, twinkle off under reduced motion, no console errors, hidden without the token.
+- Waiting on Hozaifa: `GITHUB_TOKEN` in Vercel.
 
 **2026-12-19 (cloud, round 2 / Phase 7: email)**
 - Contact form, newsletter with double opt-in, note emailing, alerts for messages and showcase submissions, admin Messages and Subscribers tabs. See "How email works".
