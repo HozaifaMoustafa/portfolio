@@ -120,8 +120,8 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
-**2026-12-19 (cloud, venture name)**
-- "Novatech" is **NOVA Solutions** (nova-solutions.co, a software studio in Egypt). Fixed on `/about` and on the managerial resume. Hozaifa isn't on its public Team page, so the site keeps the venture row small and unlinked.
+**2026-12-19 (cloud, ventures trimmed)**
+- Ventures now name only **Arcay and Paradox Academy**, on `/about` and the managerial resume. Hozaifa asked not to mention the third startup anywhere; don't add it back.
 
 **2026-12-19 (cloud, student showcase phase 1)**
 - Built `/showcase` and `/showcase/[slug]` (see "How the student showcase works"). Linked from the Teaching section and the footer; in the sitemap. Empty until the first EraaSoft teams finish and agree.
@@ -130,7 +130,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 - Review-request message given to Hozaifa in Arabic and English.
 
 **2026-12-19 (cloud, ventures, reviews, showcase idea, domain)**
-- Ventures: Hozaifa is co-founder of **Arcay, Paradox Academy and NOVA Solutions** (nova-solutions.co, a software studio in Egypt; Hozaifa first called it "Novatech") and invests time and contacts in them. Wanted present, not a focal point: one row on `/about` and a "Ventures" line on the managerial resume (Paradox's "Operations Manager" entry removed: "not the one exactly").
+- Ventures: Hozaifa is co-founder of **Arcay and Paradox Academy** (plus one more startup that is not to be mentioned) and invests time and contacts in them. Wanted present, not a focal point: one row on `/about` and a "Ventures" line on the managerial resume (Paradox's "Operations Manager" entry removed: "not the one exactly").
 - Reviews: Hozaifa is collecting them (friends, teachers, coworkers; one LinkedIn recommendation exists). Each needs: quote, full name, role + organisation, how they know Hozaifa, written OK to publish, optional photo/link. Build the Reviews section when the first 3 arrive.
 - **Student showcase (proposed; phase 1 built the same day, see above):** Hozaifa wants students (EraaSoft first) to publish their projects, and later a regional platform on a subdomain for anyone's data projects. Plan: phase 1 = curated showcase on this site (`/showcase`): a submission form → Hozaifa approves → entry in a content file; embeds from an allowlist (Tableau Public, Power BI "Publish to web", Looker Studio, GitHub, Kaggle, Streamlit, Hugging Face Spaces) inside sandboxed iframes, with a cover image fallback. Phase 2 = own app on a subdomain with accounts, uploads, moderation and a database. Needs: consent wording, a name, the domain.
 - Domain + email: Hozaifa wants a professional domain and email. Waiting on the domain choice (availability couldn't be checked from the cloud session). When the domain exists: point it at Vercel, change `SITE.url`, set up mail (Zoho free or Google Workspace, or Cloudflare Email Routing to Gmail), and Resend for a contact form.
