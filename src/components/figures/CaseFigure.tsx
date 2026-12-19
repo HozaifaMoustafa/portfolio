@@ -50,7 +50,7 @@ function Bars({ figure }: { figure: Extract<Figure, { kind: "bars" }> }) {
         const max = panel.max ?? Math.max(...panel.bars.map((b) => b.value));
         return (
           <div key={panel.title}>
-            <h4 className="text-xs font-medium uppercase tracking-wider text-dim">{panel.title}</h4>
+            <h3 className="text-xs font-medium uppercase tracking-wider text-dim">{panel.title}</h3>
             <ul className="mt-2">
               {panel.bars.map((b) => (
                 <BarRow key={b.label} bar={b} max={max} />

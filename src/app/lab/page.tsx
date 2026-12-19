@@ -44,7 +44,7 @@ export default function LabPage() {
               <span className="font-serif text-xl font-semibold text-starlight">More on the way</span>
               <span className="mt-2 text-base leading-relaxed">
                 Have a chore you repeat on every dataset?{" "}
-                <Link href="/#contact" className="text-feather-soft hover:underline">
+                <Link href="/#contact" className="text-feather-soft underline underline-offset-[3px]">
                   Tell me
                 </Link>
                 , and it might become the next tool.

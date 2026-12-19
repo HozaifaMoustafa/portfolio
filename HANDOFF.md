@@ -359,6 +359,11 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-19 (cloud, round 2 wrap-up)**
+- Lighthouse (local production build, no env vars): home 90/100/100/100 (performance varies 81–90 between runs), /notes 96/100/100/100, /lab 96/100/100/100, /work/stc-tv 93/100/100/100.
+- Fixed: links inside running text are now underlined (`main p a` in globals.css, and the /lab "Tell me" link), and figure panel titles are h3 (heading order).
+- Next, all on Hozaifa's side: add the env vars in Vercel (`MONGODB_URI`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `GITHUB_TOKEN`, `ANTHROPIC_API_KEY`), redeploy, then one live test of each feature; approve or edit the /now draft; `EMAIL_FROM` once a domain is verified in Resend.
+
 **2026-12-19 (cloud, round 2 / Phase 9: Ask my work)**
 - `/ask` with streaming answers from site content, home box, case-study links, admin Questions tab, share card. See "How "Ask my work" works". Added `@anthropic-ai/sdk`. Moved the about-page facts and the course text into `src/content/about.ts`.
 - Checked against a mock Messages API: request shape (model, effort low, adaptive thinking, cached system block), context has every project and no private names, streaming, follow-up history, refusal fallback, short-question error, 15/hour limit, daily cap, question log, admin tab, phone layout, no console errors (11/11 e2e). Without the key: everything hidden and both routes 404. `npm audit`: 0.
