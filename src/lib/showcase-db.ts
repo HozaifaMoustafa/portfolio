@@ -112,6 +112,26 @@ export async function getShowcase(): Promise<ShowcaseEntry[]> {
   return [...SHOWCASE, ...fromDb.filter((e) => !seen.has(e.slug))];
 }
 
+/**
+ * One entry by slug. Cached per slug (a new cache key for each entry), so the first visit to a
+ * just-approved project never reuses list data captured at build time.
+ */
+export async function getShowcaseEntry(slug: string): Promise<ShowcaseEntry | null> {
+  "use cache";
+  cacheTag(SHOWCASE_TAG);
+  cacheLife("days");
+  const fixed = SHOWCASE.find((e) => e.slug === slug);
+  if (fixed) return fixed;
+  const db = await getDb().catch(() => null);
+  if (!db) return null;
+  try {
+    const doc = await db.collection<SubmissionDoc>("submissions").findOne({ status: "approved", slug });
+    return doc ? toEntry(doc) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function slugify(title: string): string {
   return (
     title

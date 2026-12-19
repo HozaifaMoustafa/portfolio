@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Reac
 import Link from "next/link";
 import { submitProject, type SubmitState } from "@/app/showcase/submit/actions";
 import { DOMAINS, TOOLS } from "@/content/showcase";
+import { toWebp } from "@/lib/to-webp";
 
 /*
  * The student submission form. Plain HTML fields, so it works before JavaScript loads; the screenshot is
@@ -76,19 +77,6 @@ function Choices({
       )}
     </fieldset>
   );
-}
-
-async function toWebp(file: File): Promise<File> {
-  if (!file.type.startsWith("image/")) return file;
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1600 / bitmap.width);
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/webp", 0.82));
-  if (!blob || blob.size >= file.size) return file;
-  return new File([blob], file.name.replace(/\.\w+$/, "") + ".webp", { type: "image/webp" });
 }
 
 const initial: SubmitState = { status: "idle" };

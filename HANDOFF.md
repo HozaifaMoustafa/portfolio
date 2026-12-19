@@ -45,6 +45,9 @@ src/components/showcase/
   SubmitForm.tsx      the student submission form (/showcase/submit)
 src/app/admin/        private review page for submissions (password: ADMIN_PASSWORD)
 src/lib/db.ts, showcase-db.ts, admin-auth.ts   MongoDB client, showcase data, admin session + rate limits
+src/lib/notes-db.ts, media.ts, to-webp.ts       notes data, image serving rules (/media/[id]), browser image shrink
+src/app/notes/        /notes, /notes/[slug], /notes/rss.xml
+src/components/admin/ AdminShell (tabs + login gate), SubmissionsQueue, NoteEditor, LoginForm
   Embed.tsx           click-to-load sandboxed iframe with optional cover image
 src/components/sky/
   WorkSky.tsx         night sky of work (on /work): SVG + DOM star map along the 4 pipeline stages, detail panel, filter highlight
@@ -110,6 +113,16 @@ To add one: `quote` (their words; trim with "…", never rewrite), `name`, `role
 
 Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews of a person and can flag them.
 
+## How notes work
+
+Notes are short articles. Hozaifa writes them at **`/admin/notes`** (same password as the review page); they're saved in MongoDB (`notes`) and appear on **`/notes`**, **`/notes/<slug>`**, the RSS feed **`/notes/rss.xml`** and the sitemap as soon as they're published.
+
+- **Writing:** "+ New note" creates a draft and opens the editor: title, summary (needed to publish; used on cards, search and sharing), tags (up to 6), and the body in Markdown with a live preview (tabs on phones). Ctrl/Cmd+S saves. Arabic works (`dir="auto"`). Images: the Image button, paste or drag-drop; they're shrunk to WebP in the browser and stored in `images` with `noteId`. The first image is the note's cover.
+- **Publishing:** gives the note a slug from its title, kept forever after (renaming doesn't break links). Unpublish hides it again; Delete removes the note and its images.
+- **Safety:** raw HTML in Markdown is never rendered and `javascript:` links are stripped (react-markdown defaults). Draft images return 404 to visitors (`src/lib/media.ts`).
+- **Code:** `src/lib/notes-db.ts` (types, cached `getPublishedNotes()` + per-slug `getNoteBySlug()`, tag `notes`), `src/app/admin/notes/actions.ts` (create/save/publish/delete/upload), `src/components/admin/NoteEditor.tsx`, `src/components/notes/Markdown.tsx` (styles: `.note-body` in globals.css), `src/app/notes/`.
+- **Caching gotcha (fixed 2026-12-19):** a detail page that looks itself up in a cached *list* showed "not found" on the first visit after publishing (Next reused list data captured at build). Detail pages must use a per-slug cached lookup (`getNoteBySlug`, `getShowcaseEntry`). After **unpublishing**, the very next visitor can still get the old page once while it refreshes; after that it's gone.
+
 ## How the student showcase works
 
 Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atlas**). Hozaifa reviews at **`/admin`** and approves; approved projects appear on `/showcase` with their own page `/showcase/<slug>` and a sitemap entry, automatically. The Google Form (`SITE.showcaseForm`) stays as a fallback link and is used for the submit button when the database isn't configured.
@@ -145,7 +158,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Round 2 plan (approved 2026-12-19)
 
-Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); Phase 1 next.
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phase 1 done** (2026-12-19); Phase 2 (Lab) next.
 
 ### Context
 The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
@@ -284,6 +297,13 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-19 (cloud, round 2 / Phase 1: Notes)**
+- `/admin` now has tabs (Submissions, Notes) in `AdminShell`; admin pages are always rendered per request.
+- Notes: editor, publish flow, image upload, `/notes`, note pages with JSON-LD, RSS, sitemap. See "How notes work".
+- Fixed: a just-approved showcase project (and a just-published note) showed "not found" on its first visit. Both detail pages now use per-slug cached lookups.
+- Images moved to `/media/[id]` (`/showcase/media/[id]` still works).
+- Tested on local MongoDB 7: 22 notes checks (draft privacy, publish, XSS stripped, unpublish, RSS, sitemap, phone layout) and the showcase flow again.
 
 **2026-12-19 (cloud, showcase database)**
 - Hozaifa chose MongoDB. Built our own submission system: `/showcase/submit` form → MongoDB → `/admin` review → automatic `/showcase` pages (see "How the student showcase works"). Tested end to end against a local MongoDB.

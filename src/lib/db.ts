@@ -41,6 +41,12 @@ async function ensureIndexes(db: Db) {
       { slug: 1 },
       { unique: true, partialFilterExpression: { slug: { $type: "string" } } },
     ),
+    db.collection("notes").createIndex({ status: 1, publishedAt: -1 }),
+    db.collection("notes").createIndex(
+      { slug: 1 },
+      { unique: true, partialFilterExpression: { slug: { $type: "string" } } },
+    ),
+    db.collection("images").createIndex({ noteId: 1 }, { sparse: true }),
     // Rate-limit counters delete themselves after an hour.
     db.collection("ratelimits").createIndex({ at: 1 }, { expireAfterSeconds: 3600 }),
   ]);

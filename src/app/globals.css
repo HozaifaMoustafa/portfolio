@@ -86,3 +86,34 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-rise { animation: none; }
 }
+
+/* Note (article) body, rendered from Markdown by src/components/notes/Markdown.tsx. */
+.note-body { color: var(--muted); font-size: 1.125rem; line-height: 1.75; }
+.note-body > * + * { margin-top: 1.25em; }
+.note-body h2, .note-body h3, .note-body h4 { color: var(--starlight); font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.note-body h2 { font-size: 1.75rem; margin-top: 2.2em; }
+.note-body h3 { font-size: 1.375rem; margin-top: 1.8em; }
+.note-body h4 { font-size: 1.125rem; margin-top: 1.6em; }
+.note-body strong { color: var(--starlight); font-weight: 600; }
+.note-body a { color: var(--feather-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.note-body a:hover { color: var(--starlight); }
+.note-body ul, .note-body ol { padding-inline-start: 1.4em; }
+.note-body ul { list-style: disc; }
+.note-body ol { list-style: decimal; }
+.note-body li + li { margin-top: 0.4em; }
+.note-body li::marker { color: var(--feather); }
+.note-body blockquote { border-inline-start: 2px solid var(--feather); padding-inline-start: 1.1em; color: var(--starlight); font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.5; }
+.note-body hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+.note-body img { width: 100%; height: auto; border-radius: 1rem; border: 1px solid var(--line); }
+.note-body :not(pre) > code { font-family: var(--font-mono); font-size: 0.88em; background: var(--night-raised); border: 1px solid var(--line); border-radius: 6px; padding: 0.1em 0.35em; color: var(--starlight); }
+.note-body pre { font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.6; background: var(--night-deep); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1rem 1.2rem; overflow-x: auto; direction: ltr; text-align: left; }
+.note-table { overflow-x: auto; }
+.note-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.note-body th, .note-body td { border-bottom: 1px solid var(--line); padding: 0.55em 0.8em; text-align: start; }
+.note-body th { color: var(--starlight); font-weight: 600; }
+/* Code highlighting (highlight.js classes from rehype-highlight), in brand colours. */
+.note-body .hljs-keyword, .note-body .hljs-built_in, .note-body .hljs-type { color: var(--feather-soft); }
+.note-body .hljs-string, .note-body .hljs-attr, .note-body .hljs-symbol { color: var(--dune); }
+.note-body .hljs-number, .note-body .hljs-literal { color: #c9b3f0; }
+.note-body .hljs-comment, .note-body .hljs-quote { color: var(--dim); font-style: italic; }
+.note-body .hljs-title, .note-body .hljs-function { color: var(--starlight); }

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Embed from "@/components/showcase/Embed";
 import { embedSrc } from "@/content/showcase";
-import { getShowcase } from "@/lib/showcase-db";
+import { getShowcase, getShowcaseEntry } from "@/lib/showcase-db";
 
 /* One page per approved student project, so each team has a link to share. */
 
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/showcase/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const e = (await getShowcase()).find((x) => x.slug === slug);
+  const e = await getShowcaseEntry(slug);
   if (!e) return { title: "Not found", robots: { index: false } };
   return {
     title: `${e.title} · Student showcase`,
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/showcase/[slug]">
 
 export default async function ShowcaseEntryPage({ params }: PageProps<"/showcase/[slug]">) {
   const { slug } = await params;
-  const e = (await getShowcase()).find((x) => x.slug === slug);
+  const e = await getShowcaseEntry(slug);
   if (!e) notFound();
   const src = e.embed ? embedSrc(e.embed.kind, e.embed.url) : null;
 
