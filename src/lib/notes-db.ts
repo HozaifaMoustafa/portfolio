@@ -23,6 +23,9 @@ export type NoteDoc = {
   createdAt: Date;
   updatedAt: Date;
   publishedAt?: Date;
+  /** Set when the note was emailed to subscribers (only ever once). */
+  emailedAt?: Date;
+  emailedCount?: number;
 };
 
 export type Note = {

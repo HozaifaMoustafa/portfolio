@@ -4,6 +4,8 @@ import { Binary } from "mongodb";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 import { underLimit } from "@/lib/admin-auth";
+import { alertHozaifa } from "@/lib/email";
+import { SITE } from "@/lib/site";
 import type { SubmissionDoc } from "@/lib/showcase-db";
 import { DOMAINS, TOOLS } from "@/content/showcase";
 
@@ -139,5 +141,9 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     consent: { publish: true, fictionalData: true, at: new Date() },
   };
   await db.collection("submissions").insertOne(doc);
+  await alertHozaifa(
+    `New showcase submission: ${d.title}`,
+    `${d.title} (${d.domain}, ${d.tool}, ${d.cohort})\n\n${d.summary}\n\nReview it: ${SITE.url}/admin`,
+  );
   return { status: "ok" };
 }

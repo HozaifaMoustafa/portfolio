@@ -3,6 +3,8 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import NotesIndex from "@/components/notes/NotesIndex";
 import { formatDate, getPublishedNotes } from "@/lib/notes-db";
+import SubscribeBox from "@/components/notes/SubscribeBox";
+import { hasDb } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Notes",
@@ -44,6 +46,7 @@ export default async function NotesPage() {
               }))}
             />
           )}
+          {hasDb() && <SubscribeBox className="mt-16 max-w-2xl" />}
           <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-sm">
             <Link href="/" className="text-muted transition-colors hover:text-starlight">
               <span aria-hidden>←</span> Home

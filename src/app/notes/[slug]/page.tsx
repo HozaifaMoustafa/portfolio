@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
+import SubscribeBox from "@/components/notes/SubscribeBox";
+import { hasDb } from "@/lib/db";
 import Markdown from "@/components/notes/Markdown";
 import { SITE } from "@/lib/site";
 import { formatDate, getNoteBySlug, getPublishedNotes } from "@/lib/notes-db";
@@ -86,6 +88,7 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
               </a>
               .
             </p>
+            {hasDb() && <SubscribeBox />}
             {(newer || older) && (
               <nav aria-label="More notes" className="grid gap-4 sm:grid-cols-2">
                 {older ? (

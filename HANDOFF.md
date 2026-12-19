@@ -149,6 +149,21 @@ Notes are short articles. Hozaifa writes them at **`/admin/notes`** (same passwo
 - **Code:** `src/lib/notes-db.ts` (types, cached `getPublishedNotes()` + per-slug `getNoteBySlug()`, tag `notes`), `src/app/admin/notes/actions.ts` (create/save/publish/delete/upload), `src/components/admin/NoteEditor.tsx`, `src/components/notes/Markdown.tsx` (styles: `.note-body` in globals.css), `src/app/notes/`.
 - **Caching gotcha (fixed 2026-12-19):** a detail page that looks itself up in a cached *list* showed "not found" on the first visit after publishing (Next reused list data captured at build). Detail pages must use a per-slug cached lookup (`getNoteBySlug`, `getShowcaseEntry`). After **unpublishing**, the very next visitor can still get the old page once while it refreshes; after that it's gone.
 
+## How email works (contact form, newsletter, alerts)
+
+All email goes through Resend, called with `fetch` in `src/lib/email.ts` (no SDK). Env vars in Vercel:
+- `RESEND_API_KEY` turns email on. Hozaifa signs up at resend.com with hozaifa.dev@gmail.com and creates a key.
+- `EMAIL_FROM` (later) is a sender on a domain verified in Resend, e.g. `Hozaifa Moustafa <notes@yourdomain>`. **Until it's set, mail goes from Resend's test sender, which only reaches the Resend account's own address:** alerts to Hozaifa work, emails to subscribers stay off.
+- `ALERT_EMAIL` (optional) changes where alerts go; default is the site email. `RESEND_API_URL` is only for local tests against a mock.
+
+Pieces:
+- **Contact form** in the home Contact section (`src/components/ContactForm.tsx`, action `src/app/contact/actions.ts`). Honeypot + 3-second minimum + 5/hour per visitor. Saved to `messages`, emailed to Hozaifa with Reply-To set to the visitor, listed at **/admin/messages** (mark read, delete, reply). The mailto button always stays. Shown only when the DB is set. No separate `/contact` page: the home section is enough (the plan mentioned one).
+- **Newsletter** box on `/notes` and each note (`src/components/notes/SubscribeBox.tsx`, actions in `src/app/subscribe/actions.ts`). Double opt-in: sign-ups are `pending` in `subscribers` until the person presses Confirm on `/subscribe/confirm?t=…` (a button, so email scanners can't confirm). `/subscribe/unsubscribe?t=…` deletes the address. Without `EMAIL_FROM`, sign-ups wait as pending; **/admin/subscribers** then shows a button to send each the confirmation email once the sender exists.
+- **Emailing a note:** on a published note's admin page, "Email this note to N subscribers" sends title, summary and link (batch API, per-person unsubscribe link and `List-Unsubscribe` header). Only once per note (`emailedAt`).
+- **Alerts:** new contact messages and new showcase submissions email Hozaifa. A failed alert never fails the visitor's action.
+- Email builders live in `src/lib/newsletter.ts`, outside the `"use server"` files, so visitors can't call them to send mail.
+- Tested with a mock Resend server (scratch `mock-resend.js` pattern: a Node http server that logs requests; start the app with `RESEND_API_URL=http://localhost:3999`).
+
 ## How the student showcase works
 
 Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atlas**). Hozaifa reviews at **`/admin`** and approves; approved projects appear on `/showcase` with their own page `/showcase/<slug>` and a sitemap entry, automatically. The Google Form (`SITE.showcaseForm`) stays as a fallback link and is used for the submit button when the database isn't configured.
@@ -184,7 +199,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Round 2 plan (approved 2026-12-19)
 
-Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–6 done** (2026-12-19); Phase 7 (contact form, newsletter, Resend) next. /now is waiting for Hozaifa's approval.
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–7 done** (2026-12-19); Phase 8 (GitHub stars in Contact) next. /now is waiting for Hozaifa's approval.
 
 ### Context
 The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
@@ -307,7 +322,7 @@ Rules that apply throughout:
 - Hidden without the key.
 
 ### Env vars Hozaifa will add in Vercel (never in chat)
-`MONGODB_URI`, `ADMIN_PASSWORD` (Phase 0) · `RESEND_API_KEY` (7) · `GITHUB_TOKEN` (8) · `ANTHROPIC_API_KEY` (9)
+`MONGODB_URI`, `ADMIN_PASSWORD` (Phase 0) · `RESEND_API_KEY` (7), later `EMAIL_FROM` once a domain is verified · `GITHUB_TOKEN` (8) · `ANTHROPIC_API_KEY` (9)
 
 ### Verification (every phase)
 - `npx tsc --noEmit`, `npx eslint src`, and `npm run build`, both with and without env vars.
@@ -323,6 +338,11 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-19 (cloud, round 2 / Phase 7: email)**
+- Contact form, newsletter with double opt-in, note emailing, alerts for messages and showcase submissions, admin Messages and Subscribers tabs. See "How email works".
+- Checked against a mock Resend API: 22/22 e2e (field errors, thank-you, alert with Reply-To, admin read/delete, HTML shown as text, sign-up dedupe and lowercase, pending without a sender, confirmation email once a sender exists, confirm button, bad token, note emailed once with unsubscribe header, unsubscribe deletes, phone layout, no console errors). Showcase e2e still passes and sends its alert. Without the key the form still saves (alerted false); without the DB the form and box are hidden.
+- Waiting on Hozaifa: `RESEND_API_KEY` in Vercel (and later `EMAIL_FROM` with the domain).
 
 **2026-12-19 (cloud, round 2 / Phase 6: /now)**
 - `/now` page, admin "Now" tab with draft/publish, footer link and sitemap entry only when published, share card. See "How the now page works".

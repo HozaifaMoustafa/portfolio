@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import { EMAIL } from "@/components/Nav";
 import { SITE } from "@/lib/site";
+import ContactForm from "@/components/ContactForm";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -14,10 +15,10 @@ export const GITHUB = "https://github.com/HozaifaMoustafa";
 
 /*
  * Contact: the email front and centre, with a copy button, plus GitHub.
- * The planned live GitHub contribution star field is left out for now.
+ * The form shows only when the database is set up (formEnabled); the email link always stays.
  */
 
-export default function Contact({ showNow = false }: { showNow?: boolean }) {
+export default function Contact({ showNow = false, formEnabled = false }: { showNow?: boolean; formEnabled?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -82,6 +83,16 @@ export default function Contact({ showNow = false }: { showNow?: boolean }) {
             <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
           </button>
         </div>
+
+        {formEnabled && (
+          <div data-rise className="mt-14 max-w-3xl border-t border-line pt-10">
+            <h3 className="font-serif text-2xl font-semibold tracking-tight">Or write here</h3>
+            <p className="mt-2 text-base text-muted">It reaches the same inbox.</p>
+            <div className="mt-6">
+              <ContactForm />
+            </div>
+          </div>
+        )}
 
         <footer className="mt-[clamp(96px,12vw,160px)] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm text-dim">
           <p>Hozaifa Moustafa · Alexandria, Egypt</p>

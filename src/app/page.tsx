@@ -56,7 +56,7 @@ export default async function Home() {
         <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
         <Reviews />
         <LatestNotes notes={notes} />
-        <Contact showNow={Boolean(now)} />
+        <Contact showNow={Boolean(now)} formEnabled={hasDb()} />
       </main>
     </>
   );
