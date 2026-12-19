@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { preload } from "react-dom";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -10,6 +10,9 @@ import { useGSAP } from "@gsap/react";
 import { heroState, settleHero } from "@/lib/heroState";
 import { EMAIL } from "@/components/Nav";
 import { canRun3D } from "@/lib/canRun3D";
+
+/** Stagger index for the CSS rise-in (see .hero-rise in globals.css). */
+const rise = (i: number) => ({ "--i": i }) as CSSProperties;
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -74,11 +77,10 @@ export default function Hero() {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) {
         settleHero();
-        gsap.set("[data-reveal]", { opacity: 1, y: 0 });
         return;
       }
-      // The text comes in at once; the mark assembles when the 3D scene is ready.
-      gsap.to("[data-reveal]", { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.09, delay: 0.25 });
+      // The text rises in with CSS (.hero-rise) so it paints before any JS runs;
+      // the mark assembles when the 3D scene is ready.
       heroState.assemble = heroState.stems = heroState.feather = 0;
       markTl.current = gsap
         .timeline({ paused: true, delay: 0.1 })
@@ -130,25 +132,25 @@ export default function Hero() {
         className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-[max(5vw,16px)] pb-[12svh] md:justify-center md:pb-0"
       >
         <div ref={copy} className="max-w-xl">
-          <p data-reveal className="translate-y-6 text-sm text-muted opacity-0">
+          <p style={rise(0)} className="hero-rise text-sm text-muted">
             Alexandria · raised in KSA
           </p>
           <h1
-            data-reveal
-            className="mt-4 translate-y-6 font-serif text-[clamp(44px,7vw,92px)] font-semibold leading-[1.02] tracking-tight opacity-0"
+            style={rise(1)}
+            className="hero-rise mt-4 font-serif text-[clamp(44px,7vw,92px)] font-semibold leading-[1.02] tracking-tight"
           >
             Hozaifa
             <br />
             Moustafa
           </h1>
-          <p data-reveal className="mt-5 translate-y-6 text-[clamp(18px,2vw,22px)] font-medium text-feather-soft opacity-0">
+          <p style={rise(2)} className="hero-rise mt-5 text-[clamp(18px,2vw,22px)] font-medium text-feather-soft">
             Data, from pipeline to production.
           </p>
-          <p data-reveal className="mt-4 max-w-md translate-y-6 text-base leading-relaxed text-muted opacity-0 md:text-lg">
+          <p style={rise(3)} className="hero-rise mt-4 max-w-md text-base leading-relaxed text-muted md:text-lg">
             I build data pipelines and machine-learning models, ship them as real products, and teach students to do the
             same.
           </p>
-          <div data-reveal className="mt-8 flex translate-y-6 flex-wrap gap-3 opacity-0">
+          <div style={rise(4)} className="hero-rise mt-8 flex flex-wrap gap-3">
             <a
               href="#intro"
               className="rounded-full bg-starlight px-6 py-3 text-sm font-semibold text-night transition-transform hover:-translate-y-0.5"
@@ -169,8 +171,8 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-night" aria-hidden />
 
       <div
-        data-reveal
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 translate-y-6 flex-col items-center gap-2 text-xs text-dim opacity-0 md:flex"
+        style={rise(5)}
+        className="hero-rise absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-dim md:flex"
       >
         Scroll
         <span className="block h-10 w-px animate-pulse bg-gradient-to-b from-dim to-transparent" />

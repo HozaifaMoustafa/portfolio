@@ -72,3 +72,17 @@ body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Hero text rise-in. Pure CSS so the text paints before JavaScript loads
+   (it was a GSAP tween, which held the page's largest paint until hydration).
+   Uses transform, not translate, so it composes with Tailwind translate utilities. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+.hero-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none; }
+}

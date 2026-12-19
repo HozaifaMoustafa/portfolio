@@ -78,7 +78,7 @@ scripts/make-og-image.js         draws src/app/opengraph-image.png from the bran
 ## How the hero works
 
 1. `Hero.tsx` decides after the page is idle (`requestIdleCallback`) whether to load the 3D scene. `canRun3D()` says no for software renderers (SwiftShader, llvmpipe: no real GPU) and data-saver mode; those devices get `mark-night-transparent.svg` fading in instead. Otherwise `HeroScene` loads with `next/dynamic({ ssr: false })`. Add **`?3d=1`** to the URL to force 3D (headless browsers and Lighthouse use software rendering).
-2. The text rises in straight away. A paused GSAP timeline tweens plain numbers on `heroState` (`assemble`: stars fly in, `stems`: stems grow, `feather`: the feather sweeps in and its shaft becomes the crossbar) and starts when the scene reports ready.
+2. The text rises in with a pure-CSS animation (`.hero-rise` in `globals.css`, staggered by `--i`), so it paints before JavaScript loads; don't move it back to GSAP (that held the page's first paint until hydration). A paused GSAP timeline tweens plain numbers on `heroState` (`assemble`: stars fly in, `stems`: stems grow, `feather`: the feather sweeps in and its shaft becomes the crossbar) and starts when the scene reports ready.
 3. `HeroScene.tsx` reads `heroState` in `useFrame` every frame. React state is never updated per frame.
 4. ScrollTrigger scrubs `heroState.scroll` 0 → 1 across the hero. The sky flies forward, the mark lifts and tilts, and the copy fades out by 40 % of the hero's height.
 5. **Portrait screens:** `Hero.tsx` measures the free band between the nav and the copy (`bandTop`, `bandBottom`), and the scene scales the mark to fit inside it.
@@ -119,6 +119,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-19 (cloud, Lighthouse pass on the new pages)**
+- Phone Lighthouse (lab): home 74 → 89, `/work` 92, `/about` 93, case studies 92–95, `/showcase` 92. Accessibility, best practices and SEO 100 on every page.
+- Fixes: the hero text now rises in with CSS instead of GSAP (it was hidden until hydration, which put home LCP at 4.8 s), and the nav logo loads eagerly. Under reduced motion the text shows at once.
+- Known and accepted: ~240 KiB of three.js is fetched during idle on every page because the router prefetches `/` and `/work` from the nav. It doesn't block paint (boot cost ~70 ms) and makes those pages open faster.
 
 **2026-12-19 (cloud, ventures trimmed)**
 - Ventures now name only **Arcay and Paradox Academy**, on `/about` and the managerial resume. Hozaifa asked not to mention the third startup anywhere; don't add it back.

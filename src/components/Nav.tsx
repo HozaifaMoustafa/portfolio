@@ -43,7 +43,7 @@ export default function Nav() {
           className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-[max(5vw,16px)] py-4"
         >
           <Link href="/" className="flex items-center gap-3" aria-label="Hozaifa Moustafa, home">
-            <Image src="/brand/mark-small-night.svg" alt="" width={36} height={36} className="rounded-lg" />
+            <Image src="/brand/mark-small-night.svg" alt="" width={36} height={36} loading="eager" fetchPriority="high" className="rounded-lg" />
             <span className="hidden font-serif text-lg font-semibold tracking-tight sm:inline">Hozaifa Moustafa</span>
           </Link>
           <div className="flex items-center gap-1 sm:gap-2">
