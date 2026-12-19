@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { DOMAINS, TOOLS } from "@/content/showcase";
+
 /*
  * Teaching: closes the intro's promise ("...and I teach others to do the same").
  * Numbers and places are from Hozaifa's resume and LinkedIn, approved for the site on 2026-12-19.
@@ -12,8 +15,6 @@ const PLACES = [
   { where: "Pharos University", role: "Volunteer programming instructor", when: "Summers 2023 – 2025", note: "Three cohorts" },
 ];
 
-const TOOLS = ["Excel", "Power BI", "SQL", "Python"];
-const DOMAINS = ["Retail", "Engineering", "Medical", "Finance", "E-commerce", "Sports"];
 
 export default function Teaching() {
   return (
@@ -66,6 +67,9 @@ export default function Teaching() {
               ))}
             </dd>
           </dl>
+          <Link href="/showcase" className="mt-8 inline-block text-sm font-medium text-feather-soft hover:underline">
+            See the student showcase <span aria-hidden>→</span>
+          </Link>
         </div>
       </div>
     </section>

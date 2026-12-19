@@ -38,6 +38,11 @@ src/app/
   page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work, Teaching, Contact
   about/page.tsx      About: short bio, experience timeline, leadership and education, resume downloads
   work/               /work index and /work/[slug] case studies
+  showcase/           /showcase (student projects, filters, how to submit) and /showcase/[slug] entry pages
+src/content/showcase.ts   SHOWCASE entries, DOMAINS, TOOLS, embedSrc() allowlist (see "How the student showcase works")
+src/components/showcase/
+  ShowcaseIndex.tsx   domain/tool filter chips + card grid, or the empty state
+  Embed.tsx           click-to-load sandboxed iframe with optional cover image
 src/components/sky/
   WorkSky.tsx         night sky of work (on /work): SVG + DOM star map along the 4 pipeline stages, detail panel, filter highlight
   SkyBackdrop.tsx     the 3D depth layer behind it (R3F star field, pointer parallax), lazy and GPU-gated like the hero
@@ -90,6 +95,22 @@ scripts/make-og-image.js         draws src/app/opengraph-image.png from the bran
 - **Reduced motion:** the finished state (full path, lit Product star, all steps visible).
 - The step text describes the process only. No tools, clients or numbers are claimed; add real ones only when Hozaifa supplies them.
 
+## How the student showcase works
+
+Phase 1 is a curated showcase on this site. Students send their project by email (the "Submit a project by email" button opens a prefilled mailto to `SITE.email`). Hozaifa approves, and one entry goes into `SHOWCASE` in `src/content/showcase.ts`.
+
+**To add an entry:**
+1. Check consent first. Each entry needs `consent: { by, date }`: who said yes, and when. Names go in `team` only if each student agreed. No photos of students.
+2. Fill `slug`, `title`, `team`, `cohort` (e.g. "EraaSoft 2026"), `domain` (one of `DOMAINS`), `tool` (one of `TOOLS`), `company` (the fictional client from the brief), `summary`, optional `findings` (2–4 short lines), `links` and `cover` (put the image in `public/showcase/`).
+3. `embed: { kind, url }` takes only these: Power BI "Publish to web" (`app.powerbi.com/view?r=`), Tableau Public, Looker Studio, `*.streamlit.app`, `*.hf.space`. `embedSrc()` rejects anything else (the entry shows its cover instead). SQL and Python work goes in `links` (GitHub, Kaggle).
+4. Build. The entry gets `/showcase/<slug>`, a card on `/showcase` and a sitemap entry. Every entry page says the company and data are fictional.
+
+Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking. Power BI "Publish to web" is fine here because the course data is fictional (Hozaifa confirmed). Embeds load only on click, in a sandboxed iframe.
+
+With no entries, `/showcase` shows "The first projects are on their way" and `/showcase/_` is a noindex 404 placeholder (cacheComponents needs at least one static param).
+
+Phase 2 (later): a regional platform on a subdomain, with accounts, uploads, moderation and a database. Needs the domain first.
+
 ## Next up (agreed 2026-12-18)
 
 Work happens in **cloud Claude sessions** from now on; Hozaifa views results on the Vercel link. In order:
@@ -99,10 +120,16 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-19 (cloud, student showcase phase 1)**
+- Built `/showcase` and `/showcase/[slug]` (see "How the student showcase works"). Linked from the Teaching section and the footer; in the sitemap. Empty until the first EraaSoft teams finish and agree.
+- Hozaifa confirmed the course tools (Excel, Power BI, SQL, Python), the class of 25, and that publishing Power BI with the course's fictional data is fine.
+- Domain: `hozaifamoustafa.com`, `.net` and `.dev` were all free on 2026-12-19 (RDAP). Hozaifa will buy at the end of the month (Cloudflare Registrar suggested). Then: point it at Vercel, change `SITE.url`, set up email.
+- Review-request message given to Hozaifa in Arabic and English.
+
 **2026-12-19 (cloud, ventures, reviews, showcase idea, domain)**
 - Ventures: Hozaifa is co-founder of **Arcay, Paradox Academy and Novatech** (spelling of Novatech to confirm) and invests time and contacts in them. Wanted present, not a focal point: one row on `/about` and a "Ventures" line on the managerial resume (Paradox's "Operations Manager" entry removed: "not the one exactly").
 - Reviews: Hozaifa is collecting them (friends, teachers, coworkers; one LinkedIn recommendation exists). Each needs: quote, full name, role + organisation, how they know Hozaifa, written OK to publish, optional photo/link. Build the Reviews section when the first 3 arrive.
-- **Student showcase (proposed, not built):** Hozaifa wants students (EraaSoft first) to publish their projects, and later a regional platform on a subdomain for anyone's data projects. Plan: phase 1 = curated showcase on this site (`/showcase`): a submission form → Hozaifa approves → entry in a content file; embeds from an allowlist (Tableau Public, Power BI "Publish to web", Looker Studio, GitHub, Kaggle, Streamlit, Hugging Face Spaces) inside sandboxed iframes, with a cover image fallback. Phase 2 = own app on a subdomain with accounts, uploads, moderation and a database. Needs: consent wording, a name, the domain.
+- **Student showcase (proposed; phase 1 built the same day, see above):** Hozaifa wants students (EraaSoft first) to publish their projects, and later a regional platform on a subdomain for anyone's data projects. Plan: phase 1 = curated showcase on this site (`/showcase`): a submission form → Hozaifa approves → entry in a content file; embeds from an allowlist (Tableau Public, Power BI "Publish to web", Looker Studio, GitHub, Kaggle, Streamlit, Hugging Face Spaces) inside sandboxed iframes, with a cover image fallback. Phase 2 = own app on a subdomain with accounts, uploads, moderation and a database. Needs: consent wording, a name, the domain.
 - Domain + email: Hozaifa wants a professional domain and email. Waiting on the domain choice (availability couldn't be checked from the cloud session). When the domain exists: point it at Vercel, change `SITE.url`, set up mail (Zoho free or Google Workspace, or Cloudflare Email Routing to Gmail), and Resend for a contact form.
 
 **2026-12-19 (cloud, taxi gets its own page)**

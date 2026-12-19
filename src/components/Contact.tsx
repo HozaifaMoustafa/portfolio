@@ -89,6 +89,9 @@ export default function Contact() {
             <Link href="/about#resume" className="transition-colors hover:text-feather-soft">
               Resume
             </Link>
+            <Link href="/showcase" className="transition-colors hover:text-feather-soft">
+              Student showcase
+            </Link>
             <a href={SITE.linkedin} className="transition-colors hover:text-feather-soft" target="_blank" rel="noreferrer">
               LinkedIn <span aria-hidden>↗</span>
             </a>
