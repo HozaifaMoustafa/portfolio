@@ -4,7 +4,9 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Link from "next/link";
 import { EMAIL } from "@/components/Nav";
+import { SITE } from "@/lib/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -83,9 +85,17 @@ export default function Contact() {
 
         <footer className="mt-[clamp(96px,12vw,160px)] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm text-dim">
           <p>Hozaifa Moustafa · Alexandria, Egypt</p>
-          <a href={GITHUB} className="transition-colors hover:text-feather-soft" target="_blank" rel="noreferrer">
-            GitHub <span aria-hidden>↗</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/about#resume" className="transition-colors hover:text-feather-soft">
+              Resume
+            </Link>
+            <a href={SITE.linkedin} className="transition-colors hover:text-feather-soft" target="_blank" rel="noreferrer">
+              LinkedIn <span aria-hidden>↗</span>
+            </a>
+            <a href={GITHUB} className="transition-colors hover:text-feather-soft" target="_blank" rel="noreferrer">
+              GitHub <span aria-hidden>↗</span>
+            </a>
+          </div>
         </footer>
       </div>
     </section>

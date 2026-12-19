@@ -7,5 +7,11 @@ export const SITE = {
   description:
     "Hozaifa Moustafa builds data pipelines and machine-learning models, ships them as real products, and teaches students to do the same. Based in Alexandria, raised in KSA.",
   github: "https://github.com/HozaifaMoustafa",
+  linkedin: "https://www.linkedin.com/in/hozaifamoustafa/",
+  // Copied from the resume repo (HozaifaMoustafa/hozaifamoustafa-resume-latex). Re-copy when a resume changes.
+  resumes: {
+    technical: "/resume/hozaifa-moustafa-resume-technical.pdf",
+    teaching: "/resume/hozaifa-moustafa-resume-teaching.pdf",
+  },
   email: "hozaifa.dev@gmail.com",
 } as const;

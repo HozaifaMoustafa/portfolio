@@ -10,7 +10,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Done | Scaffold, brand tokens, fonts, icons, the **3D constellation hero**, the scroll intro line, the fixed nav, **Pipeline to production**, **Production work** (empty state until real projects exist), **Contact** + footer |
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | **Live:** https://hozaifamoustafa.vercel.app (added 2026-12-18 at Hozaifa's request; the auto address `portfolio-chi-ebon-21.vercel.app` still works, and a redirect to the main one can only be set in the dashboard: Settings → Domains → Edit → Redirect to. Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. **Decision (2026-12-18): push every change to both `claude/portfolio-v1` and `master`** (`git push origin claude/portfolio-v1 && git push origin claude/portfolio-v1:master`), so each change goes live at once. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
-| Contact email | `hozaifa.dev@gmail.com` (set in `EMAIL` in `src/components/Nav.tsx`; Contact uses the same constant) |
+| Contact email | `hozaifa.dev@gmail.com` (`SITE.email` in `src/lib/site.ts`; `Nav.tsx` re-exports it as `EMAIL`). LinkedIn is `SITE.linkedin`. |
 | Last updated | 2026-12-18 (cloud session: accessibility + performance pass) |
 
 ## Stack
@@ -35,7 +35,9 @@ npx tsc --noEmit
 src/app/
   layout.tsx          fonts, metadata, theme color
   not-found.tsx       404 page
-  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work, Contact
+  page.tsx            landing page: SmoothScroll, Nav, Hero, Intro, Pipeline, Work, Teaching, Contact
+  about/page.tsx      About: short bio, experience timeline, leadership and education, resume downloads
+  work/               /work index and /work/[slug] case studies
   globals.css         Desert Night tokens, reduced-motion rules
   icon.svg, apple-icon.png
 src/components/
@@ -58,6 +60,7 @@ src/app/ (SEO)
   robots.ts           allows crawling on the live site, blocks Vercel preview deployments
   sitemap.ts          list of pages for search engines (add new pages here)
 public/brand/         mark SVGs, favicon
+public/resume/        resume PDFs copied from the resume repo (technical + teaching). Re-copy after every resume change.
 scripts/screenshot-hero.js       Playwright check of the hero (desktop + phone)
 scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scroll states, reduced motion, phone)
 scripts/make-og-image.js         draws src/app/opengraph-image.png from the brand mark (re-run if name, tagline or mark change)
@@ -91,6 +94,13 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-19 (cloud, About page + LinkedIn banner)**
+- New `/about` (in the nav and sitemap): bio, experience timeline (Arcay, EraaSoft, Arabian Academy, Zewail City, STC with a link to its case study, Pharos volunteer teaching), leadership and education, and resume downloads.
+- Resumes are served from `public/resume/` (technical and teaching only). The **managerial** resume is left off because it mentions Paradox Academy; asked Hozaifa whether to add it.
+- Footer now links Resume, LinkedIn and GitHub. Person JSON-LD `sameAs` includes LinkedIn.
+- Zewail City added to the technical resume (Dec 2024 – Jul 2025). LinkedIn banner made in the profile repo (`brand/linkedin-banner-*.png`, generator `brand/source/banner.py`): 1.01^365 = 37.78 drawn as the real curve.
+- Open for Hozaifa: a photo for About (still unanswered: is `assets/1to1.jpg` you?); managerial resume on the site or not; reviews; student work with consent; Arcay repo access for the Booking case study.
 
 **2026-12-19 (cloud, email + EraaSoft course)**
 - Decided: one email everywhere, **hozaifa.dev@gmail.com** (site already used it; resumes switched, commit 91279ae). Arcay is "Arcay" only: "(formerly Alshaya AI)" removed.
@@ -213,7 +223,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [ ] About: short bio; is `assets/1to1.jpg` (on `master`) you?
 - [ ] Is `Soft Skills and Personal Branding for Data Analysts.pdf` (on `master`) your teaching material, and should it appear?
 - [ ] Approve the copy lines: Work "Work that people use to decide things.", Contact "Have data that should be doing more? Let's talk.", and the four pipeline step texts
-- [ ] LinkedIn or other links for the footer (only GitHub is there now)
+- [x] LinkedIn in the footer and About (2026-12-19)
 - [x] Domain: `hozaifamoustafa.vercel.app` (use it for `metadataBase`, sitemap and robots)
 
 **Code gaps [code]**
@@ -223,7 +233,8 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [x] Accessibility (2026-12-18): Lighthouse 100 on phone and desktop. `dim` lightened to `#8285b3`; intro words start at 0.4 opacity; upcoming pipeline steps at 0.8; phone step fade-ups start fully hidden. Rules in DESIGN.md → Accessibility.
 - [x] Performance (2026-12-18): Lighthouse phone 91 (was 70; blocking time 1.2 s → 0.14 s), desktop 100, CLS 0. 3D loads after idle and is skipped without a real GPU. Still to do: try the 3D on a real low-end phone. Phone LCP (3.3 s simulated) is the still mark appearing after idle.
 - [x] `/work` and `/work/[slug]` (2026-12-19)
-- [ ] Pages not started: `/about`, `/contact` (form with a server action)
+- [x] `/about` (2026-12-19): bio, experience, leadership and education, resume downloads
+- [ ] `/contact` page with a form (server action). Needs a way to deliver mail (e.g. Resend + an API key) or keep mailto only
 - [ ] Optional: the GitHub contribution star field in Contact (skipped on 2026-12-18; needs a GitHub token)
 
 ## Landing page plan (in order)

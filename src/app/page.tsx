@@ -22,7 +22,7 @@ const personJsonLd = {
   url: SITE.url,
   description: SITE.description,
   homeLocation: { "@type": "Place", name: "Alexandria, Egypt" },
-  sameAs: [SITE.github],
+  sameAs: [SITE.github, SITE.linkedin],
 };
 
 export default async function Home() {

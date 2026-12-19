@@ -11,6 +11,7 @@ export const EMAIL = SITE.email;
 const LINKS = [
   { href: "/#pipeline", label: "Process" },
   { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 
