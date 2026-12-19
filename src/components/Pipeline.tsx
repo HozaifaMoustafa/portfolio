@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -8,7 +9,10 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
- * Pipeline to production: one small dataset (nine points) travels the path
+ * How I work: the same four steps every project goes through, each with proof
+ * from real case studies (links to /work/[slug]).
+ *
+ * One small dataset (nine points) travels the path
  * source → pipeline → model → product. At each star the points take a new
  * shape: scattered, then a tidy grid, then a fitted curve, then they merge
  * into the product star, which lights up.
@@ -17,26 +21,62 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * Reduced motion: the finished state, shown statically.
  */
 
+// Proof lines are facts from the case studies in src/content/projects.ts; keep them in sync.
 const STAGES = [
   {
     name: "Source",
     text: "Raw data where it lives: databases, exported files, APIs. Messy and incomplete, but real.",
+    proof: [
+      { text: "Arabic news and social feeds for 800+ public figures", slug: "media-monitoring" },
+      { text: "1M+ TV viewing sessions, audited for gaps", slug: "stc-tv" },
+    ],
   },
   {
     name: "Pipeline",
     text: "Cleaned, checked and reshaped on a schedule, so the same input always gives the same table.",
+    proof: [
+      { text: "24 clinical texts chunked into 26,538 passages", slug: "upheal-rag" },
+      { text: "Scale-out ingestion workers, queued by priority", slug: "media-monitoring" },
+    ],
   },
   {
     name: "Model",
     text: "Questions turned into measures, forecasts or a trained model, tested on data it hasn't seen.",
+    proof: [
+      { text: "Forecasts tested against five baselines", slug: "stc-tv" },
+      { text: "A Bayesian profiler and retrieval in ChromaDB", slug: "upheal-rag" },
+    ],
   },
   {
     name: "Product",
     text: "A dashboard, report or service people use to decide something, kept running after launch.",
+    proof: [
+      { text: "A dashboard and WhatsApp PDF reports", slug: "media-monitoring" },
+      { text: "A FastAPI backend with 539 tests and CI", slug: "upheal-rag" },
+    ],
   },
 ] as const;
 
-// Star positions in a 1000 × 240 viewBox, one per column of a 4-column grid.
+function Proof({ items }: { items: (typeof STAGES)[number]["proof"] }) {
+  return (
+    <ul className="mt-4 space-y-2" aria-label="Proof from case studies">
+      {items.map((p, i) => (
+        // On short desktop screens the pinned section only has room for one proof line per step.
+        <li key={p.text} className={i > 0 ? "md:[@media(max-height:800px)]:hidden" : undefined}>
+          <Link
+            href={`/work/${p.slug}`}
+            className="group/proof inline-flex items-baseline gap-2 text-sm leading-snug text-starlight/90 transition-colors hover:text-feather-soft"
+          >
+            <span className="size-1.5 shrink-0 translate-y-[-1px] rounded-full bg-feather" aria-hidden />
+            <span className="underline decoration-line underline-offset-4 group-hover/proof:decoration-feather">{p.text}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Star positions in a 1000-wide viewBox (cropped to y 35–205), one per column of a 4-column grid.
 const STARS = [
   { x: 125, y: 150 },
   { x: 375, y: 85 },
@@ -177,17 +217,17 @@ export default function Pipeline() {
       className="relative bg-night px-[max(5vw,16px)] py-[clamp(72px,10vw,120px)] md:flex md:min-h-svh md:flex-col md:justify-center md:pt-24 md:pb-10"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <p className="text-sm font-medium text-dim">Pipeline to production</p>
+        <p className="text-sm font-medium text-dim">How I work</p>
         <h2
           id="pipeline-title"
-          className="mt-3 max-w-4xl font-serif text-[clamp(32px,min(4.2vw,6.5vh),54px)] font-semibold leading-[1.05] tracking-tight"
+          className="mt-3 max-w-4xl text-balance font-serif text-[clamp(32px,min(4.2vw,6.5vh),54px)] font-semibold leading-[1.05] tracking-tight"
         >
-          One dataset, from raw source to the people who use it.
+          From raw data to a decision, end to end.
         </h2>
 
         {/* Desktop: the constellation path */}
         <div className="mt-[clamp(24px,4vh,56px)] hidden md:block">
-          <svg viewBox="0 0 1000 240" className="block w-full overflow-visible" aria-hidden>
+          <svg viewBox="0 35 1000 170" className="block w-full overflow-visible" aria-hidden>
             {SEGMENTS.map((d, i) => (
               <path key={`ghost-${i}`} d={d} fill="none" stroke="var(--line)" strokeWidth={1.5} strokeDasharray="2 7" />
             ))}
@@ -218,6 +258,7 @@ export default function Pipeline() {
                 <p className="text-sm text-muted">Step {i + 1}</p>
                 <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{s.name}</h3>
                 <p className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-muted">{s.text}</p>
+                <Proof items={s.proof} />
               </li>
             ))}
           </ol>
@@ -238,6 +279,7 @@ export default function Pipeline() {
               <p className="text-sm text-dim">Step {i + 1}</p>
               <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{s.name}</h3>
               <p className="mt-2 text-base leading-relaxed text-muted">{s.text}</p>
+              <Proof items={s.proof} />
             </li>
           ))}
         </ol>

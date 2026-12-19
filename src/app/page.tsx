@@ -5,6 +5,7 @@ import Hero from "@/components/hero/Hero";
 import Intro from "@/components/Intro";
 import Pipeline from "@/components/Pipeline";
 import Work from "@/components/Work";
+import Teaching from "@/components/Teaching";
 import Contact from "@/components/Contact";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/content/projects";
@@ -39,6 +40,7 @@ export default async function Home() {
         <Intro />
         <Pipeline />
         <Work stars={stars} />
+        <Teaching />
         <Contact />
       </main>
     </>

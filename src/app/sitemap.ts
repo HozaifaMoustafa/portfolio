@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+import { SELECTED } from "@/content/projects";
 
-// Add each new page here (e.g. /work, /about) as it ships.
+// Add each new page here (e.g. /about) as it ships. Case studies are added automatically.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE.url, changeFrequency: "monthly", priority: 1 }];
+  return [
+    { url: SITE.url, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE.url}/work`, changeFrequency: "monthly", priority: 0.8 },
+    ...SELECTED.map((p) => ({ url: `${SITE.url}/work/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+  ];
 }

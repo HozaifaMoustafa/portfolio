@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 
-export const EMAIL = "hozaifa.dev@gmail.com";
+export const EMAIL = SITE.email;
 
 // Section links use "/#id" so they also work from other pages (like the 404).
 const LINKS = [
   { href: "/#pipeline", label: "Process" },
-  { href: "/#work", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "/#contact", label: "Contact" },
 ];
 

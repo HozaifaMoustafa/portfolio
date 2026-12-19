@@ -1,0 +1,73 @@
+"use client";
+
+import { useState } from "react";
+import { DISCIPLINES, SELECTED, SIDE, type Discipline } from "@/content/projects";
+import { SelectedCard, SideRow } from "@/components/Work";
+
+/*
+ * /work: every project, filterable by discipline. Case studies first, then side projects.
+ * The filter is plain state: no URL params, nothing to break.
+ */
+
+export default function WorkIndex({ stars = {} }: { stars?: Record<string, number> }) {
+  const [filter, setFilter] = useState<Discipline | "All">("All");
+  const keep = (d: Discipline[]) => filter === "All" || d.includes(filter);
+  const selected = SELECTED.filter((p) => keep(p.disciplines));
+  const side = SIDE.filter((p) => keep(p.disciplines));
+
+  return (
+    <>
+      <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter by discipline">
+        {(["All", ...DISCIPLINES] as const).map((d) => (
+          <button
+            key={d}
+            type="button"
+            onClick={() => setFilter(d)}
+            aria-pressed={filter === d}
+            className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+              filter === d
+                ? "border-feather bg-feather/15 text-starlight"
+                : "border-line text-muted hover:border-feather hover:text-starlight"
+            }`}
+          >
+            {d}
+          </button>
+        ))}
+      </div>
+
+      <section aria-labelledby="case-studies" className="mt-12">
+        <h2 id="case-studies" className="text-sm font-medium text-dim">
+          Case studies <span className="font-mono text-xs">({selected.length})</span>
+        </h2>
+        {selected.length > 0 ? (
+          <ul className="mt-6 grid gap-6 lg:grid-cols-3">
+            {selected.map((p) => (
+              <li key={p.slug}>
+                <SelectedCard project={p} stars={p.repo ? stars[p.repo] : undefined} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-6 text-muted">No case study in this discipline yet.</p>
+        )}
+      </section>
+
+      <section aria-labelledby="side-projects" className="mt-16">
+        <h2 id="side-projects" className="text-sm font-medium text-dim">
+          Side projects <span className="font-mono text-xs">({side.length})</span>
+        </h2>
+        {side.length > 0 ? (
+          <ul className="mt-6 border-t border-line">
+            {side.map((p) => (
+              <li key={p.slug}>
+                <SideRow project={p} stars={p.repo ? stars[p.repo] : undefined} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-6 text-muted">No side project in this discipline yet.</p>
+        )}
+      </section>
+    </>
+  );
+}

@@ -92,8 +92,17 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-19 (cloud, story restructure: built)**
+- Hozaifa approved the story structure. Home now reads: Hero → Intro → **How I work** (the 4 pipeline steps, each with 2 proof links to case studies) → **Selected work** (3 case studies: UpHeal, media monitoring, STC; the first wide) → **Side projects** shelf (one row each: Taxi, personal-os, Resume LaTeX, PayTrack, Samsung reviews research) → **Teaching** (400+ graduates; EraaSoft 25 students in Arabic & English; Arabian Academy; Pharos) → Contact.
+- New pages: `/work` (everything, filter by discipline: `WorkIndex.tsx`) and `/work/[slug]` for each `tier: "selected"` project. Every case study has the same structure: the question → the data (source & pipeline) → the method (model) → what shipped (product) → my part.
+- Data model (`src/content/projects.ts`): `tier` ("selected" | "side"), `oneLiner`, `headline`, `disciplines`, `caseStudy`, `href`/`hrefLabel`. Keep 3 selected; swap Booking in for STC when its repo is readable. Proof lines in `Pipeline.tsx` repeat case-study facts; keep them in sync.
+- Nav "Work" now goes to `/work`. Sitemap lists `/work` and each case study. `SITE.email` lives in `src/lib/site.ts` (server pages can't import constants from a client file like `Nav.tsx`).
+- With `cacheComponents`, `dynamicParams` isn't allowed; an unknown `/work/<slug>` shows the 404 page with `noindex` (first byte can be 200 because it streams).
+- Pinned "How I work" must fit one screen on desktop: the path viewBox is cropped (y 35–205), and below 800 px tall each step shows one proof line. Checked at 1366×768 and 1280×720.
+- The site's email (hozaifa.dev@gmail.com) differs from the resume's (Hozaifa.dev@outlook.com): asked Hozaifa which to use.
+
 **2026-12-19 (cloud, targeted resumes)**
-- Alshaya AI is now **Arcay AI** (same company). There Hozaifa built the AI-agent **booking system** and ran operations for **Arcay Studio**, an AI agent for architectural engineering (`Arcay-Ai/Arcay-Studio`). Neither Arcay repo is open to this session yet. Hozaifa's LinkedIn also lists COO at Arcay (Jun 2026–now), EraaSoft Data Analysis Instructor (Sep 2026–now) and Paradox Academy (don't mention Paradox, except maybe in a managerial resume later).
+- Alshaya AI is now **Arcay** (same company). There Hozaifa built the AI-agent **booking system** and ran operations for **Arcay Studio**, an AI agent for architectural engineering (`Arcay-Ai/Arcay-Studio`). Neither Arcay repo is open to this session yet. Hozaifa's LinkedIn also lists COO at Arcay (company name is "Arcay", not "Arcay AI"; Jun 2026–now), EraaSoft Data Analysis Instructor (Sep 2026–now) and Paradox Academy (don't mention Paradox, except maybe in a managerial resume later).
 - Resume repo now has one resume per kind of role (commit 1db9612), sharing `resume-preamble.tex`: `hozaifamoustafa_resume.tex` (technical, title at Arcay: Operation & Automation Engineer) and `hozaifamoustafa_resume_instructor.tex`. Both one page. A managerial version (Operations Manager at Arcay, maybe Paradox) is the next one when Hozaifa gives details.
 - Arabian Academy ends Oct 2026 on both resumes. The heading now links github.com/HozaifaMoustafa and the portfolio.
 
@@ -203,7 +212,8 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [x] Custom 404 page done
 - [x] Accessibility (2026-12-18): Lighthouse 100 on phone and desktop. `dim` lightened to `#8285b3`; intro words start at 0.4 opacity; upcoming pipeline steps at 0.8; phone step fade-ups start fully hidden. Rules in DESIGN.md → Accessibility.
 - [x] Performance (2026-12-18): Lighthouse phone 91 (was 70; blocking time 1.2 s → 0.14 s), desktop 100, CLS 0. 3D loads after idle and is skipped without a real GPU. Still to do: try the 3D on a real low-end phone. Phone LCP (3.3 s simulated) is the still mark appearing after idle.
-- [ ] Pages not started: `/work`, `/work/[slug]`, `/about`, `/contact` (form with a server action)
+- [x] `/work` and `/work/[slug]` (2026-12-19)
+- [ ] Pages not started: `/about`, `/contact` (form with a server action)
 - [ ] Optional: the GitHub contribution star field in Contact (skipped on 2026-12-18; needs a GitHub token)
 
 ## Landing page plan (in order)
@@ -211,9 +221,9 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 1. ~~Hero (3D constellation)~~ ✅
 2. ~~Intro line~~ ✅
 3. ~~Pipeline to production~~ ✅
-4. ~~Production work~~ ✅ (shows a designed empty state; add projects to `src/content/projects.ts` and create `/work/[slug]` for each)
+4. ~~Selected work + side projects~~ ✅ (3 case studies at `/work/[slug]`, side-project shelf, `/work` index)
 5. **Night sky of work** (the second and last 3D scene): every project as a star; hover shows its name
-6. **Teaching & impact**: the student gallery teaser and real numbers
+6. ~~Teaching~~ ✅ (numbers and places; student gallery later, with consent)
 7. **Reviews**: real, approved quotes only (empty state until they exist)
 8. ~~Contact~~ ✅ (the live GitHub contribution star field was skipped on 2026-12-18; add it later if wanted, it needs a GitHub token)
 
