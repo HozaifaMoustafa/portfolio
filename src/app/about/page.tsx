@@ -6,7 +6,8 @@ import { SITE } from "@/lib/site";
 /*
  * About: who Hozaifa is, the experience timeline and the resume downloads.
  * Every line comes from Hozaifa's resumes and LinkedIn (checked 2026-12-19). No photo until Hozaifa sends one.
- * The managerial resume isn't offered here: it mentions Paradox Academy, which Hozaifa keeps off the public site.
+ * Ventures (co-founder of Arcay, Paradox Academy, Novatech) are listed but kept small: Hozaifa wants them present, not the focus.
+ * The managerial resume isn't offered here (Hozaifa: skip it for now).
  */
 
 export const metadata: Metadata = {
@@ -58,6 +59,12 @@ const EXPERIENCE: Role[] = [
 ];
 
 const ALSO: Role[] = [
+  {
+    where: "Arcay, Paradox Academy and Novatech",
+    role: "Co-founder",
+    when: "Now",
+    note: "I put my time and network into early-stage startups and help them grow.",
+  },
   {
     where: "IEEE PUA Student Branch",
     role: "Chairman",
@@ -134,7 +141,7 @@ export default function AboutPage() {
 
           <section aria-labelledby="also-title" className="mt-20">
             <h2 id="also-title" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight">
-              Leadership and education
+              Ventures, leadership and education
             </h2>
             <div className="mt-6">
               <Timeline items={ALSO} />
