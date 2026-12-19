@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     description: SITE.tagline,
   },
   twitter: { card: "summary_large_image", title: SITE.name, description: SITE.tagline },
+  // Google Search Console ownership check (not a secret). Keep it, or Search Console loses access.
+  verification: { google: "oE0mSzkVxP9_0g4m6cctZMZAjzzC5QGc2iKwKUXcuk4" },
 };
 
 export const viewport: Viewport = { themeColor: "#13162e" };
