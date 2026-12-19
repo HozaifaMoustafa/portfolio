@@ -92,6 +92,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Session log
 
+**2026-12-19 (cloud, targeted resumes)**
+- Alshaya AI is now **Arcay AI** (same company). There Hozaifa built the AI-agent **booking system** and ran operations for **Arcay Studio**, an AI agent for architectural engineering (`Arcay-Ai/Arcay-Studio`). Neither Arcay repo is open to this session yet. Hozaifa's LinkedIn also lists COO at Arcay (Jun 2026–now), EraaSoft Data Analysis Instructor (Sep 2026–now) and Paradox Academy (don't mention Paradox, except maybe in a managerial resume later).
+- Resume repo now has one resume per kind of role (commit 1db9612), sharing `resume-preamble.tex`: `hozaifamoustafa_resume.tex` (technical, title at Arcay: Operation & Automation Engineer) and `hozaifamoustafa_resume_instructor.tex`. Both one page. A managerial version (Operations Manager at Arcay, maybe Paradox) is the next one when Hozaifa gives details.
+- Arabian Academy ends Oct 2026 on both resumes. The heading now links github.com/HozaifaMoustafa and the portfolio.
+
 **2026-12-19 (cloud, answers + story rethink)**
 - Hozaifa's answers: PayTrack card OK and the app is live (https://paytrack.vercel.app). Fix the resume: yes. Arcay: show **Booking only**, as proof of AI agents in a real company (repo `Arcay-Ai/booking-product-`; access not granted to this session yet).
 - Resume (`hozaifamoustafa-resume-latex`, commit aa3b323): STC "28%" removed and replaced with verified findings; UpHeal, Media Station (now "Arabic Media-Monitoring Platform") and PayTrack lines match the code. The STC date still says Aug 2024 (Hozaifa said "2023 I think"); not changed until confirmed. The original STC notebooks did use TF-IDF and SVD.
