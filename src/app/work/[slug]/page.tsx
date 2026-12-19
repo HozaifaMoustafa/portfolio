@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
 import { SelectedCard } from "@/components/Work";
+import CaseFigure from "@/components/figures/CaseFigure";
 import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
 
 /*
@@ -38,10 +39,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const others = SELECTED.filter((x) => x.slug !== p.slug).slice(0, 2);
 
   const steps = [
-    { n: 1, title: "The data", stage: "Source and pipeline", items: cs.data },
-    { n: 2, title: "The method", stage: "Model", items: cs.method },
-    { n: 3, title: "What shipped", stage: "Product", items: cs.shipped },
-    { n: 4, title: "My part", stage: "Role and team", items: cs.role },
+    { n: 1, key: "data", title: "The data", stage: "Source and pipeline", items: cs.data },
+    { n: 2, key: "method", title: "The method", stage: "Model", items: cs.method },
+    { n: 3, key: "shipped", title: "What shipped", stage: "Product", items: cs.shipped },
+    { n: 4, key: "role", title: "My part", stage: "Role and team", items: cs.role },
   ];
 
   return (
@@ -120,14 +121,21 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                     </p>
                     <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight">{s.title}</h2>
                   </div>
-                  <ul className="space-y-4">
-                    {s.items.map((t) => (
-                      <li key={t} className="flex gap-3 text-[17px] leading-relaxed text-starlight/90">
-                        <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-feather" aria-hidden />
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="min-w-0">
+                    <ul className="space-y-4">
+                      {s.items.map((t) => (
+                        <li key={t} className="flex gap-3 text-[17px] leading-relaxed text-starlight/90">
+                          <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-feather" aria-hidden />
+                          <span>{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {cs.figures
+                      ?.filter((f) => f.step === s.key)
+                      .map((f) => (
+                        <CaseFigure key={f.title} figure={f} />
+                      ))}
+                  </div>
                 </li>
               ))}
             </ol>

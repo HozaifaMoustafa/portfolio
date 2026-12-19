@@ -20,7 +20,31 @@ export type CaseStudy = {
   shipped: string[];
   /** What Hozaifa did, and who else was involved (no teammate names without asking). */
   role: string[];
+  /** Optional figures, drawn under one of the steps. Only numbers recorded in the project's own outputs. */
+  figures?: Figure[];
 };
+
+/** One bar: `value` sets the length, `display` is the exact text shown, `note` appears on hover or focus. */
+export type FigureBar = { label: string; value: number; display: string; note?: string };
+
+export type Figure = {
+  /** The step it sits under. */
+  step: "data" | "method" | "shipped";
+  title: string;
+  /** Where the numbers come from, shown under the figure. */
+  source: string;
+} & (
+  | {
+      /** Small multiples: one panel per measure, each with its own scale, bars in the same order. */
+      kind: "bars";
+      panels: { title: string; bars: FigureBar[]; /** Scale end; defaults to the largest bar (use 100 for percentages). */ max?: number }[];
+    }
+  | {
+      /** Part of a whole, one bar per row (e.g. rows that survived an export). */
+      kind: "meters";
+      rows: { label: string; part: number; whole: number; display: string; note?: string }[];
+    }
+);
 
 export type Project = {
   slug: string;
@@ -151,6 +175,68 @@ export const PROJECTS: Project[] = [
       role: [
         "A team project during my 2024 internship. The descriptive analysis and forecasting were mine, and I contributed to the recommender.",
         "In 2026 I rebuilt it with baselines and a proper evaluation.",
+      ],
+      // Every number below is from the repo's results/recorded_2024.json (hand-copied 2024 notebook outputs).
+      figures: [
+        {
+          step: "data",
+          kind: "meters",
+          title: "How much of the data survived",
+          source: "Recorded 2024 notebook outputs (STC_T1, STC_T2), re-read in the 2026 audit.",
+          rows: [
+            {
+              label: "Viewing sessions loaded",
+              part: 1048575,
+              whole: 1247852,
+              display: "1,048,575 of 1,247,852",
+              note: "The export stopped at Excel's row limit, so 199,277 sessions never reached the notebooks.",
+            },
+            {
+              label: "Days in the daily file, Jan–Apr 2018",
+              part: 86,
+              whole: 120,
+              display: "86 of 120",
+              note: "34 days are missing, so monthly totals can't be compared fairly.",
+            },
+          ],
+        },
+        {
+          step: "shipped",
+          kind: "bars",
+          title: "Movies vs. series, four ways",
+          source: "Recorded 2024 notebook outputs (STC_T1), March 2017 to April 2018, 1,048,575 sessions.",
+          panels: [
+            {
+              title: "Viewers",
+              bars: [
+                { label: "Movies", value: 11355, display: "11,355", note: "2.9× as many viewers as series" },
+                { label: "Series", value: 3901, display: "3,901" },
+              ],
+            },
+            {
+              title: "Watch hours",
+              bars: [
+                { label: "Movies", value: 103444.15, display: "103,444", note: "29% of all watch hours" },
+                { label: "Series", value: 255097.79, display: "255,098", note: "71% of all watch hours" },
+              ],
+            },
+            {
+              title: "Hours per viewer",
+              bars: [
+                { label: "Movies", value: 9.11, display: "9.1", note: "103,444 hours ÷ 11,355 viewers" },
+                { label: "Series", value: 65.39, display: "65.4", note: "255,098 hours ÷ 3,901 viewers: 7.2× movies" },
+              ],
+            },
+            {
+              title: "Sessions watched in HD",
+              max: 100,
+              bars: [
+                { label: "Movies", value: 67.92, display: "68%", note: "331,746 of 488,401 sessions" },
+                { label: "Series", value: 13.08, display: "13%", note: "73,290 of 560,174 sessions" },
+              ],
+            },
+          ],
+        },
       ],
     },
   },

@@ -123,6 +123,14 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 - **Checks:** blanks hiding as NA/null/-, empty share ≥ 5%, stray spaces, casing variants, numbers with commas/currency/%, mixed types, several date formats, dates readable two ways, extreme values (outside 3× IQR *and* far from the median, so normal skew isn't flagged), constant columns, duplicate/blank/spaced headers, duplicate rows, rows with the wrong number of cells, broken characters.
 - To test the profiler alone: copy `profile.ts` to a scratch folder and run it with `node --experimental-strip-types` on the sample (see the 2026-12-19 session log).
 
+## How case-study figures work
+
+A case study can carry `figures` in `src/content/projects.ts`; each names the step it sits under (`data`, `method` or `shipped`). `src/components/figures/CaseFigure.tsx` draws them as server-rendered HTML (no JavaScript): `kind: "bars"` is small multiples (one panel per measure, own scale, `max: 100` for percentages), `kind: "meters"` is part of a whole. Notes show on hover or keyboard/tap focus; every figure has a "Show as a table" view and a source line.
+
+- **Only numbers recorded in the project's own outputs.** STC uses `results/recorded_2024.json` from its repo (hand-copied 2024 notebook outputs): "How much of the data survived" under The data, "Movies vs. series, four ways" under What shipped.
+- No figure for UpHeal, media monitoring or the taxi pipeline: no recorded series worth a chart yet (the taxi profiling is single numbers). No line chart either: the only time series (STC Jan–Apr 2018) is missing 34 of 120 days, so monthly totals would mislead.
+- One hue (feather) on night, labels on the axis instead of a legend, values in text colours (dataviz skill).
+
 ## How notes work
 
 Notes are short articles. Hozaifa writes them at **`/admin/notes`** (same password as the review page); they're saved in MongoDB (`notes`) and appear on **`/notes`**, **`/notes/<slug>`**, the RSS feed **`/notes/rss.xml`** and the sitemap as soon as they're published.
@@ -168,7 +176,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Round 2 plan (approved 2026-12-19)
 
-Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–4 done** (2026-12-19); Phase 5 (interactive figures) next.
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–5 done** (2026-12-19); Phase 6 (/now) next.
 
 ### Context
 The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
@@ -307,6 +315,10 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-19 (cloud, round 2 / Phase 5: figures)**
+- Case-study figures (see "How case-study figures work"). STC gets two, from the recorded 2024 outputs; the other projects have no real series, so none.
+- Checked: tsc, eslint, build, desktop and phone screenshots (no sideways scroll), hover and keyboard focus show the notes, table view fits a phone, no console errors.
 
 **2026-12-19 (cloud, round 2 / Phase 1: Notes)**
 - `/admin` now has tabs (Submissions, Notes) in `AdminShell`; admin pages are always rendered per request.
