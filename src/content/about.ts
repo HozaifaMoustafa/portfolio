@@ -1,0 +1,77 @@
+/*
+ * Facts on the about page: experience, ventures, education, and the intro text.
+ * The "Ask my work" AI reads this file too, so keep it the single source for these facts.
+ */
+
+export const ABOUT_INTRO = [
+  "I'm Hozaifa, a full-stack data scientist. Full-stack means I don't stop at a notebook: I collect the data, build the pipeline, model it, and ship something people use. Right now that's AI-agent products at Arcay.",
+  "I also teach. More than 400 graduates have learned data analysis with me, and I teach the same process I use at work, in Arabic and English.",
+];
+
+/** How the EraaSoft course is built (shown in the home page's Teaching section). */
+export const COURSE_DESIGN =
+  "Four tools, and each one ends in a capstone. Every team picks a business domain and keeps it for the whole course. Each domain is a fictional company with a client question, a messy dataset we built so every technique has real work to do, and an exact answer key. Designed with a co-instructor.";
+
+export type Role = { where: string; role: string; when: string; note?: string; href?: string };
+
+export const EXPERIENCE: Role[] = [
+  {
+    where: "Arcay",
+    role: "Operation & automation engineer",
+    when: "Jun 2026 – now",
+    note: "Built the AI-agent booking system and ran operations for Arcay Studio, an AI agent for architectural engineering. Remote, KSA.",
+  },
+  {
+    where: "EraaSoft",
+    role: "Data analysis instructor",
+    when: "Sep 2026 – now",
+    note: "Excel, Power BI, SQL and Python for a class of 25, taught in Arabic and English.",
+  },
+  {
+    where: "Arabian Academy",
+    role: "Data analysis instructor",
+    when: "Sep 2025 – Oct 2026",
+    note: "400+ graduates, up to building automated daily, weekly and monthly data pipelines.",
+  },
+  {
+    where: "Zewail City Computing Society",
+    role: "Applied machine learning researcher, part-time",
+    when: "Dec 2024 – Jul 2025",
+  },
+  {
+    where: "STC TV",
+    role: "Data analytics intern",
+    when: "Aug 2024",
+    note: "Viewing behaviour, watch-time forecasting and a hybrid recommender.",
+    href: "/work/stc-tv",
+  },
+  {
+    where: "Pharos University",
+    role: "Volunteer programming instructor",
+    when: "Summers 2023 – 2025",
+    note: "Programming fundamentals, data structures and OOP, across three cohorts.",
+  },
+];
+
+export const ALSO: Role[] = [
+  {
+    where: "Arcay and Paradox Academy",
+    role: "Co-founder",
+    when: "Now",
+    note: "I put my time and network into early-stage startups and help them grow.",
+  },
+  {
+    where: "IEEE PUA Student Branch",
+    role: "Chairman",
+    when: "May 2024 – Dec 2025",
+    note: "Grew the branch from 0 to 170+ members with 50+ core members, and ran 5 large events with 300+ attendees.",
+  },
+  { where: "Pharos Foresight Magazine", role: "Founder", when: "Jan – Jun 2024" },
+  { where: "Digital Egypt Pioneers Initiative (DEPI)", role: "Data analytics specialist, Google track", when: "Apr – Oct 2024" },
+  {
+    where: "Pharos University",
+    role: "B.Sc. Computer Science & AI, data science major",
+    when: "2022 – 2026",
+  },
+];
+

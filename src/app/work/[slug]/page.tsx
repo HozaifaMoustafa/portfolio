@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
 import { SelectedCard } from "@/components/Work";
 import CaseFigure from "@/components/figures/CaseFigure";
+import { askEnabled } from "@/lib/ask/config";
 import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
 
 /*
@@ -148,9 +149,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <h2 id="more" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight">
                 More case studies
               </h2>
-              <a href={`mailto:${SITE.email}`} className="text-sm font-medium text-feather-soft hover:underline">
-                Ask me about this project
-              </a>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {askEnabled() && (
+                  <Link
+                    href={`/ask?q=${encodeURIComponent(`Tell me more about ${p.title}. What was the hardest part?`)}`}
+                    className="text-sm font-medium text-feather-soft hover:underline"
+                  >
+                    Ask the AI about it
+                  </Link>
+                )}
+                <a href={`mailto:${SITE.email}`} className="text-sm font-medium text-feather-soft hover:underline">
+                  Ask me about this project
+                </a>
+              </div>
             </div>
             <ul className="mt-8 grid gap-6 md:grid-cols-2">
               {others.map((o) => (

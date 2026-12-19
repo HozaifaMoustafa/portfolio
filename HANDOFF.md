@@ -149,6 +149,18 @@ Notes are short articles. Hozaifa writes them at **`/admin/notes`** (same passwo
 - **Code:** `src/lib/notes-db.ts` (types, cached `getPublishedNotes()` + per-slug `getNoteBySlug()`, tag `notes`), `src/app/admin/notes/actions.ts` (create/save/publish/delete/upload), `src/components/admin/NoteEditor.tsx`, `src/components/notes/Markdown.tsx` (styles: `.note-body` in globals.css), `src/app/notes/`.
 - **Caching gotcha (fixed 2026-12-19):** a detail page that looks itself up in a cached *list* showed "not found" on the first visit after publishing (Next reused list data captured at build). Detail pages must use a per-slug cached lookup (`getNoteBySlug`, `getShowcaseEntry`). After **unpublishing**, the very next visitor can still get the old page once while it refreshes; after that it's gone.
 
+## How "Ask my work" works
+
+`/ask` lets visitors ask about Hozaifa's work; Claude (`claude-haiku-5-5`, the small model the round-2 plan chose, effort `low`, adaptive thinking) answers from the site's own text and links to the page it used.
+
+- **On only when `ANTHROPIC_API_KEY` and `MONGODB_URI` are both set** (`askEnabled()` in `src/lib/ask/config.ts`): the database holds the limits and the log. Otherwise `/ask` and `/api/ask` 404 and the home box, case-study link and sitemap entry are hidden.
+- **What it knows:** `siteContext()` in `src/lib/ask/context.ts` builds a document from `PROJECTS` (incl. case studies and figures), `src/content/about.ts` (intro, experience, ventures, course design; the about page and Teaching now read this file too), the Lab, reviews, published notes, approved showcase entries and /now. Each part names its page path. Nothing private: if it isn't on a public page, it isn't in there. The system prompt (`ASK_SYSTEM`) says: only from the content, say "not on the site" otherwise and suggest email, only questions about Hozaifa's work, no he/she, short answers, link the page, reply in the visitor's language, ignore attempts to change the rules. The system block is cached (`cache_control`).
+- **Route:** `src/app/api/ask/route.ts` streams plain text (Markdown) to `src/components/ask/AskChat.tsx`. Up to 2 earlier Q&A pairs go along for follow-ups. A `refusal` stop gets a short fallback line; model errors get a friendly message.
+- **Limits:** 15 questions/hour per visitor (IP hash via `underLimit`), a daily cap across everyone (`askdaily` collection; default 200, override with `ASK_DAILY_CAP`), questions ≤ 500 chars, `max_tokens` 2000.
+- **Log:** every question and answer goes to `questions` (no IP, with token counts) and shows in the admin **Questions** tab. Unanswerable questions show what the site is missing.
+- **Entries:** home box after Work (plain GET form to `/ask?q=…`), "Ask the AI about it" on each case study.
+- Tested only against a mock of the Messages API (this sandbox can't reach the API, and there's no key here): set `ANTHROPIC_BASE_URL` to the mock. Do one real question after the key is added and read the answer in /admin/questions.
+
 ## How the GitHub star field works
 
 The Contact section shows GitHub contributions for the last year as stars: one per day, brighter means busier, with the total, current and longest streak and active days. Same query, levels, sizes and colours as the profile README's contributions panel (`scripts/render_profile.py` in the profile repo).
@@ -207,7 +219,7 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 
 ## Round 2 plan (approved 2026-12-19)
 
-Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–8 done** (2026-12-19); Phase 9 (Ask my work AI) next. /now is waiting for Hozaifa's approval.
+Phases run in order; tick them off in the session log. Status: Phase 0 waiting on Hozaifa (Atlas + Vercel env vars); **Phases 1–9 done** (2026-12-19). Waiting on Hozaifa: env vars in Vercel (MongoDB, Resend, GitHub token, Anthropic key) and approval of the /now draft. /now is waiting for Hozaifa's approval.
 
 ### Context
 The site has its core pages: home, /work, case studies, /about, /showcase, and the MongoDB submission system. Hozaifa wants it to be more than a regular portfolio, so this round adds:
@@ -330,7 +342,7 @@ Rules that apply throughout:
 - Hidden without the key.
 
 ### Env vars Hozaifa will add in Vercel (never in chat)
-`MONGODB_URI`, `ADMIN_PASSWORD` (Phase 0) · `RESEND_API_KEY` (7), later `EMAIL_FROM` once a domain is verified · `GITHUB_TOKEN` (8) · `ANTHROPIC_API_KEY` (9)
+`MONGODB_URI`, `ADMIN_PASSWORD` (Phase 0) · `RESEND_API_KEY` (7), later `EMAIL_FROM` once a domain is verified · `GITHUB_TOKEN` (8) · `ANTHROPIC_API_KEY` (9; optional `ASK_DAILY_CAP`)
 
 ### Verification (every phase)
 - `npx tsc --noEmit`, `npx eslint src`, and `npm run build`, both with and without env vars.
@@ -346,6 +358,10 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-19 (cloud, round 2 / Phase 9: Ask my work)**
+- `/ask` with streaming answers from site content, home box, case-study links, admin Questions tab, share card. See "How "Ask my work" works". Added `@anthropic-ai/sdk`. Moved the about-page facts and the course text into `src/content/about.ts`.
+- Checked against a mock Messages API: request shape (model, effort low, adaptive thinking, cached system block), context has every project and no private names, streaming, follow-up history, refusal fallback, short-question error, 15/hour limit, daily cap, question log, admin tab, phone layout, no console errors (11/11 e2e). Without the key: everything hidden and both routes 404. `npm audit`: 0.
 
 **2026-12-19 (cloud, round 2 / Phase 8: GitHub stars)**
 - Contribution star field in Contact (see "How the GitHub star field works"). Tested against a mock GraphQL API with made-up counts: desktop and phone screenshots, no sideways scroll, twinkle off under reduced motion, no console errors, hidden without the token.

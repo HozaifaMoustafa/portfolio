@@ -4,6 +4,7 @@ import { WITH_PAGE } from "@/content/projects";
 import { getShowcase } from "@/lib/showcase-db";
 import { getPublishedNotes } from "@/lib/notes-db";
 import { getNow } from "@/lib/now-db";
+import { askEnabled } from "@/lib/ask/config";
 
 // Add each new page here (e.g. /about) as it ships. Case studies are added automatically.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -15,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE.url}/notes`, changeFrequency: "weekly", priority: 0.7 },
     ...notes.map((n) => ({ url: `${SITE.url}/notes/${n.slug}`, lastModified: n.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
     ...(now ? [{ url: `${SITE.url}/now`, lastModified: now.updated, changeFrequency: "monthly" as const, priority: 0.6 }] : []),
+    ...(askEnabled() ? [{ url: `${SITE.url}/ask`, changeFrequency: "monthly" as const, priority: 0.5 }] : []),
     { url: `${SITE.url}/lab`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/lab/data-quality`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/showcase`, changeFrequency: "weekly", priority: 0.6 },

@@ -48,6 +48,7 @@ async function ensureIndexes(db: Db) {
     ),
     db.collection("images").createIndex({ noteId: 1 }, { sparse: true }),
     db.collection("messages").createIndex({ createdAt: -1 }),
+    db.collection("questions").createIndex({ createdAt: -1 }),
     db.collection("subscribers").createIndex({ email: 1 }, { unique: true }),
     db.collection("subscribers").createIndex({ token: 1 }, { unique: true }),
     // Rate-limit counters delete themselves after an hour.
