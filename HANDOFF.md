@@ -73,6 +73,7 @@ public/brand/         mark SVGs, favicon
 public/resume/        resume PDFs copied from the resume repo (technical + teaching). Re-copy after every resume change.
 scripts/screenshot-hero.js       Playwright check of the hero (desktop + phone)
 scripts/screenshot-pipeline.js   Playwright check of the pipeline section (scroll states, reduced motion, phone)
+scripts/showcase-form.gs         Google Apps Script that builds the student showcase submission form (run at script.google.com)
 scripts/make-og-image.js         draws src/app/opengraph-image.png from the brand mark (re-run if name, tagline or mark change)
 ```
 
@@ -130,6 +131,11 @@ Work happens in **cloud Claude sessions** from now on; Hozaifa views results on 
 3. ~~Vercel~~ ✅ live at https://hozaifamoustafa.vercel.app
 
 ## Session log
+
+**2026-12-19 (cloud, showcase form + next plan)**
+- `scripts/showcase-form.gs`: a Google Apps Script that builds the student submission form (bilingual help text, domain/tool choices, credit choice, consent + fictional-data checkboxes, responses sheet). Hozaifa runs it once at script.google.com. **When he sends the form link:** point the "Submit a project" button on `/showcase` at it and keep email as the fallback. (The Drive connector can only create an empty form, hence the script.)
+- Resumes (technical + instructor) sent to Hozaifa as files; site copies match the repo.
+- Proposed next (waiting on Hozaifa's pick): Notes/articles (`/notes`, MDX), a Lab of small in-browser tools (first: a CSV data-quality checker), per-page preview cards, a `/now` page, interactive figures in case studies, later an "Ask my work" AI assistant (needs an API key) and an Arabic version.
 
 **2026-12-19 (cloud, Google Search Console)**
 - ✅ Verified on 2026-12-19 (Hozaifa's account, hozaifa.dev@gmail.com). `sitemap.xml` submitted: Success, 8 pages discovered. The home page is already indexed ("URL is on Google"). Indexing requests hit Google's daily quota; the other pages will come from the sitemap.
