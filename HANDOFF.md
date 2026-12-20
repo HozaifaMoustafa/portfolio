@@ -2,6 +2,23 @@
 
 Where the portfolio stands, how it's built and what comes next. Read this with `DESIGN.md` (the design rules) and `AGENTS.md` (Next.js version notes) before changing anything.
 
+## Start here (next session, updated 2026-12-20)
+
+All code for round 2 is done and live (Phases 1–9, see the Round 2 plan and the session log). What's left is setup in Hozaifa's accounts, then live checks.
+
+**Where setup stopped (2026-12-20):**
+- MongoDB Atlas: organization "Hozaifa's Org", project `portfolio-showcase`, cluster `portfolio-showcase` (free tier, AWS Singapore ap-southeast-1, MongoDB 8.0). IP access list has `0.0.0.0/0` (added for Vercel) plus Hozaifa's own IP. A database user `portfolio` exists. Hozaifa may not have its password at hand: reset it (letters and digits only) if needed.
+- Vercel: **no env vars added yet.** In the current dashboard they're under Settings → Environments → Production → Add Environment Variable (type Secret). The left menu no longer has an "Environment Variables" item, and "Create Environment" is the paid custom-environment feature, not this.
+- The database name defaults to `portfolio` (`MONGODB_DB` is optional; leave it unset).
+
+**Next steps, in order:**
+1. Add `MONGODB_URI` (the `mongodb+srv://` string with the real password in place of `<db_password>`) and `ADMIN_PASSWORD` (Hozaifa picks it) to Production. Redeploy. Never ask for or print these values in chat.
+2. Open `/admin`, log in, then one live test each: showcase submission (submit, approve, delete), a contact message (shows in /admin → Messages), a subscription.
+3. Later keys, each turns on one feature: `RESEND_API_KEY` (email alerts; Resend account with hozaifa.dev@gmail.com), `GITHUB_TOKEN` (fine-grained, public, read-only; star field), `ANTHROPIC_API_KEY` (Ask; optional `ASK_DAILY_CAP`, default 200), `EMAIL_FROM` once a domain is verified in Resend.
+4. Hozaifa approves or edits the /now draft (`src/content/now.ts`, or write and publish it in /admin → Now).
+5. Optional: the cluster is in Singapore and Vercel functions run in the US by default. If pages feel slow, set the function region to `sin1` (Vercel project settings → Functions, or `vercel.json` `"regions": ["sin1"]`).
+6. Other items on Hozaifa's side: reviews, domain (end of month), Search Console page requests, LinkedIn post, Soft Skills PDF question.
+
 ## Status
 
 | | |
@@ -11,7 +28,7 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | **Live:** https://hozaifamoustafa.vercel.app (added 2026-12-18 at Hozaifa's request; the auto address `portfolio-chi-ebon-21.vercel.app` still works, and a redirect to the main one can only be set in the dashboard: Settings → Domains → Edit → Redirect to. Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. **Decision (2026-12-18): push every change to both `claude/portfolio-v1` and `master`** (`git push origin claude/portfolio-v1 && git push origin claude/portfolio-v1:master`), so each change goes live at once. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
 | Contact email | `hozaifa.dev@gmail.com` (`SITE.email` in `src/lib/site.ts`; `Nav.tsx` re-exports it as `EMAIL`). LinkedIn is `SITE.linkedin`. |
-| Last updated | 2026-12-18 (cloud session: accessibility + performance pass) |
+| Last updated | 2026-12-20 (cloud session: Atlas setup with Hozaifa; see "Start here") |
 
 ## Stack
 
@@ -358,6 +375,10 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-20 (cloud, setup with Hozaifa)**
+- Walked through Atlas on the phone: cluster `portfolio-showcase` is active (Singapore, free), `0.0.0.0/0` added to the IP access list, database user `portfolio` created. Stopped before the connection string went into Vercel. Next steps are in "Start here" at the top.
+- Hozaifa continues in another session that has the MongoDB and Vercel connectors.
 
 **2026-12-19 (cloud, round 2 wrap-up)**
 - Lighthouse (local production build, no env vars): home 90/100/100/100 (performance varies 81–90 between runs), /notes 96/100/100/100, /lab 96/100/100/100, /work/stc-tv 93/100/100/100.
