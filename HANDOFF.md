@@ -7,12 +7,12 @@ Where the portfolio stands, how it's built and what comes next. Read this with `
 All code for round 2 is done and live (Phases 1–9, see the Round 2 plan and the session log). What's left is setup in Hozaifa's accounts, then live checks.
 
 **Where setup stopped (2026-12-20):**
-- MongoDB Atlas: organization "Hozaifa's Org", project `portfolio-showcase`, cluster `portfolio-showcase` (free tier, AWS Singapore ap-southeast-1, MongoDB 8.0). IP access list has `0.0.0.0/0` (added for Vercel) plus Hozaifa's own IP. A database user `portfolio` exists. Hozaifa may not have its password at hand: reset it (letters and digits only) if needed.
-- Vercel: **no env vars added yet.** In the current dashboard they're under Settings → Environments → Production → Add Environment Variable (type Secret). The left menu no longer has an "Environment Variables" item, and "Create Environment" is the paid custom-environment feature, not this.
+- MongoDB Atlas: organization "Hozaifa's Org", project `portfolio-showcase`, cluster `portfolio-showcase` (free tier, AWS Singapore ap-southeast-1, MongoDB 8.0). IP access list has `0.0.0.0/0` (added for Vercel) plus Hozaifa's own IP. The site logs in as database user **`portfolio-app`** (read and write, created 2026-12-20 by the session with the MongoDB connector). An older user `Portfolio` is unused. The `sample_mflix` sample database is unused and can be dropped to free space.
+- Vercel: **`MONGODB_URI` is set** (Sensitive, Production + Preview) and production was redeployed (Ready). Confirmed working: the live site created its collections in the `portfolio` database on first connect, and /showcase/submit shows the site's own form. **`ADMIN_PASSWORD` is not set yet** (Hozaifa adds it). Env vars live under Settings → Environments → Production → Add Environment Variable (type Secret); "Create Environment" is the paid custom-environment feature, not this.
 - The database name defaults to `portfolio` (`MONGODB_DB` is optional; leave it unset).
 
 **Next steps, in order:**
-1. Add `MONGODB_URI` (the `mongodb+srv://` string with the real password in place of `<db_password>`) and `ADMIN_PASSWORD` (Hozaifa picks it) to Production. Redeploy. Never ask for or print these values in chat.
+1. ~~`MONGODB_URI`~~ done. Hozaifa adds `ADMIN_PASSWORD` (Production, Secret) and redeploys. Never ask for or print these values in chat.
 2. Open `/admin`, log in, then one live test each: showcase submission (submit, approve, delete), a contact message (shows in /admin → Messages), a subscription.
 3. Later keys, each turns on one feature: `RESEND_API_KEY` (email alerts; Resend account with hozaifa.dev@gmail.com), `GITHUB_TOKEN` (fine-grained, public, read-only; star field), `ANTHROPIC_API_KEY` (Ask; optional `ASK_DAILY_CAP`, default 200), `EMAIL_FROM` once a domain is verified in Resend.
 4. Hozaifa approves or edits the /now draft (`src/content/now.ts`, or write and publish it in /admin → Now).
@@ -379,6 +379,7 @@ Rules that apply throughout:
 **2026-12-20 (cloud, setup with Hozaifa)**
 - Walked through Atlas on the phone: cluster `portfolio-showcase` is active (Singapore, free), `0.0.0.0/0` added to the IP access list, database user `portfolio` created. Stopped before the connection string went into Vercel. Next steps are in "Start here" at the top.
 - Hozaifa continues in another session that has the MongoDB and Vercel connectors.
+- That session created the `portfolio-app` user, set `MONGODB_URI` in Vercel and redeployed. The live site connected and created its collections.
 
 **2026-12-19 (cloud, round 2 wrap-up)**
 - Lighthouse (local production build, no env vars): home 90/100/100/100 (performance varies 81–90 between runs), /notes 96/100/100/100, /lab 96/100/100/100, /work/stc-tv 93/100/100/100.
