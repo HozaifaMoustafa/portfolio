@@ -8,7 +8,7 @@ import { NODES, QUILL, SHAFT, STEMS, VANE, type Vec2 } from "@/lib/markGeometry"
  * Built from the real brand geometry (src/lib/markGeometry.ts) on the brand's 600 grid, so it matches
  * brand/mark-night.svg exactly once finished. Each paragraph that scrolls into view moves the drawing on a stage.
  * With reduced motion, or before the script runs, the finished mark is shown.
- * Copy is from brand/README.md (the "Story" section) in the profile repo.
+ * Copy is from brand/README.md (the "Story" section).
  */
 
 const X = (v: Vec2) => 305 + 100 * v[0];

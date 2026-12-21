@@ -400,6 +400,9 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-21 (cloud, brand folder)**
+- Copied the profile repo's `brand/` folder into this repo as `brand/` (README, marks, avatars, favicons, banner, generators), at profile commit `f813650`. The profile repo stays the source of truth; re-copy when it changes (see DESIGN.md, "The brand folder"). DESIGN.md's file references now resolve (Impeccable doctor: no dead paths).
+
 **2026-12-21 (cloud, teaching wording)**
 - Hozaifa asked to drop the EraaSoft class size (it reads low) and to stop presenting the course as EraaSoft's: the course and roadmap come from all their teaching. Removed "25 students / class of 25" (Teaching, About, /now); the Teaching heading is now "How my data analysis course is built"; showcase text says "my data analysis classes"; the submit form offers EraaSoft, Arabian Academy or Other. Don't reintroduce per-class numbers.
 

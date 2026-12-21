@@ -1,6 +1,6 @@
 # Design: Desert Night
 
-The rules every page and section follows. The identity itself (story, mark, colors, type) lives in the profile repo at `brand/README.md`. This file turns it into rules for the site.
+The rules every page and section follows. The identity itself (story, mark, colors, type) lives in `brand/README.md` (a copy of the profile repo's `brand/` folder, which stays the source of truth; see `brand/` below). This file turns it into rules for the site.
 
 ## Story in one line
 A calm desert sky with warm lights below: scattered points of data joined into something you can navigate by. Hozaifa grew up in KSA and lives in Alexandria. *Risho* means feathers.
@@ -34,7 +34,7 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - **Tap targets:** 44px (`min-h-11`) for nav, chips and buttons on phones.
 - **Every page ends with the horizon footer** (`SiteFooter`, rendered once in the root layout, hidden on /admin).
 - **Search or ask from anywhere:** `/` or Ctrl/Cmd+K opens the palette (`CommandPalette`, list built on the server in `SitePalette`). The nav has a search button (desktop) and "Search or ask" in More (phone). New top-level pages go in `PAGES` there.
-- **The mark is drawn from geometry, never redrawn by hand:** `src/lib/markGeometry.ts` (brand grid: x = 305 + 100·x, y = 313 − 100·y). About uses it for the scroll story (`about/MarkStory.tsx`).
+- **The mark is drawn from geometry, never redrawn by hand:** `src/lib/markGeometry.ts` (brand grid: x = 305 + 100·x, y = 313 − 100·y). About uses it for the scroll story (`src/components/about/MarkStory.tsx`).
 
 ## Motion (GSAP + ScrollTrigger + Lenis)
 - Motion explains something: data travelling, stars assembling, a path being drawn. No decorative bouncing.
@@ -56,3 +56,7 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 ## Content honesty
 - Reviews, numbers and student work are real and approved, or the section shows a designed empty state. Never sample testimonials or invented metrics.
 - Student names and photos appear only with consent.
+
+## The brand folder
+`brand/` is a copy of `brand/` in the HozaifaMoustafa profile repo (copied at profile commit `f813650`, 2026-12-21): the identity README, every mark size, avatars, favicons, the LinkedIn banner and the generators in `brand/source/`. The profile repo is still the source of truth. When the brand changes there, copy the folder again (`cp -r ../HozaifaMoustafa/brand .`) and update the commit above. The site serves its own copies of the marks from `public/brand/`.
+
