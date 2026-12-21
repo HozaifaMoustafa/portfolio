@@ -26,6 +26,12 @@ import {
 type Step = "who" | "goal" | "skills" | "data" | "audience" | "hours" | "deadline" | "computer" | "note" | "done";
 type Msg = { from: "guide" | "you"; text: string };
 type Draft = Partial<Omit<Answers, "levels">> & { levels: Answers["levels"] };
+/** What the chat looked like before an answer, so "Back" can return to it. */
+type Snap = { msgs: Msg[]; step: Step; draft: Draft; data: DataSource[] };
+type Saved = Snap & { note: string; history: Snap[] };
+
+/** The unfinished chat survives a refresh, for this tab only. */
+const SAVE_KEY = "roadmap-chat-v1";
 
 const WHO: { v: Who; label: string }[] = [
   { v: "student", label: "Student or new graduate" },
@@ -95,8 +101,8 @@ const QUESTION: Record<Exclude<Step, "done">, string> = {
 const INTRO = "Hi! I'll ask a few quick questions and reshape the course roadmap around you. It takes about a minute.";
 
 const btn =
-  "rounded-full border border-line px-4 py-2 text-sm text-starlight transition-colors hover:border-feather focus-visible:border-feather disabled:opacity-40";
-const btnOn = "rounded-full border border-feather bg-feather/20 px-4 py-2 text-sm text-starlight";
+  "inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm text-starlight transition-colors hover:border-feather focus-visible:border-feather disabled:opacity-40";
+const btnOn = "inline-flex min-h-11 items-center rounded-full border border-feather bg-feather/20 px-4 py-2 text-sm text-starlight";
 const primary =
   "inline-flex min-h-11 items-center rounded-full bg-feather-deep px-5 text-sm font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-40";
 
@@ -113,8 +119,11 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
   const [overrides, setOverrides] = useState<Overrides>({});
   const [tailoring, setTailoring] = useState<"idle" | "busy" | "done" | "failed">("idle");
   const [copied, setCopied] = useState(false);
+  const [history, setHistory] = useState<Snap[]>([]);
+  const [mine, setMine] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLDivElement>(null);
+  const restored = useRef(false);
 
   // A shared link opens straight on the roadmap.
   const shown = answers ?? shared;
@@ -124,12 +133,74 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
     if (step !== "done" && msgs.length > 2) bottom.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [msgs, step]);
 
+  // Pick up an unfinished chat after a refresh (not when a shared link is open).
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    if (shared) {
+      try {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read from browser storage after mount
+        if (localStorage.getItem(`roadmap-mine:${encodeAnswers(shared)}`)) setMine(true);
+      } catch {
+        // ignore
+      }
+      return;
+    }
+    try {
+      const raw = sessionStorage.getItem(SAVE_KEY);
+      if (!raw) return;
+      const s = JSON.parse(raw) as Saved;
+      if (!s || !Array.isArray(s.msgs) || typeof s.step !== "string" || s.step === "done" || !s.draft?.levels) return;
+      setMsgs(s.msgs);
+      setStep(s.step);
+      setDraft(s.draft);
+      setData(Array.isArray(s.data) ? s.data : []);
+      setNote(typeof s.note === "string" ? s.note : "");
+      setHistory(Array.isArray(s.history) ? s.history : []);
+    } catch {
+      // ignore broken or blocked storage
+    }
+  }, [shared]);
+
+  // Save the chat as it goes; clear it once the roadmap is built.
+  useEffect(() => {
+    if (!restored.current) return;
+    try {
+      if (step === "done" || msgs.length <= 2) sessionStorage.removeItem(SAVE_KEY);
+      else sessionStorage.setItem(SAVE_KEY, JSON.stringify({ msgs, step, draft, data, note, history } satisfies Saved));
+    } catch {
+      // ignore
+    }
+  }, [msgs, step, draft, data, note, history]);
+
   const knowsWork = draft.who === "professional" || draft.who === "manager";
   const shortPath = knowsWork && (draft.goal === "faster" || draft.goal === "decide");
+  const sequence: Exclude<Step, "done">[] = [
+    "who",
+    "goal",
+    "skills",
+    ...(shortPath ? (["data", "audience"] as const) : []),
+    "hours",
+    "deadline",
+    "computer",
+    ...(aiEnabled && saveEnabled ? (["note"] as const) : []),
+  ];
+  const position = step === "done" ? sequence.length : sequence.indexOf(step) + 1;
 
   function say(you: string, next: Step) {
+    setHistory((h) => [...h, { msgs, step, draft, data }]);
     setMsgs((m) => [...m, { from: "you", text: you }, ...(next === "done" ? [] : [{ from: "guide" as const, text: QUESTION[next as Exclude<Step, "done">] }])]);
     setStep(next);
+  }
+
+  function back() {
+    const prev = history[history.length - 1];
+    if (!prev) return;
+    setHistory((h) => h.slice(0, -1));
+    setMsgs(prev.msgs);
+    setStep(prev.step);
+    setDraft(prev.draft);
+    setData(prev.data);
   }
 
   function finish(final: Draft & { computer: Answers["computer"] }, withNote: string) {
@@ -148,10 +219,14 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
     const code = encodeAnswers(a);
     try {
       window.history.replaceState(null, "", `?r=${code}`);
+      localStorage.setItem(`roadmap-mine:${code}`, "1");
     } catch {
       // ignore
     }
-    requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    requestAnimationFrame(() => {
+      top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+      top.current?.focus({ preventScroll: true });
+    });
     if (!saveEnabled) return;
     const wantsAi = aiEnabled && withNote.trim().length > 0;
     if (wantsAi) setTailoring("busy");
@@ -180,6 +255,7 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
     setAnswers(null);
     setOverrides({});
     setTailoring("idle");
+    setHistory([]);
     try {
       window.history.replaceState(null, "", window.location.pathname);
     } catch {
@@ -199,7 +275,7 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
 
   if (plan && (step === "done" || (shared && !answers && step === "who" && msgs.length === 2))) {
     return (
-      <div ref={top} className="scroll-mt-28">
+      <div ref={top} tabIndex={-1} aria-label="Your roadmap" className="scroll-mt-28 outline-none">
         <div className="mb-8 flex flex-wrap items-center gap-3 print:hidden">
           <button type="button" onClick={restart} className={btn}>
             {answers ? "Change my answers" : "Make my own"}
@@ -218,7 +294,9 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
             Print or save as PDF
           </button>
         </div>
-        {!answers ? <p className="mb-6 text-sm text-dim print:hidden">Someone shared this roadmap with you.</p> : null}
+        {!answers ? (
+          <p className="mb-6 text-sm text-dim print:hidden">{mine ? "Your saved roadmap. Your ticks are kept in this browser." : "Someone shared this roadmap with you."}</p>
+        ) : null}
         {tailoring === "busy" ? (
           <p role="status" className="mb-6 text-sm text-feather-soft">
             Reading your note and tailoring the plan…
@@ -228,13 +306,38 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
             I couldn&apos;t tailor it to your note this time, so this is the standard version for your answers.
           </p>
         ) : null}
-        <PlanView plan={plan} />
+        <PlanView plan={plan} code={encodeAnswers(shown!)} />
       </div>
     );
   }
 
   return (
     <div className="rounded-3xl border border-line bg-night-raised/40 p-5 sm:p-7">
+      <div className="mb-5 flex min-h-11 items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span aria-hidden className="flex items-center gap-1.5">
+            {sequence.map((s, i) => (
+              <span
+                key={s}
+                className={`h-1.5 w-1.5 rounded-full transition-colors ${i < position - 1 ? "bg-starlight" : i === position - 1 ? "bg-feather-soft" : "bg-dust"}`}
+              />
+            ))}
+          </span>
+          <span className="text-sm text-dim tabular-nums">
+            Question {position} of {sequence.length}
+          </span>
+        </div>
+        {history.length > 0 ? (
+          <button
+            type="button"
+            onClick={back}
+            aria-label="Back to the previous question"
+            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-muted transition-colors hover:text-starlight"
+          >
+            ← Back
+          </button>
+        ) : null}
+      </div>
       <ol aria-live="polite" className="space-y-3">
         {msgs.map((m, i) => (
           <li key={i} className={m.from === "you" ? "flex justify-end" : "flex gap-3"}>
@@ -279,7 +382,7 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
           <div className="space-y-3">
             {TOOLS.map((t) => (
               <div key={t.k} role="group" aria-label={t.label} className="flex flex-wrap items-center gap-2">
-                <span className="w-20 text-sm text-muted">{t.label}</span>
+                <span className="w-full text-sm text-muted sm:w-20">{t.label}</span>
                 {LEVELS.map((l) => (
                   <button
                     key={l.v}

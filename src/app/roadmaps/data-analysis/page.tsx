@@ -49,7 +49,7 @@ export default function DataAnalysisRoadmapPage() {
             </h2>
             <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted">
               Everything the personal version picks from. In the course, each module is one guided session of about five
-              hours, followed by practice on a project.
+              hours, followed by practice on a project. Open a module to see its topics.
             </p>
             <ol className="mt-10 space-y-14">
               {SECTIONS.map((tool, i) => {
@@ -62,21 +62,30 @@ export default function DataAnalysisRoadmapPage() {
                       <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{info.name}</h3>
                     </div>
                     <div>
-                      <ul className="grid gap-5 sm:grid-cols-2">
+                      <ul className="divide-y divide-line border-y border-line">
                         {mods.map((m) => (
-                          <li key={m.id} className="rounded-2xl border border-line p-5">
-                            <p className="font-serif text-lg font-semibold leading-snug tracking-tight">{m.title}</p>
-                            <p className="mt-1 text-sm leading-relaxed text-muted">{m.outcome}</p>
-                            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted marker:text-dust">
-                              {m.topics.map((t) => (
-                                <li key={t}>{t}</li>
-                              ))}
-                            </ul>
-                            {m.link ? (
-                              <a href={m.link.href} className="mt-3 inline-block text-sm text-feather-soft underline underline-offset-[3px]">
-                                {m.link.label}
-                              </a>
-                            ) : null}
+                          <li key={m.id}>
+                            <details className="group py-4">
+                              <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                                <span>
+                                  <span className="block font-serif text-lg font-semibold leading-snug tracking-tight">{m.title}</span>
+                                  <span className="mt-1 block text-sm leading-relaxed text-muted">{m.outcome}</span>
+                                </span>
+                                <span aria-hidden className="mt-1 shrink-0 text-dim transition-transform group-open:rotate-45">
+                                  +
+                                </span>
+                              </summary>
+                              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted marker:text-dust">
+                                {m.topics.map((t) => (
+                                  <li key={t}>{t}</li>
+                                ))}
+                              </ul>
+                              {m.link ? (
+                                <a href={m.link.href} className="mt-3 inline-block text-sm text-feather-soft underline underline-offset-[3px]">
+                                  {m.link.label}
+                                </a>
+                              ) : null}
+                            </details>
                           </li>
                         ))}
                       </ul>

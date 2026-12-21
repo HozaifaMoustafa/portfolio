@@ -219,7 +219,7 @@ Pieces:
 
 From the critique (design review + detector), in three batches:
 1. **Recruiter path and hygiene** (done, see session log).
-2. **Student flow:** roadmap chat gets a back step, progress and a saved draft; the finished plan ends with things to do (tick modules off as stars, ask about the plan, see capstones); the full catalog collapses.
+2. **Student flow** (done): the roadmap chat has "← Back", "Question N of M" with dots, and an unfinished chat survives a refresh (sessionStorage `roadmap-chat-v1`). Focus moves to the plan when it appears. In the plan, each module has "Mark as done"; ticks live in localStorage (`roadmap-done:<code>`) and light a constellation at the top ("X of N modules · Y of Z hours"). Roadmaps the visitor built are remembered (`roadmap-mine:<code>`), so their own link says "Your saved roadmap" instead of "Someone shared…". The plan ends with "When you get stuck": a mailto that carries the plan link, and student projects. The full catalog is compact rows; topics open per module.
 3. **Signature moves:** the story of the mark drawn on About; Ask from anywhere (a `/` shortcut).
 Open from the critique, not planned yet: work-card covers repeat a headline above the card title (F13); case-study closing band (F15); a sticky "four stars" reading rail on case studies (R4); hero stars as touchable facts (R2).
 
@@ -397,6 +397,10 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-21 (cloud, design upgrades, batch 2: student flow)**
+- Roadmap chat: back step, progress, saved draft, focus on the plan, skills picker fits phones, 44px option buttons. Plan: tickable modules + progress constellation, "When you get stuck" ending, warnings in a box instead of a side bar. Catalog collapsed. Details in "Design upgrades".
+- Checked: tsc, eslint, build, roadmap e2e 27/27 (the shared-link check now uses a fresh browser), new back/restore/progress e2e 16/16, nav 11/11, phone screenshots.
 
 **2026-12-21 (cloud, design critique + upgrades, batch 1)**
 - Hozaifa asked for an audit of the whole site and "make it cool", with full permission. Ran a two-part critique (design review 28/40 "Good"; detector + Lighthouse 96–100). Findings and the plan: see "Design upgrades (2026-12-21)" below.
