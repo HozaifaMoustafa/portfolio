@@ -251,7 +251,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           <fieldset>
             <legend className="text-sm font-medium text-starlight">Cohort</legend>
             <div className="mt-3 flex flex-wrap gap-2">
-              {["EraaSoft, 2026", "other"].map((v) => (
+              {["EraaSoft, 2026", "Arabian Academy", "other"].map((v) => (
                 <label key={v} className="cursor-pointer">
                   <input type="radio" name="cohort" value={v} checked={cohort === v} onChange={() => setCohort(v)} className="peer sr-only" />
                   <span className="inline-block rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors peer-checked:border-feather peer-checked:bg-feather/15 peer-checked:text-starlight peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-feather-soft hover:border-feather">

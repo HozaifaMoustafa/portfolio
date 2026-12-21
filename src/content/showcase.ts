@@ -1,5 +1,5 @@
 /*
- * Student showcase: capstone projects from the data analysis diploma Hozaifa teaches (EraaSoft first).
+ * Student showcase: capstone projects from the data analysis course Hozaifa teaches.
  *
  * Rules (see HANDOFF.md → "Student showcase"):
  * - Only real student work, added after Hozaifa approves it. Never sample or placeholder entries.

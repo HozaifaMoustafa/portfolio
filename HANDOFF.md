@@ -400,6 +400,9 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-21 (cloud, teaching wording)**
+- Hozaifa asked to drop the EraaSoft class size (it reads low) and to stop presenting the course as EraaSoft's: the course and roadmap come from all their teaching. Removed "25 students / class of 25" (Teaching, About, /now); the Teaching heading is now "How my data analysis course is built"; showcase text says "my data analysis classes"; the submit form offers EraaSoft, Arabian Academy or Other. Don't reintroduce per-class numbers.
+
 **2026-12-21 (cloud, design upgrades, batch 3: signature moves)**
 - Site-wide search-or-ask palette (`/`, Ctrl/Cmd+K, nav button) and the drawn-mark story on About. Details in "Design upgrades".
 - Checked: tsc, eslint, build, palette + mark e2e 15/15, roadmap 27/27, roadmap flow 16/16, nav 11/11, ask 11/11, desktop and phone screenshots, Impeccable detector clean. (notes-e2e's "draft not on /notes" fails locally only when the build ran with a published test note in the DB; test-data artifact.)

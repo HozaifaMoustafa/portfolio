@@ -8,7 +8,7 @@ export const ABOUT_INTRO = [
   "I also teach. More than 400 graduates have learned data analysis with me, and I teach the same process I use at work, in Arabic and English.",
 ];
 
-/** How the EraaSoft course is built (shown in the home page's Teaching section). */
+/** How Hozaifa's data analysis course is built: the same course across their classes, not one school. Shown in the home page's Teaching section. */
 export const COURSE_DESIGN =
   "Four tools, and each one ends in a capstone. Every team picks a business domain and keeps it for the whole course. Each domain is a fictional company with a client question, a messy dataset we built so every technique has real work to do, and an exact answer key. Designed with a co-instructor.";
 
@@ -25,7 +25,7 @@ export const EXPERIENCE: Role[] = [
     where: "EraaSoft",
     role: "Data analysis instructor",
     when: "Sep 2026 – now",
-    note: "Excel, Power BI, SQL and Python for a class of 25, taught in Arabic and English.",
+    note: "Excel, Power BI, SQL and Python, taught in Arabic and English.",
   },
   {
     where: "Arabian Academy",

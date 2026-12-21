@@ -30,7 +30,7 @@ export async function siteContext(): Promise<string> {
     `## Ventures, leadership and education (page: /about)\n${ALSO.map((r) => `- ${r.role}, ${r.where} (${r.when})${r.note ? `: ${r.note}` : ""}`).join("\n")}`,
   );
   out.push(
-    `## Teaching (page: / , section Teaching)\n400+ graduates taught. How the EraaSoft course is built: ${COURSE_DESIGN} Tools: ${TOOLS.join(", ")}. Domains: ${DOMAINS.join(", ")}.`,
+    `## Teaching (page: / , section Teaching)\n400+ graduates taught. How my data analysis course is built (the same course across my classes): ${COURSE_DESIGN} Tools: ${TOOLS.join(", ")}. Domains: ${DOMAINS.join(", ")}.`,
   );
 
   for (const p of PROJECTS) {

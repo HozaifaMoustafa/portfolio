@@ -12,7 +12,7 @@ Operation and automation engineer at **Arcay** since June 2026, remote. I built 
 
 ## Teaching
 
-Teaching data analysis at **EraaSoft** since September 2026: Excel, Power BI, SQL and Python for a class of 25, in Arabic and English. With their consent, students' capstone projects go into the [student showcase](/showcase).
+Teaching data analysis at **EraaSoft** since September 2026: Excel, Power BI, SQL and Python, in Arabic and English. With their consent, students' capstone projects go into the [student showcase](/showcase).
 
 ## Building
 

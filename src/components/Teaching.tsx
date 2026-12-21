@@ -6,12 +6,12 @@ import { COURSE_DESIGN } from "@/content/about";
  * Teaching: closes the intro's promise ("...and I teach others to do the same").
  * Numbers and places are from Hozaifa's resume and LinkedIn, approved for the site on 2026-12-19.
  * Student work and reviews come later, only with consent (see "Content honesty" in DESIGN.md).
- * The EraaSoft course design is from Hozaifa's private teaching-materials repo (HozaifaMoustafa/roadmaps,
+ * The course design (the same across Hozaifa's classes, not one school) is from Hozaifa's private teaching-materials repo (HozaifaMoustafa/roadmaps,
  * co-written with a co-instructor). Don't link it: it holds answer keys. Every company in it is fictional.
  */
 
 const PLACES = [
-  { where: "EraaSoft", role: "Data analysis instructor", when: "Sep 2026 – now", note: "25 students · Arabic & English" },
+  { where: "EraaSoft", role: "Data analysis instructor", when: "Sep 2026 – now", note: "Arabic & English" },
   { where: "Arabian Academy", role: "Data analysis instructor", when: "Sep 2025 – Oct 2026", note: "400+ graduates" },
   { where: "Pharos University", role: "Volunteer programming instructor", when: "Summers 2023 – 2025", note: "Three cohorts" },
 ];
@@ -48,7 +48,7 @@ export default function Teaching({ showcase = [], submitHref = "/showcase" }: { 
           ))}
         </ul>
         <div className="md:col-start-2">
-          <h3 className="font-serif text-xl font-semibold tracking-tight">How the EraaSoft course is built</h3>
+          <h3 className="font-serif text-xl font-semibold tracking-tight">How my data analysis course is built</h3>
           <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted">
             {COURSE_DESIGN}
           </p>

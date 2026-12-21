@@ -48,7 +48,7 @@ export default function ShowcaseIndex({ entries }: { entries: ShowcaseEntry[] })
       <div className="mt-12 rounded-3xl border border-dashed border-line bg-night-raised/40 p-8 md:p-12">
         <p className="font-serif text-2xl font-semibold tracking-tight">The first projects are on their way.</p>
         <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-muted">
-          They come from the current EraaSoft cohort as each team finishes its capstone. Every project appears only with
+          They come from my data analysis classes as each team finishes its capstone. Every project appears only with
           its team&apos;s consent.
         </p>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
