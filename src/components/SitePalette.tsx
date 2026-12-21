@@ -1,0 +1,28 @@
+import CommandPalette, { type PaletteItem } from "@/components/CommandPalette";
+import { PROJECTS } from "@/content/projects";
+import { askEnabled } from "@/lib/ask/config";
+
+/* Builds the palette's page list on the server, so the client gets titles and links only. */
+
+const PAGES: PaletteItem[] = [
+  { title: "Home", href: "/", hint: "Start here" },
+  { title: "Work", href: "/work", hint: "Every project, filtered by discipline" },
+  { title: "Data analysis roadmap", href: "/roadmaps/data-analysis", hint: "Answer a few questions and get your own plan" },
+  { title: "Roadmaps", href: "/roadmaps", hint: "Data analysis, data science, data engineering" },
+  { title: "Notes", href: "/notes", hint: "Articles on data work" },
+  { title: "Lab: data-quality checker", href: "/lab/data-quality", hint: "Check a CSV in your browser" },
+  { title: "Lab", href: "/lab", hint: "Small tools you can use" },
+  { title: "About", href: "/about", hint: "Experience, ventures, education" },
+  { title: "Resume", href: "/about#resume", hint: "Technical and teaching PDFs" },
+  { title: "Student showcase", href: "/showcase", hint: "Projects my students built" },
+  { title: "Teaching", href: "/#teaching", hint: "Courses and free materials" },
+  { title: "Contact", href: "/#contact", hint: "Email or send a message" },
+  { title: "Now", href: "/now", hint: "What I'm doing this month" },
+];
+
+export default function SitePalette() {
+  const work: PaletteItem[] = PROJECTS.filter((p) => p.caseStudy).map((p) => ({ title: p.title, href: `/work/${p.slug}`, hint: `Case study · ${p.oneLiner}` }));
+  const askOn = askEnabled();
+  const items = [...PAGES.slice(0, 2), ...work, ...PAGES.slice(2), ...(askOn ? [{ title: "Ask my work", href: "/ask", hint: "An AI answers from this site's pages" }] : [])];
+  return <CommandPalette items={items} askOn={askOn} />;
+}

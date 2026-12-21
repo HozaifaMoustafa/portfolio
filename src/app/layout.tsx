@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { SITE } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
 import FooterGate from "@/components/FooterGate";
+import SitePalette from "@/components/SitePalette";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", weight: ["500", "600", "700"] });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body>
         {children}
+        <SitePalette />
         <Suspense fallback={null}>
           <FooterGate>
             <SiteFooter />

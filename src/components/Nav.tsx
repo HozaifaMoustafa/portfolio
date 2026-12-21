@@ -5,8 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
+import { OPEN_PALETTE } from "@/components/CommandPalette";
 
 export const EMAIL = SITE.email;
+
+const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE));
 
 // On phones only the `phone` links fit in the bar; the rest sit behind "More".
 // "Get in touch" goes to the contact section ("/#contact" also works from other pages), where the
@@ -129,6 +132,18 @@ export default function Nav() {
                 >
                   <MoreLinks onPick={() => setMore(false)} />
                   <li>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMore(false);
+                        openPalette();
+                      }}
+                      className="block w-full rounded-xl px-4 py-3 text-left text-sm text-starlight hover:bg-night-raised"
+                    >
+                      Search or ask
+                    </button>
+                  </li>
+                  <li>
                     <a href={`mailto:${EMAIL}`} className="block rounded-xl px-4 py-3 text-sm text-muted hover:bg-night-raised">
                       Email me
                     </a>
@@ -136,6 +151,19 @@ export default function Nav() {
                 </ul>
               ) : null}
             </div>
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label="Search or ask (press /)"
+              title="Search or ask (press /)"
+              className="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm text-muted transition-colors hover:text-starlight sm:inline-flex"
+            >
+              <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4">
+                <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M13.5 13.5 18 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              <kbd className="hidden rounded-md border border-line px-1.5 text-xs leading-5 text-dim lg:inline">/</kbd>
+            </button>
             <Link
               href="/#contact"
               className="ml-1 inline-flex min-h-11 items-center rounded-full border border-line bg-night/60 px-4 text-sm font-medium transition-colors hover:border-feather hover:text-feather-soft sm:px-5"

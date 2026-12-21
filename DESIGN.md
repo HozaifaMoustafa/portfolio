@@ -33,6 +33,8 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - **One primary button:** `bg-feather-deep text-starlight hover:bg-feather` (5.1:1). The hero's "See the work" is the one inverse button (starlight on night). Secondary: `border border-line`, hover feather.
 - **Tap targets:** 44px (`min-h-11`) for nav, chips and buttons on phones.
 - **Every page ends with the horizon footer** (`SiteFooter`, rendered once in the root layout, hidden on /admin).
+- **Search or ask from anywhere:** `/` or Ctrl/Cmd+K opens the palette (`CommandPalette`, list built on the server in `SitePalette`). The nav has a search button (desktop) and "Search or ask" in More (phone). New top-level pages go in `PAGES` there.
+- **The mark is drawn from geometry, never redrawn by hand:** `src/lib/markGeometry.ts` (brand grid: x = 305 + 100·x, y = 313 − 100·y). About uses it for the scroll story (`about/MarkStory.tsx`).
 
 ## Motion (GSAP + ScrollTrigger + Lenis)
 - Motion explains something: data travelling, stars assembling, a path being drawn. No decorative bouncing.

@@ -220,7 +220,9 @@ Pieces:
 From the critique (design review + detector), in three batches:
 1. **Recruiter path and hygiene** (done, see session log).
 2. **Student flow** (done): the roadmap chat has "← Back", "Question N of M" with dots, and an unfinished chat survives a refresh (sessionStorage `roadmap-chat-v1`). Focus moves to the plan when it appears. In the plan, each module has "Mark as done"; ticks live in localStorage (`roadmap-done:<code>`) and light a constellation at the top ("X of N modules · Y of Z hours"). Roadmaps the visitor built are remembered (`roadmap-mine:<code>`), so their own link says "Your saved roadmap" instead of "Someone shared…". The plan ends with "When you get stuck": a mailto that carries the plan link, and student projects. The full catalog is compact rows; topics open per module.
-3. **Signature moves:** the story of the mark drawn on About; Ask from anywhere (a `/` shortcut).
+3. **Signature moves** (done):
+   - **Search or ask from any page:** press `/` or Ctrl/Cmd+K (or the search button in the nav; "Search or ask" in the phone More menu). Type to filter pages and case studies; when Ask is on, the first option sends the text to `/ask?q=…`. Files: `src/components/CommandPalette.tsx` (client, native `<dialog>`), `src/components/SitePalette.tsx` (server, builds the list; add new pages to `PAGES`), mounted in `src/app/layout.tsx`.
+   - **"Why the H is made of stars" on About:** the mark draws itself as you read three short steps (sky → six stars and stems → the feather whose shaft is the crossbar). Built from `src/lib/markGeometry.ts`, so the finished drawing equals `mark-night.svg`. Reduced motion shows the finished mark. Copy follows the brand README story; the line "Data work is the same move, joining points until a shape appears" is mine, so change it if it doesn't sound like you. File: `src/components/about/MarkStory.tsx`.
 Open from the critique, not planned yet: work-card covers repeat a headline above the card title (F13); case-study closing band (F15); a sticky "four stars" reading rail on case studies (R4); hero stars as touchable facts (R2).
 
 ## How the student showcase works
@@ -397,6 +399,10 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-21 (cloud, design upgrades, batch 3: signature moves)**
+- Site-wide search-or-ask palette (`/`, Ctrl/Cmd+K, nav button) and the drawn-mark story on About. Details in "Design upgrades".
+- Checked: tsc, eslint, build, palette + mark e2e 15/15, roadmap 27/27, roadmap flow 16/16, nav 11/11, ask 11/11, desktop and phone screenshots, Impeccable detector clean. (notes-e2e's "draft not on /notes" fails locally only when the build ran with a published test note in the DB; test-data artifact.)
 
 **2026-12-21 (cloud, design upgrades, batch 2: student flow)**
 - Roadmap chat: back step, progress, saved draft, focus on the plan, skills picker fits phones, 44px option buttons. Plan: tickable modules + progress constellation, "When you get stuck" ending, warnings in a box instead of a side bar. Catalog collapsed. Details in "Design upgrades".

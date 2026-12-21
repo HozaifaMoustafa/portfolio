@@ -3,6 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
 import { ABOUT_INTRO, ALSO, EXPERIENCE, type Role } from "@/content/about";
+import MarkStory from "@/components/about/MarkStory";
 
 /*
  * About: who Hozaifa is, the experience timeline and the resume downloads.
@@ -60,6 +61,15 @@ export default function AboutPage() {
               <p key={t}>{t}</p>
             ))}
           </div>
+
+          <section aria-labelledby="mark-title" className="mt-24">
+            <h2 id="mark-title" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight">
+              Why the H is made of stars
+            </h2>
+            <div className="mt-6">
+              <MarkStory />
+            </div>
+          </section>
 
           <section aria-labelledby="experience-title" className="mt-20">
             <h2 id="experience-title" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight">
