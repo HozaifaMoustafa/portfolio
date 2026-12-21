@@ -17,6 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...notes.map((n) => ({ url: `${SITE.url}/notes/${n.slug}`, lastModified: n.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
     ...(now ? [{ url: `${SITE.url}/now`, lastModified: now.updated, changeFrequency: "monthly" as const, priority: 0.6 }] : []),
     ...(askEnabled() ? [{ url: `${SITE.url}/ask`, changeFrequency: "monthly" as const, priority: 0.5 }] : []),
+    { url: `${SITE.url}/roadmaps`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE.url}/roadmaps/data-analysis`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/lab`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/lab/data-quality`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/showcase`, changeFrequency: "weekly", priority: 0.6 },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
@@ -8,16 +8,33 @@ import { SITE } from "@/lib/site";
 export const EMAIL = SITE.email;
 
 // Section links use "/#id" so they also work from other pages (like the 404).
+// On phones only the `phone` links fit in the bar; the rest sit behind "More".
 const LINKS = [
-  { href: "/work", label: "Work" },
+  { href: "/work", label: "Work", phone: true },
   { href: "/notes", label: "Notes" },
   { href: "/lab", label: "Lab" },
+  { href: "/roadmaps", label: "Roadmaps", phone: true },
   { href: "/about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#contact", label: "Contact", phone: true },
 ];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [more, setMore] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!more) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !moreRef.current?.contains(e.target as Node)) setMore(false);
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [more]);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -35,7 +52,7 @@ export default function Nav() {
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] print:hidden transition-[background-color,border-color] duration-300 ${
           scrolled ? "border-b border-line bg-night/95 backdrop-blur-md" : "border-b border-transparent"
         }`}
       >
@@ -52,11 +69,47 @@ export default function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="rounded-full px-2 py-2 text-sm text-muted transition-colors hover:text-starlight sm:px-3 lg:px-4"
+                className={`rounded-full px-2 py-2 text-sm text-muted transition-colors hover:text-starlight sm:px-3 lg:px-4 ${
+                  l.phone ? "" : "hidden sm:inline-block"
+                }`}
               >
                 {l.label}
               </Link>
             ))}
+            <div ref={moreRef} className="relative sm:hidden">
+              <button
+                type="button"
+                aria-expanded={more}
+                aria-controls="nav-more"
+                onClick={() => setMore((m) => !m)}
+                className="rounded-full px-2 py-2 text-sm text-muted transition-colors hover:text-starlight"
+              >
+                More
+              </button>
+              {more ? (
+                <ul
+                  id="nav-more"
+                  className="absolute right-0 top-full mt-2 min-w-40 rounded-2xl border border-line bg-night/95 p-2 shadow-xl backdrop-blur-md"
+                >
+                  {LINKS.filter((l) => !l.phone).map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        onClick={() => setMore(false)}
+                        className="block rounded-xl px-4 py-3 text-sm text-starlight hover:bg-night-raised"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <a href={`mailto:${EMAIL}`} className="block rounded-xl px-4 py-3 text-sm text-feather-soft hover:bg-night-raised">
+                      Get in touch
+                    </a>
+                  </li>
+                </ul>
+              ) : null}
+            </div>
             <a
               href={`mailto:${EMAIL}`}
               className="ml-1 hidden rounded-full border border-line bg-night/60 px-5 py-2.5 text-sm font-medium transition-colors hover:border-feather hover:text-feather-soft sm:inline-block"

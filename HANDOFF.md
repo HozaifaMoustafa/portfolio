@@ -2,7 +2,7 @@
 
 Where the portfolio stands, how it's built and what comes next. Read this with `DESIGN.md` (the design rules) and `AGENTS.md` (Next.js version notes) before changing anything.
 
-## Start here (next session, updated 2026-12-20)
+## Start here (next session, updated 2026-12-21)
 
 All code for round 2 is done and live (Phases 1–9, see the Round 2 plan and the session log). What's left is setup in Hozaifa's accounts, then live checks.
 
@@ -16,8 +16,9 @@ All code for round 2 is done and live (Phases 1–9, see the Round 2 plan and th
 2. Open `/admin`, log in, then one live test each: showcase submission (submit, approve, delete), a contact message (shows in /admin → Messages), a subscription.
 3. Later keys, each turns on one feature: `RESEND_API_KEY` (email alerts; Resend account with hozaifa.dev@gmail.com), `GITHUB_TOKEN` (fine-grained, public, read-only; star field), `ANTHROPIC_API_KEY` (Ask; optional `ASK_DAILY_CAP`, default 200), `EMAIL_FROM` once a domain is verified in Resend.
 4. ~~/now~~ approved by Hozaifa on 2026-12-21 and live (`approved: true` in `src/content/now.ts`). Edits from now on go through /admin → Now.
-5. Optional: the cluster is in Singapore and Vercel functions run in the US by default. If pages feel slow, set the function region to `sin1` (Vercel project settings → Functions, or `vercel.json` `"regions": ["sin1"]`).
-6. Other items on Hozaifa's side: reviews, domain (end of month), Search Console page requests, LinkedIn post, Soft Skills PDF question.
+5. ~~Function region~~ done 2026-12-21: `vercel.json` sets `"regions": ["sin1"]` (Singapore, next to the Atlas cluster). Hozaifa approved.
+6. Other items on Hozaifa's side: reviews, domain (end of month), Search Console page requests (add /roadmaps and /roadmaps/data-analysis), LinkedIn post, Arcay-Ai repo access for the Arcay Booking case study.
+7. Roadmaps: data analysis is live at /roadmaps/data-analysis (see "How the roadmaps work"). Data engineering and data science are "Coming soon" cards; Hozaifa will write them.
 
 ## Status
 
@@ -28,7 +29,7 @@ All code for round 2 is done and live (Phases 1–9, see the Round 2 plan and th
 | Next | See **Gaps and next steps** below. Content-blocked: projects, teaching, reviews. Not blocked: first production build, nav, 404, SEO, a11y. |
 | Deploy | **Live:** https://hozaifamoustafa.vercel.app (added 2026-12-18 at Hozaifa's request; the auto address `portfolio-chi-ebon-21.vercel.app` still works, and a redirect to the main one can only be set in the dashboard: Settings → Domains → Edit → Redirect to. Vercel project `portfolio`, id `prj_olr4XXUyFPOfUMtna9zpV1qOzubf`, team `hozaifa2`, id `team_9OgFZLcxb098stsdr6ALB467`). Production = `master`. On 2026-12-18 Hozaifa chose to fast-forward `master` to `claude/portfolio-v1` so the new site is live (the old site stays in git history). Pushes to `claude/portfolio-v1` make a preview at `portfolio-git-claude-portfolio-v1-hozaifa2.vercel.app` (needs a Vercel login); merge to `master` to update the live site. **Decision (2026-12-18): push every change to both `claude/portfolio-v1` and `master`** (`git push origin claude/portfolio-v1 && git push origin claude/portfolio-v1:master`), so each change goes live at once. Check builds with the Vercel connector (`list_deployments`, `web_fetch_vercel_url`); this cloud session's network can't open vercel.app directly. |
 | Contact email | `hozaifa.dev@gmail.com` (`SITE.email` in `src/lib/site.ts`; `Nav.tsx` re-exports it as `EMAIL`). LinkedIn is `SITE.linkedin`. |
-| Last updated | 2026-12-20 (cloud session: Atlas setup with Hozaifa; see "Start here") |
+| Last updated | 2026-12-21 (cloud session: roadmaps, Singapore region, phone "More" menu; see "Start here") |
 
 ## Stack
 
@@ -201,6 +202,19 @@ Pieces:
 - Email builders live in `src/lib/newsletter.ts`, outside the `"use server"` files, so visitors can't call them to send mail.
 - Tested with a mock Resend server (scratch `mock-resend.js` pattern: a Node http server that logs requests; start the app with `RESEND_API_URL=http://localhost:3999`).
 
+## How the roadmaps work
+
+`/roadmaps` is a map of the data world: what every track shares, then three tracks. Only **data analysis** is built; data engineering and data science are dashed "Coming soon" cards (set `ready: true` in `TRACKS` once written). `/roadmaps/data-analysis` asks a few questions in a chat and reshapes the course path around the answers.
+
+- **Credit:** the data analysis roadmap is by **Hozaifa Moustafa and Asma Magdy** (Hozaifa asked for joint credit on 2026-12-21; the course materials spell it "Magdy", Hozaifa typed "Magdi" once, so check with them if it should change). One constant, `DA_AUTHORS` in `src/content/roadmaps.ts`, feeds the track page, hub card, preview card and print. The Teaching card and the Ask context also say it.
+- **Content:** `src/content/roadmaps.ts` holds the modules (tool, title, outcome, topics, guided hours, Windows-only flag), the capstone line per tool, `COURSE_PATH` and `TRACKS`. It is a summary of the private `roadmaps` repo (DA diploma + the private-client builder). Never link that repo or copy its datasets, answer keys or fictional company names.
+- **Engine:** `src/lib/roadmap/engine.ts`, pure functions. Students and career switchers get the full course path (with "skip" or "review" per tool from their level); people who already work with data, and managers, get a short path built from what data they have and who they show it to. Hours = guided × 2 (capped on the short path); a deadline cuts the plan but always keeps the essentials and moves the rest to "Later". Mac users get a note on Windows-only modules. Answers are encoded as a short code in `?r=`, so a plan link can be shared and reopened.
+- **Chat:** `src/components/roadmap/RoadmapGuide.tsx` (client). The last step is an optional free-text note, shown only when the DB and `ANTHROPIC_API_KEY` both exist.
+- **AI tailoring:** `src/app/api/roadmap/route.ts` sends the answers, the current plan and the note to `ASK_MODEL` with structured output (`zodOutputFormat`, module ids as an enum), so the model can only add, drop or annotate real catalog modules and write a short intro. 20/hour per visitor, shares the Ask daily cap. Without the key, the plan is rules-only and works the same.
+- **Logging:** every finished plan is saved to the `roadmaps` collection (answers, code, note, tailoring result, tokens; no IP). /admin → Roadmaps shows tallies and each plan with a "See their roadmap" link.
+- **Print:** "Print or save as PDF" opens every "What it covers" section first, and print CSS turns the page light.
+- **Tests:** `roadmap-e2e.js` (27 checks) and `nav-check.js` in the session scratchpad; recreate from the session log if needed.
+
 ## How the student showcase works
 
 Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atlas**). Hozaifa reviews at **`/admin`** and approves; approved projects appear on `/showcase` with their own page `/showcase/<slug>` and a sitemap entry, automatically. The Google Form (`SITE.showcaseForm`) stays as a fallback link and is used for the submit button when the database isn't configured.
@@ -223,7 +237,7 @@ Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atl
 
 **Adding an entry by hand** (rare, e.g. an older project): still possible in `SHOWCASE` in `src/content/showcase.ts` with a consent record; the rules below apply to both paths.
 
-Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking. Power BI "Publish to web" is fine because the course data is fictional (Hozaifa confirmed). Embeds load only on click, in a sandboxed iframe. Every entry page says the company and data are fictional.
+Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking (exception: Hozaifa asked on 2026-12-21 that the roadmaps credit **Asma Magdy** jointly). Power BI "Publish to web" is fine because the course data is fictional (Hozaifa confirmed). Embeds load only on click, in a sandboxed iframe. Every entry page says the company and data are fictional.
 
 Phase 2 (later): accounts for students, open submissions from across the region, a subdomain. The submissions model and review flow here are the base for it.
 
@@ -375,6 +389,12 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-21 (cloud, roadmaps)**
+- Built `/roadmaps` and `/roadmaps/data-analysis` (see "How the roadmaps work"), with share links, print, AI tailoring, admin tab, preview cards, sitemap and Ask context. Joint credit to Asma Magdy at Hozaifa's request.
+- Copy lines (Contact heading + pipeline steps): approved by Hozaifa. Function region moved to Singapore (`vercel.json`). Soft Skills masterclass deck added to Teaching as a free PDF (`public/teaching/`), checked to hold no other names.
+- Nav: six links didn't fit on phones, so below `sm` the bar shows Work, Roadmaps, Contact and a "More" menu (Notes, Lab, About, Get in touch; Escape and outside click close it).
+- Checked: tsc, eslint, build, 27/27 roadmap e2e (twice), 11/11 nav checks, print PDF has all topics and the credit.
 
 **2026-12-21 (cloud, open questions with Hozaifa)**
 - /now approved and live. Profile repo: the LinkedIn banner commits were fast-forwarded into `main` (Hozaifa approved).

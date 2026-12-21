@@ -67,6 +67,35 @@ export default function Teaching({ showcase = [], submitHref = "/showcase" }: { 
               ))}
             </dd>
           </dl>
+          <div className="mt-10">
+            <p className="text-sm font-medium text-dim">Free from my classes</p>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              <li>
+                <Link
+                  href="/roadmaps/data-analysis"
+                  className="group block h-full rounded-2xl border border-line p-4 transition-colors hover:border-feather"
+                >
+                  <span className="text-xs text-dim">Roadmap · personal</span>
+                  <span className="mt-1 block font-serif text-lg font-semibold leading-snug tracking-tight">
+                    Your data analysis roadmap
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">The course path, reshaped around your answers. Built with Asma Magdy.</span>
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="/teaching/personal-branding-for-data-analysts.pdf"
+                  className="group block h-full rounded-2xl border border-line p-4 transition-colors hover:border-feather"
+                >
+                  <span className="text-xs text-dim">Slides · PDF, 12 pages</span>
+                  <span className="mt-1 block font-serif text-lg font-semibold leading-snug tracking-tight">
+                    Personal branding for data analysts
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">LinkedIn, a portfolio that gets read, and showing Power BI work.</span>
+                </a>
+              </li>
+            </ul>
+          </div>
           {latest.length > 0 ? (
             <div className="mt-10">
               <p className="text-sm font-medium text-dim">From the student showcase</p>

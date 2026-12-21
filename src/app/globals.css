@@ -130,3 +130,21 @@ main p a {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+
+/* Printing a roadmap: dark theme off, so the page reads on paper. */
+@media print {
+  html,
+  body,
+  main {
+    background: #fff !important;
+    color: #13162e !important;
+  }
+  main * {
+    color: #13162e !important;
+    border-color: #b9b4c9 !important;
+    background-color: transparent !important;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+}

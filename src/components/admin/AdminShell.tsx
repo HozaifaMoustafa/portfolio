@@ -18,6 +18,7 @@ const TABS = [
   { key: "messages", label: "Messages", href: "/admin/messages" },
   { key: "subscribers", label: "Subscribers", href: "/admin/subscribers" },
   { key: "questions", label: "Questions", href: "/admin/questions" },
+  { key: "roadmaps", label: "Roadmaps", href: "/admin/roadmaps" },
 ] as const;
 
 export type AdminTab = (typeof TABS)[number]["key"];

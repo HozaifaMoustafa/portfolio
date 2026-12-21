@@ -2,6 +2,7 @@ import "server-only";
 import { PROJECTS } from "@/content/projects";
 import { ABOUT_INTRO, ALSO, COURSE_DESIGN, EXPERIENCE } from "@/content/about";
 import { LAB_TOOLS } from "@/content/lab";
+import { MODULES, TOOL_INFO, TRACKS } from "@/content/roadmaps";
 import { REVIEWS } from "@/content/reviews";
 import { DOMAINS, TOOLS } from "@/content/showcase";
 import { SITE } from "@/lib/site";
@@ -62,6 +63,13 @@ export async function siteContext(): Promise<string> {
   }
 
   out.push(`## The Lab (page: /lab)\nFree tools that run in the browser.\n${LAB_TOOLS.map((t) => `- ${t.title} (page: /lab/${t.slug}): ${t.summary} ${t.forWho}`).join("\n")}`);
+
+  out.push(
+    `## Data roadmaps (page: /roadmaps)\nA map of the data world. Tracks: ${TRACKS.map((t) => `${t.name} (${t.ready ? `ready, page: /roadmaps/${t.slug}` : "coming soon"}): ${t.oneLiner}`).join("; ")}.\n` +
+      `The data analysis roadmap (page: /roadmaps/data-analysis) is the path Hozaifa teaches, built together with Asma Magdy (joint credit: she helped a lot in building it and the course materials), and a short guided chat reshapes it around the visitor's answers (goal, current skills, hours a week, deadline, computer). Modules:\n` +
+      MODULES.map((m) => `- ${TOOL_INFO[m.tool].name}: ${m.title}. ${m.outcome}`).join("\n"),
+  );
+  out.push("## Free slides (page: / , section Teaching)\nPersonal branding for data analysts: masterclass slides (PDF) at /teaching/personal-branding-for-data-analysts.pdf.");
 
   if (REVIEWS.length) {
     out.push(`## Reviews (page: / , section Reviews)\n${REVIEWS.map((r) => `- "${r.quote}" — ${r.name}, ${r.role} at ${r.org} (${r.relation})`).join("\n")}`);
