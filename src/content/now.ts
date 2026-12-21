@@ -4,8 +4,8 @@
  * approves it: set `approved: true` only after they say so. Update `updated` whenever the text changes.
  */
 export const NOW_DRAFT = {
-  approved: false,
-  updated: "2026-12-19",
+  approved: true,
+  updated: "2026-12-21",
   body: `## Work
 
 Operation and automation engineer at **Arcay** since June 2026, remote. I built the AI-agent booking system for Arcay Studio, an AI agent for architectural engineering.

@@ -15,7 +15,7 @@ All code for round 2 is done and live (Phases 1–9, see the Round 2 plan and th
 1. ~~`MONGODB_URI`~~ done. Hozaifa adds `ADMIN_PASSWORD` (Production, Secret) and redeploys. Never ask for or print these values in chat.
 2. Open `/admin`, log in, then one live test each: showcase submission (submit, approve, delete), a contact message (shows in /admin → Messages), a subscription.
 3. Later keys, each turns on one feature: `RESEND_API_KEY` (email alerts; Resend account with hozaifa.dev@gmail.com), `GITHUB_TOKEN` (fine-grained, public, read-only; star field), `ANTHROPIC_API_KEY` (Ask; optional `ASK_DAILY_CAP`, default 200), `EMAIL_FROM` once a domain is verified in Resend.
-4. Hozaifa approves or edits the /now draft (`src/content/now.ts`, or write and publish it in /admin → Now).
+4. ~~/now~~ approved by Hozaifa on 2026-12-21 and live (`approved: true` in `src/content/now.ts`). Edits from now on go through /admin → Now.
 5. Optional: the cluster is in Singapore and Vercel functions run in the US by default. If pages feel slow, set the function region to `sin1` (Vercel project settings → Functions, or `vercel.json` `"regions": ["sin1"]`).
 6. Other items on Hozaifa's side: reviews, domain (end of month), Search Console page requests, LinkedIn post, Soft Skills PDF question.
 
@@ -376,6 +376,11 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-21 (cloud, open questions with Hozaifa)**
+- /now approved and live. Profile repo: the LinkedIn banner commits were fast-forwarded into `main` (Hozaifa approved).
+- Arcay Booking: Hozaifa will give repo access; the session couldn't attach `Arcay-Ai/booking-product-` yet.
+- Soft Skills PDF: Hozaifa didn't remember it; identified as their own masterclass deck, decision pending.
+
 **2026-12-20 (cloud, setup with Hozaifa)**
 - Walked through Atlas on the phone: cluster `portfolio-showcase` is active (Singapore, free), `0.0.0.0/0` added to the IP access list, database user `portfolio` created. Stopped before the connection string went into Vercel. Next steps are in "Start here" at the top.
 - Hozaifa continues in another session that has the MongoDB and Vercel connectors.
@@ -596,7 +601,7 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [x] Teaching: places and numbers (2026-12-19). Student work goes to `/showcase`, with consent
 - [ ] More reviews with name, role and OK to publish (1 live: Sara Beshir; see "How reviews work")
 - [x] About: bio done (2026-12-19). No personal photo anywhere on the site (Hozaifa's call)
-- [ ] Is `Soft Skills and Personal Branding for Data Analysts.pdf` (on `master`) your teaching material, and should it appear?
+- [ ] `Soft Skills and Personal Branding for Data Analysts.pdf` (on `master`): Hozaifa didn't remember it (2026-12-21). It's a Google Slides export titled "Interactive Soft Skills Masterclass: Personal Branding & Impact for Modern Data Analysts", by Eng. Hozaifa Moustafa. Ask whether to show it in Teaching; until then leave it unlinked.
 - [ ] Approve the copy lines: Work "Work that people use to decide things.", Contact "Have data that should be doing more? Let's talk.", and the four pipeline step texts
 - [x] LinkedIn in the footer and About (2026-12-19)
 - [x] Domain: `hozaifamoustafa.vercel.app` (use it for `metadataBase`, sitemap and robots)
@@ -609,8 +614,8 @@ Tick these off as they're done. **[me]** = needs Hozaifa. **[code]** = can be do
 - [x] Performance (2026-12-18): Lighthouse phone 91 (was 70; blocking time 1.2 s → 0.14 s), desktop 100, CLS 0. 3D loads after idle and is skipped without a real GPU. Still to do: try the 3D on a real low-end phone. Phone LCP (3.3 s simulated) is the still mark appearing after idle.
 - [x] `/work` and `/work/[slug]` (2026-12-19)
 - [x] `/about` (2026-12-19): bio, experience, leadership and education, resume downloads
-- [ ] `/contact` page with a form (server action). Needs a way to deliver mail (e.g. Resend + an API key) or keep mailto only
-- [ ] Optional: the GitHub contribution star field in Contact (skipped on 2026-12-18; needs a GitHub token)
+- [x] Contact form (Phase 7): on the home Contact section, no separate /contact page
+- [x] GitHub contribution star field in Contact (Phase 8; shows once `GITHUB_TOKEN` is set)
 
 ## Landing page plan (in order)
 
@@ -638,7 +643,7 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | 3 | Media Station (scraping, media, microservices) | private client repos (backend + frontend) | private | Scraping, microservices architecture | on site as "Arabic media-monitoring platform" (approved; no link, private) |
 | 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | card approved; live at https://paytrack.vercel.app; goes in the side-projects shelf |
 | 5 | Studio (Arcay): an architectural-engineer AI agent | `HozaifaMoustafa/arcay` is empty | private | AI agents, product | dropped: Hozaifa chose Booking only |
-| 6 | Booking (Arcay) | `Arcay-Ai/booking-product-` | private | AI agents in a real company | waiting: this session has no access to the Arcay-Ai org |
+| 6 | Booking (Arcay) | `Arcay-Ai/booking-product-` | private | AI agents in a real company | waiting: Hozaifa will give repo access (2026-12-21). Adding it failed: the Claude GitHub App needs access to the Arcay-Ai org (github.com/settings/installations, an org admin approves). Card shows no code or client data |
 | 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |
 | 8 | personal-os | `HozaifaMoustafa/personal-os` | public | Open source | on site (Building now, MIT added) |
 | 9 | RAG system | `Upheal1/Upheal-RAG-System` | public | AI architecture, project management | on site, **lead (featured) card**: Hozaifa ranks it above STC |
