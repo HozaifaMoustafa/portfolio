@@ -27,7 +27,7 @@ function Chips<T extends string>({
           type="button"
           onClick={() => onChange(d)}
           aria-pressed={value === d}
-          className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+          className={`min-h-11 rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
             value === d ? "border-feather bg-feather/15 text-starlight" : "border-line text-muted hover:border-feather hover:text-starlight"
           }`}
         >

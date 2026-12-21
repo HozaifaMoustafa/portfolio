@@ -4,16 +4,13 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Link from "next/link";
 import { EMAIL } from "@/components/Nav";
-import { SITE } from "@/lib/site";
 import ContactForm from "@/components/ContactForm";
 import ContribStars from "@/components/ContribStars";
 import type { Contributions } from "@/lib/github";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export const GITHUB = "https://github.com/HozaifaMoustafa";
 
 /*
  * Contact: the email front and centre, with a copy button, plus GitHub.
@@ -21,11 +18,9 @@ export const GITHUB = "https://github.com/HozaifaMoustafa";
  */
 
 export default function Contact({
-  showNow = false,
   formEnabled = false,
   contributions = null,
 }: {
-  showNow?: boolean;
   formEnabled?: boolean;
   contributions?: Contributions | null;
 }) {
@@ -64,16 +59,13 @@ export default function Contact({
       id="contact"
       ref={root}
       aria-labelledby="contact-title"
-      className="bg-[linear-gradient(to_bottom,var(--night),var(--night-deep))] px-[max(5vw,16px)] pt-[clamp(96px,12vw,160px)] pb-10"
+      className="bg-night px-[max(5vw,16px)] pt-[clamp(96px,12vw,160px)] pb-[clamp(48px,6vw,80px)]"
     >
       <div className="mx-auto max-w-6xl">
-        <p data-rise className="text-sm font-medium text-dim">
-          Contact
-        </p>
         <h2
           data-rise
           id="contact-title"
-          className="mt-3 max-w-3xl font-serif text-[clamp(38px,5.4vw,72px)] font-semibold leading-[1.05] tracking-tight"
+          className="max-w-3xl font-serif text-[clamp(38px,5.4vw,72px)] font-semibold leading-[1.05] tracking-tight"
         >
           Have data that should be doing more? Let&apos;s talk.
         </h2>
@@ -106,34 +98,6 @@ export default function Contact({
 
         {contributions && <ContribStars data={contributions} />}
 
-        <footer className="mt-[clamp(96px,12vw,160px)] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm text-dim">
-          <p>Hozaifa Moustafa · Alexandria, Egypt</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="/about#resume" className="transition-colors hover:text-feather-soft">
-              Resume
-            </Link>
-            {showNow && (
-              <Link href="/now" className="transition-colors hover:text-feather-soft">
-                Now
-              </Link>
-            )}
-            <Link href="/notes" className="transition-colors hover:text-feather-soft">
-              Notes
-            </Link>
-            <Link href="/lab" className="transition-colors hover:text-feather-soft">
-              Lab
-            </Link>
-            <Link href="/showcase" className="transition-colors hover:text-feather-soft">
-              Student showcase
-            </Link>
-            <a href={SITE.linkedin} className="transition-colors hover:text-feather-soft" target="_blank" rel="noreferrer">
-              LinkedIn <span aria-hidden>↗</span>
-            </a>
-            <a href={GITHUB} className="transition-colors hover:text-feather-soft" target="_blank" rel="noreferrer">
-              GitHub <span aria-hidden>↗</span>
-            </a>
-          </div>
-        </footer>
       </div>
     </section>
   );

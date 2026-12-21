@@ -215,6 +215,14 @@ Pieces:
 - **Print:** "Print or save as PDF" opens every "What it covers" section first, and print CSS turns the page light.
 - **Tests:** `roadmap-e2e.js` (27 checks) and `nav-check.js` in the session scratchpad; recreate from the session log if needed.
 
+## Design upgrades (2026-12-21)
+
+From the critique (design review + detector), in three batches:
+1. **Recruiter path and hygiene** (done, see session log).
+2. **Student flow:** roadmap chat gets a back step, progress and a saved draft; the finished plan ends with things to do (tick modules off as stars, ask about the plan, see capstones); the full catalog collapses.
+3. **Signature moves:** the story of the mark drawn on About; Ask from anywhere (a `/` shortcut).
+Open from the critique, not planned yet: work-card covers repeat a headline above the card title (F13); case-study closing band (F15); a sticky "four stars" reading rail on case studies (R4); hero stars as touchable facts (R2).
+
 ## How the student showcase works
 
 Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atlas**). Hozaifa reviews at **`/admin`** and approves; approved projects appear on `/showcase` with their own page `/showcase/<slug>` and a sitemap entry, automatically. The Google Form (`SITE.showcaseForm`) stays as a fallback link and is used for the submit button when the database isn't configured.
@@ -389,6 +397,18 @@ Rules that apply throughout:
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
 ## Session log
+
+**2026-12-21 (cloud, design critique + upgrades, batch 1)**
+- Hozaifa asked for an audit of the whole site and "make it cool", with full permission. Ran a two-part critique (design review 28/40 "Good"; detector + Lighthouse 96–100). Findings and the plan: see "Design upgrades (2026-12-21)" below.
+- Batch 1 shipped:
+  - Hero: no label above the name; role in the body ("Full-stack data scientist in Alexandria, raised in KSA"); "See the work" goes to the work, "Get in touch" to the contact section; a Resume link; the scroll cue fades with the copy.
+  - Home: the Intro line is gone (it repeated the hero). Pipeline heading is now "Every project walks the same four stars."; the data packet is bigger, the active step lights in feather, the pin is shorter (170%).
+  - Nav: "you are here" dot + `aria-current`, 44px targets, one "Get in touch"/"Contact" button to `/#contact` (no more bare mailto).
+  - New `SiteFooter` (horizon: dust stars, dune ridge, warm lights, the mark on the ridge) on every page except /admin; the old footer inside Contact is gone.
+  - Section labels above headings removed site-wide; mono labels moved to Inter; `alert` token replaces stray rose hex values; one primary button style (404 button contrast fixed); Teaching intro is sticky on desktop; Ask keeps the question and offers "Try again" on errors; Lab score has "How the score works"; filter chips are 44px; `text-wrap: balance/pretty` and themed scrollbars.
+  - Performance: `WorkSky` imported `skyPointer` from `SkyBackdrop`, which pulled all of three.js (900 KB) into /work's bundle, and every page prefetched it. Moved to `sky/skyPointer.ts`.
+  - **Bug fixed (was in production):** with Cache Components, `/notes/[slug]`, `/work/[slug]` and `/showcase/[slug]` returned 500 when rendered at request time (a note published after a deploy, or a page revalidated by a tag). They now export `instant = false`. The nav's current-path links sit behind Suspense for the same reason.
+- Checked: tsc, eslint, build, roadmap e2e 27/27, nav 11/11, notes/ask/showcase e2e pass on a fresh test DB (now-e2e's two "404 while unpublished" checks fail by design since /now is approved).
 
 **2026-12-21 (cloud, roadmaps)**
 - Built `/roadmaps` and `/roadmaps/data-analysis` (see "How the roadmaps work"), with share links, print, AI tailoring, admin tab, preview cards, sitemap and Ask context. Joint credit to Asma Magdy at Hozaifa's request.

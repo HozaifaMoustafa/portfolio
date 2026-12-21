@@ -8,6 +8,10 @@ import Markdown from "@/components/notes/Markdown";
 import { SITE } from "@/lib/site";
 import { formatDate, getNoteBySlug, getPublishedNotes } from "@/lib/notes-db";
 
+// Slugs published after the build (or a page revalidated by a tag) render on request, blocking, instead of
+// failing the static-shell check: params are only known at runtime for them.
+export const instant = false;
+
 /* One published note. Notes published after the build render on their first visit (the list is cached by tag). */
 
 export async function generateStaticParams() {

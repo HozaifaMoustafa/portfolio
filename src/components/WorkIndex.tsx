@@ -26,7 +26,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
             type="button"
             onClick={() => setFilter(d)}
             aria-pressed={filter === d}
-            className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+            className={`min-h-11 rounded-full border px-4 py-2 text-sm transition-colors ${
               filter === d
                 ? "border-feather bg-feather/15 text-starlight"
                 : "border-line text-muted hover:border-feather hover:text-starlight"
@@ -39,7 +39,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
 
       <section aria-labelledby="case-studies" className="mt-12">
         <h2 id="case-studies" className="text-sm font-medium text-dim">
-          Case studies <span className="font-mono text-xs">({selected.length})</span>
+          Case studies <span className="tabular-nums">({selected.length})</span>
         </h2>
         {selected.length > 0 ? (
           <ul className="mt-6 grid gap-6 lg:grid-cols-3">
@@ -56,7 +56,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
 
       <section aria-labelledby="side-projects" className="mt-16">
         <h2 id="side-projects" className="text-sm font-medium text-dim">
-          Side projects <span className="font-mono text-xs">({side.length})</span>
+          Side projects <span className="tabular-nums">({side.length})</span>
         </h2>
         {side.length > 0 ? (
           <ul className="mt-6 border-t border-line">

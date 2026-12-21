@@ -36,7 +36,7 @@ function Field({
       {hint && <p className="mt-1 text-sm leading-relaxed text-dim">{hint}</p>}
       {children}
       {error && (
-        <p id={`${htmlFor}-error`} className="mt-2 text-sm text-[#f3a8a8]" role="alert">
+        <p id={`${htmlFor}-error`} className="mt-2 text-sm text-alert" role="alert">
           {error}
         </p>
       )}
@@ -71,7 +71,7 @@ function Choices({
         ))}
       </div>
       {error && (
-        <p className="mt-2 text-sm text-[#f3a8a8]" role="alert">
+        <p className="mt-2 text-sm text-alert" role="alert">
           {error}
         </p>
       )}
@@ -119,7 +119,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
   return (
     <div ref={topRef} className="scroll-mt-28">
       {state.status === "error" && (
-        <div className="mt-10 rounded-2xl border border-[#f3a8a8]/40 bg-[#f3a8a8]/10 px-5 py-4 text-sm text-[#f7cccc]" role="alert">
+        <div className="mt-10 rounded-2xl border border-alert/40 bg-alert/10 px-5 py-4 text-sm text-alert-soft" role="alert">
           {state.message}
         </div>
       )}
@@ -263,7 +263,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
             {cohort === "other" && (
               <input name="cohortOther" required maxLength={60} placeholder="Course and year" dir="auto" className={field} aria-label="Course and year" />
             )}
-            {f.cohort && <p className="mt-2 text-sm text-[#f3a8a8]">{f.cohort}</p>}
+            {f.cohort && <p className="mt-2 text-sm text-alert">{f.cohort}</p>}
           </fieldset>
           <Field label="Contact email" hint="So I can reply. Never shown on the site." htmlFor="email" error={f.email}>
             <input id="email" name="email" type="email" required autoComplete="email" maxLength={120} className={field} aria-invalid={!!f.email} />
@@ -289,7 +289,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
                 <input type="checkbox" name={c.name} required className="mt-1 h-4 w-4 shrink-0 accent-[var(--feather)]" />
                 {c.text}
               </label>
-              {f[c.name] && <p className="mt-2 text-sm text-[#f3a8a8]">{f[c.name]}</p>}
+              {f[c.name] && <p className="mt-2 text-sm text-alert">{f[c.name]}</p>}
             </div>
           ))}
         </section>

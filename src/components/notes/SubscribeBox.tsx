@@ -43,7 +43,7 @@ export default function SubscribeBox({ className = "" }: { className?: string })
             {pending ? "Adding…" : "Subscribe"}
           </button>
           {state.status === "error" && (
-            <p id="subscribe-err" role="alert" className="basis-full text-sm text-[#f3c4c4]">
+            <p id="subscribe-err" role="alert" className="basis-full text-sm text-alert-soft">
               {state.message}
             </p>
           )}

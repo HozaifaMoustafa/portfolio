@@ -154,7 +154,7 @@ export default function NoteEditor({ note }: Props) {
         </span>
       </div>
       {state.status === "error" && (
-        <p role="alert" className="mt-4 rounded-xl border border-[#f3a8a8]/40 bg-[#f3a8a8]/10 px-4 py-3 text-sm text-[#f3c4c4]">
+        <p role="alert" className="mt-4 rounded-xl border border-alert/40 bg-alert/10 px-4 py-3 text-sm text-alert-soft">
           {state.message}
         </p>
       )}
@@ -232,7 +232,7 @@ export default function NoteEditor({ note }: Props) {
         />
       </div>
       {uploadError && (
-        <p role="alert" className="mt-2 text-sm text-[#f3c4c4]">
+        <p role="alert" className="mt-2 text-sm text-alert-soft">
           {uploadError}
         </p>
       )}
@@ -302,7 +302,7 @@ export default function NoteEditor({ note }: Props) {
           }}
         >
           <input type="hidden" name="id" value={note.id} />
-          <button className="rounded-full px-2 py-2.5 text-sm text-[#f3a8a8] hover:bg-[#f3a8a8]/10 sm:px-4">Delete</button>
+          <button className="rounded-full px-2 py-2.5 text-sm text-alert hover:bg-alert/10 sm:px-4">Delete</button>
         </form>
       </div>
     </div>

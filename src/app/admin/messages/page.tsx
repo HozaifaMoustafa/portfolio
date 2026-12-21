@@ -22,7 +22,7 @@ function Btn({ id, action, label, danger }: { id: string; action: string; label:
       <input type="hidden" name="action" value={action} />
       <button
         className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-          danger ? "border border-[#f3a8a8]/50 text-[#f3a8a8] hover:bg-[#f3a8a8]/10" : "border border-line text-muted hover:border-feather hover:text-starlight"
+          danger ? "border border-alert/50 text-alert hover:bg-alert/10" : "border border-line text-muted hover:border-feather hover:text-starlight"
         }`}
       >
         {label}

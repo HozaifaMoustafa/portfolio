@@ -45,10 +45,9 @@ export default function Reviews() {
     >
       <div className={`mx-auto max-w-6xl ${single ? "grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16" : ""}`}>
         <div>
-          <p className="text-sm font-medium text-dim">Kind words</p>
           <h2
             id="reviews-title"
-            className="mt-3 max-w-[16ch] font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight"
+            className="max-w-[16ch] font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight"
           >
             In their words.
           </h2>

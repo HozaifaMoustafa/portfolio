@@ -45,7 +45,7 @@ function Btn({ id, action, children, tone = "plain" }: { id: string; action: str
     tone === "go"
       ? "bg-feather-deep text-starlight hover:bg-feather"
       : tone === "danger"
-        ? "border border-[#f3a8a8]/50 text-[#f3a8a8] hover:bg-[#f3a8a8]/10"
+        ? "border border-alert/50 text-alert hover:bg-alert/10"
         : "border border-line text-muted hover:border-feather hover:text-starlight";
   return (
     <form action={review}>

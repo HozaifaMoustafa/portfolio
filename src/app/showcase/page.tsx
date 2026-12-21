@@ -87,7 +87,7 @@ export default async function ShowcasePage() {
             <ol className="grid gap-4">
               {STEPS.map((s, i) => (
                 <li key={s} className="flex gap-4 rounded-2xl border border-line p-5">
-                  <span className="font-mono text-sm text-feather-soft">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-sm font-semibold text-feather-soft tabular-nums">{i + 1}</span>
                   <span className="text-base leading-relaxed text-muted">{s}</span>
                 </li>
               ))}

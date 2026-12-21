@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Suspense } from "react";
 import { SITE } from "@/lib/site";
+import SiteFooter from "@/components/SiteFooter";
+import FooterGate from "@/components/FooterGate";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", weight: ["500", "600", "700"] });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -28,7 +31,14 @@ export const viewport: Viewport = { themeColor: "#13162e" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Suspense fallback={null}>
+          <FooterGate>
+            <SiteFooter />
+          </FooterGate>
+        </Suspense>
+      </body>
     </html>
   );
 }

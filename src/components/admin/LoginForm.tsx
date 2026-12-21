@@ -19,7 +19,7 @@ export default function LoginForm() {
         className="rounded-xl border border-line bg-night-deep/70 px-4 py-3 text-base focus:border-feather focus:outline-none"
       />
       {state.error && (
-        <p className="text-sm text-[#f3a8a8]" role="alert">
+        <p className="text-sm text-alert" role="alert">
           {state.error}
         </p>
       )}

@@ -19,8 +19,7 @@ export default async function NotesPage() {
       <Nav />
       <main id="main" tabIndex={-1} className="bg-night px-[max(5vw,16px)] pt-36 pb-[clamp(96px,12vw,160px)] outline-none">
         <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-medium text-dim">Notes</p>
-          <h1 className="mt-3 max-w-3xl font-serif text-[clamp(38px,5vw,64px)] font-semibold leading-[1.05] tracking-tight">
+          <h1 className="max-w-3xl font-serif text-[clamp(38px,5vw,64px)] font-semibold leading-[1.05] tracking-tight">
             What I learn while building and teaching.
           </h1>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted">

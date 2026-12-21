@@ -9,6 +9,10 @@ import CaseFigure from "@/components/figures/CaseFigure";
 import { askEnabled } from "@/lib/ask/config";
 import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
 
+// Slugs published after the build (or a page revalidated by a tag) render on request, blocking, instead of
+// failing the static-shell check: params are only known at runtime for them.
+export const instant = false;
+
 /*
  * A case study. Every one uses the same structure as "How I work" on the home page:
  * the question, then the data (source and pipeline), the method (model), what shipped (product), and my part.
@@ -117,8 +121,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               {steps.map((s) => (
                 <li key={s.n} className="grid gap-4 border-t border-line py-10 md:grid-cols-[280px_1fr] md:gap-12">
                   <div>
-                    <p className="font-mono text-xs text-feather-soft">
-                      {String(s.n).padStart(2, "0")} · {s.stage}
+                    <p className="text-sm font-medium text-feather-soft">
+                      Step {s.n} · {s.stage}
                     </p>
                     <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight">{s.title}</h2>
                   </div>

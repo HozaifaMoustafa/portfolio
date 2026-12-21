@@ -7,6 +7,10 @@ import Embed from "@/components/showcase/Embed";
 import { embedSrc } from "@/content/showcase";
 import { getShowcase, getShowcaseEntry } from "@/lib/showcase-db";
 
+// Slugs published after the build (or a page revalidated by a tag) render on request, blocking, instead of
+// failing the static-shell check: params are only known at runtime for them.
+export const instant = false;
+
 /* One page per approved student project, so each team has a link to share. */
 
 export async function generateStaticParams() {

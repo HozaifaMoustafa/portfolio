@@ -68,7 +68,7 @@ async function List() {
                   <td className="py-2.5 text-right">
                     <form action={deleteSubscriber}>
                       <input type="hidden" name="id" value={s._id.toHexString()} />
-                      <button className="text-sm text-[#f3a8a8] hover:underline">Remove</button>
+                      <button className="text-sm text-alert hover:underline">Remove</button>
                     </form>
                   </td>
                 </tr>

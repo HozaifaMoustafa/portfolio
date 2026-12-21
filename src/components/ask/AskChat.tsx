@@ -42,6 +42,7 @@ export default function AskChat() {
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => ({ error: "Something went wrong. Please try again." }));
         update({ a: err.error, error: true, done: true });
+        setDraft((d) => d || q); // keep the question, so nothing typed is lost
         return;
       }
       const reader = res.body.getReader();
@@ -56,6 +57,7 @@ export default function AskChat() {
       update({ a: text, done: true });
     } catch {
       update({ a: "The connection dropped. Please try again.", error: true, done: true });
+      setDraft((d) => d || q);
     } finally {
       setBusy(false);
     }
@@ -82,7 +84,7 @@ export default function AskChat() {
               <button
                 type="button"
                 onClick={() => void ask(s)}
-                className="rounded-full border border-line px-4 py-2 text-left text-sm text-muted transition-colors hover:border-feather hover:text-starlight"
+                className="min-h-11 rounded-full border border-line px-4 py-2 text-left text-sm text-muted transition-colors hover:border-feather hover:text-starlight"
               >
                 {s}
               </button>
@@ -97,9 +99,22 @@ export default function AskChat() {
             <p className="font-serif text-xl font-semibold tracking-tight text-starlight" dir="auto">
               {t.q}
             </p>
-            <div className={`mt-3 ${t.error ? "text-[#f3c4c4]" : ""}`}>
+            <div className={`mt-3 ${t.error ? "text-alert-soft" : ""}`}>
               {t.a ? <Markdown>{t.a}</Markdown> : <p className="text-muted">Reading the site…</p>}
             </div>
+            {t.error && i === turns.length - 1 && !busy && (
+              <button
+                type="button"
+                onClick={() => {
+                  setTurns((ts) => ts.slice(0, -1));
+                  setDraft("");
+                  void ask(t.q);
+                }}
+                className="mt-4 inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-medium text-starlight transition-colors hover:border-feather hover:text-feather-soft"
+              >
+                Try again
+              </button>
+            )}
           </li>
         ))}
       </ol>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Hero from "@/components/hero/Hero";
-import Intro from "@/components/Intro";
 import Pipeline from "@/components/Pipeline";
 import Work from "@/components/Work";
 import Teaching from "@/components/Teaching";
@@ -11,7 +10,6 @@ import Contact from "@/components/Contact";
 import LabTeaser from "@/components/home/LabTeaser";
 import LatestNotes from "@/components/home/LatestNotes";
 import { getShowcase } from "@/lib/showcase-db";
-import { getNow } from "@/lib/now-db";
 import { getPublishedNotes } from "@/lib/notes-db";
 import { hasDb } from "@/lib/db";
 import { askEnabled } from "@/lib/ask/config";
@@ -35,11 +33,10 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const [stars, showcase, notes, now, contributions] = await Promise.all([
+  const [stars, showcase, notes, contributions] = await Promise.all([
     getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : []))),
     getShowcase(),
     getPublishedNotes(),
-    getNow(),
     getContributions(),
   ]);
   return (
@@ -52,7 +49,6 @@ export default async function Home() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Intro />
         <Pipeline />
         <Work stars={stars} />
         {askEnabled() && <AskTeaser />}
@@ -60,7 +56,7 @@ export default async function Home() {
         <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
         <Reviews />
         <LatestNotes notes={notes} />
-        <Contact showNow={Boolean(now)} formEnabled={hasDb()} contributions={contributions} />
+        <Contact formEnabled={hasDb()} contributions={contributions} />
       </main>
     </>
   );

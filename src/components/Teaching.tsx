@@ -26,11 +26,10 @@ export default function Teaching({ showcase = [], submitHref = "/showcase" }: { 
       className="border-t border-line bg-night-deep px-[max(5vw,16px)] py-[clamp(88px,11vw,140px)]"
     >
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_1.15fr] md:gap-16">
-        <div>
-          <p className="text-sm font-medium text-dim">Teaching</p>
+        <div className="md:sticky md:top-28 md:row-span-2 md:self-start">
           <h2
             id="teaching-title"
-            className="mt-3 font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight"
+            className="font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight"
           >
             <span className="text-feather-soft">400+</span> graduates taught to work with real data.
           </h2>

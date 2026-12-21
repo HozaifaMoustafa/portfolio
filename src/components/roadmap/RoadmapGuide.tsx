@@ -98,7 +98,7 @@ const btn =
   "rounded-full border border-line px-4 py-2 text-sm text-starlight transition-colors hover:border-feather focus-visible:border-feather disabled:opacity-40";
 const btnOn = "rounded-full border border-feather bg-feather/20 px-4 py-2 text-sm text-starlight";
 const primary =
-  "rounded-full bg-feather px-5 py-2.5 text-sm font-medium text-night transition-colors hover:bg-feather-soft disabled:opacity-40";
+  "inline-flex min-h-11 items-center rounded-full bg-feather-deep px-5 text-sm font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-40";
 
 export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: boolean; saveEnabled: boolean }) {
   const params = useSearchParams();

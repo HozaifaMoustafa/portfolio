@@ -3,14 +3,13 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { skyPointer } from "./skyPointer";
 
 /*
  * The 3D layer behind the night sky of work: a deep star field that drifts and follows the pointer.
  * It is depth only. The project stars, lines and labels live in the SVG/DOM map on top, so the map works
  * without WebGL, without motion and with a keyboard. Loaded lazily by WorkSky, only on devices with a GPU.
  */
-
-export const skyPointer = { x: 0, y: 0 };
 
 const STARLIGHT = new THREE.Color("#f4efe2");
 const FEATHER = new THREE.Color("#4f86e0");

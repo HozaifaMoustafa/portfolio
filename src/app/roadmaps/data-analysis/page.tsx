@@ -58,7 +58,7 @@ export default function DataAnalysisRoadmapPage() {
                 return (
                   <li key={tool} className="grid gap-6 md:grid-cols-[220px_1fr]">
                     <div>
-                      <p className="font-mono text-xs text-dim">{i < COURSE_PATH.length ? `Stage ${i + 1}` : "Extra"}</p>
+                      <p className="text-sm font-medium text-dim">{i < COURSE_PATH.length ? `Stage ${i + 1}` : "Extra"}</p>
                       <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{info.name}</h3>
                     </div>
                     <div>

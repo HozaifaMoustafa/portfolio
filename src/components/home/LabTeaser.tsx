@@ -8,7 +8,7 @@ import { SAMPLE_CSV } from "@/content/lab-sample";
  */
 
 const SEV = { high: "Fix first", medium: "Should fix", low: "Worth a look" } as const;
-const SEV_CLS = { high: "text-[#f3b4b4] border-[#f3b4b4]/40", medium: "text-dune border-dune/40", low: "text-muted border-line" } as const;
+const SEV_CLS = { high: "text-alert border-alert/40", medium: "text-dune border-dune/40", low: "text-muted border-line" } as const;
 
 export default function LabTeaser() {
   const r = analyzeText(SAMPLE_CSV, "sample-orders.csv");
@@ -17,8 +17,7 @@ export default function LabTeaser() {
     <section id="lab" aria-labelledby="lab-title" className="border-t border-line bg-night-deep px-[max(5vw,16px)] py-[clamp(88px,11vw,140px)]">
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.1fr] md:gap-16">
         <div>
-          <p className="text-sm font-medium text-dim">Lab</p>
-          <h2 id="lab-title" className="mt-3 font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight">
+          <h2 id="lab-title" className="font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight">
             Check a CSV before it fools your dashboard.
           </h2>
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-muted">

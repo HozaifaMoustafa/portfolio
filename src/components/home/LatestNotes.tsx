@@ -11,8 +11,7 @@ export default function LatestNotes({ notes }: { notes: Note[] }) {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-dim">Notes</p>
-            <h2 id="notes-title" className="mt-3 font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight">
+            <h2 id="notes-title" className="font-serif text-[clamp(32px,4vw,50px)] font-semibold leading-[1.05] tracking-tight">
               Lately, in writing.
             </h2>
           </div>

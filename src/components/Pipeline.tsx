@@ -65,7 +65,7 @@ function Proof({ items }: { items: (typeof STAGES)[number]["proof"] }) {
         <li key={p.text} className={i > 0 ? "md:[@media(max-height:800px)]:hidden" : undefined}>
           <Link
             href={`/work/${p.slug}`}
-            className="group/proof inline-flex items-baseline gap-2 text-sm leading-snug text-starlight/90 transition-colors hover:text-feather-soft"
+            className="group/proof inline-flex items-baseline gap-2 py-1.5 text-sm leading-snug text-starlight/90 transition-colors hover:text-feather-soft"
           >
             <span className="size-1.5 shrink-0 translate-y-[-1px] rounded-full bg-feather" aria-hidden />
             <span className="underline decoration-line underline-offset-4 group-hover/proof:decoration-feather">{p.text}</span>
@@ -93,13 +93,14 @@ const SEGMENTS = STARS.slice(1).map((b, i) => {
 
 // The dataset's shape at each star, as offsets from the packet's centre.
 const N = 9;
+// Big enough to read the shape change at a glance (the dots are r=5 in a 1000-wide viewBox).
 const SCATTER = [
-  [-26, -14], [18, -24], [-8, 6], [27, 10], [-22, 22], [6, -6], [14, 26], [-30, -2], [2, 18],
+  [-40, -21], [27, -36], [-12, 9], [40, 15], [-33, 33], [9, -9], [21, 39], [-45, -3], [3, 27],
 ];
-const GRID = Array.from({ length: N }, (_, i) => [((i % 3) - 1) * 14, (Math.floor(i / 3) - 1) * 14]);
+const GRID = Array.from({ length: N }, (_, i) => [((i % 3) - 1) * 20, (Math.floor(i / 3) - 1) * 20]);
 const CURVE = Array.from({ length: N }, (_, i) => {
-  const x = (i - 4) * 7.5;
-  return [x, 14 - 0.012 * (x + 30) ** 2]; // a rising fit, sorted left to right
+  const x = (i - 4) * 11;
+  return [x, 21 - 0.0082 * (x + 44) ** 2]; // a rising fit, sorted left to right
 });
 const MERGED = Array.from({ length: N }, () => [0, 0]);
 const SHAPES = [SCATTER, GRID, CURVE, MERGED];
@@ -151,6 +152,8 @@ export default function Pipeline() {
         gsap.set(stars.slice(1), { opacity: 0.35 });
         // Upcoming steps stay readable (≥ 4.5:1 contrast at 0.8); the active step and the path carry the focus.
         gsap.set(stages.slice(1), { opacity: 0.8 });
+        const labels = stages.map((s) => s.querySelector("[data-step-label]"));
+        gsap.set(labels.slice(1), { color: "var(--muted)" });
         gsap.set("[data-glow]", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
 
         const tl = gsap.timeline({
@@ -158,7 +161,7 @@ export default function Pipeline() {
           scrollTrigger: {
             trigger: el,
             start: "top top",
-            end: "+=250%",
+            end: "+=170%",
             pin: true,
             scrub: true,
           },
@@ -170,6 +173,8 @@ export default function Pipeline() {
           tl.to(stars[i], { opacity: 1, duration: 0.15 }, at);
           tl.to(stages[i], { opacity: 1, duration: 0.15 }, at);
           tl.to(stages[i - 1], { opacity: 0.85, duration: 0.15 }, at);
+          tl.to(labels[i], { color: "var(--feather-soft)", duration: 0.15 }, at);
+          tl.to(labels[i - 1], { color: "var(--muted)", duration: 0.15 }, at);
         }
         tl.to("[data-glow]", { opacity: 1, scale: 1, duration: 0.25 }, 3.1);
         tl.to("[data-packet-wrap]", { opacity: 0, duration: 0.15 }, 3.15);
@@ -217,12 +222,11 @@ export default function Pipeline() {
       className="relative bg-night px-[max(5vw,16px)] py-[clamp(72px,10vw,120px)] md:flex md:min-h-svh md:flex-col md:justify-center md:pt-24 md:pb-10"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <p className="text-sm font-medium text-dim">How I work</p>
         <h2
           id="pipeline-title"
-          className="mt-3 max-w-4xl text-balance font-serif text-[clamp(32px,min(4.2vw,6.5vh),54px)] font-semibold leading-[1.05] tracking-tight"
+          className="max-w-4xl text-balance font-serif text-[clamp(32px,min(4.2vw,6.5vh),54px)] font-semibold leading-[1.05] tracking-tight"
         >
-          From raw data to a decision, end to end.
+          Every project walks the same four stars.
         </h2>
 
         {/* Desktop: the constellation path */}
@@ -246,7 +250,7 @@ export default function Pipeline() {
             <g data-packet-wrap>
               <g data-packet transform={`translate(${STARS[0].x} ${STARS[0].y})`}>
                 {SCATTER.map(([x, y], n) => (
-                  <circle key={n} data-dot cx={x} cy={y} r={3} fill="var(--feather-soft)" />
+                  <circle key={n} data-dot cx={x} cy={y} r={5} fill="var(--feather-soft)" stroke="var(--night)" strokeWidth={2} />
                 ))}
               </g>
             </g>
@@ -255,7 +259,7 @@ export default function Pipeline() {
           <ol className="mt-4 grid grid-cols-4 gap-8">
             {STAGES.map((s, i) => (
               <li key={s.name} data-stage>
-                <p className="text-sm text-muted">Step {i + 1}</p>
+                <p data-step-label className="text-sm font-medium text-feather-soft">Step {i + 1}</p>
                 <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{s.name}</h3>
                 <p className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-muted">{s.text}</p>
                 <Proof items={s.proof} />

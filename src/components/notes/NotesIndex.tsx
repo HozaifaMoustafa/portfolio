@@ -22,7 +22,7 @@ export default function NotesIndex({ notes }: { notes: NoteCard[] }) {
               type="button"
               aria-pressed={tag === t}
               onClick={() => setTag(t)}
-              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              className={`min-h-11 rounded-full border px-4 py-1.5 text-sm transition-colors ${
                 tag === t ? "border-feather bg-feather-deep/30 text-starlight" : "border-line text-muted hover:border-feather hover:text-starlight"
               }`}
             >

@@ -4,11 +4,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { preload } from "react-dom";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { heroState, settleHero } from "@/lib/heroState";
-import { EMAIL } from "@/components/Nav";
 import { canRun3D } from "@/lib/canRun3D";
 
 /** Stagger index for the CSS rise-in (see .hero-rise in globals.css). */
@@ -93,7 +93,7 @@ export default function Hero() {
         ease: "none",
         scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
       });
-      gsap.to("[data-hero-copy]", {
+      gsap.to("[data-hero-copy], [data-hero-cue]", {
         y: -80,
         opacity: 0,
         ease: "none",
@@ -132,12 +132,9 @@ export default function Hero() {
         className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-[max(5vw,16px)] pb-[12svh] md:justify-center md:pb-0"
       >
         <div ref={copy} className="max-w-xl">
-          <p style={rise(0)} className="hero-rise text-sm text-muted">
-            Alexandria · raised in KSA
-          </p>
           <h1
             style={rise(1)}
-            className="hero-rise mt-4 font-serif text-[clamp(44px,7vw,92px)] font-semibold leading-[1.02] tracking-tight"
+            className="hero-rise font-serif text-[clamp(44px,7vw,92px)] font-semibold leading-[1.02] tracking-tight"
           >
             Hozaifa
             <br />
@@ -147,22 +144,28 @@ export default function Hero() {
             Data, from pipeline to production.
           </p>
           <p style={rise(3)} className="hero-rise mt-4 max-w-md text-base leading-relaxed text-muted md:text-lg">
-            I build data pipelines and machine-learning models, ship them as real products, and teach students to do the
-            same.
+            Full-stack data scientist in Alexandria, raised in KSA. I build data pipelines and machine-learning models,
+            ship them as real products, and teach students to do the same.
           </p>
-          <div style={rise(4)} className="hero-rise mt-8 flex flex-wrap gap-3">
+          <div style={rise(4)} className="hero-rise mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="#intro"
+              href="#work"
               className="rounded-full bg-starlight px-6 py-3 text-sm font-semibold text-night transition-transform hover:-translate-y-0.5"
             >
               See the work
             </a>
             <a
-              href={`mailto:${EMAIL}`}
+              href="#contact"
               className="rounded-full border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-feather hover:text-feather-soft"
             >
               Get in touch
             </a>
+            <Link
+              href="/about#resume"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted underline sm:px-2 decoration-line underline-offset-4 transition-colors hover:text-starlight hover:decoration-feather"
+            >
+              Resume
+            </Link>
           </div>
         </div>
       </div>
@@ -170,12 +173,11 @@ export default function Hero() {
       {/* Melt the hero's sky into the next section instead of a hard edge. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-night" aria-hidden />
 
-      <div
-        style={rise(5)}
-        className="hero-rise absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-dim md:flex"
-      >
-        Scroll
-        <span className="block h-10 w-px animate-pulse bg-gradient-to-b from-dim to-transparent" />
+      <div data-hero-cue className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block">
+        <div style={rise(5)} className="hero-rise flex flex-col items-center gap-2 text-xs text-dim">
+          Scroll
+          <span className="block h-10 w-px animate-pulse bg-gradient-to-b from-dim to-transparent" />
+        </div>
       </div>
     </section>
   );

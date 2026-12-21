@@ -14,6 +14,9 @@
   --feather-soft: #6f9bea;
   --feather-deep: #2f62b8;
   --dune: #d9c7a0;
+  /* Status only (errors, "fix first"). Never decorative: feather stays the only accent. */
+  --alert: #f3a8a8;
+  --alert-soft: #f3c4c4;
 }
 
 @theme inline {
@@ -29,6 +32,8 @@
   --color-feather-soft: var(--feather-soft);
   --color-feather-deep: var(--feather-deep);
   --color-dune: var(--dune);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -50,6 +55,28 @@ body {
 ::selection {
   background: var(--feather);
   color: var(--starlight);
+}
+
+/* Browser surfaces carry the palette too: scrollbars, the caret, wrapping. */
+html {
+  scrollbar-color: var(--line) var(--night-deep);
+}
+input,
+textarea {
+  caret-color: var(--feather-soft);
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p,
+li,
+dd,
+figcaption,
+blockquote {
+  text-wrap: pretty;
 }
 
 :focus-visible {

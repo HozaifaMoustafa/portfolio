@@ -7,8 +7,7 @@ export default function AskTeaser() {
     <section aria-labelledby="ask-title" className="border-t border-line bg-night px-[max(5vw,16px)] py-[clamp(64px,8vw,104px)]">
       <div className="mx-auto grid max-w-6xl items-end gap-8 md:grid-cols-[1fr_1.2fr] md:gap-16">
         <div>
-          <p className="text-sm font-medium text-dim">Ask my work</p>
-          <h2 id="ask-title" className="mt-3 font-serif text-[clamp(28px,3.4vw,42px)] font-semibold leading-[1.08] tracking-tight">
+          <h2 id="ask-title" className="font-serif text-[clamp(28px,3.4vw,42px)] font-semibold leading-[1.08] tracking-tight">
             Got a question about any of this?
           </h2>
           <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-muted">

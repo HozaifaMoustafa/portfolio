@@ -18,7 +18,8 @@ A calm desert sky with warm lights below: scattered points of data joined into s
 | `dust` | `#5c5f8f` | Background stars |
 | `feather` | `#4f86e0` | **The only accent**: links, key numbers, the feather |
 | `feather-soft` | `#6f9bea` | Accent text on night (better contrast) |
-| `dune` | `#d9c7a0` | Rare secondary detail (charts, second data series) |
+| `dune` | `#d9c7a0` | Rare secondary detail (charts, second data series, the footer horizon) |
+| `alert` / `alert-soft` | `#f3a8a8` / `#f3c4c4` | **Status only**: errors and "fix first". Never decorative. |
 
 Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). The site is dark only, because it's a night identity.
 
@@ -26,6 +27,12 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - **Fraunces** 500–700 for display and headings. Large, tight leading (1.05), sentence case.
 - **Inter** for body text, 16–18 px, lines under 70 characters.
 - **JetBrains Mono** only for code, stack names and data values. Never for eyebrows or labels.
+
+## Layout rules
+- **No eyebrow labels above headings.** The heading carries the section; a small grey label over it was the site's most repeated pattern, and it is gone (2026-12-21). Breadcrumbs and group headings are fine.
+- **One primary button:** `bg-feather-deep text-starlight hover:bg-feather` (5.1:1). The hero's "See the work" is the one inverse button (starlight on night). Secondary: `border border-line`, hover feather.
+- **Tap targets:** 44px (`min-h-11`) for nav, chips and buttons on phones.
+- **Every page ends with the horizon footer** (`SiteFooter`, rendered once in the root layout, hidden on /admin).
 
 ## Motion (GSAP + ScrollTrigger + Lenis)
 - Motion explains something: data travelling, stars assembling, a path being drawn. No decorative bouncing.

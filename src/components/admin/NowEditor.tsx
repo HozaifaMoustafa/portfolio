@@ -100,7 +100,7 @@ export default function NowEditor({ body: initialBody, live: initialLive, liveAt
         </p>
       </div>
       {state.status === "error" && (
-        <p role="alert" className="mt-2 rounded-xl border border-[#f3a8a8]/40 bg-[#f3a8a8]/10 px-4 py-3 text-sm text-[#f3c4c4]">
+        <p role="alert" className="mt-2 rounded-xl border border-alert/40 bg-alert/10 px-4 py-3 text-sm text-alert-soft">
           {state.message}
         </p>
       )}

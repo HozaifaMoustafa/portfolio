@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { DISCIPLINES, PROJECTS, projectLink, type Discipline, type Project } from "@/content/projects";
 import { canRun3D } from "@/lib/canRun3D";
-import { skyPointer } from "./SkyBackdrop";
+import { skyPointer } from "./skyPointer";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 

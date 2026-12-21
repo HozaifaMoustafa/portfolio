@@ -12,7 +12,7 @@ import { fixFor } from "@/lib/lab/fixes";
 const MAX_BYTES = 50 * 1024 * 1024;
 
 const SEVERITY: Record<Severity, { label: string; cls: string; dot: string }> = {
-  high: { label: "Fix first", cls: "text-[#f3b4b4] border-[#f3b4b4]/40", dot: "bg-[#f3b4b4]" },
+  high: { label: "Fix first", cls: "text-alert border-alert/40", dot: "bg-alert" },
   medium: { label: "Should fix", cls: "text-dune border-dune/40", dot: "bg-dune" },
   low: { label: "Worth a look", cls: "text-muted border-line", dot: "bg-dust" },
 };
@@ -199,7 +199,7 @@ export default function QualityChecker() {
             {state === "working" ? "Checking your file" : ""}
           </p>
           {state === "error" && (
-            <p role="alert" className="mt-5 rounded-xl border border-[#f3a8a8]/40 bg-[#f3a8a8]/10 px-4 py-3 text-sm text-[#f3c4c4]">
+            <p role="alert" className="mt-5 rounded-xl border border-alert/40 bg-alert/10 px-4 py-3 text-sm text-alert-soft">
               {error}
             </p>
           )}
@@ -247,6 +247,13 @@ function ReportView({ r, isSample, onReset, onDownload }: { r: Report; isSample:
             <div className="h-full rounded-full bg-feather" style={{ width: `${r.score}%` }} />
           </div>
           <p className="mt-2 text-sm text-starlight">{r.grade}</p>
+          <details className="mt-3 text-sm text-muted">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center text-dim hover:text-starlight sm:min-h-0">How the score works</summary>
+            <p className="mt-2 leading-relaxed">
+              It starts at 100 and loses 9 points for each &ldquo;fix first&rdquo; problem, 4 for each &ldquo;should fix&rdquo;
+              one and 1.5 for each &ldquo;worth a look&rdquo;. 90 and up reads as clean; under 70 needs work before a dashboard trusts it.
+            </p>
+          </details>
         </div>
         <Stat label="Rows" value={fmt(r.rows)} note={r.truncated ? `first ${fmt(r.profiledRows)} checked` : r.emptyRows ? `${fmt(r.emptyRows)} empty` : undefined} />
         <Stat label="Columns" value={String(r.columns)} note={`separator: ${r.delimiter === "\t" ? "tab" : `"${r.delimiter}"`}`} />

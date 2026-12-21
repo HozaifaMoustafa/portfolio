@@ -47,13 +47,10 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
     >
       <div className="mx-auto max-w-6xl">
         <div data-rise-group>
-          <p data-rise className="text-sm font-medium text-dim">
-            Selected work
-          </p>
           <h2
             data-rise
             id="work-title"
-            className="mt-3 max-w-3xl text-balance font-serif text-[clamp(34px,4.4vw,56px)] font-semibold leading-[1.05] tracking-tight"
+            className="max-w-3xl text-balance font-serif text-[clamp(34px,4.4vw,56px)] font-semibold leading-[1.05] tracking-tight"
           >
             Three case studies, one process.
           </h2>
@@ -124,7 +121,7 @@ export function SelectedCard({ project, wide, stars }: { project: Project; wide?
       {project.image && (
         <div
           className={`shrink-0 overflow-hidden border-b border-line ${
-            wide ? "lg:flex lg:w-[55%] lg:items-center lg:border-b-0 lg:border-r lg:bg-[#0e1022]" : ""
+            wide ? "lg:flex lg:w-[55%] lg:items-center lg:border-b-0 lg:border-r lg:bg-night-deep" : ""
           }`}
         >
           {/* A wide card keeps the whole 16:10 cover, centred, with its top and bottom edges faded into the band. */}

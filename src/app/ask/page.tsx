@@ -20,8 +20,7 @@ export default function AskPage() {
       <Nav />
       <main id="main" tabIndex={-1} className="min-h-[80vh] bg-night px-[max(5vw,16px)] pt-36 pb-[clamp(96px,12vw,160px)] outline-none">
         <div className="mx-auto max-w-3xl">
-          <p className="text-sm font-medium text-dim">Ask my work</p>
-          <h1 className="mt-3 font-serif text-[clamp(38px,5vw,64px)] font-semibold leading-[1.05] tracking-tight">
+          <h1 className="font-serif text-[clamp(38px,5vw,64px)] font-semibold leading-[1.05] tracking-tight">
             Ask about a project, a skill, or my teaching.
           </h1>
           <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted">
