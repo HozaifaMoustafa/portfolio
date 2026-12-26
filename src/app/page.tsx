@@ -17,6 +17,8 @@ import AskTeaser from "@/components/home/AskTeaser";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/content/projects";
 import { getContributions, getRepoStars } from "@/lib/github";
+import { getRanks } from "@/lib/gitranks";
+import GitRanks from "@/components/GitRanks";
 
 // Every copy of the site (Vercel's extra addresses, previews) points search engines to the live address.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -33,11 +35,12 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const [stars, showcase, notes, contributions] = await Promise.all([
+  const [stars, showcase, notes, contributions, ranks] = await Promise.all([
     getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : []))),
     getShowcase(),
     getPublishedNotes(),
     getContributions(),
+    getRanks(),
   ]);
   return (
     <>
@@ -56,7 +59,7 @@ export default async function Home() {
         <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
         <Reviews />
         <LatestNotes notes={notes} />
-        <Contact formEnabled={hasDb()} contributions={contributions} />
+        <Contact formEnabled={hasDb()} contributions={contributions}>{ranks && <GitRanks ranks={ranks} />}</Contact>
       </main>
     </>
   );

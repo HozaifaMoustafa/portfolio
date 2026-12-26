@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -20,9 +20,12 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export default function Contact({
   formEnabled = false,
   contributions = null,
+  children,
 }: {
   formEnabled?: boolean;
   contributions?: Contributions | null;
+  /** Extra blocks after the contributions, rendered on the server (the GitHub ranks). */
+  children?: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
@@ -97,7 +100,7 @@ export default function Contact({
         )}
 
         {contributions && <ContribStars data={contributions} />}
-
+        {children}
       </div>
     </section>
   );

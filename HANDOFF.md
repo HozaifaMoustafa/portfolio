@@ -400,6 +400,11 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-26 (cloud, GitHub ranks)**
+- "Where I rank on GitHub" in the home page's Contact section: worldwide, Egypt and top-language ranks from the public GitRanks badge (`src/lib/gitranks.ts`, `src/components/GitRanks.tsx`). Cached for about a day by Next, so it updates itself with no job or key. The badge draws its text as outlines; we reuse those outlines in our colours and leave out the avatar (no photo on the site). If GitRanks is down or changes its layout, the block hides and retries within hours.
+- The profile README has the same ranks as a Desert Night panel, rendered by its daily GitHub Action.
+- The cloud environment "Hozaifa profile and portfolio" allows gitranks.com and the live site, for testing.
+
 **2026-12-21 (cloud, brand folder)**
 - Copied the profile repo's `brand/` folder into this repo as `brand/` (README, marks, avatars, favicons, banner, generators), at profile commit `f813650`. The profile repo stays the source of truth; re-copy when it changes (see DESIGN.md, "The brand folder"). DESIGN.md's file references now resolve (Impeccable doctor: no dead paths).
 
