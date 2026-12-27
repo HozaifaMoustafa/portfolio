@@ -402,7 +402,9 @@ Rules that apply throughout:
 
 **2026-12-27 (cloud, red feather world: prototypes)**
 - Hozaifa wants a portal on the site into a second world for the non-tech side, in the red-feather identity. Three working prototypes are in `docs/red-world/` (paper theatre, living book, floating 3D islands). They are plain HTML/JS samples, not part of the site build. To run: `python3 -m http.server` in that folder.
-- **Waiting on:** Hozaifa picks one (or a mix). Then build it into the site as a real route with a portal from the home page.
+- **Hozaifa's verdict:** a story, not three doors. Theatre suits film, the living book suits the novel but as a Minecraft-style pixel book in English only (Arabic doesn't fit that book), floating islands dropped. Pieces of a puzzle are collected along the journey, with music playing throughout.
+- **Current prototype: `docs/red-world/story/`.** The red feather broke into six pieces. Each world hides one piece and one word, and that piece opens the next world: novel (pixel book) → film (paper theatre, snap the clapper) → pictures (darkroom, develop prints) → music (birds on strings) → shelf (odd red book) → Minecraft (craft the feather whole). Sentence: "Behind the work, there is joy." (stand-in). Score is original, made in the browser in `sound.js`; sound starts only if the visitor chooses it. All pixel art is our own: never use Mojang's textures, font or sounds.
+- **Waiting on:** his changes to the story, the novel's name and mood, his music (needs tracks he has the right to use, or links/embeds), and film, picture and book choices. Then build it as a real route with a portal from the home page.
 - Decided: the novel is in Arabic and English; every chapter is published in full while it is being written, month by month, then later cut to the opening plus excerpts, so visibility must be switchable per chapter in /admin. Other scenes: film and directing, photography/drawing, music, reading and favourites, Minecraft.
 - All words and drawings in the prototypes are stand-ins. Don't invent novel text, titles or favourites.
 
