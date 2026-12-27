@@ -404,7 +404,16 @@ Rules that apply throughout:
 - Hozaifa wants a portal on the site into a second world for the non-tech side, in the red-feather identity. Three working prototypes are in `docs/red-world/` (paper theatre, living book, floating 3D islands). They are plain HTML/JS samples, not part of the site build. To run: `python3 -m http.server` in that folder.
 - **Hozaifa's verdict:** a story, not three doors. Theatre suits film, the living book suits the novel but as a Minecraft-style pixel book in English only (Arabic doesn't fit that book), floating islands dropped. Pieces of a puzzle are collected along the journey, with music playing throughout.
 - **Current prototype: `docs/red-world/story/`.** The red feather broke into six pieces. Each world hides one piece and one word, and that piece opens the next world: novel (pixel book) → film (paper theatre, snap the clapper) → pictures (darkroom, develop prints) → music (birds on strings) → shelf (odd red book) → Minecraft (craft the feather whole). Sentence: "Behind the work, there is joy." (stand-in). Score is original, made in the browser in `sound.js`; sound starts only if the visitor chooses it. All pixel art is our own: never use Mojang's textures, font or sounds.
-- **Waiting on:** his changes to the story, the novel's name and mood, his music (needs tracks he has the right to use, or links/embeds), and film, picture and book choices. Then build it as a real route with a portal from the home page.
+- **Newer decisions (these replace the story above):**
+  - Separate worlds reached from an **open map**, any order. **No puzzle and no feather pieces.**
+  - **Novel:** the living book (`docs/red-world/book.js`) is the main theme, with pixel characters and small animations appearing inside the story. Fantasy/adventure in a historical desert setting. English and Arabic.
+  - **Lessons:** the theatre plays Hozaifa's public YouTube teaching videos only, no films section.
+  - **Library:** three shelves (novels, tech, science); pulling a book shows title, author and one line on why it matters.
+  - **Photos:** the darkroom, with photos Hozaifa took.
+  - **Music:** songs Hozaifa loves, through an embedded player (never hosted files).
+  - **Games** (Minecraft and others): floating decorations on the map, each in its game's mood, not worlds to enter. Original art only.
+  - **Name:** leaning to "The Red Continent" (inspired by the Dark Continent in Hunter x Hunter), open to something more teasing.
+- **Waiting on:** which map (`docs/red-world/maps/`: desert at dawn, constellation, treasure map), the final name, the YouTube channel or links, the list of games, songs, books, photos, and the novel's title. Then build it as a real route with a portal from the home page.
 - Decided: the novel is in Arabic and English; every chapter is published in full while it is being written, month by month, then later cut to the opening plus excerpts, so visibility must be switchable per chapter in /admin. Other scenes: film and directing, photography/drawing, music, reading and favourites, Minecraft.
 - All words and drawings in the prototypes are stand-ins. Don't invent novel text, titles or favourites.
 
