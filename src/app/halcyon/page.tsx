@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import BookStars from "@/components/halcyon/BookStars";
 import OldMap from "@/components/halcyon/OldMap";
 import StarFlight from "@/components/halcyon/StarFlight";
 
@@ -14,7 +13,8 @@ export default function HalcyonMap() {
   return (
     <main id="main" tabIndex={-1} className="hc-mapPage">
       <StarFlight />
-      <BookStars className="hc-first" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/mark-red.svg" alt="" width={420} height={366} className="hc-first" />
       <OldMap />
       <p className="hc-credit">
         Drawn on the map: a nod to Minecraft, Red Dead Redemption and Assassin&apos;s Creed Black Flag. Music: Beethoven, Für Elise. Piano: Salamander Grand by Alexander Holm,{" "}

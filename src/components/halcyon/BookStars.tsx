@@ -1,7 +1,7 @@
 const P = [[100, 170], [14, 150], [14, 76], [100, 100], [186, 76], [186, 150], [100, 60], [60, 44], [140, 44], [100, 10]];
 const L = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3], [3, 6], [3, 7], [3, 8], [6, 9]];
 
-/** The open-book constellation: the first thing seen, on the home doorway and at the start of the flight. */
+/** The open-book constellation on the home doorway. */
 export default function BookStars({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="-6 -14 212 200" className={`hc-con ${className}`} aria-hidden>

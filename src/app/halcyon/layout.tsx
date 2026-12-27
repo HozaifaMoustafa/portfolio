@@ -14,7 +14,9 @@ export default function HalcyonLayout({ children }: { children: React.ReactNode 
       </a>
       <header className="hc-top">
         <Link href="/halcyon" className="hc-brand">
-          The Halcyon Continent
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/mark-red.svg" alt="" width={55} height={48} />
+          <span>The Halcyon Continent</span>
         </Link>
         <Link href="/">Back to the blue side</Link>
       </header>

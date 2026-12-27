@@ -40,8 +40,8 @@ export default function StarFlight() {
       const t = (now - t0) / 1000;
       const dt = Math.min(0.05, (now - before) / 1000);
       before = now;
-      // slow drift, a rush between 0.9 s and 2.6 s, then almost still
-      const fast = root.classList.contains("hc-landed") ? 0 : Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - 0.7) / 2.1)) * Math.PI)) ** 2;
+      // slow drift, a rush between 1.7 s and 3.4 s, once the mark has been seen, then almost still
+      const fast = root.classList.contains("hc-landed") ? 0 : Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - 1.5) / 2.1)) * Math.PI)) ** 2;
       const v = still ? 0 : 0.004 + fast * 0.85;
       x.setTransform(d, 0, 0, d, 0, 0);
       x.clearRect(0, 0, W, H);
