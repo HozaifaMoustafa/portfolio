@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { music } from "@/lib/halcyon/music";
 
-const COLORS = ["#ffe9d2", "#ffe9d2", "#ffb870", "#ff9a8a"];
+const COLORS = ["#ffe9d2", "#ffe9d2", "#ffb870", "#ee9282"];
 let landed = false; // the long flight happens once per visit
 
 /** The night above the map. It opens as a flight through the stars, then rests; each note of the music lights a star. */

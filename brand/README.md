@@ -20,7 +20,7 @@ A constellation **H** (two stems, six round stars). A wind-blown eagle flight fe
 | `mark-28-night.png` / `mark-28-light.png` (+ `@2x`, `@3x`) | 28 px mark (small version) for inline use, such as footers and signatures |
 | `linkedin-banner-1584x396.png` (+ `@2x`), `linkedin-banner.svg` | LinkedIn background. The real curve of 1.01^t over a year (one star per month, ending at 37.78) against 0.99^t (0.03). Content stays right of x = 640, clear of the profile photo |
 
-**Red variant:** `public/brand/mark-red.svg` is the full mark with a red feather (`#e0263c`), for The Halcyon Continent (`/halcyon`) only: it opens the flight through the stars and sits in the header of every page there, at 48 px or more.
+**Red variant:** `public/brand/mark-red.svg` is the full mark with a red feather (`#e0574b` at 62%, the red of the first logo board, about `#923831` on night), for The Halcyon Continent (`/halcyon`) only: it opens the flight through the stars and sits in the header of every page there, at 48 px or more.
 
 **Don'ts:** don't add a star or a second accent color, don't recolor the H, don't separate the crossbar from the feather's shaft, and don't use the full mark below 48 px.
 

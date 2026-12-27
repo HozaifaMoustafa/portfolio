@@ -4,7 +4,7 @@ import BirdSong from "@/components/halcyon/BirdSong";
 import { FONTS } from "@/components/halcyon/fonts";
 import "./halcyon.css";
 
-export const viewport: Viewport = { themeColor: "#140b10" };
+export const viewport: Viewport = { themeColor: "#120706" };
 
 export default function HalcyonLayout({ children }: { children: React.ReactNode }) {
   return (

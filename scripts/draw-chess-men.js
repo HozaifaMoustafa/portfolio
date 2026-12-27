@@ -24,12 +24,12 @@ const LINES = {
   n: "M31 74H72 M27 82H75 M52 16C62 24 69 38 66 60 M58 21L64 20 M64 29L70 28 M68 38L74 38 M69 48L77 48 M69 58L76 58 M21 48L25 49 M36 27L40 25",
 };
 const HATCH = (() => { let d = ""; for (let i = -100; i < 100; i += 4) d += `M${i + 60} 0L${i + 25} 100`; return d; })();
-const LOOK = { w: { fill: "#ffffff", line: "#14100f", shade: "#14100f", o: 0.3, rim: "#14100f" }, b: { fill: "#c4162c", line: "#ffe6d2", shade: "#4a0410", o: 0.75, rim: "#3a030c" } };
+const LOOK = { w: { fill: "#ffffff", line: "#14100f", shade: "#14100f", o: 0.3, rim: "#14100f" }, b: { fill: "#b2473d", line: "#ffe6d2", shade: "#3f1611", o: 0.75, rim: "#32110d" } };
 fs.mkdirSync(OUT, { recursive: true });
 for (const [side, c] of Object.entries(LOOK)) for (const t of "prnbqk") {
   const right = t === "n" ? "" : clean(HALF[t]);
   const body = t === "n" ? `<path id="s" d="${KNIGHT}"/>` : `<g id="s"><path d="${right}Z"/><path d="${mirror(right)}Z"/><path d="M49.5 28H50.5V93H49.5Z"/></g>`;
   const rim = t === "n" ? KNIGHT : `${right}${mirror(right).replace(/^M/, "M")}`;
   const shade = t === "n" ? "M52 16C68 18 79 34 77 56C76 64 73 69 72 74C80 84 80 87 80 93H58C64 76 74 44 52 16Z" : "M56 0H100V100H60C58 80 54 50 56 0Z";
-  fs.writeFileSync(`${OUT}${side}${t}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>${body.replace('id="s"', 'id="s"')}<clipPath id="c"><use href="#s"/></clipPath><clipPath id="d"><path d="${shade}"/></clipPath></defs><path d="${rim}" fill="none" stroke="${c.rim}" stroke-width="${side === "w" ? 4.4 : 3.4}" stroke-linejoin="round"/>${side === "b" ? `<path d="${rim}" fill="none" stroke="#ff8f86" stroke-width="1" stroke-linejoin="round"/>` : ""}<use href="#s" fill="${c.fill}"/><g clip-path="url(#c)"><path clip-path="url(#d)" d="${HATCH}" stroke="${c.shade}" stroke-width="1.3" opacity="${c.o}"/></g><path d="${clean(LINES[t])}" fill="none" stroke="${c.line}" stroke-width="1.9" stroke-linecap="round"/></svg>`);
+  fs.writeFileSync(`${OUT}${side}${t}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>${body.replace('id="s"', 'id="s"')}<clipPath id="c"><use href="#s"/></clipPath><clipPath id="d"><path d="${shade}"/></clipPath></defs><path d="${rim}" fill="none" stroke="${c.rim}" stroke-width="${side === "w" ? 4.4 : 3.4}" stroke-linejoin="round"/>${side === "b" ? `<path d="${rim}" fill="none" stroke="#f0a393" stroke-width="1" stroke-linejoin="round"/>` : ""}<use href="#s" fill="${c.fill}"/><g clip-path="url(#c)"><path clip-path="url(#d)" d="${HATCH}" stroke="${c.shade}" stroke-width="1.3" opacity="${c.o}"/></g><path d="${clean(LINES[t])}" fill="none" stroke="${c.line}" stroke-width="1.9" stroke-linecap="round"/></svg>`);
 }

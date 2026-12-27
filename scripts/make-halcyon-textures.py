@@ -42,11 +42,11 @@ def parchment(w, h, name):
     Image.fromarray(np.dstack([np.clip(img, 0, 255), a]).astype("uint8")).save(OUT + name, quality=74, method=6)
 
 def dye(name):
-    """The map is dyed the red of the feather: dark stays burnt, paper turns crimson."""
+    """The map is dyed the red of the feather: dark stays burnt, paper turns the brick red of the mark (#e0574b at 62% on night, about #923831)."""
     im = np.asarray(Image.open(OUT + name).convert("RGBA")).astype("float32")
     l = im[..., :3].mean(2) / 255
     stops = np.array([0.0, 0.25, 0.45, 0.62, 0.78, 0.92, 1.0])
-    cols = np.array([[18, 4, 7], [66, 10, 18], [122, 18, 30], [158, 28, 40], [182, 42, 50], [203, 68, 66], [214, 88, 80]], "float32")
+    cols = np.array([[18, 6, 5], [60, 20, 16], [108, 38, 33], [146, 56, 49], [166, 69, 60], [188, 88, 76], [204, 106, 92]], "float32")
     out = np.dstack([np.interp(l, stops, cols[:, c]) for c in range(3)] + [im[..., 3]])
     Image.fromarray(out.astype("uint8")).save(OUT + name, quality=76, method=6)
 

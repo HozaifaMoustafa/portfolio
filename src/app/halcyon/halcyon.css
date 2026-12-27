@@ -1,5 +1,5 @@
 /* The Halcyon Continent. You arrive through the stars and land on an old map; each place then has its own room. Kept apart from the blue Desert Night tokens. */
-.hc, .hc-door { --night: #12060b; --paper: #e6cd9a; --ink: #3b2312; --cream: #f3e2bf; --dim: #c5ab84; --red: #a5301f; --gold: #e0a84a; --fell: var(--font-fell), "IM Fell English", Georgia, serif; }
+.hc, .hc-door { --night: #120706; --paper: #e6cd9a; --ink: #3b2312; --cream: #f3e2bf; --dim: #c5ab84; --red: #923831; --gold: #e0a84a; --fell: var(--font-fell), "IM Fell English", Georgia, serif; }
 .hc { position: relative; min-height: 100svh; background: var(--night); color: var(--cream); font-family: var(--font-alegreya), Georgia, serif; font-size: 19px; line-height: 1.5; }
 .hc h1, .hc h2, .hc h3 { font-family: var(--fell); font-weight: 400; line-height: 1.05; }
 .hc :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -15,7 +15,7 @@
 .hc-onward { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 34px; padding: 34px 16px 90px; }
 .hc-onward a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--fell); font-size: 23px; }
 .hc-btn { min-height: 48px; padding: 0 24px; border-radius: 4px; background: var(--red); color: #fff; font-family: var(--fell); font-size: 20px; transition: background 0.2s; }
-.hc-btn:hover { background: #8a2417; }
+.hc-btn:hover { background: #7a2d27; }
 .hc-quiet { background: transparent; box-shadow: inset 0 0 0 1.5px var(--dim); color: var(--cream); }
 .hc-quiet:hover { background: rgb(255 255 255 / 0.07); }
 .hc-btn:disabled { opacity: 0.45; }
@@ -47,7 +47,7 @@
 .hc-title p { margin-top: 0.7cqw; font-family: var(--fell); font-style: italic; font-size: max(15px, 1.35cqw); }
 .hc-map li { position: absolute; left: var(--wx); top: var(--wy); }
 .hc-map li > * { position: absolute; left: -7.2cqw; top: -5.6cqw; width: 14.4cqw; height: 13.2cqw; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
-.hc-name, .hc-soon { text-shadow: 0 0 4px #5e0d1a, 0 0 9px #6e1020, 0 1px 2px #3a0610; }
+.hc-name, .hc-soon { text-shadow: 0 0 4px #521a16, 0 0 9px #602019, 0 1px 2px #30100d; }
 .hc-name { font-family: var(--fell); font-size: max(20px, 1.95cqw); line-height: 1.05; }
 .hc-soon { font-family: var(--fell); font-style: italic; font-size: max(15px, 1.2cqw); line-height: 1.2; }
 .hc-map a .hc-name { text-decoration: underline; text-decoration-color: #ffb84d; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
@@ -176,14 +176,14 @@
 .hc-leaf { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; z-index: 3; }
 .hc-leaf .hc-page { left: 0; opacity: 1; }
 .hc-back { transform: rotateY(180deg); }
-.hc-cover { position: absolute; inset: 0; z-index: 4; border-radius: 4px 9px 9px 4px; background: linear-gradient(90deg, #0009, #fff1 5%, #0006 8%, #0000 14%, #0000 86%, #0007), url(/halcyon/tex/leather.webp); background-size: 100% 100%, 420px; background-color: #8a2c20; background-blend-mode: normal, multiply; box-shadow: 16px 22px 44px #000, inset 0 0 70px #2a0905; transform-origin: 0 50%; backface-visibility: hidden; transition: transform 1.2s cubic-bezier(0.4, 0.1, 0.2, 1), visibility 0s 1.2s; }
+.hc-cover { position: absolute; inset: 0; z-index: 4; border-radius: 4px 9px 9px 4px; background: linear-gradient(90deg, #0009, #fff1 5%, #0006 8%, #0000 14%, #0000 86%, #0007), url(/halcyon/tex/leather.webp); background-size: 100% 100%, 420px; background-color: #843229; background-blend-mode: normal, multiply; box-shadow: 16px 22px 44px #000, inset 0 0 70px #260c09; transform-origin: 0 50%; backface-visibility: hidden; transition: transform 1.2s cubic-bezier(0.4, 0.1, 0.2, 1), visibility 0s 1.2s; }
 .hc-cover:not(:disabled):hover { transform: rotateY(-14deg); }
 .hc-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: inherit; }
 .hc-pictured .hc-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #0009, #fff2 4%, #0005 6%, #0000 11%); }
 .hc-pictured.hc-rtl .hc-cover::after { background: linear-gradient(270deg, #0009, #fff2 4%, #0005 6%, #0000 11%); }
 .hc-pictured:not(.hc-single) .hc-tome { --br: 0.72; }
 .hc-isopen .hc-cover { transform: rotateY(-180deg); visibility: hidden; }
-.hc-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #dca94f; stroke-width: 1.5; filter: drop-shadow(0 1px 0 #2a0905); }
+.hc-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #dca94f; stroke-width: 1.5; filter: drop-shadow(0 1px 0 #260c09); }
 .hc-cover span { position: absolute; left: 0; right: 0; top: 76%; text-align: center; font-family: var(--font-amiri), serif; font-size: calc(var(--bh) * 0.068); line-height: 1; color: #f0c670; }
 .hc-cover span + span { top: 86%; font-family: var(--fell); font-size: calc(var(--bh) * 0.042); }
 .hc-turns { display: flex; gap: 10px; }
@@ -209,7 +209,7 @@
 .hc-rtl .hc-leaf { transform-origin: 100% 50%; }
 .hc-rtl .hc-leaf .hc-page { left: 0; }
 .hc-rtl.hc-isopen .hc-tome { transform: translateX(-50%); }
-.hc-rtl .hc-cover { transform-origin: 100% 50%; border-radius: 9px 4px 4px 9px; box-shadow: -16px 22px 44px #000, inset 0 0 70px #2a0905; }
+.hc-rtl .hc-cover { transform-origin: 100% 50%; border-radius: 9px 4px 4px 9px; box-shadow: -16px 22px 44px #000, inset 0 0 70px #260c09; }
 .hc-rtl .hc-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, #0009, #fff1 5%, #0006 8%, #0000 14%); }
 .hc-rtl .hc-cover:not(:disabled):hover { transform: rotateY(14deg); }
 .hc-rtl.hc-isopen .hc-cover { transform: rotateY(180deg); }
@@ -266,7 +266,7 @@
 .hc-status { min-height: 74px; margin-top: 18px; font-family: var(--fell); font-size: 28px; line-height: 1.15; color: #ffd98c; }
 .hc-status span { display: block; margin-top: 5px; font-family: var(--font-alegreya), serif; font-size: 18px; color: var(--dim); }
 .hc-note { margin-bottom: 14px; }
-.hc-oops { margin: 0 0 14px; padding: 10px 14px; background: #5e1a10; border-radius: 4px; }
+.hc-oops { margin: 0 0 14px; padding: 10px 14px; background: #5c211b; border-radius: 4px; }
 .hc-invite { margin-bottom: 20px; padding: 16px; background: #1c1919; border-radius: 4px; display: grid; gap: 10px; }
 .hc-invite input { min-height: 44px; width: 100%; padding: 0 12px; background: var(--paper); color: var(--ink); border-radius: 3px; font-size: 16px; }
 .hc-choice { margin-bottom: 18px; }
@@ -321,13 +321,13 @@
 }
 
 /* the door on the home page */
-.hc-door { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; max-width: 72rem; margin: 0 auto; padding: 50px 24px 60px; background: radial-gradient(ellipse at 50% 30%, #4a1c1c, #1a0b12 72%); border-radius: 24px; color: var(--cream); text-align: center; }
+.hc-door { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; max-width: 72rem; margin: 0 auto; padding: 50px 24px 60px; background: radial-gradient(ellipse at 50% 30%, #4c1f1a, #170a08 72%); border-radius: 24px; color: var(--cream); text-align: center; }
 .hc-doorsky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .hc-door .hc-con { width: clamp(150px, 20vw, 230px); }
 .hc-door h2 { margin-top: 30px; font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: clamp(32px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -0.02em; }
 .hc-door p { margin-top: 12px; color: var(--dim); max-width: 44ch; }
 .hc-doorgo { display: inline-flex; align-items: center; min-height: 48px; margin-top: 26px; padding: 0 26px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 500; font-size: 15px; transition: background 0.2s; }
-.hc-door:hover .hc-doorgo { background: #8a2417; }
+.hc-door:hover .hc-doorgo { background: #7a2d27; }
 @media (prefers-reduced-motion: reduce) {
   .hc *, .hc *::before, .hc *::after { animation: none !important; transition: none !important; }
   .hc-first { display: none; }

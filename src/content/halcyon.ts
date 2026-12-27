@@ -58,7 +58,7 @@ export const SHELVES: { name: string; books: Book[] }[] = [
   {
     name: "Manga",
     books: [
-      { title: "Monster", author: "Naoki Urasawa", year: 1994, leather: "#8e2430" },
+      { title: "Monster", author: "Naoki Urasawa", year: 1994, leather: "#87322a" },
       { title: "Hunter × Hunter", author: "Yoshihiro Togashi", year: 1998, leather: "#2f7a5c" },
     ],
   },
