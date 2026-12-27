@@ -14,7 +14,7 @@ import { ChapterNumber, ChapterScene, ChapterText, storeCover } from "@/lib/nove
  * Remove NOVEL_KEY from Vercel and redeploy to shut it.
  *
  *   GET                             every chapter, with its text
- *   PUT  {number, ar?, en?, scene?} adds that chapter (hidden), or changes only the parts sent
+ *   PUT  {number, ar?, en?, scene?, autoEn?} adds that chapter (hidden), or changes only the parts sent
  *   POST form "image"               the cover, public at once
  */
 const say = (status: number, body: object) => Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
@@ -32,12 +32,12 @@ async function enter(req: Request) {
   return db ? { db } : { no: say(503, { error: "No database." }) };
 }
 
-const Put = z.strictObject({ number: ChapterNumber, scene: ChapterScene.optional(), ar: ChapterText.optional(), en: ChapterText.optional() });
+const Put = z.strictObject({ number: ChapterNumber, scene: ChapterScene.optional(), ar: ChapterText.optional(), en: ChapterText.optional(), autoEn: z.boolean().optional() });
 
 export async function GET(req: Request) {
   const { db, no } = await enter(req);
   if (!db) return no;
-  const list = await db.collection<ChapterDoc>("chapters").find({}, { projection: { _id: 0, number: 1, status: 1, scene: 1, ar: 1, en: 1, updatedAt: 1 } }).sort({ number: 1 }).toArray();
+  const list = await db.collection<ChapterDoc>("chapters").find({}, { projection: { _id: 0, number: 1, status: 1, scene: 1, ar: 1, en: 1, autoEn: 1, updatedAt: 1 } }).sort({ number: 1 }).toArray();
   return say(200, { chapters: list });
 }
 
@@ -47,6 +47,8 @@ export async function PUT(req: Request) {
   const p = Put.safeParse(await req.json().catch(() => null));
   if (!p.success) return say(400, { error: p.error.issues[0].message });
   const { number, ...sent } = p.data;
+  // English that comes through here is a translation unless the caller says the author wrote it.
+  if (sent.en) sent.autoEn ??= true;
   const col = db.collection<Omit<ChapterDoc, "_id">>("chapters");
   const old = await col.findOne({ number });
   const now = new Date();

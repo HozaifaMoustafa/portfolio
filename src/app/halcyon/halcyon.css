@@ -207,13 +207,17 @@
 .hc-rtl .hc-cover:not(:disabled):hover { transform: rotateY(14deg); }
 .hc-rtl.hc-isopen .hc-cover { transform: rotateY(180deg); }
 /* one page at a time on a phone held upright */
-.hc-single .hc-tome { --bh: min(72svh, calc(88vw / 0.68)); --br: 0.68; }
+.hc-single .hc-tome { --bh: min(72svh, calc(88vw / 0.68), 920px); --br: 0.68; }
+/* Keeps the languages clear of the music button in the corner. */
+@media (max-width: 560px) { .hc-single .hc-edition { align-self: flex-start; } }
 .hc-single.hc-isopen .hc-tome { transform: none; }
 .hc-single .hc-pl:not(.hc-back) { display: none; }
 .hc-prose { position: absolute; inset: 8% 10% 9%; overflow: hidden; font-family: var(--font-alegreya), Georgia, serif; font-size: clamp(16px, calc(var(--bh) * 0.0315), 22px); line-height: 1.55; text-align: justify; hyphens: auto; }
 .hc-prose[lang="ar"] { font-family: var(--font-amiri), serif; font-size: clamp(17px, calc(var(--bh) * 0.036), 25px); line-height: 1.85; hyphens: none; }
 .hc-prose p { text-indent: 1.4em; }
 .hc-prose p.hc-cont, .hc-prose h2 + p { text-indent: 0; }
+.hc-prose .hc-auto { margin: 0 0 1.1em; text-indent: 0; text-align: center; font-size: 0.78em; line-height: 1.45; font-style: italic; opacity: 0.85; }
+.hc-prose .hc-auto + p { text-indent: 0; }
 .hc-prose .hc-verse { text-indent: 0; text-align: center; }
 .hc-prose .hc-verse + p:not(.hc-verse) { margin-top: 1em; }
 .hc-prose .hc-head { margin: 0.5em 0 0.3em; text-indent: 0; text-align: center; font-size: 1.3em; color: var(--red); }

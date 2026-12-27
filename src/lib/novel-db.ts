@@ -17,6 +17,8 @@ export type ChapterDoc = {
   scene: SceneId;
   ar: { title: string; body: string };
   en: { title: string; body: string };
+  /** The English was translated by AI, not written by the author. */
+  autoEn?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt?: Date;
@@ -43,7 +45,7 @@ export async function getNovel(): Promise<{ title: BookTitle; cover?: string; ch
       db.collection<ChapterDoc>("chapters").find({ status: { $in: ["excerpt", "full"] } }).sort({ number: 1 }).toArray(),
     ]);
     const chapters = docs.map((d) => {
-      const c: Chapter = { number: d.number, scene: d.scene, excerpt: d.status === "excerpt" };
+      const c: Chapter = { number: d.number, scene: d.scene, excerpt: d.status === "excerpt", autoEn: Boolean(d.autoEn) };
       for (const l of ["ar", "en"] as const) {
         const body = d.status === "excerpt" ? excerptOf(d[l].body) : d[l].body.trim();
         if (body) c[l] = { title: d[l].title, body };

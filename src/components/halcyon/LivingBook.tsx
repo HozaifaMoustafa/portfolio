@@ -6,7 +6,7 @@ import PixelScene from "./PixelScene";
 
 /*
  * The novel. The Arabic edition is the default and opens from the right; the English one opens from the left.
- * Text is cut into pages in the browser, for the size of the book on this screen. On an upright phone it shows one page at a time.
+ * Text is cut into pages in the browser, for the size of the book on this screen. On an upright phone or tablet it shows one page at a time.
  * Until a chapter is published, the book only says true things about itself.
  */
 const FACTS: { scene: SceneId; en: string; ar: string }[] = [
@@ -19,10 +19,13 @@ const SAY = {
   en: { open: "Open the book", next: "Turn the page", back: "Page back", close: "Close the book", chapter: "Chapter", more: "The rest of this chapter is coming." },
 };
 
+/** Printed under the title of a chapter whose English isn't the author's. */
+const AUTO = "Automatic translation by AI. The author wrote this chapter in Arabic; this English is not their own.";
+
 type Para = { words: Word[]; cont: boolean; as?: "verse" | "head" } | "star";
 const cls = (cont: boolean, as?: "verse" | "head") => (as ? `hc-${as}` : cont ? "hc-cont" : "");
 type Page =
-  | { k: "text"; paras: Para[]; head?: { n: number; title: string }; folio: number }
+  | { k: "text"; paras: Para[]; head?: { n: number; title: string; auto?: boolean }; folio: number }
   | { k: "scene"; id: SceneId }
   | { k: "fact"; i: number }
   | { k: "more" }
@@ -35,7 +38,7 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
   const pages: Page[] = [];
   let folio = 0;
   let paras: Para[] = [];
-  let head: { n: number; title: string } | undefined;
+  let head: { n: number; title: string; auto?: boolean } | undefined;
   const full = () => box.scrollHeight > box.clientHeight + 1;
   const flush = (more = false) => {
     // A heading never stays alone at the foot of a page.
@@ -66,12 +69,19 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
     if (!text) continue;
     if (!single && pages.length % 2) pages.push({ k: "blank" });
     pages.push({ k: "scene", id: c.scene });
-    head = { n: c.number, title: text.title };
+    const auto = lang === "en" && c.autoEn;
+    head = { n: c.number, title: text.title, auto };
     const h = document.createElement("h2");
     const s = document.createElement("small");
     s.textContent = `${SAY[lang].chapter} ${num(c.number, lang)}`;
     h.append(s, text.title);
     box.append(h);
+    if (auto) {
+      const p = document.createElement("p");
+      p.className = "hc-auto";
+      p.textContent = AUTO;
+      box.append(p);
+    }
     for (const b of parse(text.body)) {
       if (b.k === "scene") {
         flush();
@@ -97,6 +107,11 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
         if (!full()) {
           paras.push({ words, cont, as: b.as });
           break;
+        }
+        // A line of verse or a heading goes to the next page whole.
+        if (b.as && paras.length) {
+          flush(true);
+          continue;
         }
         let [lo, hi] = [0, words.length - 1];
         while (lo < hi) {
@@ -161,6 +176,7 @@ function Face({ page, lang }: { page?: Page; lang: Lang }) {
             {page.head.title}
           </h2>
         )}
+        {page.head?.auto && <p className="hc-auto">{AUTO}</p>}
         {page.paras.map((p, i) =>
           p === "star" ? (
             <p key={i} className="hc-star">✦</p>
@@ -179,7 +195,7 @@ function Face({ page, lang }: { page?: Page; lang: Lang }) {
   );
 }
 
-const PHONE = "(max-width: 720px) and (orientation: portrait)";
+const PHONE = "(max-width: 1100px) and (orientation: portrait)";
 const onPhone = (f: () => void) => {
   const m = matchMedia(PHONE);
   m.addEventListener("change", f);

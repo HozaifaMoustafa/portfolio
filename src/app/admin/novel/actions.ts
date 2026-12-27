@@ -15,7 +15,7 @@ async function adminDb() {
   return (await isAdmin()) ? getDb() : null;
 }
 const OUT = "Your session ended. Log in again in another tab, then save.";
-const Input = z.object({ number: ChapterNumber, scene: ChapterScene, status: z.enum(["hidden", "excerpt", "full"]), ar: Text, en: Text });
+const Input = z.object({ number: ChapterNumber, scene: ChapterScene, status: z.enum(["hidden", "excerpt", "full"]), ar: Text, en: Text, autoEn: z.boolean().optional() });
 export type ChapterInput = z.infer<typeof Input>;
 export type Saved = { error?: string; at?: number; status?: ChapterStatus };
 

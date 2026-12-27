@@ -13,7 +13,8 @@ export type Lang = "ar" | "en";
 export const END = "::end::";
 
 /** What the public book receives. A language is missing until its text exists. */
-export type Chapter = { number: number; scene: SceneId; excerpt: boolean } & { [L in Lang]?: { title: string; body: string } };
+/** autoEn: the English is an automatic translation, not the author's; the book says so above the text. */
+export type Chapter = { number: number; scene: SceneId; excerpt: boolean; autoEn?: boolean } & { [L in Lang]?: { title: string; body: string } };
 export type BookTitle = { ar: string; en: string };
 
 export type Word = { t: string; b: boolean; i: boolean };

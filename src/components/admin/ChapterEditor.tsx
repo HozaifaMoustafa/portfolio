@@ -134,6 +134,13 @@ export default function ChapterEditor({ id, chapter, book, cover }: { id: string
         <input dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} value={text.title} maxLength={160} onChange={(e) => write({ title: e.target.value })} className={`${field} font-serif text-xl`} />
       </label>
 
+      {lang === "en" && (
+        <label className="mt-4 flex min-h-11 items-center gap-3 text-sm text-muted">
+          <input type="checkbox" checked={Boolean(c.autoEn)} onChange={(e) => edit({ autoEn: e.target.checked })} className="size-4 accent-feather" />
+          Tell readers this English is an automatic translation, not written by the author
+        </label>
+      )}
+
       <div className="mt-6 flex flex-wrap items-center gap-1 border-b border-line pb-2" role="toolbar" aria-label="Text tools">
         <button type="button" className={`${tool} font-semibold`} onClick={() => type((s) => `**${s || "bold"}**`)}>Bold</button>
         <button type="button" className={`${tool} italic`} onClick={() => type((s) => `_${s || "italic"}_`)}>Italic</button>
@@ -224,7 +231,7 @@ export default function ChapterEditor({ id, chapter, book, cover }: { id: string
               Back to editing
             </button>
             <div className="hc-novel">
-              <LivingBook title={book} cover={cover} start={lang} chapters={[{ number: c.number || 0, scene: c.scene, excerpt: false, ...(c.ar.body.trim() ? { ar: c.ar } : {}), ...(c.en.body.trim() ? { en: c.en } : {}) }]} />
+              <LivingBook title={book} cover={cover} start={lang} chapters={[{ number: c.number || 0, scene: c.scene, excerpt: false, autoEn: c.autoEn, ...(c.ar.body.trim() ? { ar: c.ar } : {}), ...(c.en.body.trim() ? { en: c.en } : {}) }]} />
             </div>
           </div>
         )}
