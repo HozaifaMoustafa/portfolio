@@ -137,6 +137,8 @@ export default function ChapterEditor({ id, chapter, book }: { id: string; chapt
       <div className="mt-6 flex flex-wrap items-center gap-1 border-b border-line pb-2" role="toolbar" aria-label="Text tools">
         <button type="button" className={`${tool} font-semibold`} onClick={() => type((s) => `**${s || "bold"}**`)}>Bold</button>
         <button type="button" className={`${tool} italic`} onClick={() => type((s) => `_${s || "italic"}_`)}>Italic</button>
+        <button type="button" className={tool} onClick={() => type((s) => `\n\n### ${s || (lang === "ar" ? "عنوان" : "Heading")}\n\n`)}>Heading</button>
+        <button type="button" className={tool} onClick={() => type((s) => (s || (lang === "ar" ? "بيت شعر" : "A line of verse")).replace(/^(?!>)(?=.)/gm, "> "))}>Verse</button>
         <button type="button" className={tool} onClick={() => alone("***")}>Scene break</button>
         <select
           aria-label="Insert a moving picture"

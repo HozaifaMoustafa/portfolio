@@ -1,3 +1,6 @@
+/** The book already writes "Chapter 1" above the title. */
+const bare = (t: string) => t.trim().replace(/^(?:الفصل\s+[^:：]{1,20}|chapter\s+\w+)\s*[:：]\s*(?=\S)/i, "");
+
 /* Turns a dropped file into chapter text, in the browser. The file itself is never uploaded. */
 export async function readManuscript(file: File): Promise<{ title: string; body: string }> {
   const kind = file.name.split(".").pop()?.toLowerCase() ?? "";
@@ -5,11 +8,13 @@ export async function readManuscript(file: File): Promise<{ title: string; body:
   const name = file.name.replace(/\.\w+$/, "").replace(/[-_]+/g, " ").trim();
   if (kind === "txt" || kind === "md") {
     const text = (await file.text()).replace(/^\uFEFF/, "").replace(/\r/g, "");
-    const head = text.match(/^\s*#\s+(.+)\n/);
+    // "# Book" then "## Chapter": the chapter's own title is the second one. The book's title belongs on the cover.
+    const head = text.match(/^\s*#\s+.+\n\s*##\s+(.+)\n/) ?? text.match(/^\s*#{1,2}\s+(.+)\n/);
     let body = (head ? text.replace(head[0], "") : text).trim();
+    if (kind === "md") body = body.replace(/(?<![*\\])\*(?![*\s])([^*\n]+?)(?<!\s)\*(?!\*)/g, "_$1_").replace(/[ \t]+$/gm, "");
     // Plain text often has one line per paragraph and no empty lines.
     if (kind === "txt" && !/\n\s*\n/.test(body)) body = body.replace(/\n/g, "\n\n");
-    return { title: head?.[1].trim() ?? name, body };
+    return { title: head ? bare(head[1]) : name, body };
   }
   if (kind !== "docx") throw new Error("Use a Word file (.docx), .txt or .md. For Google Docs or an old .doc, download or save it as .docx first.");
   const { convertToHtml } = await import("mammoth");
@@ -33,7 +38,9 @@ export async function readManuscript(file: File): Promise<{ title: string; body:
     const t = inline(e).trim();
     if (!t) return;
     if (!title && !parts.length && /^H\d$/.test(e.tagName)) title = t.replace(/\*\*|_/g, "");
-    else parts.push(/^H\d$/.test(e.tagName) && !t.startsWith("**") ? `**${t}**` : t);
+    else if (/^H\d$/.test(e.tagName)) parts.push(`### ${t.replace(/\*\*/g, "")}`);
+    // Several lines inside one paragraph (Shift+Enter in Word) are verse.
+    else parts.push(t.split("\n").length > 2 ? t.replace(/^/gm, "> ") : t);
   });
-  return { title: title || name, body: parts.join("\n\n") };
+  return { title: bare(title) || name, body: parts.join("\n\n") };
 }

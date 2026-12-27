@@ -19,7 +19,8 @@ const SAY = {
   en: { open: "Open the book", next: "Turn the page", back: "Page back", close: "Close the book", chapter: "Chapter", more: "The rest of this chapter is coming." },
 };
 
-type Para = { words: Word[]; cont: boolean } | "star";
+type Para = { words: Word[]; cont: boolean; as?: "verse" | "head" } | "star";
+const cls = (cont: boolean, as?: "verse" | "head") => (as ? `hc-${as}` : cont ? "hc-cont" : "");
 type Page =
   | { k: "text"; paras: Para[]; head?: { n: number; title: string }; folio: number }
   | { k: "scene"; id: SceneId }
@@ -36,11 +37,22 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
   let paras: Para[] = [];
   let head: { n: number; title: string } | undefined;
   const full = () => box.scrollHeight > box.clientHeight + 1;
-  const flush = () => {
+  const flush = (more = false) => {
+    // A heading never stays alone at the foot of a page.
+    const last = paras[paras.length - 1];
+    const carry = more && paras.length > 1 && last !== "star" && last.as === "head" ? last : null;
+    if (carry) paras.pop();
     if (paras.length || head) pages.push({ k: "text", paras, head, folio: ++folio });
     paras = [];
     head = undefined;
     box.replaceChildren();
+    if (carry) {
+      const p = document.createElement("p");
+      p.className = "hc-head";
+      box.append(p);
+      write(p, carry.words);
+      paras.push(carry);
+    }
   };
   const write = (p: HTMLElement, words: Word[]) => {
     p.replaceChildren(...runs(words).flatMap((r, i) => {
@@ -79,11 +91,11 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
       let cont = false;
       while (words.length) {
         const q = document.createElement("p");
-        if (cont) q.className = "hc-cont";
+        q.className = cls(cont, b.as);
         box.append(q);
         write(q, words);
         if (!full()) {
-          paras.push({ words, cont });
+          paras.push({ words, cont, as: b.as });
           break;
         }
         let [lo, hi] = [0, words.length - 1];
@@ -95,10 +107,10 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
         }
         // A word that doesn't even fit an empty page is placed anyway, so this always moves on.
         if (!lo && !paras.length && !head) lo = 1;
-        if (lo) paras.push({ words: words.slice(0, lo), cont });
+        if (lo) paras.push({ words: words.slice(0, lo), cont, as: b.as });
         words = words.slice(lo);
         cont ||= lo > 0;
-        flush();
+        flush(true);
       }
     }
     flush();
@@ -153,7 +165,7 @@ function Face({ page, lang }: { page?: Page; lang: Lang }) {
           p === "star" ? (
             <p key={i} className="hc-star">✦</p>
           ) : (
-            <p key={i} className={p.cont ? "hc-cont" : undefined}>
+            <p key={i} className={cls(p.cont, p.as) || undefined}>
               {runs(p.words).map((r, k) => {
                 const T = r.b ? "b" : r.i ? "i" : "span";
                 return <T key={k}>{k ? ` ${r.t}` : r.t}</T>;

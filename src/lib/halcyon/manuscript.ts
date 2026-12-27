@@ -1,6 +1,8 @@
 /*
  * The text format of a chapter, shared by the book, the admin editor and the file import. Plain text with four marks:
  * an empty line starts a new paragraph, **bold**, _italic_, and a line of its own with
+ *   ### text   a heading inside the chapter
+ *   > text     a line of verse; lines next to each other stay separate lines
  *   ***        a break between two scenes
  *   ::desert:: a full page with a moving picture (desert, city or fire)
  *   ::end::    where the public excerpt stops
@@ -15,13 +17,18 @@ export type Chapter = { number: number; scene: SceneId; excerpt: boolean } & { [
 export type BookTitle = { ar: string; en: string };
 
 export type Word = { t: string; b: boolean; i: boolean };
-export type Block = { k: "p"; words: Word[] } | { k: "star" } | { k: "scene"; id: SceneId };
+/** `as` is for paragraphs that aren't plain prose. */
+export type Block = { k: "p"; words: Word[]; as?: "verse" | "head" } | { k: "star" } | { k: "scene"; id: SceneId };
 
 export function parse(body: string): Block[] {
   const out: Block[] = [];
+  // Headings and lines of verse stand alone, whatever is next to them.
+  body = body.replace(/\r/g, "").replace(/^[ \t]*(#{1,6} .*|>.*)$/gm, "\n$1\n");
   for (const raw of body.replace(/\r/g, "").split(/\n\s*\n|\n(?=(?:\*\*\*|::\w+::)\s*(?:\n|$))|(?<=^(?:\*\*\*|::\w+::)\s*)\n/m)) {
-    const s = raw.trim();
+    let s = raw.trim();
     if (!s || s === END) continue;
+    const as = /^#{1,6} /.test(s) ? "head" : s.startsWith(">") ? "verse" : undefined;
+    if (as) s = s.replace(/^(#{1,6} |>\s*)/, "");
     if (/^\*\s?\*\s?\*$/.test(s)) out.push({ k: "star" });
     else {
       const id = SCENE_IDS.find((x) => s === `::${x}::`);
@@ -42,7 +49,7 @@ export function parse(body: string): Block[] {
           if (endB) b = false;
           if (endI) i = false;
         }
-        if (words.length) out.push({ k: "p", words });
+        if (words.length) out.push({ k: "p", words, ...(as ? { as } : {}) });
       }
     }
   }
@@ -60,4 +67,4 @@ export function langOf(text: string): Lang {
   const en = (text.match(/[a-z]/gi) ?? []).length;
   return ar >= en ? "ar" : "en";
 }
-export const countWords = (s: string) => s.replace(/::\w+::|\*{2,3}/g, " ").split(/\s+/).filter(Boolean).length;
+export const countWords = (s: string) => s.replace(/::\w+::|\*{2,3}|^[ \t]*(#+ |>)/gm, " ").split(/\s+/).filter(Boolean).length;

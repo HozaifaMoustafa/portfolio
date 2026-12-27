@@ -210,6 +210,10 @@
 .hc-prose[lang="ar"] { font-family: var(--font-amiri), serif; font-size: clamp(17px, calc(var(--bh) * 0.036), 25px); line-height: 1.85; hyphens: none; }
 .hc-prose p { text-indent: 1.4em; }
 .hc-prose p.hc-cont, .hc-prose h2 + p { text-indent: 0; }
+.hc-prose .hc-verse { text-indent: 0; text-align: center; }
+.hc-prose .hc-verse + p:not(.hc-verse) { margin-top: 1em; }
+.hc-prose .hc-head { margin: 0.5em 0 0.3em; text-indent: 0; text-align: center; font-size: 1.3em; color: var(--red); }
+.hc-prose .hc-head + p { text-indent: 0; }
 .hc-prose .hc-star { text-align: center; text-indent: 0; color: var(--red); }
 .hc-prose h2 { margin: 6% 0 7%; text-align: center; font-size: 1.75em; line-height: 1.35; font-family: inherit; }
 .hc-prose h2 small { display: block; font-size: 0.6em; color: var(--red); }
