@@ -43,6 +43,8 @@ We typically divide the dataset into **80% for training** and **20% for testing*
 - **80 images** will be used for training and validation.
 - **20 images** will be used for testing.
 
+![100 images of red and green apples: 80 for training and validation, with some of them set aside for validation, and 20 kept apart for testing.](/notes/data-split.svg)
+
 ## Teaching the Model with Training Data
 
 Think of training like teaching a kid to identify apples.
@@ -84,6 +86,8 @@ Once training is complete, the model goes through a **final test**. It has to ma
 
 In simple terms: **“How well does our kid perform?”**
 
+![The model learns from the training set and checks itself on the validation set, adjusting the hyperparameters and repeating each epoch. Once training is complete, it takes one final test on unseen images.](/notes/train-validate-test.svg)
+
 Further reading: [Train Test Validation Split: How To & Best Practices](https://www.v7labs.com/blog/train-validation-test-set)
 
 ## A Thought Experiment: What If We Introduce a Golden Apple?
@@ -91,6 +95,8 @@ Further reading: [Train Test Validation Split: How To & Best Practices](https://
 Here’s a fun question to ponder. After completing the test with red and green apples, what happens if we give the model (or our kid) a **golden apple**?
 
 Would he recognize it as something new? Or would he get confused and try to fit it into the “red” or “green” categories?
+
+![A golden apple above two groups, red and green, with a question mark towards each: the model only knows two answers.](/notes/golden-apple.svg)
 
 This is the challenge of **generalization** in Machine Learning, and it’s something we’ll explore in more depth in a future post. Stay tuned!
 
