@@ -22,7 +22,7 @@ const hash = (s: string) => createHash("sha256").update(s).digest();
 
 async function enter(req: Request) {
   const key = process.env.NOVEL_KEY?.trim() ?? "";
-  if (key.length < 24) return { no: say(404, { error: "Not set up." }) };
+  if (key.length < 24) return { no: say(404, { error: key ? "Off: NOVEL_KEY is shorter than 24 characters." : "Off: NOVEL_KEY is not set for this deployment." }) };
   const given = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
   if (!timingSafeEqual(hash(given), hash(key))) {
     const again = await underLimit("novel-key", 20).catch(() => true);
