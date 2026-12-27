@@ -171,14 +171,25 @@
 .hc-pr { left: 0; box-shadow: inset 34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66, 3px 3px 0 #c9a86e, 5px 5px 0 #a98650, 7px 7px 0 #c9a86e, 12px 16px 34px #000; }
 .hc-pl { left: -100%; opacity: 0; box-shadow: inset -34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66, -3px 3px 0 #c9a86e, -5px 5px 0 #a98650, -7px 7px 0 #c9a86e; }
 .hc-isopen .hc-pl { opacity: 1; transition: opacity 0.25s 0.6s; }
-.hc-pl::after { content: ""; position: absolute; inset: 0; box-shadow: inset -34px 0 40px -22px #3b1d0aa6; }
+.hc-pl::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset -34px 0 40px -22px #3b1d0aa6; }
 .hc-pixels { position: absolute; inset: 6%; width: 88%; height: 88%; image-rendering: pixelated; box-shadow: 0 0 0 2px #3b2312, 0 0 0 6px #dfc48f, 0 0 0 7px #3b2312; }
 .hc-text { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7%; padding: 8% 11% 8% 13%; text-align: center; font-family: var(--fell); font-size: clamp(17px, calc(var(--bh) * 0.05), 31px); line-height: 1.3; }
 .hc-text [lang="ar"] { font-family: var(--font-amiri), serif; font-size: 1.12em; line-height: 1.7; }
 .hc-text svg { width: 52%; fill: none; stroke: var(--red); stroke-width: 1.2; }
-.hc-leaf { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; z-index: 3; }
-.hc-leaf .hc-page { left: 0; opacity: 1; }
-.hc-back { transform: rotateY(180deg); }
+/* The sheet being turned. Its creases, clips and shadows are drawn by lib/halcyon/fold.ts. */
+.hc-sheet { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.hc-sheet .hc-page { opacity: 1; transition: none; }
+.hc-sheet .hc-pr { left: 0; box-shadow: inset 34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66; transform-origin: 0 0; }
+.hc-sheet .hc-pl { left: -100%; box-shadow: inset -34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66; transform-origin: 100% 0; }
+.hc-under, .hc-shade, .hc-flap { position: absolute; inset: 0; }
+.hc-mirrored .hc-under { left: -100%; right: 100%; }
+.hc-flap { will-change: filter; }
+.hc-corner { position: absolute; z-index: 4; bottom: 0; width: max(13%, 48px); height: max(11%, 52px); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.hc-corner:active { cursor: grabbing; }
+.hc-corner.hc-top { bottom: auto; top: 0; }
+.hc-ahead { right: 0; }
+.hc-behind { left: -100%; }
+.hc-single .hc-behind { left: 0; }
 .hc-cover { position: absolute; inset: 0; z-index: 4; border-radius: 4px 9px 9px 4px; background: linear-gradient(90deg, #0009, #fff1 5%, #0006 8%, #0000 14%, #0000 86%, #0007), url(/halcyon/tex/leather.webp); background-size: 100% 100%, 420px; background-color: #843229; background-blend-mode: normal, multiply; box-shadow: 16px 22px 44px #000, inset 0 0 70px #260c09; transform-origin: 0 50%; backface-visibility: hidden; transition: transform 1.2s cubic-bezier(0.4, 0.1, 0.2, 1), visibility 0s 1.2s; }
 .hc-cover:not(:disabled):hover { transform: rotateY(-14deg); }
 .hc-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: inherit; }
@@ -209,8 +220,12 @@
 .hc-rtl .hc-pr { left: 0; box-shadow: inset -34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66, -3px 3px 0 #c9a86e, -5px 5px 0 #a98650, -7px 7px 0 #c9a86e, -12px 16px 34px #000; }
 .hc-rtl .hc-pl { left: 100%; box-shadow: inset 34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66, 3px 3px 0 #c9a86e, 5px 5px 0 #a98650, 7px 7px 0 #c9a86e; }
 .hc-rtl .hc-pl::after { box-shadow: inset 34px 0 40px -22px #3b1d0aa6; }
-.hc-rtl .hc-leaf { transform-origin: 100% 50%; }
-.hc-rtl .hc-leaf .hc-page { left: 0; }
+.hc-rtl .hc-sheet .hc-pr { left: 0; box-shadow: inset -34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66; transform-origin: 100% 0; }
+.hc-rtl .hc-sheet .hc-pl { left: 100%; box-shadow: inset 34px 0 40px -22px #3b1d0aa6, inset 0 0 60px #8a582a66; transform-origin: 0 0; }
+.hc-rtl .hc-mirrored .hc-under { left: 100%; right: -100%; }
+.hc-rtl .hc-ahead { right: auto; left: 0; }
+.hc-rtl .hc-behind { left: auto; right: -100%; }
+.hc-rtl.hc-single .hc-behind { right: 0; }
 .hc-rtl.hc-isopen .hc-tome { transform: translateX(-50%); }
 .hc-rtl .hc-cover { transform-origin: 100% 50%; border-radius: 9px 4px 4px 9px; box-shadow: -16px 22px 44px #000, inset 0 0 70px #260c09; }
 .hc-rtl .hc-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, #0009, #fff1 5%, #0006 8%, #0000 14%); }
@@ -221,7 +236,7 @@
 /* Keeps the languages clear of the music button in the corner. */
 @media (max-width: 560px) { .hc-single .hc-edition { align-self: flex-start; } }
 .hc-single.hc-isopen .hc-tome { transform: none; }
-.hc-single .hc-pl:not(.hc-back) { display: none; }
+.hc-single .hc-leaves > .hc-pl { display: none; }
 .hc-prose { position: absolute; inset: 8% 10% 9%; overflow: hidden; font-family: var(--font-alegreya), Georgia, serif; font-size: clamp(16px, calc(var(--bh) * 0.0315), 22px); line-height: 1.55; text-align: justify; hyphens: auto; }
 .hc-prose[lang="ar"] { font-family: var(--font-amiri), serif; font-size: clamp(17px, calc(var(--bh) * 0.036), 25px); line-height: 1.85; hyphens: none; }
 .hc-prose p { text-indent: 1.4em; }

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { draw, reach, type Sheet } from "@/lib/halcyon/fold";
 import { parse, type BookTitle, type Chapter, type Lang, type SceneId, type Word } from "@/lib/halcyon/manuscript";
 import PixelScene from "./PixelScene";
 
 /*
  * The novel. The Arabic edition is the default and opens from the right; the English one opens from the left.
  * Text is cut into pages in the browser, for the size of the book on this screen. On an upright phone or tablet it shows one page at a time.
+ * A page is turned like paper: pull it by a corner (or, by touch, from anywhere) and it folds after the finger. The buttons and keys play the same fold.
  * Until a chapter is published, the book only says true things about itself.
  */
 const FACTS: { scene: SceneId; en: string; ar: string }[] = [
@@ -217,6 +219,13 @@ function Face({ page, lang }: { page?: Page; lang: Lang }) {
   );
 }
 
+/** The sheet being turned: where its corner is now, where it lies flat, and where it ends up. */
+type Turn = { d: 1 | -1; sheet: Sheet; at: [number, number]; from: number; to: number; busy: boolean };
+/** A finger or mouse button that is down on the book. */
+type Grab = { id: number; x: number; y: number; d?: 1 | -1; top: boolean; pulled: boolean; ends?: boolean; u: number; t: number; speed: number };
+const CORNERS = [[1, true], [1, false], [-1, true], [-1, false]] as const;
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const PHONE = "(max-width: 1100px) and (orientation: portrait)";
 const onPhone = (f: () => void) => {
   const m = matchMedia(PHONE);
@@ -252,9 +261,17 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, remember
   const [cut, setCut] = useState<Page[] | null>(null);
   const [at, setAt] = useState(0);
   const [turn, setTurn] = useState<{ from: number; to: number } | null>(null);
-  const leaf = useRef<HTMLDivElement>(null);
+  const leaves = useRef<HTMLDivElement>(null);
+  const front = useRef<HTMLDivElement>(null);
+  const frontShade = useRef<HTMLDivElement>(null);
+  const under = useRef<HTMLDivElement>(null);
+  const flap = useRef<HTMLDivElement>(null);
+  const back = useRef<HTMLDivElement>(null);
+  const backShade = useRef<HTMLDivElement>(null);
+  const live = useRef<Turn | null>(null);
+  const grab = useRef<Grab | null>(null);
+  const frame = useRef(0);
   const measure = useRef<HTMLDivElement>(null);
-  const down = useRef(0);
   const place = useRef<Place | null>(null);
   const shelf = `halcyon-novel-${lang}`;
   const rtl = lang === "ar";
@@ -302,22 +319,147 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, remember
       else if (!s) localStorage.removeItem(shelf);
     } catch {}
   }
-  function go(d: number) {
-    const to = here + d;
-    if (turn) return;
-    if (to < 0) return setOpen(false);
-    if (to >= spreads) return;
-    put(to);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTurn({ from: here, to });
+  /** Lays the drawing over the sheet, straight on the elements: this runs on every frame. */
+  function paint() {
+    const t = live.current;
+    if (!t || !front.current || !frontShade.current || !under.current || !flap.current || !back.current || !backShade.current) return;
+    draw({ front: front.current, frontShade: frontShade.current, under: under.current, flap: flap.current, back: back.current, backShade: backShade.current }, t.sheet, t.at[0], t.at[1], single);
   }
-  useEffect(() => {
-    if (!turn || !leaf.current) return;
-    const over = rtl ? 180 : -180;
-    const on = turn.to > turn.from;
-    const a = leaf.current.animate([{ transform: `rotateY(${on ? 0 : over}deg)` }, { transform: `rotateY(${on ? over : 0}deg)` }], { duration: 1050, easing: "cubic-bezier(.45,.05,.3,1)", fill: "both" });
-    a.onfinish = () => setTurn(null);
-    return () => a.cancel();
-  }, [turn, rtl]);
+  const repaint = useEffectEvent(paint);
+  useLayoutEffect(() => repaint(), [turn]);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  /** Takes hold of the next or previous sheet by its top or bottom corner. */
+  function lift(d: 1 | -1, top: boolean) {
+    const box = leaves.current;
+    if (!box || here + d < 0 || here + d >= spreads) return null;
+    cancelAnimationFrame(frame.current);
+    const [w, h] = [box.clientWidth, box.clientHeight];
+    // With one page at a time, going back brings the last sheet in again from over the spine.
+    const over = single && d < 0;
+    const ahead = rtl ? -1 : 1;
+    const t: Turn = { d, sheet: { w, h, top, dir: over || d > 0 ? ahead : (-ahead as 1 | -1) }, at: [over ? -w : w, top ? 0 : h], from: over ? -w : w, to: over ? w : -w, busy: false };
+    live.current = t;
+    setTurn({ from: here, to: here + d });
+    return t;
+  }
+  /** Lets the sheet fall to `u`, its corner rising a little on the way. */
+  function fall(t: Turn, u: number, ms: number, rise: number, done?: () => void) {
+    const [u0, v0] = t.at;
+    const v1 = t.sheet.top ? 0 : t.sheet.h;
+    let began = 0;
+    cancelAnimationFrame(frame.current);
+    const step = (now: number) => {
+      began ||= now;
+      const k = Math.min(1, Math.max(0, (now - began) / ms));
+      const e = rise ? k * k * (3 - 2 * k) : 1 - (1 - k) ** 3;
+      const up = Math.sin(Math.PI * e) * rise * t.sheet.h * (t.sheet.top ? 1 : -1);
+      t.at = k < 1 ? reach(t.sheet, u0 + (u - u0) * e, v0 + (v1 - v0) * e + up) : [u, v1];
+      paint();
+      if (k < 1) frame.current = requestAnimationFrame(step);
+      else done?.();
+    };
+    frame.current = requestAnimationFrame(step);
+  }
+  const drop = () => {
+    live.current = null;
+    setTurn(null);
+  };
+  /** Finishes the turn from wherever the sheet is, or lays it back. */
+  function settle(t: Turn, on: boolean, rise = 0) {
+    t.busy = true;
+    if (on) put(here + t.d);
+    const u = on ? t.to : t.from;
+    if (still()) return drop();
+    const far = Math.abs(u - t.at[0]) / (2 * t.sheet.w);
+    fall(t, u, rise ? 950 : 220 + 480 * far, rise, drop);
+  }
+  function go(d: 1 | -1, top = false) {
+    if (live.current?.busy || grab.current) return;
+    if (here + d < 0) return setOpen(false);
+    const t = live.current?.d === d ? live.current : lift(d, top);
+    if (t) settle(t, true, 0.13);
+  }
+
+  /** Under the mouse, a corner lifts a little to show that it can be pulled. */
+  function peel(d: 1 | -1, top: boolean) {
+    if (live.current || grab.current || still()) return;
+    const t = lift(d, top);
+    if (!t) return;
+    const w = t.sheet.w;
+    const v = top ? w * 0.09 : t.sheet.h - w * 0.09;
+    let began = 0;
+    const [u0, v0] = t.at;
+    const u1 = t.from - Math.sign(t.from) * w * 0.13;
+    const step = (now: number) => {
+      began ||= now;
+      const e = 1 - (1 - Math.min(1, Math.max(0, (now - began) / 260))) ** 3;
+      t.at = reach(t.sheet, u0 + (u1 - u0) * e, v0 + (v - v0) * e);
+      paint();
+      if (e < 1) frame.current = requestAnimationFrame(step);
+    };
+    frame.current = requestAnimationFrame(step);
+  }
+  function unpeel() {
+    const t = live.current;
+    if (t && !t.busy && !grab.current) settle(t, false);
+  }
+
+  function hold(e: React.PointerEvent, d?: 1 | -1, corner = false) {
+    if (!open || grab.current || live.current?.busy || e.button) return;
+    // With a mouse the words can still be selected; the paper around them can be pulled.
+    if (!d && e.pointerType === "mouse" && e.target instanceof Element && e.target.closest(".hc-prose *, .hc-text p")) return;
+    const box = leaves.current?.getBoundingClientRect();
+    if (!box) return;
+    if (e.pointerType === "mouse") e.preventDefault();
+    const top = corner && live.current ? live.current.sheet.top : e.clientY < box.top + box.height / 2;
+    grab.current = { id: e.pointerId, x: e.clientX, y: e.clientY, d, top, pulled: false, u: 0, t: e.timeStamp, speed: 0 };
+    leaves.current?.setPointerCapture(e.pointerId);
+  }
+  function pull(e: React.PointerEvent) {
+    const g = grab.current;
+    if (!g || g.id !== e.pointerId) return;
+    const [dx, dy] = [e.clientX - g.x, e.clientY - g.y];
+    const ahead = rtl ? 1 : -1;
+    if (!g.pulled) {
+      if (g.d ? Math.hypot(dx, dy) < 5 : Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return;
+      g.pulled = true;
+      g.d ??= Math.sign(dx) === ahead ? 1 : -1;
+      if (live.current?.d !== g.d && !lift(g.d, g.top)) g.ends = true;
+    }
+    const along = dx * ahead * (g.d ?? 1);
+    const dt = e.timeStamp - g.t;
+    if (dt > 0) g.speed = g.speed * 0.4 + ((along - g.u) / dt) * 0.6;
+    [g.u, g.t] = [along, e.timeStamp];
+    const t = live.current;
+    const box = leaves.current?.getBoundingClientRect();
+    if (!t || g.ends || !box) return;
+    cancelAnimationFrame(frame.current);
+    const { w, h, top, dir } = t.sheet;
+    // How far the finger was from the spine: a pull that starts mid-page still brings the corner to the spine with it.
+    const start = dir > 0 ? g.x - box.left - (rtl ? w : 0) : box.left + (rtl ? w : 0) - g.x;
+    const v = (top ? 0 : h) + dy;
+    t.at = t.from > 0 ? reach(t.sheet, w - along * (start > 0 ? w / Math.max(start, w * 0.4) : 1), v) : reach(t.sheet, -w + (along * 2 * w) / Math.max(w - start, w * 0.5), v);
+    paint();
+  }
+  function release(e: React.PointerEvent, gone = false) {
+    const g = grab.current;
+    if (!g || g.id !== e.pointerId) return;
+    grab.current = null;
+    const t = live.current;
+    if (!g.pulled) {
+      if (g.d && !gone) go(g.d, g.top);
+      return;
+    }
+    if (g.ends) {
+      if (!gone && (g.d ?? 1) < 0 && !here && g.u > 45) setOpen(false);
+      return;
+    }
+    if (!t) return;
+    const speed = e.timeStamp - g.t > 90 ? 0 : g.speed;
+    const done = Math.abs(t.from - t.at[0]) / (2 * t.sheet.w);
+    settle(t, !gone && (speed > 0.3 || (done > 0.22 && speed > -0.3)));
+  }
 
   // The arrow keys turn pages wherever the focus is; the one that goes forward also opens the book.
   const key = useEffectEvent((e: KeyboardEvent) => {
@@ -343,34 +485,49 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, remember
   // `a` is the page you read first, `b` the one facing it.
   const a = (s: number) => (single ? undefined : pages[s * 2]);
   const b = (s: number) => pages[single ? s : s * 2 + 1];
-  const on = turn && turn.to > turn.from;
+  const lo = turn ? Math.min(turn.from, turn.to) : here;
+  const hi = turn ? Math.max(turn.from, turn.to) : here;
+  const mirrored = turn && turn.to < turn.from && !single;
   const l = rtl ? "ar" : undefined;
   return (
     <div
       className={`hc-desk ${open ? "hc-isopen" : ""} ${rtl ? "hc-rtl" : ""} ${single ? "hc-single" : ""} ${cover ? "hc-pictured" : ""}`}
-      onPointerDown={(e) => (down.current = e.clientX)}
-      onPointerUp={(e) => {
-        const d = (e.clientX - down.current) * (rtl ? -1 : 1);
-        if (open && Math.abs(d) > 45 && !getSelection()?.toString()) go(d < 0 ? 1 : -1);
-      }}
     >
       <div className="hc-tome">
-        <div className="hc-leaves" inert={!open} aria-live="polite">
-          <div className="hc-page hc-pl">{open && <Face page={a(turn && on ? turn.from : here)} lang={lang} />}</div>
+        <div ref={leaves} className="hc-leaves" inert={!open} aria-live="polite" onPointerDown={(e) => hold(e)} onPointerMove={pull} onPointerUp={(e) => release(e)} onPointerCancel={(e) => release(e, true)}>
+          <div className="hc-page hc-pl">{open && <Face page={a(lo)} lang={lang} />}</div>
           <div className="hc-page hc-pr">
-            {open && <Face page={b(turn && !on ? turn.from : here)} lang={lang} />}
+            {open && <Face page={b(hi)} lang={lang} />}
             <div ref={measure} className="hc-prose hc-measure" lang={lang} dir={rtl ? "rtl" : "ltr"} aria-hidden />
           </div>
           {turn && (
-            <div ref={leaf} className="hc-leaf" aria-hidden>
-              <div className="hc-page hc-pr">
-                <Face page={b(on ? turn.from : turn.to)} lang={lang} />
+            <div className={`hc-sheet ${mirrored ? "hc-mirrored" : ""}`} aria-hidden>
+              <div ref={under} className="hc-under" />
+              <div ref={front} className={`hc-page ${mirrored ? "hc-pl" : "hc-pr"}`}>
+                <Face page={mirrored ? a(turn.from) : b(lo)} lang={lang} />
+                <div ref={frontShade} className="hc-shade" />
               </div>
-              <div className="hc-page hc-pl hc-back">
-                <Face page={a(on ? turn.to : turn.from)} lang={lang} />
+              <div ref={flap} className="hc-flap">
+                <div ref={back} className={`hc-page ${mirrored ? "hc-pr" : "hc-pl"}`}>
+                  <Face page={mirrored ? b(turn.to) : a(hi)} lang={lang} />
+                  <div ref={backShade} className="hc-shade" />
+                </div>
               </div>
             </div>
           )}
+          {open &&
+            CORNERS.filter(([d]) => (d > 0 ? here < spreads - 1 : true)).map(([d, top]) => (
+              <div
+                key={`${d}${top}`}
+                className={`hc-corner ${d > 0 ? "hc-ahead" : "hc-behind"} ${top ? "hc-top" : ""}`}
+                onPointerDown={(e) => {
+                  hold(e, d, true);
+                  e.stopPropagation();
+                }}
+                onPointerEnter={(e) => e.pointerType === "mouse" && peel(d, top)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && unpeel()}
+              />
+            ))}
         </div>
         <button type="button" className="hc-cover" onClick={() => setOpen(true)} disabled={open} aria-label={title[lang] ? `${openSay}: ${title[lang]}` : openSay} lang={l}>
           {cover ? (
