@@ -412,8 +412,14 @@ Rules that apply throughout:
   - **Photos:** the darkroom, with photos Hozaifa took.
   - **Music:** songs Hozaifa loves, through an embedded player (never hosted files).
   - **Games** (Minecraft and others): floating decorations on the map, each in its game's mood, not worlds to enter. Original art only.
-  - **Name:** leaning to "The Red Continent" (inspired by the Dark Continent in Hunter x Hunter), open to something more teasing.
-- **Waiting on:** which map (`docs/red-world/maps/`: desert at dawn, constellation, treasure map), the final name, the YouTube channel or links, the list of games, songs, books, photos, and the novel's title. Then build it as a real route with a portal from the home page.
+  - **Map:** the constellation, in a **white** theme (`docs/red-world/maps/4-white-constellation.png`, drawn by `Dd()` in `maps.html`).
+  - **Name:** "<a fancy word for joy> Continent". Proposed: "The Halcyon Continent" (not confirmed).
+  - **Games so far:** Minecraft, Red Dead Redemption, Assassin's Creed Black Flag. More later.
+  - **Music so far:** Michael Jackson "Chicago", Beethoven "Für Elise", a Hunter x Hunter theme. The Hunter x Hunter theme plays while reading the novel and can be muted. Embed the copyrighted songs, never host them; Für Elise is public domain as a composition, so we can perform it ourselves in the browser.
+  - **Library so far:** novels and manga: A Song of Ice and Fire, The Lord of the Rings, Dune, Monster, Hunter x Hunter. Tech: statistics, intro to data science, neural networks and deep learning, system design (exact titles and authors not confirmed).
+  - **Lessons:** the YouTube channel isn't ready yet, so the theatre needs a "coming soon" state.
+- **This repo is public:** never commit the novel's title, characters, summary or unpublished text. They stay in chat until Hozaifa publishes them.
+- **Waiting on:** the final name, exact book titles, which Hunter x Hunter theme, photos, YouTube videos, and the novel's first chapter. Then build it as a real route with a portal from the home page.
 - Decided: the novel is in Arabic and English; every chapter is published in full while it is being written, month by month, then later cut to the opening plus excerpts, so visibility must be switchable per chapter in /admin. Other scenes: film and directing, photography/drawing, music, reading and favourites, Minecraft.
 - All words and drawings in the prototypes are stand-ins. Don't invent novel text, titles or favourites.
 
