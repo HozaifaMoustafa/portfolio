@@ -21,11 +21,14 @@ export type ChapterDoc = {
   updatedAt: Date;
   publishedAt?: Date;
 };
-export type BookDoc = { _id: string; title: BookTitle };
+/** `cover` is the id of the picture on the front, in "images" (with `cover: true`). */
+export type BookDoc = { _id: string; title?: BookTitle; cover?: string };
 export const NOVEL_TAG = "novel";
 export const BOOK_ID = "novel";
 
-export async function getNovel(): Promise<{ title: BookTitle; chapters: Chapter[] }> {
+export const coverUrl = (book: BookDoc | null) => (book?.cover ? `/media/${book.cover}` : undefined);
+
+export async function getNovel(): Promise<{ title: BookTitle; cover?: string; chapters: Chapter[] }> {
   "use cache";
   cacheTag(NOVEL_TAG);
   cacheLife("days");
@@ -45,7 +48,7 @@ export async function getNovel(): Promise<{ title: BookTitle; chapters: Chapter[
       }
       return c;
     });
-    return { title: book?.title ?? none.title, chapters: chapters.filter((c) => c.ar || c.en) };
+    return { title: book?.title ?? none.title, cover: coverUrl(book), chapters: chapters.filter((c) => c.ar || c.en) };
   } catch {
     return none;
   }

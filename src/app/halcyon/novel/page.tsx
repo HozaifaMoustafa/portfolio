@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default async function NovelPage() {
-  const { title, chapters } = await getNovel();
+  const { title, cover, chapters } = await getNovel();
   return (
     <main id="main" tabIndex={-1} className="hc-novel">
-      <LivingBook title={title} chapters={chapters} />
+      <LivingBook title={title} cover={cover} chapters={chapters} />
       <div className="grid justify-items-center px-4">
         <Lament />
       </div>

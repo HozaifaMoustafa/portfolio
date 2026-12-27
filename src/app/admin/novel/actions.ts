@@ -1,6 +1,6 @@
 "use server";
 
-import { ObjectId } from "mongodb";
+import { Binary, ObjectId } from "mongodb";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -68,6 +68,30 @@ export async function deleteChapter(form: FormData) {
   await db.collection("chapters").deleteOne({ _id: new ObjectId(id) });
   updateTag(NOVEL_TAG);
   redirect("/admin/novel");
+}
+
+/** Puts a picture on the front of the book and removes the one before it. */
+export async function saveCover(form: FormData): Promise<{ error?: string }> {
+  const db = await adminDb();
+  if (!db) return { error: OUT };
+  const file = form.get("image");
+  if (!(file instanceof File) || !["image/webp", "image/jpeg", "image/png"].includes(file.type)) return { error: "Use a PNG, JPG or WebP picture." };
+  if (file.size > 1.5 * 1024 * 1024) return { error: "This picture is too large, even after shrinking. Try a smaller one." };
+  const data = Buffer.from(await file.arrayBuffer());
+  const images = db.collection("images");
+  const { insertedId } = await images.insertOne({ data: new Binary(data), type: file.type, size: data.length, cover: true, createdAt: new Date() });
+  await db.collection<BookDoc>("settings").updateOne({ _id: BOOK_ID }, { $set: { cover: insertedId.toHexString() } }, { upsert: true });
+  await images.deleteMany({ cover: true, _id: { $ne: insertedId } });
+  updateTag(NOVEL_TAG);
+  return {};
+}
+
+export async function removeCover() {
+  const db = await adminDb();
+  if (!db) return;
+  await db.collection<BookDoc>("settings").updateOne({ _id: BOOK_ID }, { $unset: { cover: "" } });
+  await db.collection("images").deleteMany({ cover: true });
+  updateTag(NOVEL_TAG);
 }
 
 export async function saveBookTitle(form: FormData) {

@@ -6,6 +6,7 @@ import { isAdmin } from "@/lib/admin-auth";
 /*
  * Serves an image stored in MongoDB ("images"). An image is public only when what it belongs to is public:
  * a published note (noteId) or an approved showcase submission (submissions.imageId).
+ * The novel's cover (cover: true) is always public: it is on the front of the book.
  * Anything else is visible to the admin alone; everyone else gets a 404.
  */
 
@@ -21,7 +22,9 @@ export async function serveImage(id: string): Promise<Response> {
   if (!img) return notFound();
 
   let isPublic = false;
-  if (img.noteId) {
+  if (img.cover) {
+    isPublic = true;
+  } else if (img.noteId) {
     const note = await db.collection("notes").findOne({ _id: img.noteId }, { projection: { status: 1 } });
     isPublic = note?.status === "published";
   } else {

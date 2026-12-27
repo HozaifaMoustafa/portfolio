@@ -186,7 +186,7 @@ const onPhone = (f: () => void) => {
   return () => m.removeEventListener("change", f);
 };
 
-export default function LivingBook({ title, chapters, start = "ar" }: { title: BookTitle; chapters: Chapter[]; start?: Lang }) {
+export default function LivingBook({ title, cover, chapters, start = "ar" }: { title: BookTitle; cover?: string; chapters: Chapter[]; start?: Lang }) {
   const [lang, setLang] = useState<Lang>(start);
   const [open, setOpen] = useState(false);
   const single = useSyncExternalStore(onPhone, () => matchMedia(PHONE).matches, () => false);
@@ -197,7 +197,7 @@ export default function LivingBook({ title, chapters, start = "ar" }: { title: B
   return (
     <>
       <h1 className="sr-only">{title.en || "The novel"}</h1>
-      <Edition key={`${lang}${single}`} lang={lang} single={single} title={title} chapters={chapters.filter((c) => c[lang])} open={open} setOpen={setOpen}>
+      <Edition key={`${lang}${single}`} lang={lang} single={single} title={title} cover={cover} chapters={chapters.filter((c) => c[lang])} open={open} setOpen={setOpen}>
         <div className="hc-edition" role="group" aria-label="Edition">
           <button type="button" lang="ar" aria-pressed={lang === "ar"} onClick={() => choose("ar")}>العربية</button>
           <button type="button" aria-pressed={lang === "en"} onClick={() => choose("en")}>English</button>
@@ -207,9 +207,9 @@ export default function LivingBook({ title, chapters, start = "ar" }: { title: B
   );
 }
 
-type EditionProps = { lang: Lang; single: boolean; title: BookTitle; chapters: Chapter[]; open: boolean; setOpen: (o: boolean) => void; children: React.ReactNode };
+type EditionProps = { lang: Lang; single: boolean; title: BookTitle; cover?: string; chapters: Chapter[]; open: boolean; setOpen: (o: boolean) => void; children: React.ReactNode };
 
-function Edition({ lang, single, title, chapters, open, setOpen, children }: EditionProps) {
+function Edition({ lang, single, title, cover, chapters, open, setOpen, children }: EditionProps) {
   const facts: Page[] = FACTS.flatMap((f, i) => [{ k: "scene", id: f.scene }, { k: "fact", i }]);
   const [cut, setCut] = useState<Page[] | null>(null);
   const [at, setAt] = useState(0);
@@ -264,7 +264,7 @@ function Edition({ lang, single, title, chapters, open, setOpen, children }: Edi
   const l = rtl ? "ar" : undefined;
   return (
     <div
-      className={`hc-desk ${open ? "hc-isopen" : ""} ${rtl ? "hc-rtl" : ""} ${single ? "hc-single" : ""}`}
+      className={`hc-desk ${open ? "hc-isopen" : ""} ${rtl ? "hc-rtl" : ""} ${single ? "hc-single" : ""} ${cover ? "hc-pictured" : ""}`}
       onKeyDown={(e) => {
         if (!open) return;
         if (e.key === "ArrowRight") go(rtl ? -1 : 1);
@@ -294,7 +294,13 @@ function Edition({ lang, single, title, chapters, open, setOpen, children }: Edi
             </div>
           )}
         </div>
-        <button type="button" className="hc-cover" onClick={() => setOpen(true)} disabled={open} aria-label={say.open} lang={l}>
+        <button type="button" className="hc-cover" onClick={() => setOpen(true)} disabled={open} aria-label={title[lang] ? `${say.open}: ${title[lang]}` : say.open} lang={l}>
+          {cover ? (
+            // The title is part of the picture. Served from our own database, already shrunk.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={cover} alt="" draggable={false} />
+          ) : (
+            <>
           <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden>
             <path d="M16 16H284V384H16ZM26 26H274V374H26ZM26 86L86 26M214 26L274 86M26 314L86 374M214 374L274 314M26 66L66 26M234 26L274 66M26 334L66 374M234 374L274 334" />
             <path d="M150 92L172 138L220 122L204 170L250 192L204 214L220 262L172 246L150 292L128 246L80 262L96 214L50 192L96 170L80 122L128 138Z" />
@@ -303,6 +309,8 @@ function Edition({ lang, single, title, chapters, open, setOpen, children }: Edi
           </svg>
           <span lang="ar">{title.ar || "الرواية"}</span>
           <span>{title.en || "The novel"}</span>
+            </>
+          )}
         </button>
       </div>
       <div className="hc-turns" dir={rtl ? "rtl" : "ltr"}>

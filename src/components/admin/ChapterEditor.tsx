@@ -19,7 +19,7 @@ const STATUS = [
 const field = "w-full rounded-xl border border-line bg-night-deep px-4 py-3 text-base text-starlight placeholder:text-dust focus:border-feather focus:outline-none";
 const tool = "rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-night-raised hover:text-starlight";
 
-export default function ChapterEditor({ id, chapter, book }: { id: string; chapter: ChapterInput; book: BookTitle }) {
+export default function ChapterEditor({ id, chapter, book, cover }: { id: string; chapter: ChapterInput; book: BookTitle; cover?: string }) {
   const [c, setC] = useState(chapter);
   const [live, setLive] = useState(chapter.status);
   const [lang, setLang] = useState<Lang>(chapter.ar.body || !chapter.en.body ? "ar" : "en");
@@ -224,7 +224,7 @@ export default function ChapterEditor({ id, chapter, book }: { id: string; chapt
               Back to editing
             </button>
             <div className="hc-novel">
-              <LivingBook title={book} start={lang} chapters={[{ number: c.number || 0, scene: c.scene, excerpt: false, ...(c.ar.body.trim() ? { ar: c.ar } : {}), ...(c.en.body.trim() ? { en: c.en } : {}) }]} />
+              <LivingBook title={book} cover={cover} start={lang} chapters={[{ number: c.number || 0, scene: c.scene, excerpt: false, ...(c.ar.body.trim() ? { ar: c.ar } : {}), ...(c.en.body.trim() ? { en: c.en } : {}) }]} />
             </div>
           </div>
         )}

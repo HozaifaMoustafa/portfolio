@@ -174,6 +174,10 @@
 .hc-back { transform: rotateY(180deg); }
 .hc-cover { position: absolute; inset: 0; z-index: 4; border-radius: 4px 9px 9px 4px; background: linear-gradient(90deg, #0009, #fff1 5%, #0006 8%, #0000 14%, #0000 86%, #0007), url(/halcyon/tex/leather.webp); background-size: 100% 100%, 420px; background-color: #8a2c20; background-blend-mode: normal, multiply; box-shadow: 16px 22px 44px #000, inset 0 0 70px #2a0905; transform-origin: 0 50%; backface-visibility: hidden; transition: transform 1.2s cubic-bezier(0.4, 0.1, 0.2, 1), visibility 0s 1.2s; }
 .hc-cover:not(:disabled):hover { transform: rotateY(-14deg); }
+.hc-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: inherit; }
+.hc-pictured .hc-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #0009, #fff2 4%, #0005 6%, #0000 11%); }
+.hc-pictured.hc-rtl .hc-cover::after { background: linear-gradient(270deg, #0009, #fff2 4%, #0005 6%, #0000 11%); }
+.hc-pictured:not(.hc-single) .hc-tome { --br: 0.72; }
 .hc-isopen .hc-cover { transform: rotateY(-180deg); visibility: hidden; }
 .hc-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #dca94f; stroke-width: 1.5; filter: drop-shadow(0 1px 0 #2a0905); }
 .hc-cover span { position: absolute; left: 0; right: 0; top: 76%; text-align: center; font-family: var(--font-amiri), serif; font-size: calc(var(--bh) * 0.068); line-height: 1; color: #f0c670; }

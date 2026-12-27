@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AdminShell from "@/components/admin/AdminShell";
 import ChapterDrop from "@/components/admin/ChapterDrop";
+import CoverBox from "@/components/admin/CoverBox";
 import { getDb } from "@/lib/db";
 import { countWords } from "@/lib/halcyon/manuscript";
 import { formatDate } from "@/lib/notes-db";
-import { BOOK_ID, type BookDoc, type ChapterDoc } from "@/lib/novel-db";
+import { BOOK_ID, coverUrl, type BookDoc, type ChapterDoc } from "@/lib/novel-db";
 import { newChapter, saveBookTitle } from "./actions";
 
 export const metadata: Metadata = { title: "Novel · Admin", robots: { index: false, follow: false } };
@@ -55,17 +56,18 @@ async function Chapters() {
           ))}
         </ul>
       )}
+      <CoverBox url={coverUrl(book)} />
       <form action={saveBookTitle} className="mt-12 grid max-w-2xl gap-4 sm:grid-cols-2">
-        <h2 className="font-serif text-xl font-semibold sm:col-span-2">Title on the cover</h2>
+        <h2 className="font-serif text-xl font-semibold sm:col-span-2">Title of the book</h2>
         <label className="grid gap-1.5 text-sm text-muted">
           Arabic
-          <input name="ar" dir="rtl" lang="ar" maxLength={80} defaultValue={book?.title.ar} placeholder="الرواية" className={field} />
+          <input name="ar" dir="rtl" lang="ar" maxLength={80} defaultValue={book?.title?.ar} placeholder="الرواية" className={field} />
         </label>
         <label className="grid gap-1.5 text-sm text-muted">
           English
-          <input name="en" maxLength={80} defaultValue={book?.title.en} placeholder="The novel" className={field} />
+          <input name="en" maxLength={80} defaultValue={book?.title?.en} placeholder="The novel" className={field} />
         </label>
-        <p className="text-sm text-dim sm:col-span-2">Saving puts it on the public cover straight away. Leave both empty to keep “الرواية / The novel”.</p>
+        <p className="text-sm text-dim sm:col-span-2">Saving makes it public straight away. It is written on the leather cover; with a cover picture, it is what screen readers say. Leave both empty to keep “الرواية / The novel”.</p>
         <button className="w-fit rounded-full border border-line px-5 py-2.5 text-sm font-medium text-starlight hover:border-feather">Save the title</button>
       </form>
     </>
