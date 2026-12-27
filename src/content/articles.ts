@@ -104,8 +104,6 @@ This is the challenge of **generalization** in Machine Learning, and it’s some
 
 In this post, we explored the **importance of splitting datasets** into **training, validation, and testing sets**. Using a simple analogy with apples, we saw how each part helps the model learn, improve, and evaluate its performance.
 
-The key takeaway is that **the quality of your model depends on both the amount and the variety of the data**. And validation ensures that the model doesn’t just memorize but learns to generalize.
-
-**By Hozaifa Mustafa**`,
+The key takeaway is that **the quality of your model depends on both the amount and the variety of the data**. And validation ensures that the model doesn’t just memorize but learns to generalize.`,
   },
 ];
