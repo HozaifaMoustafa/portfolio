@@ -50,6 +50,7 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
     url: `${SITE.url}/notes/${n.slug}`,
     author: { "@type": "Person", name: SITE.name, url: SITE.url },
     keywords: n.tags.join(", "),
+    ...(n.source && { sameAs: n.source.url }),
   };
 
   return (
@@ -63,6 +64,14 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
           </Link>
           <p className="mt-8 text-sm text-dim">
             <time dateTime={n.publishedAt}>{formatDate(n.publishedAt)}</time> · {n.minutes} min read
+            {n.source && (
+              <>
+                {" "}· First published on{" "}
+                <a href={n.source.url} className="text-feather-soft hover:underline">
+                  {n.source.name}
+                </a>
+              </>
+            )}
           </p>
           <h1 className="mt-2 text-balance font-serif text-[clamp(34px,4.5vw,54px)] font-semibold leading-[1.08] tracking-tight" dir="auto">
             {n.title}

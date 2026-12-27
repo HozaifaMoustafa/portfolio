@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
+import { ARTICLES, type Article } from "@/content/articles";
 
 /*
  * Notes (short articles) stored in MongoDB, collection "notes". Hozaifa writes them at /admin/notes.
@@ -38,12 +39,14 @@ export type Note = {
   publishedAt: string;
   updatedAt: string;
   minutes: number;
+  /** Where it was first published, for articles from src/content/articles.ts. */
+  source?: { name: string; url: string };
 };
 
 export const NOTES_TAG = "notes";
 
 /** Paths under /notes that a slug must never take. */
-export const NOTE_RESERVED = new Set(["rss.xml", "feed", "tag", "_"]);
+export const NOTE_RESERVED = new Set(["rss.xml", "feed", "tag", "_", ...ARTICLES.map((a) => a.slug)]);
 
 export function readingMinutes(body: string): number {
   const words = body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
@@ -69,22 +72,27 @@ export function toNote(d: NoteDoc): Note {
   };
 }
 
+const fromArticle = (a: Article): Note => ({ ...a, cover: firstImage(a.body), minutes: readingMinutes(a.body) });
+
+const newestFirst = (a: Note, b: Note) => b.publishedAt.localeCompare(a.publishedAt);
+
 /** Published notes, newest first. Cached until a note is saved, published or deleted. */
 export async function getPublishedNotes(): Promise<Note[]> {
   "use cache";
   cacheTag(NOTES_TAG);
   cacheLife("days");
   const db = await getDb().catch(() => null);
-  if (!db) return [];
+  const articles = ARTICLES.map(fromArticle).sort(newestFirst);
+  if (!db) return articles;
   try {
     const docs = await db
       .collection<NoteDoc>("notes")
       .find({ status: "published", slug: { $type: "string" } })
       .sort({ publishedAt: -1 })
       .toArray();
-    return docs.map(toNote);
+    return [...docs.map(toNote), ...articles].sort(newestFirst);
   } catch {
-    return [];
+    return articles;
   }
 }
 
@@ -96,6 +104,8 @@ export async function getNoteBySlug(slug: string): Promise<Note | null> {
   "use cache";
   cacheTag(NOTES_TAG);
   cacheLife("days");
+  const article = ARTICLES.find((a) => a.slug === slug);
+  if (article) return fromArticle(article);
   const db = await getDb().catch(() => null);
   if (!db) return null;
   try {
