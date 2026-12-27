@@ -1,3 +1,4 @@
+import Seal from "./Seal";
 import Link from "next/link";
 import { WORLDS, type WorldId } from "@/content/halcyon";
 
@@ -18,6 +19,7 @@ export default function OldMap() {
         <source media="(min-width: 900px)" srcSet="/halcyon/map-wide.webp" width={2400} height={1500} />
         <img src="/halcyon/map-tall.webp" width={1350} height={2475} alt="" fetchPriority="high" />
       </picture>
+      <Seal />
       <div className="hc-title">
         <h1>The Halcyon Continent</h1>
         <p>Not on the map of my work</p>

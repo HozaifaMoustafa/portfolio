@@ -34,14 +34,16 @@
 @keyframes hc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .hc-stars { position: fixed; inset: 0; width: 100%; height: 100%; }
 .hc-mapPage { min-height: 100svh; overflow: hidden; padding: 58px 0 24px; display: flex; flex-direction: column; justify-content: center; }
-.hc-first { position: fixed; left: 50%; top: 46%; width: min(56vw, 330px); translate: -50% -50%; pointer-events: none; animation: hc-through 2.9s cubic-bezier(0.7, 0, 0.9, 0.5) both; }
-@keyframes hc-through { 0% { transform: scale(0.92); opacity: 0; } 14%, 55% { transform: none; opacity: 1; } 100% { transform: scale(9); opacity: 0; } }
-.hc-map { position: relative; margin: 0 auto; width: min(96vw, calc((100svh - 128px) * 1.6)); min-width: 860px; aspect-ratio: 1.6; container-type: inline-size; color: #fff0d6; filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.6)); animation: hc-land 1.7s cubic-bezier(0.16, 0.8, 0.2, 1) 2.55s both; }
+.hc-first { position: fixed; left: 50%; top: 46%; width: min(56vw, 330px); translate: -50% -50%; pointer-events: none; animation: hc-through 2.1s cubic-bezier(0.7, 0, 0.9, 0.5) both; }
+@keyframes hc-through { 0%, 40% { transform: none; opacity: 1; } 100% { transform: scale(9); opacity: 0; } }
+.hc-map { position: relative; margin: 0 auto; width: min(96vw, calc((100svh - 128px) * 1.6)); min-width: 860px; aspect-ratio: 1.6; container-type: inline-size; color: #fff0d6; filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.6)); animation: hc-land 1.7s cubic-bezier(0.16, 0.8, 0.2, 1) 1.75s both; }
 @keyframes hc-land { from { transform: scale(0.03) rotate(-14deg); opacity: 0; } 25% { opacity: 1; } to { transform: none; opacity: 1; } }
 .hc-landed .hc-first { display: none; }
 .hc-landed .hc-map { animation-duration: 0.7s; animation-delay: 0s; animation-name: hc-unfold; }
 @keyframes hc-unfold { from { transform: scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }
 .hc-map > picture img { width: 100%; height: 100%; }
+/* the red mark, pressed into dark wax on the sheet */
+.hc-seal { position: absolute; left: 90.3%; top: 17%; width: 10%; translate: -50% -50%; rotate: 5deg; overflow: visible; filter: drop-shadow(0 0.35cqw 0.5cqw rgb(0 0 0 / 0.55)); pointer-events: none; }
 .hc-title { position: absolute; left: 4.9%; top: 69%; width: 25%; height: 21%; display: grid; place-content: center; text-align: center; }
 .hc-title h1 { font-size: 3.35cqw; }
 .hc-title p { margin-top: 0.7cqw; font-family: var(--fell); font-style: italic; font-size: max(15px, 1.35cqw); }
@@ -63,6 +65,7 @@
   .hc-title { left: 10.7%; top: 6.3%; width: 78.6%; height: 15.1%; }
   .hc-title h1 { font-size: 9.2cqw; }
   .hc-title p { font-size: max(15px, 4cqw); }
+  .hc-seal { left: 50%; top: 96.4%; width: 21%; }
   .hc-map li { left: var(--tx); top: var(--ty); }
   .hc-map li > * { left: -17cqw; top: -12cqw; width: 34cqw; height: 28cqw; }
   .hc-name { font-size: max(19px, 5cqw); }
