@@ -400,6 +400,15 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-27 (cloud, The Halcyon Continent is live at `/halcyon`)**
+- All content is in **`src/content/halcyon.ts`** (photos, books, songs, lines, worlds). Pages in `src/app/halcyon/`, parts in `src/components/halcyon/`, engine and music data in `src/lib/halcyon/`. Its look is in `src/app/halcyon/halcyon.css`, separate from the Desert Night tokens: plum night, reds, gold stars, Rakkas + Alegreya, Amiri for Arabic. No site nav or footer there (`FooterGate`). The way in is `HalcyonDoor` on the home page, plus the footer and search.
+- **Map:** `WORLDS` decides what is open. A world without `href` shows its `soon` text and can't be clicked. Ship, hat and block are the games (decoration only).
+- **Photos:** 20 crops from Instagram screenshots (about 1080 px wide) in `public/halcyon/photos/`. Replace a file with the original under the same name and update `w`/`h`. Captions are Hozaifa's own; two photos have no date because the screenshot didn't show one.
+- **Chess:** rules from `chess.js`, our own opponent (`chess-engine.ts`: alpha-beta, three levels) in a web worker, our own piece drawings. Headline from Hozaifa's caption.
+- **Music:** Für Elise (opening, public domain) synthesised in the browser from `fur-elise.ts`. Other songs are only linked, as Spotify searches; never host them.
+- **Words** (Hozaifa's quotes and poetry): ready but closed until the first entry in `LINES`; it then opens by itself on the map, sitemap and search engines. Each entry names its `original` language and the page labels the other one as a translation, because it changes the poetry.
+- **Waiting on Hozaifa:** the quotes with their original language; exact titles of the statistics, data science and neural-network books, and one line per book (`note`); which piano theme from Hunter x Hunter plays while reading; first chapter; YouTube videos; full-size photos.
+
 **2026-12-27 (cloud, red feather world: prototypes)**
 - Hozaifa wants a portal on the site into a second world for the non-tech side, in the red-feather identity. Three working prototypes are in `docs/red-world/` (paper theatre, living book, floating 3D islands). They are plain HTML/JS samples, not part of the site build. To run: `python3 -m http.server` in that folder.
 - **Hozaifa's verdict:** a story, not three doors. Theatre suits film, the living book suits the novel but as a Minecraft-style pixel book in English only (Arabic doesn't fit that book), floating islands dropped. Pieces of a puzzle are collected along the journey, with music playing throughout.
@@ -412,14 +421,14 @@ Rules that apply throughout:
   - **Photos:** the darkroom, with photos Hozaifa took.
   - **Music:** songs Hozaifa loves, through an embedded player (never hosted files).
   - **Games** (Minecraft and others): floating decorations on the map, each in its game's mood, not worlds to enter. Original art only.
-  - **Map:** the constellation, in a **white** theme (`docs/red-world/maps/4-white-constellation.png`, drawn by `Dd()` in `maps.html`).
-  - **Name:** "<a fancy word for joy> Continent". Proposed: "The Halcyon Continent" (not confirmed).
+  - **Map:** the **night** constellation (`docs/red-world/maps/2-constellation.png`). The white theme was tried and rejected.
+  - **Name:** **The Halcyon Continent** (confirmed 2026-12-27).
   - **Games so far:** Minecraft, Red Dead Redemption, Assassin's Creed Black Flag. More later.
   - **Music so far:** Michael Jackson "Chicago", Beethoven "Für Elise", a Hunter x Hunter theme. The Hunter x Hunter theme plays while reading the novel and can be muted. Embed the copyrighted songs, never host them; Für Elise is public domain as a composition, so we can perform it ourselves in the browser.
   - **Library so far:** novels and manga: A Song of Ice and Fire, The Lord of the Rings, Dune, Monster, Hunter x Hunter. Tech: statistics, intro to data science, neural networks and deep learning, system design (exact titles and authors not confirmed).
   - **Lessons:** the YouTube channel isn't ready yet, so the theatre needs a "coming soon" state.
 - **This repo is public:** never commit the novel's title, characters, summary or unpublished text. They stay in chat until Hozaifa publishes them.
-- **Waiting on:** the final name, exact book titles, which Hunter x Hunter theme, photos, YouTube videos, and the novel's first chapter. Then build it as a real route with a portal from the home page.
+- Built for real the same day: see "The Halcyon Continent is live" below.
 - Decided: the novel is in Arabic and English; every chapter is published in full while it is being written, month by month, then later cut to the opening plus excerpts, so visibility must be switchable per chapter in /admin. Other scenes: film and directing, photography/drawing, music, reading and favourites, Minecraft.
 - All words and drawings in the prototypes are stand-ins. Don't invent novel text, titles or favourites.
 

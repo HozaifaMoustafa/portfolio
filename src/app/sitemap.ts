@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+import { WORLDS } from "@/content/halcyon";
 import { WITH_PAGE } from "@/content/projects";
 import { getShowcase } from "@/lib/showcase-db";
 import { getPublishedNotes } from "@/lib/notes-db";
@@ -23,6 +24,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE.url}/lab/data-quality`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/showcase`, changeFrequency: "weekly", priority: 0.6 },
     ...showcase.map((e) => ({ url: `${SITE.url}/showcase/${e.slug}`, changeFrequency: "monthly" as const, priority: 0.5 })),
+    { url: `${SITE.url}/halcyon`, changeFrequency: "monthly", priority: 0.6 },
+    ...WORLDS.flatMap((w) => (w.href ? [{ url: `${SITE.url}${w.href}`, changeFrequency: "monthly" as const, priority: 0.5 }] : [])),
     ...WITH_PAGE.map((p) => ({ url: `${SITE.url}/work/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }

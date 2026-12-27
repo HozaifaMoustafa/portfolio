@@ -9,6 +9,7 @@ import Reviews from "@/components/Reviews";
 import Contact from "@/components/Contact";
 import LabTeaser from "@/components/home/LabTeaser";
 import LatestNotes from "@/components/home/LatestNotes";
+import HalcyonDoor from "@/components/home/HalcyonDoor";
 import { getShowcase } from "@/lib/showcase-db";
 import { getPublishedNotes } from "@/lib/notes-db";
 import { hasDb } from "@/lib/db";
@@ -59,6 +60,7 @@ export default async function Home() {
         <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
         <Reviews />
         <LatestNotes notes={notes} />
+        <HalcyonDoor />
         <Contact formEnabled={hasDb()} contributions={contributions}>{ranks && <GitRanks ranks={ranks} />}</Contact>
       </main>
     </>

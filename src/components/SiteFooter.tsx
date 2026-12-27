@@ -74,6 +74,7 @@ export default async function SiteFooter() {
         { href: "/about#resume", label: "Resume" },
         ...(now ? [{ href: "/now", label: "Now" }] : []),
         { href: "/showcase", label: "Student showcase" },
+        { href: "/halcyon", label: "The Halcyon Continent" },
       ],
     },
     {

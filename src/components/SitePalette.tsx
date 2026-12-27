@@ -18,6 +18,7 @@ const PAGES: PaletteItem[] = [
   { title: "Teaching", href: "/#teaching", hint: "Courses and free materials" },
   { title: "Contact", href: "/#contact", hint: "Email or send a message" },
   { title: "Now", href: "/now", hint: "What I'm doing this month" },
+  { title: "The Halcyon Continent", href: "/halcyon", hint: "My other side: photos, books, music, chess" },
 ];
 
 export default function SitePalette() {
