@@ -400,6 +400,12 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-27 (cloud, red feather world: prototypes)**
+- Hozaifa wants a portal on the site into a second world for the non-tech side, in the red-feather identity. Three working prototypes are in `docs/red-world/` (paper theatre, living book, floating 3D islands). They are plain HTML/JS samples, not part of the site build. To run: `python3 -m http.server` in that folder.
+- **Waiting on:** Hozaifa picks one (or a mix). Then build it into the site as a real route with a portal from the home page.
+- Decided: the novel is in Arabic and English; every chapter is published in full while it is being written, month by month, then later cut to the opening plus excerpts, so visibility must be switchable per chapter in /admin. Other scenes: film and directing, photography/drawing, music, reading and favourites, Minecraft.
+- All words and drawings in the prototypes are stand-ins. Don't invent novel text, titles or favourites.
+
 **2026-12-26 (cloud, GitHub ranks)**
 - "Where I rank on GitHub" in the home page's Contact section: worldwide, Egypt and top-language ranks from the public GitRanks badge (`src/lib/gitranks.ts`, `src/components/GitRanks.tsx`). Cached for about a day by Next, so it updates itself with no job or key. The badge draws its text as outlines; we reuse those outlines in our colours and leave out the avatar (no photo on the site). If GitRanks is down or changes its layout, the block hides and retries within hours.
 - The profile README has the same ranks as a Desert Night panel, rendered by its daily GitHub Action.

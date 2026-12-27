@@ -1,0 +1,83 @@
+:root{color-scheme:light;--r:#e0263c;--p:#f58a9b;--m:#ffb52e;--t:#0f8b8d;--d:#4a1236;--w:#fff4f1;--o:#f4683a;--s:#8fd3e0;--disp:Rakkas,Georgia,serif;--body:Alegreya,Amiri,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:#13162e;color:var(--d);font:18px/1.5 var(--body);overflow-x:clip}
+[hidden]{display:none!important}
+button{font:700 17px/1.1 var(--body);min-height:44px;padding:0 18px;border:0;border-radius:4px;cursor:pointer;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+h1,h2{font-weight:400;line-height:1.05;margin:0;text-wrap:balance}p{text-wrap:pretty}
+/* portal */
+#portal{position:relative;min-height:100svh;color:#f4efe2;display:grid;place-items:center;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:relative;width:min(1080px,100%);padding:24px max(4vw,16px);text-align:center}
+#mark{width:min(230px,50vw,27svh);height:auto;overflow:visible}
+#mark .f{fill:#4f86e0;opacity:.75;transition:fill .7s,opacity .7s}.hot #mark .f{fill:var(--r);opacity:1}
+.pin h1{font:600 clamp(30px,4.6vw,50px)/1.08 Fraunces,Alegreya,Georgia,serif;margin:14px 0 10px}
+.pin p{margin:0 auto;max-width:56ch;color:#c4c5dc}.pin .small{font-size:15px;max-width:none;text-wrap:balance;margin-top:20px}
+#doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,36px);margin:22px auto 0;max-width:min(720px,88svh)}
+#doors button{padding:0;color:#f4efe2;display:block;font-size:clamp(15px,2vw,19px)}
+#doors svg{display:block;width:100%;height:auto;margin-bottom:10px;overflow:visible}
+#doors .leaf{transform-origin:20px 0;transform:scaleX(.42);transition:transform .6s cubic-bezier(.2,.8,.2,1)}#doors button:hover .leaf,#doors button:focus-visible .leaf{transform:scaleX(.06)}
+/* chrome */
+#bar,#steps{position:fixed;z-index:30;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none}
+#bar{top:0;padding:10px 12px;justify-content:space-between}#steps{bottom:14px}
+#bar>*,#steps>*{pointer-events:auto}
+#back,#tabs,#steps{color:var(--w)}#back,#tabs button,#steps button{background:var(--d)}
+#tabs{display:flex;gap:2px}#tabs button{border-radius:0;padding:0 14px}#tabs button:first-child{border-radius:4px 0 0 4px}#tabs button:last-child{border-radius:0 4px 4px 0}
+#tabs [aria-current=true]{background:var(--w);color:var(--d)}
+#steps button{width:48px;height:48px;padding:0;border-radius:50%}#steps svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#where{background:var(--d);padding:10px 18px;border-radius:4px;min-width:min(260px,56vw);text-align:center;line-height:1.25}
+#world{position:fixed;inset:0;z-index:10;outline:0;overflow:hidden}#scene{position:absolute;inset:0;overflow:hidden}
+.play{cursor:pointer}
+/* the sign that names each scene, shared */
+.sign h2{font:400 clamp(36px,5vw,66px)/1 var(--disp)}.sign .artitle{font:400 clamp(22px,2.6vw,32px)/1.4 var(--disp);display:block}
+.sign p{margin:10px 0 18px;max-width:34ch;font-size:19px}.sign button{background:var(--r);color:#fff}
+/* paper theatre */
+.paper .lay{position:absolute;left:0;bottom:0;will-change:transform;pointer-events:none}.paper .lay svg{display:block}
+.paper .sky{position:absolute;inset:0}
+.paper .hang{position:absolute;top:0;transform-origin:50% 0;will-change:transform;pointer-events:none}
+.paper .sets{position:absolute;inset:0;will-change:transform}
+.set{position:absolute;top:0;height:100%;width:100vw;padding:86px max(9vw,20px) 15svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3vw;align-items:end;perspective:1300px}
+.palm{position:absolute;right:5vw;bottom:23svh;height:min(38svh,360px);width:auto}
+.set>.play{width:100%;height:min(64svh,620px);transform-origin:50% 96%;overflow:visible;will-change:transform}
+.paper .sign{align-self:center;position:relative;background:var(--w);padding:30px 30px 26px;transform-origin:50% -300px;box-shadow:7px 9px 0 rgba(74,18,54,.28);clip-path:none}
+.paper .sign::before,.paper .sign::after{content:"";position:absolute;bottom:100%;width:2px;height:60svh;background:var(--d);opacity:.55;left:16%}.paper .sign::after{left:84%}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:8}
+.curtain{position:absolute;top:0;bottom:0;width:52%;z-index:9;pointer-events:none;will-change:transform}.curtain svg{width:100%;height:100%;display:block}
+.curtain.l{left:0;transform-origin:0 0}.curtain.r{right:0;transform-origin:100% 0}
+.val{position:absolute;top:0;left:0;right:0;height:auto;z-index:10;pointer-events:none;width:100%}
+.wing{position:absolute;pointer-events:none;width:130px;left:0;top:0;will-change:transform;overflow:visible}
+/* living book */
+.bookw{--disp:"Aref Ruqaa",Georgia,serif;background:#b3162f;display:grid;place-items:center;padding:72px 14px 84px}
+.bookw>.cloth{position:absolute;inset:0;width:100%;height:100%}
+.book{position:relative;width:min(1100px,90vw);height:min(660px,calc(100svh - 170px));perspective:2600px;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 6px 0 22px var(--d),24px 34px 0 18px rgba(52,6,24,.45);border-radius:3px}
+.pg{position:relative;background:linear-gradient(90deg,#fff 88%,#fbeaea 95%,#dfa9ae);padding:clamp(14px,2.6vw,34px);overflow:hidden;display:grid;align-content:center}
+.pg.rt{background:linear-gradient(270deg,#fff 88%,#fbeaea 95%,#e9bcc0);padding-inline:clamp(20px,6vw,80px)}
+.book::before,.book::after{content:"";position:absolute;top:5px;bottom:-5px;width:13px;background:repeating-linear-gradient(90deg,#fff 0 2px,#e3a9b0 2px 3px)}.book::before{right:100%}.book::after{left:100%}
+.pg svg.ink{width:100%;height:100%;max-height:560px;overflow:visible}
+.leaf3{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;z-index:4}
+.leaf3 .pg{position:absolute;inset:0;backface-visibility:hidden}.leaf3 .bk{transform:rotateY(180deg)}
+.quill{position:absolute;z-index:6;left:0;top:0;width:190px;pointer-events:none;overflow:visible}
+.bookw .sign p{font-size:20px}
+/* islands */
+.isl{--disp:Lemonada,Georgia,serif;background:#ffb9ae}.isl canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.isl .sign{position:absolute;left:max(6vw,20px);top:50%;transform:translateY(-50%);width:min(400px,38vw);color:#3d0f30}
+.isl .sign h2{font-size:clamp(30px,4vw,50px);line-height:1.2;font-weight:700}.isl .sign .artitle{font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.7}
+.wait{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+/* reader */
+#reader{width:min(720px,94vw);height:min(760px,90svh);border:0;padding:0;background:#fff;color:#35102b;border-radius:4px;box-shadow:0 0 0 10px var(--r)}
+#reader::backdrop{background:rgba(74,18,54,.72)}
+.rbar{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;padding:12px 14px;border-bottom:2px solid #f7d3d6}
+.rbar [aria-pressed=true]{background:var(--r);color:#fff}
+#rtext{padding:34px clamp(20px,7vw,72px) 50px;font-size:21px;line-height:1.7}#rtext h2{font:400 46px/1.2 Rakkas,Georgia,serif;color:var(--r);margin-bottom:18px}
+#rtext[dir=rtl]{font:23px/2 Amiri,serif}#rtext .note{font-size:17px;color:#7a4a68;border-top:2px solid #f7d3d6;padding-top:16px;margin-top:32px}
+@media(max-width:760px){
+ body{font-size:17px}#tabs button{padding:0 10px;font-size:15px}#back{padding:0 12px;font-size:15px}
+ .set{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:104px 26px 17svh;gap:10px}
+ .set>.play{height:100%;max-height:44svh}.paper .sign{padding:18px 20px;width:100%}.paper .sign::before,.paper .sign::after{height:110px}
+ .sign p{margin:6px 0 12px;font-size:17px}.sign h2{font-size:34px}.sign .artitle{font-size:20px}
+ .book{grid-template:1.05fr 1fr/1fr;height:calc(100svh - 170px)}.pg{background:linear-gradient(#fff 90%,#dfa9ae)}.pg.rt{background:linear-gradient(0deg,#fff 90%,#e9bcc0);padding:14px 26px}.book::before,.book::after{display:none}.bookw .book{width:82vw}.palm{display:none}
+ .leaf3{top:51.2%;left:0;width:100%;height:48.8%;transform-origin:50% 0}.leaf3 .bk{transform:rotateX(180deg)}.quill{width:120px}.bookw .sign p{font-size:18px}
+ .isl .sign{top:auto;bottom:86px;transform:none;width:auto;right:20px}.wing{width:84px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

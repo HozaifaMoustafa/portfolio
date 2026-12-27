@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Red feather worlds</title>
+<meta name="claude:search" content="Three playable samples of an illustrated hobby world behind a portal: a cut-paper theatre, a living book drawn by a quill, and floating islands in 3D. Step through a door, move between six scenes (novel, film, pictures, music, shelf, Minecraft) and touch the drawings. Interactive art direction prototype, microsite concept.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lemonada:wght@500;700&family=Rakkas&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<section id="portal" aria-labelledby="ptitle">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="pin">
+    <svg id="mark" viewBox="110 130 400 330" role="img" aria-label="The constellation H, carried by a feather"></svg>
+    <h1 id="ptitle">Behind the blue feather is a red one</h1>
+    <p>Pick a door to step into that world. Each one holds the same six scenes, so you can compare the worlds themselves.</p>
+    <div id="doors"></div>
+    <p class="small">These are samples. The drawings and words are stand-ins until yours go in.</p>
+  </div>
+</section>
+<main id="world" hidden tabindex="-1"><div id="scene"></div></main>
+<header id="bar" hidden><button id="back">Leave</button><nav id="tabs" aria-label="Worlds"></nav></header>
+<nav id="steps" hidden aria-label="Scenes"><button id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="where" aria-live="polite"></span><button id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
+<dialog id="reader" aria-labelledby="rt"><div class="rbar"><div role="group" aria-label="Language"><button id="en" aria-pressed="true">English</button><button id="ar" aria-pressed="false" lang="ar">العربية</button></div><button id="rx">Close</button></div><article id="rtext"></article></dialog>
+<script src="shared.js"></script><script src="paper.js"></script><script src="book.js"></script><script src="islands.js"></script><script src="app.js"></script>
+</body></html>
