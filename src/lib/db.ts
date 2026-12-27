@@ -52,6 +52,8 @@ async function ensureIndexes(db: Db) {
     db.collection("roadmaps").createIndex({ createdAt: -1 }),
     db.collection("subscribers").createIndex({ email: 1 }, { unique: true }),
     db.collection("subscribers").createIndex({ token: 1 }, { unique: true }),
+    // Chess games between visitors delete themselves three days after the last move.
+    db.collection("games").createIndex({ updatedAt: 1 }, { expireAfterSeconds: 3 * 86400 }),
     // Rate-limit counters delete themselves after an hour.
     db.collection("ratelimits").createIndex({ at: 1 }, { expireAfterSeconds: 3600 }),
   ]);

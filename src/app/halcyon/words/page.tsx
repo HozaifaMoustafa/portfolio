@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import World from "@/components/halcyon/World";
+import Onward from "@/components/halcyon/Onward";
 import { LINES } from "@/content/halcyon";
 
 export const metadata: Metadata = {
@@ -13,7 +13,9 @@ const NAME = { ar: "Arabic", en: "English" } as const;
 
 export default function WordsPage() {
   return (
-    <World id="words" title="Words" intro={LINES.length ? "Lines I wrote, mostly in Arabic. Each one says which language it was born in, because a translation never carries all of the poetry." : "The first lines are on their way."}>
+    <main id="main" tabIndex={-1} className="hc-words">
+      <h1>Words</h1>
+      <p>{LINES.length ? "Lines I wrote, mostly in Arabic. Each one says which language it was born in, because a translation never carries all of the poetry." : "The first lines are on their way."}</p>
       <ul className="hc-lines">
         {LINES.map((l) => {
           const other = l.original === "ar" ? "en" : "ar";
@@ -31,6 +33,7 @@ export default function WordsPage() {
           );
         })}
       </ul>
-    </World>
+      <Onward from="words" />
+    </main>
   );
 }

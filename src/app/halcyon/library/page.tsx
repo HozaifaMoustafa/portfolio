@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import Shelves from "@/components/halcyon/Shelves";
-import World from "@/components/halcyon/World";
+import Onward from "@/components/halcyon/Onward";
+import OldLibrary from "@/components/halcyon/OldLibrary";
 import { SHELVES } from "@/content/halcyon";
 
 export const metadata: Metadata = {
   title: "The library",
-  description: "The novels, manga and tech books Hozaifa Moustafa goes back to.",
+  description: "The novels, manga and tech books Hozaifa Moustafa goes back to, on an old candlelit shelf.",
   alternates: { canonical: "/halcyon/library" },
 };
 
 export default function LibraryPage() {
   return (
-    <World id="library" title="The library" intro="The stories and the books I go back to. Pull one off the shelf.">
-      <Shelves shelves={SHELVES} />
-    </World>
+    <main id="main" tabIndex={-1} className="hc-library">
+      <OldLibrary shelves={SHELVES} />
+      <Onward from="library" />
+    </main>
   );
 }

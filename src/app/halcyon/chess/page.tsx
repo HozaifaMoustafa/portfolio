@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import ChessGame from "@/components/halcyon/ChessGame";
-import World from "@/components/halcyon/World";
+import ChessTable from "@/components/halcyon/ChessTable";
+import Onward from "@/components/halcyon/Onward";
+import { hasDb } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Chess",
-  description: "Play chess in your browser, with glass pieces taken from a photo by Hozaifa Moustafa.",
+  description: "Play chess, white against red: against the computer, someone beside you, or a friend anywhere through a link.",
   alternates: { canonical: "/halcyon/chess" },
-  openGraph: { images: ["/halcyon/photos/chess.webp"] },
 };
 
 export default function ChessPage() {
   return (
-    <World id="chess" title="Waiting for the champ" intro="Clear glass against blue, like the set in my photo. You play clear, and you move first.">
-      <ChessGame />
-    </World>
+    <main id="main" tabIndex={-1} className="hc-chesspage">
+      <ChessTable online={hasDb()} />
+      <Onward from="chess" />
+    </main>
   );
 }

@@ -23,7 +23,9 @@ const B: [Part, Part][] = [
   ["E5 2 E6 2 D#5 2", "- 6"],
   ["E5 2 D#5 1 E5 1 D#5 1 E5 1", "- 6"],
 ];
-const BARS = [...A, ...END_1, ...A, ...END_2, ...B, ...A.slice(1), ["A4 8", "A2 1 E3 1 A3 1 - 5"] as [Part, Part]];
+const LAST_BAR: [Part, Part][] = [["A4 8", "A2 1 E3 1 A3 1 - 5"]];
+// The first strain twice, then the middle and its return twice, as printed.
+const BARS = [...A, ...END_1, ...A, ...END_2, ...B, ...A.slice(1), ...END_2, ...B, ...A.slice(1), ...LAST_BAR];
 
 const STEP: Record<string, number> = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 };
 export type Note = { midi: number; at: number; len: number; left: boolean };
