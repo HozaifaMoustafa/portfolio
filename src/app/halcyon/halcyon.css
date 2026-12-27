@@ -65,7 +65,7 @@
   .hc-title { left: 10.7%; top: 6.3%; width: 78.6%; height: 15.1%; }
   .hc-title h1 { font-size: 9.2cqw; }
   .hc-title p { font-size: max(15px, 4cqw); }
-  .hc-seal { left: 50%; top: 96.4%; width: 21%; }
+  .hc-seal { left: 50%; top: 96.4%; width: min(21%, 100px); }
   .hc-map li { left: var(--tx); top: var(--ty); }
   .hc-map li > * { left: -17cqw; top: -12cqw; width: 34cqw; height: 28cqw; }
   .hc-name { font-size: max(19px, 5cqw); }
