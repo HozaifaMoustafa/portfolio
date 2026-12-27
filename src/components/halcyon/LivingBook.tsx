@@ -1,105 +1,324 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import PixelScene, { type SceneId } from "./PixelScene";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { parse, type BookTitle, type Chapter, type Lang, type SceneId, type Word } from "@/lib/halcyon/manuscript";
+import PixelScene from "./PixelScene";
 
-/* Until the first chapter arrives the book has only true things to say about itself. No story text lives here. */
-const PAGES: { scene: SceneId; en: string; ar: string }[] = [
+/*
+ * The novel. The Arabic edition is the default and opens from the right; the English one opens from the left.
+ * Text is cut into pages in the browser, for the size of the book on this screen. On an upright phone it shows one page at a time.
+ * Until a chapter is published, the book only says true things about itself.
+ */
+const FACTS: { scene: SceneId; en: string; ar: string }[] = [
   { scene: "desert", en: "The first chapter is being written.", ar: "الفصل الأول قيد الكتابة." },
   { scene: "city", en: "It will be told one chapter at a time, a new one every month.", ar: "ستُروى فصلًا بعد فصل، فصلٌ جديد كل شهر." },
   { scene: "fire", en: "In Arabic and in English.", ar: "بالعربية وبالإنجليزية." },
 ];
+const SAY = {
+  ar: { open: "افتح الكتاب", next: "اقلب الصفحة", back: "الصفحة السابقة", close: "أغلق الكتاب", chapter: "الفصل", more: "بقية الفصل قريبًا." },
+  en: { open: "Open the book", next: "Turn the page", back: "Page back", close: "Close the book", chapter: "Chapter", more: "The rest of this chapter is coming." },
+};
 
-const Left = ({ i }: { i: number }) => <PixelScene id={PAGES[i].scene} />;
-const Right = ({ i }: { i: number }) => (
-  <div className="hc-text">
-    <p lang="ar" dir="rtl">{PAGES[i].ar}</p>
-    <svg viewBox="0 0 120 14" aria-hidden>
-      <path d="M2 7H46M74 7H118M60 1L66 7L60 13L54 7ZM50 7L46 4V10ZM70 7L74 4V10Z" />
-    </svg>
-    <p>{PAGES[i].en}</p>
-  </div>
-);
+type Para = { words: Word[]; cont: boolean } | "star";
+type Page =
+  | { k: "text"; paras: Para[]; head?: { n: number; title: string }; folio: number }
+  | { k: "scene"; id: SceneId }
+  | { k: "fact"; i: number }
+  | { k: "more" }
+  | { k: "blank" };
 
-export default function LivingBook() {
+const num = (n: number, l: Lang) => n.toLocaleString(l === "ar" ? "ar-EG" : "en-US", { useGrouping: false });
+
+/** Fills pages the size of `box` with the text of the chapters. */
+function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boolean): Page[] {
+  const pages: Page[] = [];
+  let folio = 0;
+  let paras: Para[] = [];
+  let head: { n: number; title: string } | undefined;
+  const full = () => box.scrollHeight > box.clientHeight + 1;
+  const flush = () => {
+    if (paras.length || head) pages.push({ k: "text", paras, head, folio: ++folio });
+    paras = [];
+    head = undefined;
+    box.replaceChildren();
+  };
+  const write = (p: HTMLElement, words: Word[]) => {
+    p.replaceChildren(...runs(words).flatMap((r, i) => {
+      const e = document.createElement(r.b ? "b" : r.i ? "i" : "span");
+      e.textContent = r.t;
+      return i ? [" ", e] : [e];
+    }));
+  };
+  for (const c of chapters) {
+    const text = c[lang];
+    if (!text) continue;
+    if (!single && pages.length % 2) pages.push({ k: "blank" });
+    pages.push({ k: "scene", id: c.scene });
+    head = { n: c.number, title: text.title };
+    const h = document.createElement("h2");
+    const s = document.createElement("small");
+    s.textContent = `${SAY[lang].chapter} ${num(c.number, lang)}`;
+    h.append(s, text.title);
+    box.append(h);
+    for (const b of parse(text.body)) {
+      if (b.k === "scene") {
+        flush();
+        pages.push({ k: "scene", id: b.id });
+        continue;
+      }
+      const p = document.createElement("p");
+      if (b.k === "star") {
+        p.className = "hc-star";
+        p.textContent = "✦";
+        box.append(p);
+        if (full()) flush();
+        else paras.push("star");
+        continue;
+      }
+      let words = b.words;
+      let cont = false;
+      while (words.length) {
+        const q = document.createElement("p");
+        if (cont) q.className = "hc-cont";
+        box.append(q);
+        write(q, words);
+        if (!full()) {
+          paras.push({ words, cont });
+          break;
+        }
+        let [lo, hi] = [0, words.length - 1];
+        while (lo < hi) {
+          const mid = Math.ceil((lo + hi) / 2);
+          write(q, words.slice(0, mid));
+          if (full()) hi = mid - 1;
+          else lo = mid;
+        }
+        // A word that doesn't even fit an empty page is placed anyway, so this always moves on.
+        if (!lo && !paras.length && !head) lo = 1;
+        if (lo) paras.push({ words: words.slice(0, lo), cont });
+        words = words.slice(lo);
+        cont ||= lo > 0;
+        flush();
+      }
+    }
+    flush();
+    if (c.excerpt) pages.push({ k: "more" });
+  }
+  if (!single && pages.length % 2) pages.push({ k: "blank" });
+  return pages;
+}
+function runs(words: Word[]) {
+  const out: Word[] = [];
+  for (const w of words) {
+    const l = out[out.length - 1];
+    if (l && l.b === w.b && l.i === w.i) l.t += ` ${w.t}`;
+    else out.push({ ...w });
+  }
+  return out;
+}
+
+function Face({ page, lang }: { page?: Page; lang: Lang }) {
+  const dir = lang === "ar" ? "rtl" : "ltr";
+  if (!page || page.k === "blank") return null;
+  if (page.k === "scene") return <PixelScene id={page.id} />;
+  if (page.k === "more")
+    return (
+      <p className="hc-soonpage" lang={lang} dir={dir}>
+        {SAY[lang].more}
+      </p>
+    );
+  if (page.k === "fact") {
+    const f = FACTS[page.i];
+    const other = lang === "ar" ? "en" : "ar";
+    return (
+      <div className="hc-text">
+        <p lang={lang} dir={dir}>{f[lang]}</p>
+        <svg viewBox="0 0 120 14" aria-hidden>
+          <path d="M2 7H46M74 7H118M60 1L66 7L60 13L54 7ZM50 7L46 4V10ZM70 7L74 4V10Z" />
+        </svg>
+        <p lang={other} dir={other === "ar" ? "rtl" : "ltr"}>{f[other]}</p>
+      </div>
+    );
+  }
+  return (
+    <>
+      <div className="hc-prose" lang={lang} dir={dir}>
+        {page.head && (
+          <h2>
+            <small>{`${SAY[lang].chapter} ${num(page.head.n, lang)}`}</small>
+            {page.head.title}
+          </h2>
+        )}
+        {page.paras.map((p, i) =>
+          p === "star" ? (
+            <p key={i} className="hc-star">✦</p>
+          ) : (
+            <p key={i} className={p.cont ? "hc-cont" : undefined}>
+              {runs(p.words).map((r, k) => {
+                const T = r.b ? "b" : r.i ? "i" : "span";
+                return <T key={k}>{k ? ` ${r.t}` : r.t}</T>;
+              })}
+            </p>
+          ),
+        )}
+      </div>
+      <span className="hc-folio">{num(page.folio, lang)}</span>
+    </>
+  );
+}
+
+const PHONE = "(max-width: 720px) and (orientation: portrait)";
+const onPhone = (f: () => void) => {
+  const m = matchMedia(PHONE);
+  m.addEventListener("change", f);
+  return () => m.removeEventListener("change", f);
+};
+
+export default function LivingBook({ title, chapters, start = "ar" }: { title: BookTitle; chapters: Chapter[]; start?: Lang }) {
+  const [lang, setLang] = useState<Lang>(start);
   const [open, setOpen] = useState(false);
+  const single = useSyncExternalStore(onPhone, () => matchMedia(PHONE).matches, () => false);
+  const choose = (l: Lang) => {
+    setLang(l);
+    setOpen(false);
+  };
+  return (
+    <>
+      <h1 className="sr-only">{title.en || "The novel"}</h1>
+      <Edition key={`${lang}${single}`} lang={lang} single={single} title={title} chapters={chapters.filter((c) => c[lang])} open={open} setOpen={setOpen}>
+        <div className="hc-edition" role="group" aria-label="Edition">
+          <button type="button" lang="ar" aria-pressed={lang === "ar"} onClick={() => choose("ar")}>العربية</button>
+          <button type="button" aria-pressed={lang === "en"} onClick={() => choose("en")}>English</button>
+        </div>
+      </Edition>
+    </>
+  );
+}
+
+type EditionProps = { lang: Lang; single: boolean; title: BookTitle; chapters: Chapter[]; open: boolean; setOpen: (o: boolean) => void; children: React.ReactNode };
+
+function Edition({ lang, single, title, chapters, open, setOpen, children }: EditionProps) {
+  const facts: Page[] = FACTS.flatMap((f, i) => [{ k: "scene", id: f.scene }, { k: "fact", i }]);
+  const [cut, setCut] = useState<Page[] | null>(null);
   const [at, setAt] = useState(0);
   const [turn, setTurn] = useState<{ from: number; to: number } | null>(null);
   const leaf = useRef<HTMLDivElement>(null);
+  const measure = useRef<HTMLDivElement>(null);
   const down = useRef(0);
+  const rtl = lang === "ar";
+  const say = SAY[lang];
+  const pages = chapters.length ? (cut ?? []) : facts;
+  const spreads = single ? pages.length : Math.ceil(pages.length / 2);
+  const here = Math.min(at, Math.max(0, spreads - 1));
+
+  // Cut the text into pages, and again whenever the book changes size.
+  useEffect(() => {
+    const box = measure.current;
+    if (!box || !chapters.length) return;
+    let size = "";
+    const go = () => {
+      const now = `${box.clientWidth}x${box.clientHeight}`;
+      if (now === size || !box.clientWidth) return;
+      size = now;
+      setCut(layout(box, chapters, lang, single));
+      box.replaceChildren();
+    };
+    const watch = new ResizeObserver(go);
+    void document.fonts.load(`20px ${getComputedStyle(box).fontFamily}`, "أب ab").catch(() => {}).then(() => watch.observe(box));
+    return () => watch.disconnect();
+  }, [chapters, lang, single]);
 
   function go(d: number) {
-    const to = at + d;
+    const to = here + d;
     if (turn) return;
     if (to < 0) return setOpen(false);
-    if (to >= PAGES.length) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setAt(to);
-    setTurn({ from: at, to });
+    if (to >= spreads) return;
     setAt(to);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTurn({ from: here, to });
   }
-
   useEffect(() => {
     if (!turn || !leaf.current) return;
+    const over = rtl ? 180 : -180;
     const on = turn.to > turn.from;
-    const a = leaf.current.animate([{ transform: `rotateY(${on ? 0 : -180}deg)` }, { transform: `rotateY(${on ? -180 : 0}deg)` }], { duration: 1050, easing: "cubic-bezier(.45,.05,.3,1)", fill: "both" });
+    const a = leaf.current.animate([{ transform: `rotateY(${on ? 0 : over}deg)` }, { transform: `rotateY(${on ? over : 0}deg)` }], { duration: 1050, easing: "cubic-bezier(.45,.05,.3,1)", fill: "both" });
     a.onfinish = () => setTurn(null);
     return () => a.cancel();
-  }, [turn]);
+  }, [turn, rtl]);
 
+  // `a` is the page you read first, `b` the one facing it.
+  const a = (s: number) => (single ? undefined : pages[s * 2]);
+  const b = (s: number) => pages[single ? s : s * 2 + 1];
   const on = turn && turn.to > turn.from;
+  const l = rtl ? "ar" : undefined;
   return (
     <div
-      className={`hc-desk ${open ? "hc-isopen" : ""}`}
+      className={`hc-desk ${open ? "hc-isopen" : ""} ${rtl ? "hc-rtl" : ""} ${single ? "hc-single" : ""}`}
       onKeyDown={(e) => {
         if (!open) return;
-        if (e.key === "ArrowRight") go(1);
-        if (e.key === "ArrowLeft") go(-1);
+        if (e.key === "ArrowRight") go(rtl ? -1 : 1);
+        if (e.key === "ArrowLeft") go(rtl ? 1 : -1);
       }}
       onPointerDown={(e) => (down.current = e.clientX)}
       onPointerUp={(e) => {
-        const d = e.clientX - down.current;
-        if (open && Math.abs(d) > 45) go(d < 0 ? 1 : -1);
+        const d = (e.clientX - down.current) * (rtl ? -1 : 1);
+        if (open && Math.abs(d) > 45 && !getSelection()?.toString()) go(d < 0 ? 1 : -1);
       }}
     >
-      <h1 className="sr-only">The novel</h1>
       <div className="hc-tome">
         <div className="hc-leaves" inert={!open} aria-live="polite">
-          <div className="hc-page hc-pl">{open && <Left i={turn && on ? turn.from : at} />}</div>
+          <div className="hc-page hc-pl">{open && <Face page={a(turn && on ? turn.from : here)} lang={lang} />}</div>
           <div className="hc-page hc-pr">
-            <Right i={turn && !on ? turn.from : at} />
+            {open && <Face page={b(turn && !on ? turn.from : here)} lang={lang} />}
+            <div ref={measure} className="hc-prose hc-measure" lang={lang} dir={rtl ? "rtl" : "ltr"} aria-hidden />
           </div>
           {turn && (
             <div ref={leaf} className="hc-leaf" aria-hidden>
               <div className="hc-page hc-pr">
-                <Right i={on ? turn.from : turn.to} />
+                <Face page={b(on ? turn.from : turn.to)} lang={lang} />
               </div>
               <div className="hc-page hc-pl hc-back">
-                <Left i={on ? turn.to : turn.from} />
+                <Face page={a(on ? turn.to : turn.from)} lang={lang} />
               </div>
             </div>
           )}
         </div>
-        <button type="button" className="hc-cover" onClick={() => setOpen(true)} disabled={open} aria-label="Open the novel">
-          <svg viewBox="0 0 300 400" aria-hidden>
+        <button type="button" className="hc-cover" onClick={() => setOpen(true)} disabled={open} aria-label={say.open} lang={l}>
+          <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden>
             <path d="M16 16H284V384H16ZM26 26H274V374H26ZM26 86L86 26M214 26L274 86M26 314L86 374M214 374L274 314M26 66L66 26M234 26L274 66M26 334L66 374M234 374L274 334" />
             <path d="M150 92L172 138L220 122L204 170L250 192L204 214L220 262L172 246L150 292L128 246L80 262L96 214L50 192L96 170L80 122L128 138Z" />
             <path d="M150 122L164 158L198 144L184 178L220 192L184 206L198 240L164 226L150 262L136 226L102 240L116 206L80 192L116 178L102 144L136 158Z" />
             <circle cx="150" cy="192" r="20" />
           </svg>
-          <span lang="ar">الرواية</span>
-          <span>The novel</span>
+          <span lang="ar">{title.ar || "الرواية"}</span>
+          <span>{title.en || "The novel"}</span>
         </button>
       </div>
-      <div className="hc-turns">
+      <div className="hc-turns" dir={rtl ? "rtl" : "ltr"}>
         {open ? (
           <>
-            <button type="button" onClick={() => go(-1)}>{at ? "Page back" : "Close the book"}</button>
-            <button type="button" onClick={() => go(1)} disabled={at === PAGES.length - 1}>Turn the page</button>
+            <button type="button" lang={l} onClick={() => go(-1)}>{here ? say.back : say.close}</button>
+            {chapters.length > 1 && (
+              <select
+                aria-label={say.chapter}
+                lang={l}
+                value={Math.max(0, pages.slice(0, single ? here + 1 : here * 2 + 2).filter((p) => p.k === "text" && p.head).length - 1)}
+                onChange={(e) => {
+                  const p = pages.flatMap((q, i) => (q.k === "text" && q.head ? [i] : []))[Number(e.target.value)];
+                  setAt(single ? p : p >> 1);
+                }}
+              >
+                {chapters.map((c, i) => (
+                  <option key={c.number} value={i}>{`${say.chapter} ${num(c.number, lang)}`}</option>
+                ))}
+              </select>
+            )}
+            <button type="button" lang={l} onClick={() => go(1)} disabled={here >= spreads - 1}>{say.next}</button>
           </>
         ) : (
-          <button type="button" onClick={() => setOpen(true)}>Open the book</button>
+          <button type="button" lang={l} onClick={() => setOpen(true)}>{say.open}</button>
         )}
       </div>
+      {children}
     </div>
   );
 }

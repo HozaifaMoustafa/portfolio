@@ -44,7 +44,7 @@ export const PHOTOS: Photo[] = [
   { id: "alexander", bg: "#ececec", ink: "#1c1c1c", w: 1080, h: 597, alt: "A black and white bust of Alexander the Great against bright clouds", caption: "Alexander The Great.", date: "2021-12-05" },
 ];
 
-export type Book = { title: string; author: string; year: number; note?: string; leather: string };
+export type Book = { title: string; author?: string; year?: number; note?: string; leather: string };
 /** `note` is one line from Hozaifa on why the book matters. Only his words. */
 export const SHELVES: { name: string; books: Book[] }[] = [
   {
@@ -66,14 +66,16 @@ export const SHELVES: { name: string; books: Book[] }[] = [
     name: "Tech",
     books: [{ title: "Designing Data-Intensive Applications", author: "Martin Kleppmann", year: 2017, leather: "#a5402c" }],
   },
+  {
+    // Titles as Hozaifa gave them; authors and years are still to come.
+    name: "Data",
+    books: [
+      { title: "Statistical Software", leather: "#355f7d" },
+      { title: "Intro to Data Science", leather: "#86602a" },
+      { title: "Neural Networks and Deep Learning", leather: "#6a3560" },
+    ],
+  },
 ];
-
-/**
- * Hozaifa's own lines. `original` is the language he wrote it in; the other language, if present, is a translation,
- * and the page says so, because translation changes the poetry. The Words world opens by itself with the first entry.
- */
-export type Line = { id: string; original: "ar" | "en"; ar?: string; en?: string; date?: string };
-export const LINES: Line[] = [];
 
 export type WorldId = "novel" | "library" | "photos" | "words" | "chess" | "lessons";
 /** The places on the map. A place without `href` shows its `soon` text and can't be entered. */
@@ -81,7 +83,7 @@ export const WORLDS: { id: WorldId; name: string; href?: string; soon?: string }
   { id: "novel", name: "The novel", href: "/halcyon/novel" },
   { id: "library", name: "The library", href: "/halcyon/library" },
   { id: "photos", name: "Photos", href: "/halcyon/photos" },
-  { id: "words", name: "Words", ...(LINES.length ? { href: "/halcyon/words" } : { soon: "Not reached yet" }) },
+  { id: "words", name: "Words", href: "/halcyon/words" },
   { id: "chess", name: "Chess", href: "/halcyon/chess" },
   { id: "lessons", name: "Lessons", soon: "Not reached yet" },
 ];

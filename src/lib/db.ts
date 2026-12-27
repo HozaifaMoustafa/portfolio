@@ -46,6 +46,7 @@ async function ensureIndexes(db: Db) {
       { slug: 1 },
       { unique: true, partialFilterExpression: { slug: { $type: "string" } } },
     ),
+    db.collection("chapters").createIndex({ number: 1 }),
     db.collection("images").createIndex({ noteId: 1 }, { sparse: true }),
     db.collection("messages").createIndex({ createdAt: -1 }),
     db.collection("questions").createIndex({ createdAt: -1 }),

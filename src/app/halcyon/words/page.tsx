@@ -1,37 +1,33 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Onward from "@/components/halcyon/Onward";
-import { LINES } from "@/content/halcyon";
+import { StillPainting } from "@/components/halcyon/Painting";
+import { WORKS } from "@/content/words";
 
 export const metadata: Metadata = {
   title: "Words",
-  description: "Lines written by Hozaifa Moustafa in Arabic and English, each marked with the language it was born in.",
+  description: "Poems and prose by Hozaifa Moustafa, in Arabic, each with a picture that paints itself as you read.",
   alternates: { canonical: "/halcyon/words" },
-  ...(LINES.length ? {} : { robots: { index: false } }),
 };
-
-const NAME = { ar: "Arabic", en: "English" } as const;
 
 export default function WordsPage() {
   return (
     <main id="main" tabIndex={-1} className="hc-words">
-      <h1>Words</h1>
-      <p>{LINES.length ? "Lines I wrote, mostly in Arabic. Each one says which language it was born in, because a translation never carries all of the poetry." : "The first lines are on their way."}</p>
-      <ul className="hc-lines">
-        {LINES.map((l) => {
-          const other = l.original === "ar" ? "en" : "ar";
-          return (
-            <li key={l.id}>
-              <blockquote lang={l.original} dir={l.original === "ar" ? "rtl" : "ltr"}>{l[l.original]}</blockquote>
-              <p className="hc-born">Written in {NAME[l.original]}</p>
-              {l[other] && (
-                <>
-                  <p className="hc-trans" lang={other} dir={other === "ar" ? "rtl" : "ltr"}>{l[other]}</p>
-                  <p className="hc-born">Translated into {NAME[other]}</p>
-                </>
-              )}
-            </li>
-          );
-        })}
+      <header>
+        <h1>Words</h1>
+        <p>Things I wrote, in Arabic. Each one has its own picture, and it paints itself while you read.</p>
+      </header>
+      <ul>
+        {WORKS.map((w) => (
+          <li key={w.id}>
+            <Link href={`/halcyon/words/${w.id}`} style={{ color: w.ink, "--g": w.bg } as React.CSSProperties}>
+              <StillPainting id={w.id} step={w.still} />
+              <span lang={w.original} dir="rtl">
+                {w.title}
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
       <Onward from="words" />
     </main>

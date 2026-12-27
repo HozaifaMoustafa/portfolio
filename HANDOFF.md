@@ -400,16 +400,25 @@ Rules that apply throughout:
 
 ## Session log
 
+**2026-12-27 (cloud, Words, the right-to-left novel and its admin)**
+- **Words** (`/halcyon/words` and `/halcyon/words/[id]`): seven texts by Hozaifa in `src/content/words.ts`, **exactly as sent, spelling included** (don't correct without asking). Each has its own scene in `src/lib/halcyon/scenes/` drawn in code on a canvas. The text is cut into steps (`data-step`); each step that reaches the reading line adds its objects (`on(k)` in a scene is how far step k has arrived). `Painting.tsx` runs them. New text: add it to `WORKS`, write a scene, register it in `SCENES`.
+- **Novel** (`LivingBook`): **Arabic is the default edition and turns right to left**; the English switch turns left to right. Text is cut into pages in the browser; upright phones show one page. With nothing published, it shows only three true facts.
+- **Chapters admin** (`/admin/novel`): drop a .docx, .txt or .md (read in the browser with `mammoth`, the file is never uploaded), edit Arabic and English, insert pixel scenes, preview in the real book, then Hidden / Excerpt / Full. The excerpt is cut at `::end::` **on the server**, so the rest never leaves it. Data: `chapters` and one `settings` document. Format in `src/lib/halcyon/manuscript.ts`. **No story text in this public repo.** Needs `ADMIN_PASSWORD` in Vercel, still not set on 2026-12-27.
+- **Lamento for Piano** (`Lament.tsx`): the official Spotify player, loaded on click only; Für Elise stops first. YouTube was not used because its embeds can show ads to visitors. Spotify normally plays a 30-second preview to people who aren't logged in. The player itself couldn't be tested from the cloud session (host blocked).
+- **Library:** a "Data" shelf with the three titles Hozaifa gave; `author`, `year` and `note` are optional and still missing.
+- **Tested locally with MongoDB:** drop a Word file, bad file refused, edit, preview, excerpt (hidden text absent from the public HTML), full, every paragraph reachable, both directions, phone, hide, delete; the seven texts compared letter by letter with what was sent; chess and music checks still pass.
+- **Waiting on Hozaifa:** `ADMIN_PASSWORD`, chapter one, possible typos in the texts, book authors, YouTube lessons, full-size photos.
+
 **2026-12-27 (cloud, The Halcyon Continent, second version, live at `/halcyon`)**
 - **Direction from Hozaifa (replaces the notes below where they differ):** stars only at the start, then an old treasure map; the map is **red like the feather**; every place has its own room and look; no separate music page, no Spotify, no Chicago; chess flat (not 3D), no frame, black and white board, white against red pieces.
 - All content is in **`src/content/halcyon.ts`** (photos, books, lines, worlds). Pages in `src/app/halcyon/`, parts in `src/components/halcyon/`, engine and music in `src/lib/halcyon/`, all styling in `src/app/halcyon/halcyon.css`. Fonts: IM Fell English, Alegreya, Amiri. No site nav or footer there (`FooterGate`). Way in: `HalcyonDoor` on the home page, footer, search.
 - **Map:** `StarFlight` flies through the stars and lands on `OldMap`. The two pictures (wide, tall) are drawn by `scripts/draw-halcyon-map.js` on textures from `scripts/make-halcyon-textures.py` (run the Python one first). Place positions are in both the script and `OldMap.tsx`: change them together. A world in `WORLDS` without `href` shows "Not reached yet". Ship, hat and block are the games (decoration only, our own art).
 - **Music:** Für Elise on real piano samples (`public/halcyon/piano/`, Salamander Grand by Alexander Holm, CC BY 3.0, credited on the map page: keep the credit). Starts on entering through the door, or on the first tap if someone opens the link directly (browsers block sound before that). The birds button mutes it, and the choice is remembered. Never host copyrighted songs.
-- **Novel** (`LivingBook`, `PixelScene`): an old book with moving pixel pictures. It only says true things (first chapter being written, one a month, Arabic and English). Title, characters and text stay out of this public repo until Hozaifa publishes them.
+- **Novel:** see the entry above (written in `/admin/novel`).
 - **Library** (`OldLibrary`): books without a title on the spine are decoration; real ones come from `BOOKS`.
 - **Photos** (`Spectrum`): ordered by colour, each with its own `bg`/`ink`, and the page takes that colour. Crops from Instagram screenshots; replace a file with the original under the same name and update `w`/`h`.
 - **Chess** (`ChessTable`, `ChessBoard`): against the computer (three levels, web worker), someone on the same device, or a friend by link. Online games: `src/app/api/chess/route.ts`, collection `games`. Each player has a secret seat key kept in their browser, every move is checked on the server, a third visitor only watches, and a game deletes itself three days after the last move. No names stored. Without a database the link option is off. Pieces are drawn by `scripts/draw-chess-men.js`.
-- **Words:** ready but closed until the first entry in `LINES`; then it opens by itself. Each entry names its `original` language.
+- **Words:** open, see the entry above.
 - **Waiting on Hozaifa:** quotes with their original language; exact titles of the statistics, data science and neural-network books, and one line per book (`note`); which Hunter x Hunter piano theme plays while reading (only through an official player); first chapter; YouTube videos; full-size photos.
 
 **2026-12-27 (cloud, red feather world: prototypes)**

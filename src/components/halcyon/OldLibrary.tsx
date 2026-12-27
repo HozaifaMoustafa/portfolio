@@ -84,9 +84,9 @@ export default function OldLibrary({ shelves }: { shelves: typeof SHELVES }) {
             </div>
             <div className="hc-titlepage">
               <h3>{book.title}</h3>
-              <p>{book.author}</p>
+              {book.author && <p>{book.author}</p>}
               {book.note && <blockquote>{book.note}</blockquote>}
-              <p className="hc-year">First published {book.year}</p>
+              {book.year && <p className="hc-year">First published {book.year}</p>}
               <button type="button" onClick={() => box.current?.close()}>
                 Put it back
               </button>

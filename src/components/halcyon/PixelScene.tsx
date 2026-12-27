@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { SceneId } from "@/lib/halcyon/manuscript";
 
 /*
  * Small moving pictures drawn in pixels, for the pages of the living book. Wordless on purpose:
  * they set the mood (a desert, an old city, a fire) and don't give away anything from the story.
  */
-export type SceneId = "desert" | "city" | "fire";
+
 const W = 120;
 const H = 156;
 type Ctx = CanvasRenderingContext2D;

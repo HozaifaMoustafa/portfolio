@@ -14,6 +14,7 @@ import { logout } from "@/app/admin/actions";
 const TABS = [
   { key: "submissions", label: "Submissions", href: "/admin" },
   { key: "notes", label: "Notes", href: "/admin/notes" },
+  { key: "novel", label: "Novel", href: "/admin/novel" },
   { key: "now", label: "Now", href: "/admin/now" },
   { key: "messages", label: "Messages", href: "/admin/messages" },
   { key: "subscribers", label: "Subscribers", href: "/admin/subscribers" },
