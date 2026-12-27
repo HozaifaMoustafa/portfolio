@@ -192,6 +192,9 @@
 .hc-turns output { min-width: 5em; text-align: center; color: var(--dim); font-size: 17px; }
 .hc-turns select { min-height: 44px; padding: 0 10px; background: transparent; color: inherit; font-size: 19px; }
 .hc-turns option { color: #000; }
+.hc-turns .hc-left { flex-basis: 100%; margin: -8px 0 -10px; text-align: center; font-family: var(--fell); font-size: 17px; color: var(--dim); }
+.hc-turns .hc-left[lang="ar"] { font-family: var(--font-amiri), serif; }
+@media (max-width: 560px) { .hc-turns { gap: 2px; } .hc-turns button { padding: 0 9px; font-size: 19px; } .hc-turns select { padding: 0 2px; font-size: 17px; } .hc-turns .hc-left { text-align: left; } }
 .hc-edition { display: flex; gap: 4px; }
 .hc-edition button { min-height: 44px; padding: 0 18px; border-radius: 4px; font-family: var(--fell); font-size: 19px; color: var(--dim); }
 .hc-edition [aria-pressed="true"] { background: var(--paper); color: var(--ink); }

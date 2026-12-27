@@ -14,7 +14,7 @@ export default async function NovelPage() {
   const { title, cover, chapters } = await getNovel();
   return (
     <main id="main" tabIndex={-1} className="hc-novel">
-      <LivingBook title={title} cover={cover} chapters={chapters} />
+      <LivingBook title={title} cover={cover} chapters={chapters} remember />
       <div className="grid justify-items-center px-4">
         <Lament />
       </div>

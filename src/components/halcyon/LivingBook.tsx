@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { parse, type BookTitle, type Chapter, type Lang, type SceneId, type Word } from "@/lib/halcyon/manuscript";
 import PixelScene from "./PixelScene";
 
@@ -15,8 +15,8 @@ const FACTS: { scene: SceneId; en: string; ar: string }[] = [
   { scene: "fire", en: "In Arabic and in English.", ar: "بالعربية وبالإنجليزية." },
 ];
 const SAY = {
-  ar: { open: "افتح الكتاب", next: "اقلب الصفحة", back: "الصفحة السابقة", close: "أغلق الكتاب", chapter: "الفصل", more: "بقية الفصل قريبًا." },
-  en: { open: "Open the book", next: "Turn the page", back: "Page back", close: "Close the book", chapter: "Chapter", more: "The rest of this chapter is coming." },
+  ar: { open: "افتح الكتاب", resume: "أكمل القراءة", next: "اقلب الصفحة", back: "الصفحة السابقة", close: "أغلق الكتاب", chapter: "الفصل", more: "بقية الفصل قريبًا." },
+  en: { open: "Open the book", resume: "Continue reading", next: "Turn the page", back: "Page back", close: "Close the book", chapter: "Chapter", more: "The rest of this chapter is coming." },
 };
 
 /** Printed under the title of a chapter whose English isn't the author's. */
@@ -24,8 +24,10 @@ const AUTO = "Automatic translation by AI. The author wrote this chapter in Arab
 
 type Para = { words: Word[]; cont: boolean; as?: "verse" | "head" } | "star";
 const cls = (cont: boolean, as?: "verse" | "head") => (as ? `hc-${as}` : cont ? "hc-cont" : "");
+/** Where a page begins: the chapter, and how many of its words come before. It holds for any screen size. */
+type Place = { c: number; w: number };
 type Page =
-  | { k: "text"; paras: Para[]; head?: { n: number; title: string; auto?: boolean }; folio: number }
+  | { k: "text"; paras: Para[]; head?: { n: number; title: string; auto?: boolean }; folio: number; at: Place }
   | { k: "scene"; id: SceneId }
   | { k: "fact"; i: number }
   | { k: "more" }
@@ -33,11 +35,26 @@ type Page =
 
 const num = (n: number, l: Lang) => n.toLocaleString(l === "ar" ? "ar-EG" : "en-US", { useGrouping: false });
 
+/** "3 pages left in this chapter". An excerpt isn't the whole chapter, so it doesn't say so. */
+function left(n: number, l: Lang, excerpt: boolean) {
+  if (l === "en") return (n ? `${n} ${n === 1 ? "page" : "pages"} left` : "Last page") + (excerpt ? "" : n ? " in this chapter" : " of this chapter");
+  const t = n === 0 ? "الصفحة الأخيرة" : n === 1 ? "بقيت صفحة واحدة" : n === 2 ? "بقيت صفحتان" : `بقيت ${num(n, l)} ${n % 100 >= 3 && n % 100 <= 10 ? "صفحات" : "صفحة"}`;
+  return excerpt ? t : `${t} ${n ? "في هذا الفصل" : "من هذا الفصل"}`;
+}
+
+/** The page to go back to, or 0 if that chapter is gone. */
+function find(pages: Page[], p: Place) {
+  return Math.max(0, pages.findLastIndex((q) => q.k === "text" && q.at.c === p.c && q.at.w <= p.w));
+}
+
 /** Fills pages the size of `box` with the text of the chapters. */
 function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boolean): Page[] {
   const pages: Page[] = [];
   let folio = 0;
   let paras: Para[] = [];
+  let chapter = 0;
+  let seen = 0;
+  let start = 0;
   let head: { n: number; title: string; auto?: boolean } | undefined;
   const full = () => box.scrollHeight > box.clientHeight + 1;
   const flush = (more = false) => {
@@ -45,7 +62,8 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
     const last = paras[paras.length - 1];
     const carry = more && paras.length > 1 && last !== "star" && last.as === "head" ? last : null;
     if (carry) paras.pop();
-    if (paras.length || head) pages.push({ k: "text", paras, head, folio: ++folio });
+    if (paras.length || head) pages.push({ k: "text", paras, head, folio: ++folio, at: { c: chapter, w: start } });
+    start = seen - (carry ? carry.words.length : 0);
     paras = [];
     head = undefined;
     box.replaceChildren();
@@ -69,6 +87,8 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
     if (!text) continue;
     if (!single && pages.length % 2) pages.push({ k: "blank" });
     pages.push({ k: "scene", id: c.scene });
+    chapter = c.number;
+    seen = start = 0;
     const auto = lang === "en" && c.autoEn;
     head = { n: c.number, title: text.title, auto };
     const h = document.createElement("h2");
@@ -106,6 +126,7 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
         write(q, words);
         if (!full()) {
           paras.push({ words, cont, as: b.as });
+          seen += words.length;
           break;
         }
         // A line of verse or a heading goes to the next page whole.
@@ -123,6 +144,7 @@ function layout(box: HTMLElement, chapters: Chapter[], lang: Lang, single: boole
         // A word that doesn't even fit an empty page is placed anyway, so this always moves on.
         if (!lo && !paras.length && !head) lo = 1;
         if (lo) paras.push({ words: words.slice(0, lo), cont, as: b.as });
+        seen += lo;
         words = words.slice(lo);
         cont ||= lo > 0;
         flush(true);
@@ -202,7 +224,7 @@ const onPhone = (f: () => void) => {
   return () => m.removeEventListener("change", f);
 };
 
-export default function LivingBook({ title, cover, chapters, start = "ar" }: { title: BookTitle; cover?: string; chapters: Chapter[]; start?: Lang }) {
+export default function LivingBook({ title, cover, chapters, start = "ar", remember = false }: { title: BookTitle; cover?: string; chapters: Chapter[]; start?: Lang; remember?: boolean }) {
   const [lang, setLang] = useState<Lang>(start);
   const [open, setOpen] = useState(false);
   const single = useSyncExternalStore(onPhone, () => matchMedia(PHONE).matches, () => false);
@@ -213,7 +235,7 @@ export default function LivingBook({ title, cover, chapters, start = "ar" }: { t
   return (
     <>
       <h1 className="sr-only">{title.en || "The novel"}</h1>
-      <Edition key={`${lang}${single}`} lang={lang} single={single} title={title} cover={cover} chapters={chapters.filter((c) => c[lang])} open={open} setOpen={setOpen}>
+      <Edition key={`${lang}${single}`} lang={lang} single={single} title={title} cover={cover} chapters={chapters.filter((c) => c[lang])} open={open} setOpen={setOpen} remember={remember}>
         <div className="hc-edition" role="group" aria-label="Edition">
           <button type="button" lang="ar" aria-pressed={lang === "ar"} onClick={() => choose("ar")}>العربية</button>
           <button type="button" aria-pressed={lang === "en"} onClick={() => choose("en")}>English</button>
@@ -223,9 +245,9 @@ export default function LivingBook({ title, cover, chapters, start = "ar" }: { t
   );
 }
 
-type EditionProps = { lang: Lang; single: boolean; title: BookTitle; cover?: string; chapters: Chapter[]; open: boolean; setOpen: (o: boolean) => void; children: React.ReactNode };
+type EditionProps = { lang: Lang; single: boolean; title: BookTitle; cover?: string; chapters: Chapter[]; open: boolean; setOpen: (o: boolean) => void; remember: boolean; children: React.ReactNode };
 
-function Edition({ lang, single, title, cover, chapters, open, setOpen, children }: EditionProps) {
+function Edition({ lang, single, title, cover, chapters, open, setOpen, remember, children }: EditionProps) {
   const facts: Page[] = FACTS.flatMap((f, i) => [{ k: "scene", id: f.scene }, { k: "fact", i }]);
   const [cut, setCut] = useState<Page[] | null>(null);
   const [at, setAt] = useState(0);
@@ -233,6 +255,8 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, children
   const leaf = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLDivElement>(null);
   const down = useRef(0);
+  const place = useRef<Place | null>(null);
+  const shelf = `halcyon-novel-${lang}`;
   const rtl = lang === "ar";
   const say = SAY[lang];
   const pages = chapters.length ? (cut ?? []) : facts;
@@ -243,25 +267,47 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, children
   useEffect(() => {
     const box = measure.current;
     if (!box || !chapters.length) return;
+    if (remember)
+      try {
+        const p = JSON.parse(localStorage.getItem(shelf) ?? "null");
+        if (Number.isInteger(p?.c) && Number.isInteger(p?.w)) place.current = p;
+      } catch {}
     let size = "";
     const go = () => {
       const now = `${box.clientWidth}x${box.clientHeight}`;
       if (now === size || !box.clientWidth) return;
       size = now;
-      setCut(layout(box, chapters, lang, single));
+      const next = layout(box, chapters, lang, single);
+      setCut(next);
+      if (place.current) {
+        const p = find(next, place.current);
+        setAt(single ? p : p >> 1);
+      }
       box.replaceChildren();
     };
     const watch = new ResizeObserver(go);
     void document.fonts.load(`20px ${getComputedStyle(box).fontFamily}`, "أب ab").catch(() => {}).then(() => watch.observe(box));
     return () => watch.disconnect();
-  }, [chapters, lang, single]);
+  }, [chapters, lang, single, remember, shelf]);
 
+  /** Goes to a spread and keeps the place, in this browser only. */
+  function put(s: number) {
+    setAt(s);
+    const p = (single ? [pages[s]] : pages.slice(s * 2, s * 2 + 2)).find((q) => q?.k === "text");
+    if (p?.k === "text") place.current = p.at;
+    else if (!s) place.current = null;
+    if (!remember) return;
+    try {
+      if (s && place.current) localStorage.setItem(shelf, JSON.stringify(place.current));
+      else if (!s) localStorage.removeItem(shelf);
+    } catch {}
+  }
   function go(d: number) {
     const to = here + d;
     if (turn) return;
     if (to < 0) return setOpen(false);
     if (to >= spreads) return;
-    setAt(to);
+    put(to);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTurn({ from: here, to });
   }
   useEffect(() => {
@@ -273,6 +319,27 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, children
     return () => a.cancel();
   }, [turn, rtl]);
 
+  // The arrow keys turn pages wherever the focus is; the one that goes forward also opens the book.
+  const key = useEffectEvent((e: KeyboardEvent) => {
+    if ((e.key !== "ArrowRight" && e.key !== "ArrowLeft") || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    const d = (e.key === "ArrowRight") === rtl ? -1 : 1;
+    if (open) go(d);
+    else if (d > 0) setOpen(true);
+  });
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => key(e);
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  }, []);
+
+  // How much of this chapter is still ahead of what is open now.
+  const seenTo = pages.slice(0, single ? here + 1 : here * 2 + 2);
+  const nowText = seenTo.findLast((p) => p.k === "text") ?? pages.find((p) => p.k === "text");
+  const now = nowText?.k === "text" ? nowText.at.c : undefined;
+  const ahead = pages.slice(seenTo.length).filter((p) => p.k === "text" && p.at.c === now).length;
+  const openSay = here ? say.resume : say.open;
+
   // `a` is the page you read first, `b` the one facing it.
   const a = (s: number) => (single ? undefined : pages[s * 2]);
   const b = (s: number) => pages[single ? s : s * 2 + 1];
@@ -281,11 +348,6 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, children
   return (
     <div
       className={`hc-desk ${open ? "hc-isopen" : ""} ${rtl ? "hc-rtl" : ""} ${single ? "hc-single" : ""} ${cover ? "hc-pictured" : ""}`}
-      onKeyDown={(e) => {
-        if (!open) return;
-        if (e.key === "ArrowRight") go(rtl ? -1 : 1);
-        if (e.key === "ArrowLeft") go(rtl ? 1 : -1);
-      }}
       onPointerDown={(e) => (down.current = e.clientX)}
       onPointerUp={(e) => {
         const d = (e.clientX - down.current) * (rtl ? -1 : 1);
@@ -310,7 +372,7 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, children
             </div>
           )}
         </div>
-        <button type="button" className="hc-cover" onClick={() => setOpen(true)} disabled={open} aria-label={title[lang] ? `${say.open}: ${title[lang]}` : say.open} lang={l}>
+        <button type="button" className="hc-cover" onClick={() => setOpen(true)} disabled={open} aria-label={title[lang] ? `${openSay}: ${title[lang]}` : openSay} lang={l}>
           {cover ? (
             // The title is part of the picture. Served from our own database, already shrunk.
             // eslint-disable-next-line @next/next/no-img-element
@@ -340,7 +402,7 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, children
                 value={Math.max(0, pages.slice(0, single ? here + 1 : here * 2 + 2).filter((p) => p.k === "text" && p.head).length - 1)}
                 onChange={(e) => {
                   const p = pages.flatMap((q, i) => (q.k === "text" && q.head ? [i] : []))[Number(e.target.value)];
-                  setAt(single ? p : p >> 1);
+                  put(single ? p : p >> 1);
                 }}
               >
                 {chapters.map((c, i) => (
@@ -349,9 +411,10 @@ function Edition({ lang, single, title, cover, chapters, open, setOpen, children
               </select>
             )}
             <button type="button" lang={l} onClick={() => go(1)} disabled={here >= spreads - 1}>{say.next}</button>
+            {now !== undefined && <p className="hc-left" lang={l}>{left(ahead, lang, chapters.find((c) => c.number === now)?.excerpt ?? false)}</p>}
           </>
         ) : (
-          <button type="button" lang={l} onClick={() => setOpen(true)}>{say.open}</button>
+          <button type="button" lang={l} onClick={() => setOpen(true)}>{openSay}</button>
         )}
       </div>
       {children}
