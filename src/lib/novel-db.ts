@@ -20,6 +20,8 @@ export type ChapterDoc = {
   createdAt: Date;
   updatedAt: Date;
   publishedAt?: Date;
+  /** The version before the last change made through /api/novel. */
+  previous?: { scene: SceneId; ar: { title: string; body: string }; en: { title: string; body: string }; at: Date };
 };
 /** `cover` is the id of the picture on the front, in "images" (with `cover: true`). */
 export type BookDoc = { _id: string; title?: BookTitle; cover?: string };

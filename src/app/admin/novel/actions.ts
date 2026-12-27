@@ -1,21 +1,21 @@
 "use server";
 
-import { Binary, ObjectId } from "mongodb";
+import { ObjectId } from "mongodb";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAdmin } from "@/lib/admin-auth";
 import { getDb } from "@/lib/db";
-import { excerptOf, SCENE_IDS, type Lang } from "@/lib/halcyon/manuscript";
+import { excerptOf, type Lang } from "@/lib/halcyon/manuscript";
 import { BOOK_ID, NOVEL_TAG, type BookDoc, type ChapterDoc, type ChapterStatus } from "@/lib/novel-db";
+import { ChapterNumber, ChapterScene, ChapterText as Text, storeCover } from "@/lib/novel-write";
 
 /* Server actions behind /admin/novel. Every one checks the admin session first. */
 async function adminDb() {
   return (await isAdmin()) ? getDb() : null;
 }
 const OUT = "Your session ended. Log in again in another tab, then save.";
-const Text = z.object({ title: z.string().trim().max(160, "Keep the title under 160 characters."), body: z.string().max(300_000, "That's over 300,000 characters. Split it into two chapters.") });
-const Input = z.object({ number: z.number().int("Use a whole number.").min(0).max(999), scene: z.enum(SCENE_IDS), status: z.enum(["hidden", "excerpt", "full"]), ar: Text, en: Text });
+const Input = z.object({ number: ChapterNumber, scene: ChapterScene, status: z.enum(["hidden", "excerpt", "full"]), ar: Text, en: Text });
 export type ChapterInput = z.infer<typeof Input>;
 export type Saved = { error?: string; at?: number; status?: ChapterStatus };
 
@@ -70,18 +70,11 @@ export async function deleteChapter(form: FormData) {
   redirect("/admin/novel");
 }
 
-/** Puts a picture on the front of the book and removes the one before it. */
 export async function saveCover(form: FormData): Promise<{ error?: string }> {
   const db = await adminDb();
   if (!db) return { error: OUT };
-  const file = form.get("image");
-  if (!(file instanceof File) || !["image/webp", "image/jpeg", "image/png"].includes(file.type)) return { error: "Use a PNG, JPG or WebP picture." };
-  if (file.size > 1.5 * 1024 * 1024) return { error: "This picture is too large, even after shrinking. Try a smaller one." };
-  const data = Buffer.from(await file.arrayBuffer());
-  const images = db.collection("images");
-  const { insertedId } = await images.insertOne({ data: new Binary(data), type: file.type, size: data.length, cover: true, createdAt: new Date() });
-  await db.collection<BookDoc>("settings").updateOne({ _id: BOOK_ID }, { $set: { cover: insertedId.toHexString() } }, { upsert: true });
-  await images.deleteMany({ cover: true, _id: { $ne: insertedId } });
+  const error = await storeCover(db, form.get("image"));
+  if (error) return { error };
   updateTag(NOVEL_TAG);
   return {};
 }
