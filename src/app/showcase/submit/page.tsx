@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Submit a project · Student showcase",
-  description: "Send your capstone project for the student showcase. Every project is reviewed before it goes up.",
+  description: "Send your data project for the student showcase. Open to any student. Every project is reviewed before it goes up.",
   alternates: { canonical: "/showcase/submit" },
 };
 
@@ -25,11 +25,11 @@ export default function SubmitPage() {
             Submit your project
           </h1>
           <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted">
-            One submission per team. I review every project before it goes up, and approved projects get their own page you
+            Open to any student, from my courses or not. One submission per team. I review every project before it goes up, and approved projects get their own page you
             can share.
           </p>
           <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-dim" dir="rtl" lang="ar">
-            إرسال واحد لكل فريق. كل مشروع تتم مراجعته قبل النشر، ويمكنكم الكتابة بالعربية أو الإنجليزية.
+            متاح لأي طالب، من كورساتي أو من خارجها. إرسال واحد لكل فريق. كل مشروع تتم مراجعته قبل النشر، ويمكنكم الكتابة بالعربية أو الإنجليزية.
           </p>
 
           {open ? (

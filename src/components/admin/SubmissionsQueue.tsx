@@ -1,7 +1,8 @@
 import { getDb } from "@/lib/db";
 import Embed from "@/components/showcase/Embed";
+import { DATA_KINDS } from "@/content/showcase";
 import { detectEmbed } from "@/lib/showcase-link";
-import { creditNames, type Status, type SubmissionDoc } from "@/lib/showcase-db";
+import { creditNames, dataOf, type Status, type SubmissionDoc } from "@/lib/showcase-db";
 import { review } from "@/app/admin/actions";
 
 /* The showcase review queue on /admin: pending, live and rejected submissions. */
@@ -61,6 +62,7 @@ function Btn({ id, action, children, tone = "plain" }: { id: string; action: str
 function Card({ d }: { d: SubmissionDoc }) {
   const id = d._id.toHexString();
   const embed = detectEmbed(d.link);
+  const data: NonNullable<SubmissionDoc["data"]> = dataOf(d);
   return (
     <li className="rounded-2xl border border-line bg-night-raised/40 p-6">
       <div className="grid gap-6 md:grid-cols-[1fr_220px]">
@@ -72,7 +74,7 @@ function Card({ d }: { d: SubmissionDoc }) {
             {d.title}
           </h3>
           <p className="mt-1 text-sm text-muted" dir="auto">
-            for {d.company} · shown as: {creditNames(d).join(", ")}
+            {d.company && `for ${d.company} · `}shown as: {creditNames(d).join(", ")}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted" dir="auto">
             {d.summary}
@@ -86,6 +88,18 @@ function Card({ d }: { d: SubmissionDoc }) {
           )}
           <dl className="mt-4 grid gap-1 text-sm">
             <div className="flex gap-2">
+              <dt className="text-dim">Data</dt>
+              <dd className="min-w-0 truncate" dir="auto">
+                {DATA_KINDS.find((k) => k.value === data.kind)?.label}
+                {data.source && `: ${data.source}`}{" "}
+                {data.url && (
+                  <a href={data.url} target="_blank" rel="noopener noreferrer" className="text-feather-soft hover:underline">
+                    {data.url}
+                  </a>
+                )}
+              </dd>
+            </div>
+            {d.link && <div className="flex gap-2">
               <dt className="text-dim">Link</dt>
               <dd className="min-w-0 truncate">
                 <a href={d.link} target="_blank" rel="noopener noreferrer" className="text-feather-soft hover:underline">
@@ -93,7 +107,7 @@ function Card({ d }: { d: SubmissionDoc }) {
                 </a>{" "}
                 <span className="text-dim">{embed ? `(embeds as ${embed.kind})` : "(link only, no embed)"}</span>
               </dd>
-            </div>
+            </div>}
             <div className="flex gap-2">
               <dt className="text-dim">Team</dt>
               <dd dir="auto">{d.team.join(", ")}</dd>

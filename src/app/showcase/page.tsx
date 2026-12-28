@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import JoinProject from "@/components/showcase/JoinProject";
 import ShowcaseIndex from "@/components/showcase/ShowcaseIndex";
 import { SITE } from "@/lib/site";
 import { getShowcase } from "@/lib/showcase-db";
@@ -9,14 +10,15 @@ import { hasDb } from "@/lib/db";
 export const metadata: Metadata = {
   title: "Student showcase",
   description:
-    "Capstone projects from Hozaifa Moustafa's data analysis diploma: Excel, Power BI, SQL and Python, each set in one of six business domains.",
+    "Data projects by students, mentored by Hozaifa Moustafa: Excel, Power BI, SQL and Python, in six business domains. Open to any student.",
   alternates: { canonical: "/showcase" },
 };
 
 // Fallback for students who can't use the Google Form (SITE.showcaseForm, built by scripts/showcase-form.gs).
 const SUBMIT_BODY = `Project title:
 Team members (names exactly as you want them shown, or a team name):
-Domain and company (e.g. Retail, Oasis Fashion & Footwear):
+Domain (Retail, Engineering, Medical, Finance, E-commerce or Sports):
+Where the data is from (a link to the public dataset):
 Tool (Excel, Power BI, SQL or Python):
 Link (Power BI "Publish to web", Tableau Public, GitHub or Kaggle):
 Two or three sentences: the business question and what you found:
@@ -26,10 +28,11 @@ We agree that this project, our names and the screenshot can be published on hoz
 `;
 
 const STEPS = [
-  "Finish your capstone.",
+  "Pick a domain and tell me your idea. I reply by email and follow your work from there.",
+  "Build it on public data, or data you made yourself.",
   "Publish it: Power BI \"Publish to web\", Tableau Public, or a GitHub or Kaggle link for SQL and Python.",
-  "Fill in the submission form: the link, a screenshot, your names and your team's OK to publish.",
-  "I review it. Approved projects get their own page you can share on LinkedIn.",
+  "Paste the link in the form. You see your dashboard the way the site will show it before you send it.",
+  "I review it. Approved projects get their own page, with the live dashboard inside, to share on LinkedIn.",
 ];
 
 export default async function ShowcasePage() {
@@ -46,19 +49,21 @@ export default async function ShowcasePage() {
             Projects by my students, from messy data to a clear answer.
           </h1>
           <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted">
-            Capstones from the data analysis diploma: Excel, Power BI, SQL and Python, each set in one of six business
-            domains. The companies and datasets are fictional, built for the course. The analysis is the students&apos; own.
+            Dashboards and analysis in Excel, Power BI, SQL and Python, each in one of six business domains. I mentor the
+            projects. The analysis is the students&apos; own.
           </p>
 
           <ShowcaseIndex entries={entries} />
 
+          {hasDb() && <JoinProject />}
+
           <section aria-labelledby="submit-title" className="mt-20 grid gap-10 border-t border-line pt-12 md:grid-cols-[1fr_1.2fr]">
             <div>
               <h2 id="submit-title" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold leading-tight tracking-tight">
-                For students: get your project here
+                Get your project here
               </h2>
               <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-muted">
-                Open to teams from my courses for now. Later it will open to strong data projects from across the region.
+                Open to any student, from my courses or not.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                 {submitHref.startsWith("/") ? (

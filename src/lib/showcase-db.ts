@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
-import { SHOWCASE, type Domain, type ShowcaseEntry, type Tool } from "@/content/showcase";
+import { SHOWCASE, type DataKind, type Domain, type ShowcaseEntry, type Tool } from "@/content/showcase";
 import { detectEmbed } from "@/lib/showcase-link";
 
 /*
@@ -23,9 +23,12 @@ export type SubmissionDoc = {
   title: string;
   domain: Domain;
   tool: Tool;
-  company: string;
+  company?: string;
+  /** Missing on submissions from before 2026-12-28; read it with dataOf(). */
+  data?: { kind: DataKind; source?: string; url?: string };
   summary: string;
   findings: string[];
+  /** Empty for a project on the course files (screenshot only). */
   link: string;
   team: string[];
   credit: Credit;
@@ -34,10 +37,13 @@ export type SubmissionDoc = {
   /** Private: only shown on /admin. */
   email: string;
   imageId?: ObjectId;
-  consent: { publish: true; fictionalData: true; at: Date };
+  consent: { publish: true; dataOk: true; at: Date };
 };
 
 export const SHOWCASE_TAG = "showcase";
+
+/** Early submissions were all course capstones. */
+export const dataOf = (doc: Pick<SubmissionDoc, "data">) => doc.data ?? { kind: "course" as const };
 
 export function creditNames(doc: Pick<SubmissionDoc, "team" | "credit" | "teamName">): string[] {
   if (doc.credit === "team" && doc.teamName) return [doc.teamName];
@@ -60,7 +66,9 @@ function linkLabel(link: string): string {
 }
 
 export function toEntry(doc: SubmissionDoc): ShowcaseEntry {
-  const found = detectEmbed(doc.link);
+  // The course files stay private, so nothing that opens them is ever published.
+  const shareable = dataOf(doc).kind !== "course" && !!doc.link;
+  const found = shareable ? detectEmbed(doc.link) : undefined;
   const embed = found && { kind: found.kind, url: doc.link };
   const names = creditNames(doc);
   return {
@@ -71,11 +79,12 @@ export function toEntry(doc: SubmissionDoc): ShowcaseEntry {
     domain: doc.domain,
     tool: doc.tool,
     company: doc.company,
+    data: dataOf(doc),
     summary: doc.summary,
     findings: doc.findings.length ? doc.findings : undefined,
     embed,
     cover: doc.imageId ? `/showcase/media/${doc.imageId.toHexString()}` : undefined,
-    links: [{ label: linkLabel(doc.link), url: doc.link }],
+    links: shareable ? [{ label: linkLabel(doc.link), url: doc.link }] : undefined,
     consent: { by: names.join(", "), date: doc.consent.at.toISOString().slice(0, 10) },
   };
 }

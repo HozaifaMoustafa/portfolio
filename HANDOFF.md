@@ -258,11 +258,15 @@ Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atl
 
 **Tested (2026-12-19, local MongoDB 7 in Docker):** validation error keeps answers; pending entries hidden; wrong/right password; screenshot shrunk to 1600 px WebP; approve → card on `/showcase`, entry page with embed and "By Mona, Karim" (first-names credit), sitemap entry; email never in public HTML; pending screenshot 404 without login; `/admin` noindex and disallowed in robots.txt. To rerun: `sudo dockerd &`, `sudo docker run -d -p 27017:27017 mongo:7`, build with `MONGODB_URI=mongodb://localhost:27017 MONGODB_DB=portfolio_test ADMIN_PASSWORD=…`.
 
+**Open to any student (2026-12-28, Hozaifa's decision):** the showcase is no longer only for course teams. `/showcase#join` ("Build a project with me", `JoinProject.tsx`) lets a student pick one of the six domains and send an idea; it arrives at `/admin/messages` headed "Student project / Domain: …". Hozaifa mentors and reviews, and every project page says "Mentored by Hozaifa Moustafa". The starter questions (`STARTERS`) are general ones written for the site, not the course briefs.
+
+**The course files are confidential.** The form asks where the data is from: a public dataset (name + link, shown on the page), data the team made, or the course files. A project on the course files needs a screenshot and never gets a live frame or a link, because a published dashboard exposes the rows behind it. `toEntry()` enforces this. This replaces the older "Publish to web is fine because the data is fictional" rule below.
+
 **Power BI projects (2026-12-28):** the link field takes the "Publish to web" link or the whole `<iframe>` code (`pastedLink()`). A workspace link or a `.pbix` file gets an explanation instead of a silent link-only page (`linkProblem()`, checked in the browser and on the server). The team sees the live frame in the form before sending, and `/admin` has "Check the live dashboard here" before approving. `src/lib/showcase-link.ts` decides which service a link belongs to. Tested end to end locally with a stand-in for app.powerbi.com; not yet with a real report.
 
 **Adding an entry by hand** (rare, e.g. an older project): still possible in `SHOWCASE` in `src/content/showcase.ts` with a consent record; the rules below apply to both paths.
 
-Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking (exception: Hozaifa asked on 2026-12-21 that the roadmaps credit **Asma Magdy** jointly). Power BI "Publish to web" is fine because the course data is fictional (Hozaifa confirmed). Embeds load only on click, in a sandboxed iframe. Every entry page says the company and data are fictional.
+Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking (exception: Hozaifa asked on 2026-12-21 that the roadmaps credit **Asma Magdy** jointly). Embeds load only on click, in a sandboxed iframe. Every entry page says where its data is from.
 
 Phase 2 (later): accounts for students, open submissions from across the region, a subdomain. The submissions model and review flow here are the base for it.
 

@@ -121,7 +121,7 @@ export default function Teaching({ showcase = [], submitHref = "/showcase" }: { 
                 See the student showcase <span aria-hidden>→</span>
               </Link>
               <a href={submitHref} className="text-muted hover:text-starlight">
-                Students: submit your capstone
+                Students: build a project with me
               </a>
             </div>
           )}

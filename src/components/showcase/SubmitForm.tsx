@@ -4,7 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Reac
 import Link from "next/link";
 import { submitProject, type SubmitState } from "@/app/showcase/submit/actions";
 import Embed from "@/components/showcase/Embed";
-import { DOMAINS, TOOLS, linkProblem, pastedLink } from "@/content/showcase";
+import { DATA_KINDS, DOMAINS, TOOLS, linkProblem, pastedLink, type DataKind } from "@/content/showcase";
 import { detectEmbed } from "@/lib/showcase-link";
 import { toWebp } from "@/lib/to-webp";
 
@@ -88,6 +88,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
   const [credit, setCredit] = useState("full");
   const [cohort, setCohort] = useState("EraaSoft, 2026");
   const [shot, setShot] = useState<{ url: string; kb: number } | null>(null);
+  const [dataKind, setDataKind] = useState<DataKind>("public");
   const [link, setLink] = useState("");
   const embed = detectEmbed(link);
   const problem = linkProblem(link);
@@ -166,8 +167,8 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           </Field>
           <Choices name="domain" legend="Domain" options={DOMAINS.map((d) => ({ value: d, label: d }))} error={f.domain} />
           <Choices name="tool" legend="Tool" options={TOOLS.map((t) => ({ value: t, label: t }))} error={f.tool} />
-          <Field label="Company in your brief" hint="The fictional company from your capstone brief." htmlFor="company" error={f.company}>
-            <input id="company" name="company" required maxLength={80} dir="auto" className={field} aria-invalid={!!f.company} />
+          <Field label="Who is it for? (optional)" hint="The company or client in your project, real or imagined." htmlFor="company" error={f.company}>
+            <input id="company" name="company" maxLength={80} dir="auto" className={field} aria-invalid={!!f.company} />
           </Field>
           <Field
             label="Summary"
@@ -189,10 +190,50 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
 
         <section className="grid gap-7 border-t border-line pt-10" aria-labelledby="s-links">
           <h2 id="s-links" className="font-serif text-2xl font-semibold tracking-tight">
-            Links
+            Data and dashboard
           </h2>
+          <fieldset>
+            <legend className="text-sm font-medium text-starlight">Where is your data from?</legend>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {DATA_KINDS.map((k) => (
+                <label key={k.value} className="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="dataKind"
+                    value={k.value}
+                    checked={dataKind === k.value}
+                    onChange={() => setDataKind(k.value)}
+                    className="peer sr-only"
+                  />
+                  <span className="inline-block rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors peer-checked:border-feather peer-checked:bg-feather/15 peer-checked:text-starlight peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-feather-soft hover:border-feather">
+                    {k.label}
+                  </span>
+                </label>
+              ))}
+            </div>
+            {f.dataKind && <p className="mt-2 text-sm text-alert">{f.dataKind}</p>}
+          </fieldset>
+          {dataKind === "course" ? (
+            <p className="rounded-2xl border border-line p-5 text-sm leading-relaxed text-muted">
+              The course files are private, and a published dashboard lets anyone read the rows behind it. So this project
+              shows a screenshot, your findings and your names. To show it live, rebuild it on a public dataset.
+            </p>
+          ) : (
+            <>
+              <Field
+                label={dataKind === "public" ? "Dataset name" : "How did you make or collect it?"}
+                htmlFor="dataSource"
+                error={f.dataSource}
+              >
+                <input id="dataSource" name="dataSource" required maxLength={120} dir="auto" className={field} aria-invalid={!!f.dataSource} />
+              </Field>
+              {dataKind === "public" && (
+                <Field label="Link to the dataset" hint="Kaggle, a government open data page, or wherever anyone can get it." htmlFor="dataUrl" error={f.dataUrl}>
+                  <input id="dataUrl" name="dataUrl" type="url" required placeholder="https://" className={field} aria-invalid={!!f.dataUrl} />
+                </Field>
+              )}
           <Field
-            label="Project link"
+            label="Your dashboard or project link"
             hint='Power BI: File → Embed report → Publish to web, then paste the link or the embed code. This makes the report public to anyone. Tableau: your Tableau Public link. SQL or Python: GitHub or Kaggle. Excel: a Google Drive or OneDrive link set to "anyone with the link can view".'
             htmlFor="link"
             error={problem ?? f.link}
@@ -220,7 +261,9 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
               </div>
             )}
           </Field>
-          <Field label="Screenshot (optional)" hint="One clear picture of your best page. PNG, JPG or WebP." htmlFor="screenshot" error={f.screenshot}>
+            </>
+          )}
+          <Field label={dataKind === "course" ? "Screenshot" : "Screenshot (optional)"} hint="One clear picture of your best page. PNG, JPG or WebP." htmlFor="screenshot" error={f.screenshot}>
             <input
               ref={fileRef}
               id="screenshot"
@@ -275,13 +318,13 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
             <input id="teamName" name="teamName" maxLength={60} required={credit === "team"} dir="auto" className={field} />
           </Field>
           <fieldset>
-            <legend className="text-sm font-medium text-starlight">Cohort</legend>
+            <legend className="text-sm font-medium text-starlight">Which course are you from?</legend>
             <div className="mt-3 flex flex-wrap gap-2">
-              {["EraaSoft, 2026", "Arabian Academy", "other"].map((v) => (
+              {["EraaSoft, 2026", "Arabian Academy", "Independent", "other"].map((v) => (
                 <label key={v} className="cursor-pointer">
                   <input type="radio" name="cohort" value={v} checked={cohort === v} onChange={() => setCohort(v)} className="peer sr-only" />
                   <span className="inline-block rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors peer-checked:border-feather peer-checked:bg-feather/15 peer-checked:text-starlight peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-feather-soft hover:border-feather">
-                    {v === "other" ? "Other" : v}
+                    {v === "other" ? "Other" : v === "Independent" ? "Not from a course" : v}
                   </span>
                 </label>
               ))}
@@ -307,7 +350,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
             },
             {
               name: "consentData",
-              text: "Our project uses only the course's fictional data: no real company data and no personal data.",
+              text: "Nothing we publish here has private company data, personal details or the course files in it.",
             },
           ].map((c) => (
             <div key={c.name}>

@@ -48,18 +48,9 @@ export default function ShowcaseIndex({ entries }: { entries: ShowcaseEntry[] })
       <div className="mt-12 rounded-3xl border border-dashed border-line bg-night-raised/40 p-8 md:p-12">
         <p className="font-serif text-2xl font-semibold tracking-tight">The first projects are on their way.</p>
         <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-muted">
-          They come from my data analysis classes as each team finishes its capstone. Every project appears only with
-          its team&apos;s consent.
+          Each one gets its own page here with the live dashboard inside it, and appears only with its team&apos;s consent.
+          Six domains are open. Pick one below and yours could be the first.
         </p>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {DOMAINS.map((d) => (
-            <li key={d} className="flex items-center gap-3 rounded-2xl border border-line px-5 py-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-dust" aria-hidden />
-              <span className="text-sm text-muted">{d}</span>
-              <span className="ml-auto text-xs text-dim">soon</span>
-            </li>
-          ))}
-        </ul>
       </div>
     );
   }
@@ -85,7 +76,8 @@ export default function ShowcaseIndex({ entries }: { entries: ShowcaseEntry[] })
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-sm text-dim">
-                    {e.domain} · {e.company}
+                    {e.domain}
+                    {e.company && ` · ${e.company}`}
                   </p>
                   <p className="mt-1 font-serif text-xl font-semibold tracking-tight">{e.title}</p>
                   <p className="mt-2 text-sm text-muted">{e.team.join(", ")}</p>

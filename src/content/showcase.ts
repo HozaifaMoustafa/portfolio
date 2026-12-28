@@ -1,12 +1,12 @@
 /*
- * Student showcase: capstone projects from the data analysis course Hozaifa teaches.
+ * Student showcase: data projects students build with Hozaifa, from the courses or from outside them.
  *
  * Rules (see HANDOFF.md → "Student showcase"):
  * - Only real student work, added after Hozaifa approves it. Never sample or placeholder entries.
  * - Every entry records the team's consent (who agreed and when). No consent, no entry.
  * - Names exactly as the students asked to be shown (a team name is fine).
- * - The course companies and datasets are fictional (built for the course), so dashboards may be published
- *   publicly (Power BI "Publish to web", Tableau Public, Looker Studio). Each page says the data is fictional.
+ * - The course files are confidential. A project built on them shows its screenshot only: a published dashboard
+ *   lets anyone read the rows behind it. Live dashboards are for public data and data the team made itself.
  */
 
 export const DOMAINS = ["Retail", "Engineering", "Medical", "Finance", "E-commerce", "Sports"] as const;
@@ -14,6 +14,24 @@ export type Domain = (typeof DOMAINS)[number];
 
 export const TOOLS = ["Excel", "Power BI", "SQL", "Python"] as const;
 export type Tool = (typeof TOOLS)[number];
+
+/** Where a project's data comes from. */
+export const DATA_KINDS = [
+  { value: "public", label: "A public dataset" },
+  { value: "own", label: "Data we made or collected" },
+  { value: "course", label: "The course files" },
+] as const;
+export type DataKind = (typeof DATA_KINDS)[number]["value"];
+
+/** A first question for each domain, for students who want a place to start. General ones, not the course briefs. */
+export const STARTERS: Record<Domain, string> = {
+  Retail: "Which products earn the shelf space they take?",
+  Engineering: "Which step causes most of the delays?",
+  Medical: "Who waits the longest, and at what hours?",
+  Finance: "What changes in the months before a customer falls behind on payments?",
+  "E-commerce": "Where do buyers leave before they pay?",
+  Sports: "What do winning teams do differently away from home?",
+};
 
 export type EmbedKind = "powerbi" | "tableau" | "looker" | "streamlit" | "hf";
 
@@ -26,8 +44,9 @@ export type ShowcaseEntry = {
   cohort: string;
   domain: Domain;
   tool: Tool;
-  /** The fictional course company the project is about, e.g. "Oasis Fashion & Footwear". */
-  company: string;
+  /** Who the project is for, if anyone (a course brief names a fictional company). */
+  company?: string;
+  data: { kind: DataKind; /** Name of the public dataset, or how the team made its data. */ source?: string; url?: string };
   /** Two or three sentences: the business question and what the team found. */
   summary: string;
   findings?: string[];

@@ -80,7 +80,7 @@ export async function siteContext(): Promise<string> {
   if (now) out.push(`## What Hozaifa is doing now (page: /now, updated ${now.updated.slice(0, 10)})\n${now.body}`);
   if (showcase.length) {
     out.push(
-      `## Student showcase (page: /showcase)\nCapstones by Hozaifa's students, published with their consent. The companies and data are fictional, built for the course.\n${showcase
+      `## Student showcase (page: /showcase)\nOpen to any student, from the courses or not: they pick one of six domains, build a project on public data, and Hozaifa mentors and reviews it. Approved projects get a page with the live dashboard inside, published with the team's consent. The course files are private.\n${showcase
         .map((e) => `- ${e.title} by ${e.team.join(", ")} (${e.domain}, ${e.tool}; page: /showcase/${e.slug}): ${e.summary}`)
         .join("\n")}`,
     );

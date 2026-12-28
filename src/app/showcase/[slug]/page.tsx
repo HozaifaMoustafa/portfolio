@@ -52,7 +52,9 @@ export default async function ShowcaseEntryPage({ params }: PageProps<"/showcase
             {e.title}
           </h1>
           <p className="mt-3 text-base text-muted">
-            By {e.team.join(", ")} · for {e.company}
+            By {e.team.join(", ")}
+            {e.company && ` · for ${e.company}`}
+            <span className="block text-dim">Mentored by Hozaifa Moustafa</span>
           </p>
 
           <div className="mt-10">
@@ -86,8 +88,22 @@ export default async function ShowcaseEntryPage({ params }: PageProps<"/showcase
                 </a>
               ))}
               <p className="rounded-2xl border border-line p-5 leading-relaxed text-dim">
-                A capstone from the data analysis diploma. {e.company} and its data are fictional, built for the course. The
-                analysis is the team&apos;s own.
+                {e.data.kind === "course" ? (
+                  <>Built on a course brief with a fictional company. The course files are private, so this page shows a screenshot. </>
+                ) : (
+                  <>
+                    Data:{" "}
+                    {e.data.url ? (
+                      <a href={e.data.url} target="_blank" rel="noopener noreferrer" className="text-feather-soft hover:underline">
+                        {e.data.source}
+                      </a>
+                    ) : (
+                      e.data.source
+                    )}
+                    {e.data.kind === "own" && " (made or collected by the team)"}.{" "}
+                  </>
+                )}
+                The analysis is the team&apos;s own.
               </p>
             </aside>
           </div>
