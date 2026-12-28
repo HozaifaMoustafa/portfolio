@@ -3,7 +3,6 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useTheme } from "@/lib/theme";
 import { skyPointer } from "./skyPointer";
 
 /*
@@ -12,9 +11,8 @@ import { skyPointer } from "./skyPointer";
  * without WebGL, without motion and with a keyboard. Loaded lazily by WorkSky, only on devices with a GPU.
  */
 
-const NIGHT_INKS = { star: new THREE.Color("#f4efe2"), feather: new THREE.Color("#4f86e0"), dust: new THREE.Color("#8d90c4") };
-// On the light theme the map is a pale morning sky (--sky in globals.css) with white stars, so no additive light.
-const LIGHT_INKS = { star: new THREE.Color("#ffffff"), feather: new THREE.Color("#6f9bea"), dust: new THREE.Color("#ffffff") };
+// The map is a piece of night sky in both themes (.night-panel in globals.css).
+const INKS = { star: new THREE.Color("#f4efe2"), feather: new THREE.Color("#4f86e0"), dust: new THREE.Color("#8d90c4") };
 
 function rng(seed: number) {
   return () => {
@@ -49,8 +47,7 @@ const fragment = /* glsl */ `
   }
 `;
 
-function Field({ count = 900, light }: { count?: number; light: boolean }) {
-  const ink = light ? LIGHT_INKS : NIGHT_INKS;
+function Field({ count = 900 }: { count?: number }) {
   const ref = useRef<THREE.Points>(null);
   const dpr = useThree((s) => s.viewport.dpr);
   const { geometry, material } = useMemo(() => {
@@ -62,7 +59,7 @@ function Field({ count = 900, light }: { count?: number; light: boolean }) {
     for (let i = 0; i < count; i++) {
       pos.set([(r() - 0.5) * 34, (r() - 0.5) * 16, -18 + r() * 16], i * 3);
       const pick = r();
-      const c = pick > 0.95 ? ink.feather : pick > 0.65 ? ink.star : ink.dust;
+      const c = pick > 0.95 ? INKS.feather : pick > 0.65 ? INKS.star : INKS.dust;
       col.set([c.r, c.g, c.b], i * 3);
       size[i] = r() > 0.97 ? 2.6 + r() * 2 : 0.7 + r() * 1.3;
       phase[i] = r();
@@ -78,10 +75,10 @@ function Field({ count = 900, light }: { count?: number; light: boolean }) {
       uniforms: { uTime: { value: 0 }, uPixelRatio: { value: 1 } },
       transparent: true,
       depthWrite: false,
-      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+      blending: THREE.AdditiveBlending,
     });
     return { geometry: geo, material: mat };
-  }, [count, ink, light]);
+  }, [count]);
 
   useFrame((state, delta) => {
     const p = ref.current!;
@@ -97,7 +94,6 @@ function Field({ count = 900, light }: { count?: number; light: boolean }) {
 }
 
 export default function SkyBackdrop({ active }: { active: boolean }) {
-  const light = useTheme() === "light";
   return (
     <Canvas
       dpr={[1, 2]}
@@ -107,7 +103,7 @@ export default function SkyBackdrop({ active }: { active: boolean }) {
       style={{ position: "absolute", inset: 0 }}
       aria-hidden
     >
-      <Field key={String(light)} light={light} />
+      <Field />
     </Canvas>
   );
 }

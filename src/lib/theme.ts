@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 
 /*
  * Night (the default) or light. The choice lives on <html data-theme> and in localStorage.
@@ -31,4 +31,22 @@ export function toggleTheme() {
     // Private mode: the choice lasts until the page is closed.
   }
   window.dispatchEvent(new Event(EVENT));
+}
+
+/**
+ * A 404 raised inside a route is drawn in the browser, where the script in layout.tsx never runs.
+ * This puts the saved light theme back before the page is painted.
+ */
+export function RestoreTheme() {
+  useLayoutEffect(() => {
+    try {
+      if (localStorage.getItem("theme") !== "light" || read() === "light") return;
+    } catch {
+      return;
+    }
+    document.documentElement.dataset.theme = "light";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#fdfcf9");
+    window.dispatchEvent(new Event(EVENT));
+  }, []);
+  return null;
 }

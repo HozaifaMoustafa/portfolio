@@ -20,10 +20,6 @@
   --on-accent: #f4efe2; /* text on a filled feather-deep button, the same in both themes */
   --code-number: #c9b3f0;
   --star-glow: #f4efe2;
-  --sky: #0c0e20; /* the work map: background, star, thin ring around the star */
-  --star-core: #f4efe2;
-  --star-edge: transparent;
-  --sky-dust: #5c5f8f;
   --feather-fill: 0.62; /* the feather in the mark, brand/README.md */
   --star-1: #6f72a0; /* GitHub stars, quiet to busy; same values as the profile README */
   --star-2: #4f86e0;
@@ -49,11 +45,7 @@
   --alert: #a5302d;
   --alert-soft: #8c2826;
   --code-number: #6a44b0;
-  --star-glow: #ffffff;
-  --sky: #cfdcf2;
-  --star-core: #ffffff;
-  --star-edge: #2f62b8;
-  --sky-dust: #ffffff;
+  --star-glow: #2f62b8;
   --feather-fill: 0.4;
   --star-1: #b9b4c9;
   --star-2: #9db6e3;
@@ -66,6 +58,21 @@
 }
 :root[data-theme="light"]:not(:has(.hc)) .light-only {
   display: revert;
+}
+
+/* A piece of the night sky, the same in both themes (the work map). On the light theme it sits on the page like the covers do. */
+.night-panel {
+  --night: #13162e;
+  --night-deep: #0c0e20;
+  --line: #2a2f57;
+  --starlight: #f4efe2;
+  --muted: #a3a5c6;
+  --dim: #8285b3;
+  --dust: #5c5f8f;
+  --feather: #4f86e0;
+  --feather-soft: #6f9bea;
+  --dune: #d9c7a0;
+  --star-glow: #f4efe2;
 }
 
 /* The STC dashboard wears STC's colours: the logo's purple, and coral for whatever is selected. */
@@ -242,8 +249,6 @@ blockquote {
 .star-tw-2 { animation-delay: 2.4s; }
 @keyframes star-tw { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
-/* A framed page drawn for the night, on the light theme. */
-:root[data-theme="light"] .light-panel { background: #13162e; border-radius: 1.5rem; padding: clamp(0.75rem, 2vw, 1.75rem); }
 
 /* Links inside running text are underlined, so they don't rely on colour alone (WCAG 1.4.1). */
 main p a {

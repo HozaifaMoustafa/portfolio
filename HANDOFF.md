@@ -587,10 +587,18 @@ Rules that apply throughout:
 - The GDSC core-team certificate and the longer Pharos Foresight dates (from LinkedIn: to Jul 2025) are on /about; the teaching resume still says Jun 2024.
 - Waiting for: ECPC and TIEC certificates (the Drive links aren't open to the connected account).
 
+**2026-12-28 (cloud, one identity everywhere)**
+
+- The work map is the brand's night sky in **both** themes (`.night-panel` in `globals.css`). The pale blue sky with white stars was off the identity and is gone.
+- A star on the work map now **opens** its project (before, it only changed the card under the map). Touch: the first tap shows the card, the second opens it.
+- The framed taxi dashboard follows the site's theme. `scripts/sync-taxi-dashboard.sh` adds the light colours and stops if the chart colours in the taxi repo were renamed.
+- 404 pages inside a section (`/work/x`, `/notes/x`) kept the night theme for light visitors. Fixed with `RestoreTheme` (`src/lib/theme.ts`).
+- `/work/nyc-taxi-weather` was reported as not opening. The address itself always answered; the likely cause is the star that did not open anything.
+
 **2026-12-28 (cloud, PayTrack page, white stars, night default again)**
 - New page `/work/paytrack`: what the app does, before any link out. The cover is a screenshot of the real app with sample numbers (`scripts/assets/paytrack-dashboard.png`).
 - **The old "Live app" link was wrong.** paytrack.vercel.app is another person's Next.js app that shares the name (our app is Vite, and none of its routes exist there). The link is removed. When Hozaifa sends the real address, add `href` and `hrefLabel: "Live app"` to the `paytrack` entry.
-- The PayTrack repo has a new landing page for signed-out visitors on the branch `feat/landing-showcase`, waiting for a merge. `frontend/vercel.json` there still has a placeholder for the backend address.
+- The PayTrack repo has a new landing page for signed-out visitors (merged to `main`, be251f3). `frontend/vercel.json` there still has a placeholder for the backend address.
 
 **2026-12-28 (cloud, STC rerun on the original files)**
 - Hozaifa found the original STC files. The STC repo's code now ran on them for the first time; its README, figures and `results/real_extract.json` are new. The files are confidential: they stay in a private place Hozaifa controls, never in this repo, the STC repo or the site. Only aggregates are published.

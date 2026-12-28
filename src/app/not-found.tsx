@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import { RestoreTheme } from "@/lib/theme";
 
 export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
     <>
+      <RestoreTheme />
       <Nav />
       <main
         id="main"

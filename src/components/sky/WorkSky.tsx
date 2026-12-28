@@ -19,7 +19,7 @@ const SkyBackdrop = dynamic(() => import("./SkyBackdrop"), { ssr: false });
  * (the same four stages as the home page, in the same order). Lines run down to every stage a project
  * touches, so a project that spans the whole pipeline is easy to see. Bright stars are case studies.
  *
- * The map is SVG + DOM: buttons sit on the stars, so it works with a keyboard, a screen reader,
+ * The map is SVG + DOM: links sit on the stars, so it works with a keyboard, a screen reader,
  * reduced motion and no WebGL. The 3D layer behind it (SkyBackdrop) only adds depth.
  * To add a project: give it a position in POS (desktop 1000 x 460, phone 360 x 640) and a SHORT name.
  */
@@ -94,12 +94,12 @@ function SkyMap({
     <svg viewBox={`0 0 ${box.w} ${box.h}`} className="absolute inset-0 h-full w-full" aria-hidden>
       <defs>
         <radialGradient id={`glow-${layout}`}>
-          <stop offset="0" stopColor="var(--star-glow)" stopOpacity=".7" />
+          <stop offset="0" stopColor="var(--star-glow)" stopOpacity=".55" />
           <stop offset="1" stopColor="var(--star-glow)" stopOpacity="0" />
         </radialGradient>
       </defs>
       {showDust &&
-        dots.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--sky-dust)" opacity={s.o} />)}
+        dots.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--dust)" opacity={s.o} />)}
 
       {/* The pipeline itself: the four stages joined in order. */}
       <path
@@ -157,7 +157,7 @@ function SkyMap({
           <g key={p.slug} data-sky-star>
             <g opacity={on(p) ? 1 : 0.25} style={{ transition: "opacity .3s" }}>
               <circle cx={x} cy={y} r={big ? 26 : 14} fill={`url(#glow-${layout})`} />
-              <circle cx={x} cy={y} r={big ? 7 : 4.2} fill="var(--star-core)" stroke="var(--star-edge)" strokeWidth="1.25" />
+              <circle cx={x} cy={y} r={big ? 7 : 4.2} fill="var(--starlight)" />
               {hot && <circle cx={x} cy={y} r={big ? 14 : 10} fill="none" stroke="var(--feather-soft)" strokeWidth="1.5" />}
             </g>
           </g>
@@ -172,6 +172,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
   const [focus, setFocus] = useState("upheal-rag");
   const [mode, setMode] = useState<"wait" | "3d" | "still">("wait");
   const [inView, setInView] = useState(false);
+  const firstTap = useRef(false);
   const project = SKY.find((p) => p.slug === focus)!;
   const link = projectLink(project);
 
@@ -213,7 +214,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
 
   return (
     <div ref={root} className="mt-12">
-      <div className="relative mx-auto aspect-[360/640] w-full max-w-md overflow-hidden rounded-3xl border border-line bg-[var(--sky)] md:aspect-[1000/460] md:max-w-none">
+      <div className="night-panel relative mx-auto aspect-[360/640] w-full max-w-md overflow-hidden rounded-3xl border border-line bg-night-deep md:aspect-[1000/460] md:max-w-none">
         {mode === "3d" && <SkyBackdrop active={inView} />}
         <div className="md:hidden">
           <SkyMap layout="m" focus={focus} filter={filter} showDust={mode !== "3d"} />
@@ -241,41 +242,48 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
           </p>
         ))}
 
-        {/* One button per star. */}
+        {/* One link per star. */}
         {SKY.map((p) => {
           const [dx, dy] = POS[p.slug].d;
           const [mx, my] = POS[p.slug].m;
           const on = filter === "All" || p.disciplines.includes(filter);
-          return (
-            <button
-              key={p.slug}
-              type="button"
-              onClick={() => setFocus(p.slug)}
-              onMouseEnter={() => setFocus(p.slug)}
-              onFocus={() => setFocus(p.slug)}
-              aria-pressed={focus === p.slug}
-              aria-controls="sky-detail"
-              aria-label={`${p.title}${p.tier === "selected" ? ", case study" : ""}`}
-              className="sky-star group absolute left-[var(--mx)] top-[var(--my)] md:left-[var(--dx)] md:top-[var(--dy)] flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-feather"
-              style={
-                {
-                  "--mx": `${(mx / M.w) * 100}%`,
-                  "--my": `${(my / M.h) * 100}%`,
-                  "--dx": `${(dx / D.w) * 100}%`,
-                  "--dy": `${(dy / D.h) * 100}%`,
-                } as React.CSSProperties
-              }
+          const to = p.caseStudy ? { url: `/work/${p.slug}` } : projectLink(p);
+          const star = {
+            // A mouse, a pen or the keyboard shows the details first (hover, focus), so a click opens the project.
+            // On touch the first tap shows the details and the second one opens it.
+            onPointerDown: (e: React.PointerEvent) => {
+              firstTap.current = e.pointerType === "touch" && focus !== p.slug;
+            },
+            onClick: (e: React.MouseEvent) => {
+              if (firstTap.current) e.preventDefault();
+              firstTap.current = false;
+              setFocus(p.slug);
+            },
+            onMouseEnter: () => setFocus(p.slug),
+            onFocus: () => setFocus(p.slug),
+            "aria-label": `${p.title}${p.tier === "selected" ? ", case study" : ""}`,
+            className:
+              "sky-star group absolute left-[var(--mx)] top-[var(--my)] md:left-[var(--dx)] md:top-[var(--dy)] flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-feather",
+            style: {
+              "--mx": `${(mx / M.w) * 100}%`,
+              "--my": `${(my / M.h) * 100}%`,
+              "--dx": `${(dx / D.w) * 100}%`,
+              "--dy": `${(dy / D.h) * 100}%`,
+            } as React.CSSProperties,
+          };
+          const name = (
+            <span
+              data-sky-label
+              className={`pointer-events-none absolute top-full mt-0.5 whitespace-nowrap text-xs transition-colors md:text-[13px] ${
+                focus === p.slug ? "text-starlight" : on ? "text-muted group-hover:text-starlight" : "text-dim/60"
+              }`}
             >
-              <span
-                data-sky-label
-                className={`pointer-events-none absolute top-full mt-0.5 whitespace-nowrap text-xs transition-colors md:text-[13px] ${
-                  focus === p.slug ? "text-starlight" : on ? "text-muted group-hover:text-starlight" : "text-dim/60"
-                }`}
-              >
-                {SHORT[p.slug]}
-              </span>
-            </button>
+              {SHORT[p.slug]}
+            </span>
           );
+          if (!to) return <button key={p.slug} type="button" {...star}>{name}</button>;
+          if (p.caseStudy) return <Link key={p.slug} href={to.url} {...star}>{name}</Link>;
+          return <a key={p.slug} href={to.url} target="_blank" rel="noreferrer" {...star}>{name}</a>;
         })}
       </div>
 
