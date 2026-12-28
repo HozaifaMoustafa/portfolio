@@ -1,27 +1,47 @@
-// The icon on a phone's home screen: the full mark on a circle of night, from brand/mark geometry (public/brand/mark-night-transparent.svg).
-// The circle has the same colour as the manifest's background, so on the opening screen only the mark is seen.
+// The icon on a phone's home screen: the bold mark (brand rule for small sizes) with a larger feather, under a faint glow of night sky.
+// The glow ends before the edge in the manifest's background colour, so on Android's opening screen no tile is seen.
 //
+// Writes public/app/ (Android and desktop) and src/app/apple-icon.png (iPhone, which rounds the corners itself).
 // Usage: PW_EXECUTABLE=/opt/pw-browsers/chromium node scripts/make-app-icons.js   (needs Playwright)
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
-const root = path.join(__dirname, "../public");
-const mark = fs
-  .readFileSync(path.join(root, "brand/mark-night-transparent.svg"), "utf8")
-  .replace(/^<svg[^>]*>|<\/svg>$/g, "")
-  // The dust stars around the mark are specks at this size.
-  .replace(/<circle[^>]*fill="#5c5f8f"\/>/g, "");
-// The mark's middle is at (290, 316) on its 600 grid; this centres it and fills the circle.
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><circle cx="300" cy="300" r="300" fill="#13162e"/><g transform="translate(300 300) scale(1.1) translate(-290 -316)">${mark}</g></svg>`;
+const root = path.join(__dirname, "..");
+const paths = (file) => [...fs.readFileSync(path.join(root, "public/brand", file), "utf8").matchAll(/<path[^>]*? ?d="([^"]*)"/g)].map((m) => m[1]);
+const [feather, , stems] = paths("mark-night-transparent.svg");
+const crossbar = paths("mark-small-night.svg")[2];
+const line = `stroke="#f4efe2" stroke-linecap="round" fill="none"`;
+const stars = [[201, 180], [209, 458], [401, 168], [409, 446]];
+const mark = `
+  <path transform="translate(305 313) scale(1.16) translate(-305 -313)" d="${feather}" fill="#4f86e0" fill-opacity=".95"/>
+  <path d="${crossbar}" ${line} stroke-width="38"/><path d="${stems}" ${line} stroke-width="52"/>
+  ${stars.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="50" fill="#f4efe2"/>`).join("")}`;
+
+/** `size` is how large the mark sits on the tile, `corner` the tile's rounding (0 when the phone cuts the shape). */
+const icon = (size, corner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%" style="display:block">
+  <defs><radialGradient id="sky" cx=".5" cy=".47" r=".42"><stop offset="0" stop-color="#2b3270"/><stop offset="1" stop-color="#13162e"/></radialGradient></defs>
+  <rect width="600" height="600" rx="${corner}" fill="url(#sky)"/>
+  <g transform="translate(300 300) scale(${size}) translate(-300 -313)">${mark}</g></svg>`;
+
+const FILES = [
+  // Android cuts these two to the phone's own shape: everything that matters stays inside the middle 80%.
+  ["public/app/bold-maskable-192.png", 192, icon(0.94, 0)],
+  ["public/app/bold-maskable-512.png", 512, icon(0.94, 0)],
+  ["public/app/bold-192.png", 192, icon(1.08, 150)],
+  ["public/app/bold-512.png", 512, icon(1.08, 150)],
+  ["src/app/apple-icon.png", 180, icon(1.08, 0)],
+];
 
 (async () => {
-  fs.writeFileSync(path.join(root, "app/icon.svg"), svg);
+  fs.mkdirSync(path.join(root, "public/app"), { recursive: true });
   const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : {});
-  for (const size of [192, 512]) {
+  for (const [file, size, svg] of FILES) {
     const page = await browser.newPage({ viewport: { width: size, height: size } });
-    await page.setContent(`<body style="margin:0">${svg.replace("<svg", `<svg style="display:block" width="${size}" height="${size}"`)}`);
-    await page.screenshot({ path: path.join(root, `app/icon-${size}.png`), omitBackground: true });
+    await page.setContent(`<body style="margin:0">${svg}`);
+    await page.screenshot({ path: path.join(root, file), omitBackground: true });
+    await page.close();
+    console.log("wrote", file);
   }
   await browser.close();
 })();

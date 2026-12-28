@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name}: ${SITE.tagline.replace(/\.$/, "")}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
+  // Added to an iPhone's home screen: its name, no browser bars, and a dark status bar.
+  appleWebApp: { capable: true, title: "Hozaifa", statusBarStyle: "black" },
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   // No title, description or url here: each page's own title and description fill the social tags,
