@@ -34,8 +34,18 @@ function Timeline({ items }: { items: Role[] }) {
         <li key={r.where + r.when} className="grid gap-x-8 gap-y-1 border-b border-line py-6 md:grid-cols-[180px_1fr]">
           <p className="text-sm text-dim md:pt-1">{r.when}</p>
           <div>
-            <p className="font-serif text-xl font-semibold tracking-tight">{r.where}</p>
-            <p className="mt-0.5 text-sm text-muted">{r.role}</p>
+            <div className="flex items-start justify-between gap-5">
+              <div>
+                <p className="font-serif text-xl font-semibold tracking-tight">{r.where}</p>
+                <p className="mt-0.5 text-sm text-muted">{r.role}</p>
+              </div>
+              {r.logo && (
+                // Decorative: the name is right beside it.
+                <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-xl border border-line bg-[#ffffff] p-2">
+                  <Image src={r.logo.src} alt="" width={r.logo.width} height={r.logo.height} unoptimized className="max-h-full w-auto max-w-full object-contain" />
+                </span>
+              )}
+            </div>
             {r.note && <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted">{r.note}</p>}
             {r.photo && (
               <figure className="mt-5" style={{ maxWidth: Math.min(440, r.photo.width) }}>

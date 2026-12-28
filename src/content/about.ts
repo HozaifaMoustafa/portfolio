@@ -13,6 +13,8 @@ export const COURSE_DESIGN =
   "Four tools, and each one ends in a capstone. Every team picks a business domain and keeps it for the whole course. Each domain is a fictional company with a client question, a messy dataset we built so every technique has real work to do, and an exact answer key. Designed with a co-instructor.";
 
 export type Role = { where: string; role: string; when: string; note?: string; href?: string;
+  /** The organisation's own logo, sent by Hozaifa. Always shown on white. */
+  logo?: { src: string; width: number; height: number };
   /** Sent by Hozaifa for this role. */
   photo?: { src: string; alt: string; caption: string; width: number; height: number };
 };
@@ -29,9 +31,11 @@ export const EXPERIENCE: Role[] = [
     role: "Data analysis instructor",
     when: "Sep 2026 – now",
     note: "Excel, Power BI, SQL and Python, taught in Arabic and English.",
+    logo: { src: "/logos/eraasoft.webp", width: 259, height: 189 },
   },
   {
     where: "Arabian Academy",
+    logo: { src: "/logos/arabian-academy.webp", width: 621, height: 219 },
     role: "Data analysis instructor",
     when: "Sep 2025 – Oct 2026",
     note: "400+ graduates, up to building automated daily, weekly and monthly data pipelines.",
@@ -43,6 +47,7 @@ export const EXPERIENCE: Role[] = [
   },
   {
     where: "STC TV",
+    logo: { src: "/work/stc-logo.svg", width: 1000, height: 500 },
     role: "Data analytics intern",
     when: "Aug 2024",
     note: "Viewing behaviour, watch-time forecasting and a hybrid recommender.",
