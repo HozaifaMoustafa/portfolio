@@ -95,7 +95,7 @@ async function Editor({
               className="mt-3 flex flex-wrap items-center gap-3"
             >
               <input type="hidden" name="id" value={id} />
-              <button className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-starlight transition-colors hover:bg-feather">
+              <button className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-feather">
                 Email this note to {confirmed}{" "}
                 {confirmed === 1 ? "subscriber" : "subscribers"}
               </button>

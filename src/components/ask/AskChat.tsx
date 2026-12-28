@@ -139,7 +139,7 @@ export default function AskChat() {
         </label>
         <button
           disabled={busy || draft.trim().length < 3}
-          className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-50"
+          className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-on-accent transition-colors hover:bg-feather disabled:opacity-50"
         >
           {busy ? "Answering…" : "Ask"}
         </button>

@@ -64,7 +64,7 @@ export default async function ShowcasePage() {
                 {submitHref.startsWith("/") ? (
                   <Link
                     href={submitHref}
-                    className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather"
+                    className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-on-accent transition-colors hover:bg-feather"
                   >
                     Submit your project
                   </Link>
@@ -73,7 +73,7 @@ export default async function ShowcasePage() {
                     href={submitHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather"
+                    className="inline-block rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-on-accent transition-colors hover:bg-feather"
                   >
                     Submit your project <span aria-hidden>↗</span>
                     <span className="sr-only"> (Google Form, opens in a new tab)</span>

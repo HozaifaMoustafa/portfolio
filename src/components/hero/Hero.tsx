@@ -110,15 +110,25 @@ export default function Hero() {
     >
       {/* Devices without real 3D (see canRun3D) get the finished mark, fading in. */}
       {mode === "still" && (
-        <Image
-          src="/brand/mark-night-transparent.svg"
-          alt=""
-          aria-hidden
-          priority
-          width={600}
-          height={600}
-          className="pointer-events-none absolute left-1/2 top-[25%] w-[min(56vw,240px)] -translate-x-1/2 -translate-y-1/2 animate-[fade-in_1.2s_ease-out_both] md:left-[70%] md:top-1/2 md:w-[min(44vw,520px)]"
-        />
+        <>
+          <Image
+            src="/brand/mark-night-transparent.svg"
+            alt=""
+            aria-hidden
+            priority
+            width={600}
+            height={600}
+            className="night-only pointer-events-none absolute left-1/2 top-[25%] w-[min(56vw,240px)] -translate-x-1/2 -translate-y-1/2 animate-[fade-in_1.2s_ease-out_both] md:left-[70%] md:top-1/2 md:w-[min(44vw,520px)]"
+          />
+          <Image
+            src="/brand/mark-light-transparent.svg"
+            alt=""
+            aria-hidden
+            width={600}
+            height={600}
+            className="light-only pointer-events-none absolute left-1/2 top-[25%] w-[min(56vw,240px)] -translate-x-1/2 -translate-y-1/2 animate-[fade-in_1.2s_ease-out_both] md:left-[70%] md:top-1/2 md:w-[min(44vw,520px)]"
+          />
+        </>
       )}
 
       {mode === "3d" && (

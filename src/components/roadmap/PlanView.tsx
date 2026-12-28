@@ -261,7 +261,7 @@ export default function PlanView({ plan, code }: { plan: Plan; code: string }) {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
             href={mail}
-            className="inline-flex min-h-11 items-center rounded-full bg-feather-deep px-5 text-sm font-medium text-starlight transition-colors hover:bg-feather"
+            className="inline-flex min-h-11 items-center rounded-full bg-feather-deep px-5 text-sm font-medium text-on-accent transition-colors hover:bg-feather"
           >
             Ask me about this plan
           </a>

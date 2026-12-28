@@ -121,7 +121,7 @@ export function SelectedCard({ project, wide, stars }: { project: Project; wide?
       {project.image && (
         <div
           className={`shrink-0 overflow-hidden border-b border-line ${
-            wide ? "lg:flex lg:w-[55%] lg:items-center lg:border-b-0 lg:border-r lg:bg-night-deep" : ""
+            wide ? "lg:flex lg:w-[55%] lg:items-center lg:border-b-0 lg:border-r lg:bg-[#0c0e20]" : ""
           }`}
         >
           {/* A wide card keeps the whole 16:10 cover, centred, with its top and bottom edges faded into the band. */}

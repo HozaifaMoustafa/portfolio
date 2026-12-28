@@ -52,7 +52,7 @@ async function List() {
             return (
               <li key={id} className={`rounded-2xl border p-5 ${m.read ? "border-line" : "border-feather/60 bg-night-raised/40"}`}>
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-                  {!m.read && <span className="rounded-full bg-feather-deep px-2 py-0.5 text-xs font-medium text-starlight">New</span>}
+                  {!m.read && <span className="rounded-full bg-feather-deep px-2 py-0.5 text-xs font-medium text-on-accent">New</span>}
                   <span className="font-medium text-starlight">{m.name}</span>
                   <a href={`mailto:${m.email}`} className="text-feather-soft hover:underline">
                     {m.email}
@@ -65,7 +65,7 @@ async function List() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a
                     href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message")}`}
-                    className="rounded-full bg-feather-deep px-3.5 py-1.5 text-sm text-starlight transition-colors hover:bg-feather"
+                    className="rounded-full bg-feather-deep px-3.5 py-1.5 text-sm text-on-accent transition-colors hover:bg-feather"
                   >
                     Reply
                   </a>

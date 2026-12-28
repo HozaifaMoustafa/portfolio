@@ -43,7 +43,7 @@ export default async function SubmissionsQueue() {
 function Btn({ id, action, children, tone = "plain" }: { id: string; action: string; children: string; tone?: "go" | "plain" | "danger" }) {
   const cls =
     tone === "go"
-      ? "bg-feather-deep text-starlight hover:bg-feather"
+      ? "bg-feather-deep text-on-accent hover:bg-feather"
       : tone === "danger"
         ? "border border-alert/50 text-alert hover:bg-alert/10"
         : "border border-line text-muted hover:border-feather hover:text-starlight";

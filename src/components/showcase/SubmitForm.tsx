@@ -298,7 +298,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           <button
             type="submit"
             disabled={pending}
-            className="rounded-full bg-feather-deep px-7 py-3.5 text-sm font-semibold text-starlight transition-colors hover:bg-feather disabled:cursor-wait disabled:opacity-60"
+            className="rounded-full bg-feather-deep px-7 py-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-feather disabled:cursor-wait disabled:opacity-60"
           >
             {pending ? "Sending…" : "Submit for review"}
           </button>

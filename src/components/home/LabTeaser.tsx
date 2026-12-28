@@ -26,7 +26,7 @@ export default function LabTeaser() {
             never leaves your browser.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/lab/data-quality" className="rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-starlight transition-colors hover:bg-feather">
+            <Link href="/lab/data-quality" className="rounded-full bg-feather-deep px-6 py-3 text-sm font-medium text-on-accent transition-colors hover:bg-feather">
               Try the checker
             </Link>
             <Link href="/lab" className="text-sm font-medium text-feather-soft hover:underline">

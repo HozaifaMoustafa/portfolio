@@ -76,7 +76,7 @@ export default function Contact({
         <div data-rise className="mt-10 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${EMAIL}`}
-            className="rounded-full bg-feather-deep px-6 py-3.5 text-base font-medium text-starlight transition-colors hover:bg-feather"
+            className="rounded-full bg-feather-deep px-6 py-3.5 text-base font-medium text-on-accent transition-colors hover:bg-feather"
           >
             {EMAIL}
           </a>

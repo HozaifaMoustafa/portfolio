@@ -27,7 +27,7 @@ export default function AskTeaser() {
               className="w-full rounded-full border border-line bg-night-deep px-5 py-3 text-base text-starlight outline-none placeholder:text-dim focus:border-feather"
             />
           </label>
-          <button className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-starlight transition-colors hover:bg-feather">
+          <button className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-on-accent transition-colors hover:bg-feather">
             Ask
           </button>
         </form>

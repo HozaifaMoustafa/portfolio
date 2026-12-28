@@ -94,19 +94,19 @@ function SkyMap({
     <svg viewBox={`0 0 ${box.w} ${box.h}`} className="absolute inset-0 h-full w-full" aria-hidden>
       <defs>
         <radialGradient id={`glow-${layout}`}>
-          <stop offset="0" stopColor="#f4efe2" stopOpacity=".55" />
-          <stop offset="1" stopColor="#f4efe2" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--star-glow)" stopOpacity=".55" />
+          <stop offset="1" stopColor="var(--star-glow)" stopOpacity="0" />
         </radialGradient>
       </defs>
       {showDust &&
-        dots.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#5c5f8f" opacity={s.o} />)}
+        dots.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--dust)" opacity={s.o} />)}
 
       {/* The pipeline itself: the four stages joined in order. */}
       <path
         data-sky-line
         d={`M${anchors.map(([x, y]) => `${x},${y}`).join(" L")}`}
         fill="none"
-        stroke="#d9c7a0"
+        stroke="var(--dune)"
         strokeOpacity=".35"
         strokeWidth="1.2"
         pathLength={1}
@@ -127,7 +127,7 @@ function SkyMap({
               y1={y}
               x2={ax}
               y2={ay}
-              stroke={hot ? "#6f9bea" : "#a3a5c6"}
+              stroke={hot ? "var(--feather-soft)" : "var(--muted)"}
               strokeWidth={hot ? 1.4 : 1}
               strokeDasharray={i === 0 ? undefined : "3 5"}
               strokeOpacity={hot ? 0.85 : lit ? (i === 0 ? 0.32 : 0.2) : 0.06}
@@ -143,7 +143,7 @@ function SkyMap({
           <g key={i} data-sky-star>
             <g opacity={lit ? 1 : 0.35} style={{ transition: "opacity .3s" }}>
               <circle cx={x} cy={y} r={12} fill={`url(#glow-${layout})`} opacity=".5" />
-              <circle cx={x} cy={y} r={4.5} fill="#d9c7a0" />
+              <circle cx={x} cy={y} r={4.5} fill="var(--dune)" />
             </g>
           </g>
         );
@@ -157,8 +157,8 @@ function SkyMap({
           <g key={p.slug} data-sky-star>
             <g opacity={on(p) ? 1 : 0.25} style={{ transition: "opacity .3s" }}>
               <circle cx={x} cy={y} r={big ? 26 : 14} fill={`url(#glow-${layout})`} />
-              <circle cx={x} cy={y} r={big ? 7 : 4.2} fill="#f4efe2" />
-              {hot && <circle cx={x} cy={y} r={big ? 14 : 10} fill="none" stroke="#6f9bea" strokeWidth="1.5" />}
+              <circle cx={x} cy={y} r={big ? 7 : 4.2} fill="var(--starlight)" />
+              {hot && <circle cx={x} cy={y} r={big ? 14 : 10} fill="none" stroke="var(--feather-soft)" strokeWidth="1.5" />}
             </g>
           </g>
         );

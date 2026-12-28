@@ -3,12 +3,13 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTheme } from "@/lib/theme";
 import { heroState } from "@/lib/heroState";
 import { NODES, NODE_RADIUS, QUILL, SHAFT, STEMS, STEM_WIDTH, VANE, type Vec2 } from "@/lib/markGeometry";
 
-const STARLIGHT = new THREE.Color("#f4efe2");
-const FEATHER = new THREE.Color("#4f86e0");
-const DUST = new THREE.Color("#8d90c4");
+const NIGHT_INKS = { star: new THREE.Color("#f4efe2"), feather: new THREE.Color("#4f86e0"), dust: new THREE.Color("#8d90c4") };
+// On the light theme the same sky is drawn in ink on paper: no additive light, dark stars.
+const LIGHT_INKS = { star: new THREE.Color("#13162e"), feather: new THREE.Color("#2f62b8"), dust: new THREE.Color("#9a94b4") };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -65,7 +66,8 @@ const starFragment = /* glsl */ `
   }
 `;
 
-function StarField({ count = 1800 }: { count?: number }) {
+function StarField({ count = 1800, light }: { count?: number; light: boolean }) {
+  const ink = light ? LIGHT_INKS : NIGHT_INKS;
   const ref = useRef<THREE.Points>(null);
   const dpr = useThree((s) => s.viewport.dpr);
   const { geometry, material } = useMemo(() => {
@@ -79,7 +81,7 @@ function StarField({ count = 1800 }: { count?: number }) {
       pos[i * 3 + 1] = (r() - 0.5) * 20;
       pos[i * 3 + 2] = -14 + r() * 15;
       const pick = r();
-      const c = pick > 0.93 ? FEATHER : pick > 0.6 ? STARLIGHT : DUST;
+      const c = pick > 0.93 ? ink.feather : pick > 0.6 ? ink.star : ink.dust;
       col.set([c.r, c.g, c.b], i * 3);
       size[i] = r() > 0.97 ? 3 + r() * 2.5 : 0.8 + r() * 1.6;
       phase[i] = r();
@@ -95,10 +97,10 @@ function StarField({ count = 1800 }: { count?: number }) {
       uniforms: { uTime: { value: 0 }, uPixelRatio: { value: 1 } },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
     return { geometry: geo, material: mat };
-  }, [count]);
+  }, [count, ink, light]);
 
   useFrame((state, delta) => {
     const p = ref.current!;
@@ -120,7 +122,8 @@ function StarField({ count = 1800 }: { count?: number }) {
 
 const shapeFrom = (pts: Vec2[]) => new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))));
 
-function Mark() {
+function Mark({ light }: { light: boolean }) {
+  const ink = light ? LIGHT_INKS : NIGHT_INKS;
   const group = useRef<THREE.Group>(null);
   const feather = useRef<THREE.Group>(null);
   const nodes = useRef<(THREE.Group | null)[]>([]);
@@ -133,8 +136,8 @@ function Mark() {
   const glow = useMemo(() => glowTexture(), []);
   const vaneGeo = useMemo(() => shapeFrom(VANE), []);
   const shaftGeo = useMemo(() => shapeFrom(SHAFT), []);
-  const vaneMat = useMemo(() => new THREE.MeshBasicMaterial({ color: FEATHER, transparent: true, opacity: 0, depthWrite: false }), []);
-  const shaftMat = useMemo(() => new THREE.MeshBasicMaterial({ color: STARLIGHT, transparent: true, opacity: 0 }), []);
+  const vaneMat = useMemo(() => new THREE.MeshBasicMaterial({ color: ink.feather, transparent: true, opacity: 0, depthWrite: false }), [ink]);
+  const shaftMat = useMemo(() => new THREE.MeshBasicMaterial({ color: ink.star, transparent: true, opacity: 0 }), [ink]);
 
   // Where each of the six stars starts before it flies into place.
   const starts = useMemo(() => {
@@ -205,7 +208,7 @@ function Mark() {
     const fg = feather.current!;
     fg.position.set((1 - f) * -5, (1 - f) * -3.2 + Math.sin(t * 0.7) * 0.012 * f, (1 - f) * 1.5);
     fg.rotation.z = (1 - f) * 0.55 + Math.sin(t * 0.6) * 0.006 * f;
-    vane.current!.material.opacity = 0.62 * clamp01(f * 1.6);
+    vane.current!.material.opacity = (light ? 0.4 : 0.62) * clamp01(f * 1.6);
     shaft.current!.material.opacity = clamp01(f * 2 - 0.2); // shared with the quill
   });
 
@@ -229,7 +232,7 @@ function Mark() {
           rotation-z={s.angle}
           renderOrder={3}
         >
-          <meshBasicMaterial color={STARLIGHT} />
+          <meshBasicMaterial color={ink.star} />
         </mesh>
       ))}
       {NODES.map((_, i) => (
@@ -241,10 +244,11 @@ function Mark() {
         >
           <mesh renderOrder={4}>
             <circleGeometry args={[NODE_RADIUS, 40]} />
-            <meshBasicMaterial color={STARLIGHT} />
+            <meshBasicMaterial color={ink.star} />
           </mesh>
-          <sprite renderOrder={0}>
-            <spriteMaterial map={glow} color={STARLIGHT} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+          {/* The glow is light, so it only exists at night. */}
+          <sprite renderOrder={0} visible={!light}>
+            <spriteMaterial map={glow} color={ink.star} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
           </sprite>
         </group>
       ))}
@@ -253,6 +257,7 @@ function Mark() {
 }
 
 export default function HeroScene({ active, onReady }: { active: boolean; onReady: () => void }) {
+  const light = useTheme() === "light";
   return (
     <Canvas
       flat
@@ -263,8 +268,8 @@ export default function HeroScene({ active, onReady }: { active: boolean; onRead
       onCreated={() => onReady()}
       aria-hidden
     >
-      <StarField />
-      <Mark />
+      <StarField key={`sky-${light}`} light={light} />
+      <Mark key={`mark-${light}`} light={light} />
     </Canvas>
   );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTheme } from "@/lib/theme";
 import { skyPointer } from "./skyPointer";
 
 /*
@@ -11,9 +12,9 @@ import { skyPointer } from "./skyPointer";
  * without WebGL, without motion and with a keyboard. Loaded lazily by WorkSky, only on devices with a GPU.
  */
 
-const STARLIGHT = new THREE.Color("#f4efe2");
-const FEATHER = new THREE.Color("#4f86e0");
-const DUST = new THREE.Color("#8d90c4");
+const NIGHT_INKS = { star: new THREE.Color("#f4efe2"), feather: new THREE.Color("#4f86e0"), dust: new THREE.Color("#8d90c4") };
+// On the light theme the same sky is drawn in ink on paper: no additive light, dark stars.
+const LIGHT_INKS = { star: new THREE.Color("#13162e"), feather: new THREE.Color("#2f62b8"), dust: new THREE.Color("#9a94b4") };
 
 function rng(seed: number) {
   return () => {
@@ -48,7 +49,8 @@ const fragment = /* glsl */ `
   }
 `;
 
-function Field({ count = 900 }: { count?: number }) {
+function Field({ count = 900, light }: { count?: number; light: boolean }) {
+  const ink = light ? LIGHT_INKS : NIGHT_INKS;
   const ref = useRef<THREE.Points>(null);
   const dpr = useThree((s) => s.viewport.dpr);
   const { geometry, material } = useMemo(() => {
@@ -60,7 +62,7 @@ function Field({ count = 900 }: { count?: number }) {
     for (let i = 0; i < count; i++) {
       pos.set([(r() - 0.5) * 34, (r() - 0.5) * 16, -18 + r() * 16], i * 3);
       const pick = r();
-      const c = pick > 0.95 ? FEATHER : pick > 0.65 ? STARLIGHT : DUST;
+      const c = pick > 0.95 ? ink.feather : pick > 0.65 ? ink.star : ink.dust;
       col.set([c.r, c.g, c.b], i * 3);
       size[i] = r() > 0.97 ? 2.6 + r() * 2 : 0.7 + r() * 1.3;
       phase[i] = r();
@@ -76,10 +78,10 @@ function Field({ count = 900 }: { count?: number }) {
       uniforms: { uTime: { value: 0 }, uPixelRatio: { value: 1 } },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
     return { geometry: geo, material: mat };
-  }, [count]);
+  }, [count, ink, light]);
 
   useFrame((state, delta) => {
     const p = ref.current!;
@@ -95,6 +97,7 @@ function Field({ count = 900 }: { count?: number }) {
 }
 
 export default function SkyBackdrop({ active }: { active: boolean }) {
+  const light = useTheme() === "light";
   return (
     <Canvas
       dpr={[1, 2]}
@@ -104,7 +107,7 @@ export default function SkyBackdrop({ active }: { active: boolean }) {
       style={{ position: "absolute", inset: 0 }}
       aria-hidden
     >
-      <Field />
+      <Field key={String(light)} light={light} />
     </Canvas>
   );
 }

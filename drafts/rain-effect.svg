@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="The rain effect at each step: +10.6%, +10.1%, +4.0%, and +4.1% with a range from −0.5% to +8.7%">
+<rect width="1200" height="620" rx="24" fill="#0c0e20"/>
+<g font-family="Inter, system-ui, sans-serif">
+<text x="60" y="78" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" fill="#f4efe2">Trips in the rain, against dry hours</text>
+<g stroke="#2a2f57" stroke-width="2"><path d="M680 130V520M960 130V520"/></g><path d="M400 130V520" stroke="#a3a5c6" stroke-width="2.5"/>
+<g font-size="24" fill="#a3a5c6" text-anchor="middle"><text x="400" y="562">no change</text><text x="680" y="562">+5%</text><text x="960" y="562">+10%</text></g>
+<g font-size="26" fill="#f4efe2"><text x="60" y="184">Two months</text><text x="60" y="278">Double rides removed</text><text x="60" y="372">Three months</text><text x="60" y="466" font-weight="600">Full year</text></g>
+<path d="M372 458H887.2" stroke="#4f86e0" stroke-width="10" stroke-linecap="round"/>
+<g fill="#4f86e0" stroke="#0c0e20" stroke-width="4"><circle cx="993.6" cy="176" r="14"/><circle cx="965.6" cy="270" r="14"/><circle cx="624" cy="364" r="14"/><circle cx="629.6" cy="458" r="18"/></g>
+<g font-size="28" font-weight="600" fill="#f4efe2" stroke="#0c0e20" stroke-width="12" stroke-linejoin="round" paint-order="stroke"><text x="1020" y="186">+10.6%</text><text x="992" y="280">+10.1%</text><text x="652" y="374">+4.0%</text><text x="908" y="468">+4.1%</text></g>
+<text x="908" y="500" font-size="22" fill="#a3a5c6" stroke="#0c0e20" stroke-width="10" stroke-linejoin="round" paint-order="stroke">−0.5% to +8.7%</text>
+</g></svg>

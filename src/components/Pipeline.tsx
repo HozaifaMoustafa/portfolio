@@ -153,11 +153,15 @@ export default function Pipeline() {
         // Upcoming steps stay readable (≥ 4.5:1 contrast at 0.8); the active step and the path carry the focus.
         gsap.set(stages.slice(1), { opacity: 0.8 });
         const labels = stages.map((s) => s.querySelector("[data-step-label]"));
-        gsap.set(labels.slice(1), { color: "var(--muted)" });
+        // The active label is a class, not a tweened colour: a tween would keep the old theme's colour after a switch.
+        const mark = (time: number) =>
+          labels.forEach((l, i) => l?.classList.toggle("text-muted!", i !== Math.min(3, Math.max(0, Math.floor(time + 0.95)))));
+        mark(0);
         gsap.set("[data-glow]", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
 
         const tl = gsap.timeline({
           defaults: { ease: "none" },
+          onUpdate: () => mark(tl.time()),
           scrollTrigger: {
             trigger: el,
             start: "top top",
@@ -173,14 +177,15 @@ export default function Pipeline() {
           tl.to(stars[i], { opacity: 1, duration: 0.15 }, at);
           tl.to(stages[i], { opacity: 1, duration: 0.15 }, at);
           tl.to(stages[i - 1], { opacity: 0.85, duration: 0.15 }, at);
-          tl.to(labels[i], { color: "var(--feather-soft)", duration: 0.15 }, at);
-          tl.to(labels[i - 1], { color: "var(--muted)", duration: 0.15 }, at);
         }
         tl.to("[data-glow]", { opacity: 1, scale: 1, duration: 0.25 }, 3.1);
         tl.to("[data-packet-wrap]", { opacity: 0, duration: 0.15 }, 3.15);
         tl.to(stages[3], { opacity: 1, duration: 0.01 }, 3.4); // hold the end state
 
-        return () => place(3);
+        return () => {
+          place(3);
+          labels.forEach((l) => l?.classList.remove("text-muted!"));
+        };
       });
 
       mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
@@ -259,7 +264,7 @@ export default function Pipeline() {
           <ol className="mt-4 grid grid-cols-4 gap-8">
             {STAGES.map((s, i) => (
               <li key={s.name} data-stage>
-                <p data-step-label className="text-sm font-medium text-feather-soft">Step {i + 1}</p>
+                <p data-step-label className="text-sm font-medium text-feather-soft transition-colors">Step {i + 1}</p>
                 <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight">{s.name}</h3>
                 <p className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-muted">{s.text}</p>
                 <Proof items={s.proof} />

@@ -67,7 +67,7 @@ export default function ContactForm() {
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button
           disabled={pending}
-          className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-60"
+          className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-on-accent transition-colors hover:bg-feather disabled:opacity-60"
         >
           {pending ? "Sending…" : "Send message"}
         </button>

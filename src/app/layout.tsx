@@ -31,8 +31,10 @@ export const viewport: Viewport = { themeColor: "#13162e" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body>
+        {/* A saved light theme, applied before the first paint (see src/lib/theme.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";if(!location.pathname.startsWith("/halcyon"))document.querySelector("meta[name=theme-color]")?.setAttribute("content","#fdfcf9")}}catch{}` }} />
         {children}
         <SitePalette />
         <Suspense fallback={null}>

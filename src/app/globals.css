@@ -17,6 +17,47 @@
   /* Status only (errors, "fix first"). Never decorative: feather stays the only accent. */
   --alert: #f3a8a8;
   --alert-soft: #f3c4c4;
+  --on-accent: #f4efe2; /* text on a filled feather-deep button, the same in both themes */
+  --code-number: #c9b3f0;
+  --star-glow: #f4efe2;
+  --feather-fill: 0.62; /* the feather in the mark, brand/README.md */
+  --star-1: #6f72a0; /* GitHub stars, quiet to busy; same values as the profile README */
+  --star-2: #4f86e0;
+  --star-3: #4f86e0;
+  --star-4: #9ec0f5;
+}
+
+/* Light theme (ThemeToggle.tsx). The token names stay: "night" is the page, "starlight" the text on it.
+   /halcyon is its own world and keeps its colours. */
+:root[data-theme="light"]:not(:has(.hc)) {
+  --night: #fdfcf9;
+  --night-deep: #f4efe2;
+  --night-raised: #ffffff;
+  --line: #ddd6c6;
+  --starlight: #13162e;
+  --muted: #4d5073;
+  --dim: #62658a;
+  --dust: #b9b4c9;
+  --feather: #2f62b8;
+  --feather-soft: #2a58a8;
+  --feather-deep: #2a58a8;
+  --dune: #79602a;
+  --alert: #a5302d;
+  --alert-soft: #8c2826;
+  --code-number: #6a44b0;
+  --star-glow: #2f62b8;
+  --feather-fill: 0.4;
+  --star-1: #b9b4c9;
+  --star-2: #9db6e3;
+  --star-3: #5f88d0;
+  --star-4: #2f62b8;
+}
+.light-only,
+:root[data-theme="light"]:not(:has(.hc)) .night-only {
+  display: none;
+}
+:root[data-theme="light"]:not(:has(.hc)) .light-only {
+  display: revert;
 }
 
 @theme inline {
@@ -34,6 +75,7 @@
   --color-dune: var(--dune);
   --color-alert: var(--alert);
   --color-alert-soft: var(--alert-soft);
+  --color-on-accent: var(--on-accent);
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -42,6 +84,9 @@
 html {
   color-scheme: dark;
   background: var(--night-deep);
+}
+html[data-theme="light"]:not(:has(.hc)) {
+  color-scheme: light;
 }
 
 body {
@@ -54,7 +99,7 @@ body {
 
 ::selection {
   background: var(--feather);
-  color: var(--starlight);
+  color: var(--on-accent);
 }
 
 /* Browser surfaces carry the palette too: scrollbars, the caret, wrapping. */
@@ -141,7 +186,7 @@ blockquote {
 /* Code highlighting (highlight.js classes from rehype-highlight), in brand colours. */
 .note-body .hljs-keyword, .note-body .hljs-built_in, .note-body .hljs-type { color: var(--feather-soft); }
 .note-body .hljs-string, .note-body .hljs-attr, .note-body .hljs-symbol { color: var(--dune); }
-.note-body .hljs-number, .note-body .hljs-literal { color: #c9b3f0; }
+.note-body .hljs-number, .note-body .hljs-literal { color: var(--code-number); }
 .note-body .hljs-comment, .note-body .hljs-quote { color: var(--dim); font-style: italic; }
 .note-body .hljs-title, .note-body .hljs-function { color: var(--starlight); }
 
@@ -150,6 +195,9 @@ blockquote {
 .star-tw-1 { animation-delay: 1.2s; }
 .star-tw-2 { animation-delay: 2.4s; }
 @keyframes star-tw { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* A framed page drawn for the night, on the light theme. */
+:root[data-theme="light"] .light-panel { background: #13162e; border-radius: 1.5rem; padding: clamp(0.75rem, 2vw, 1.75rem); }
 
 /* Links inside running text are underlined, so they don't rely on colour alone (WCAG 1.4.1). */
 main p a {

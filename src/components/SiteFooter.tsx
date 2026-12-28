@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Mark from "@/components/Mark";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { getNow } from "@/lib/now-db";
@@ -138,13 +138,7 @@ export default async function SiteFooter() {
         {/* The mark rests on the ridge (the ridge sits at about 65% of the strip's height near the left edge). */}
         <div className="pointer-events-none absolute inset-0 px-[max(5vw,16px)]">
           <div className="relative mx-auto h-full max-w-6xl">
-            <Image
-              src="/brand/mark-small-night.svg"
-              alt=""
-              width={44}
-              height={44}
-              className="absolute left-0 top-[65%] size-10 -translate-y-[88%] rounded-lg md:size-11"
-            />
+            <Mark size={44} className="absolute left-0 top-[65%] size-10 -translate-y-[88%] rounded-lg md:size-11" />
           </div>
         </div>
       </div>

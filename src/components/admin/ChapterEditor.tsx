@@ -197,7 +197,7 @@ export default function ChapterEditor({ id, chapter, book, cover }: { id: string
       <div className="sticky bottom-0 mt-8 border-t border-line bg-night/95 py-4 backdrop-blur">
         {error && <p role="alert" className="mb-3 text-sm text-alert-soft">{error}</p>}
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => void save()} disabled={busy} className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-60">
+          <button type="button" onClick={() => void save()} disabled={busy} className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-feather disabled:opacity-60">
             {c.status === live ? "Save" : c.status === "hidden" ? "Save and hide" : "Save and publish"}
           </button>
           <button

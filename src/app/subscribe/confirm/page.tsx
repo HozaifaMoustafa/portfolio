@@ -52,7 +52,7 @@ async function Body({ searchParams }: Pick<PageProps<"/subscribe/confirm">, "sea
       <p className="mt-4 text-lg text-muted">One email per new note. You can unsubscribe from any of them.</p>
       <form action={confirmSubscription} className="mt-8">
         <input type="hidden" name="t" value={t} />
-        <button className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-starlight transition-colors hover:bg-feather">
+        <button className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-on-accent transition-colors hover:bg-feather">
           Yes, send me new notes
         </button>
       </form>

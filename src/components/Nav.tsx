@@ -1,10 +1,11 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
+import Mark from "@/components/Mark";
+import ThemeToggle from "@/components/ThemeToggle";
 import { OPEN_PALETTE } from "@/components/CommandPalette";
 
 export const EMAIL = SITE.email;
@@ -108,7 +109,7 @@ export default function Nav() {
           className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-[max(5vw,16px)] py-4"
         >
           <Link href="/" className="flex items-center gap-3" aria-label="Hozaifa Moustafa, home">
-            <Image src="/brand/mark-small-night.svg" alt="" width={36} height={36} loading="eager" fetchPriority="high" className="rounded-lg" />
+            <Mark size={36} className="rounded-lg" />
             <span className="hidden font-serif text-lg font-semibold tracking-tight sm:inline">Hozaifa Moustafa</span>
           </Link>
           <div className="flex items-center sm:gap-1 lg:gap-2">
@@ -144,6 +145,9 @@ export default function Nav() {
                     </button>
                   </li>
                   <li>
+                    <ThemeToggle row />
+                  </li>
+                  <li>
                     <a href={`mailto:${EMAIL}`} className="block rounded-xl px-4 py-3 text-sm text-muted hover:bg-night-raised">
                       Email me
                     </a>
@@ -164,6 +168,7 @@ export default function Nav() {
               </svg>
               <kbd className="hidden rounded-md border border-line px-1.5 text-xs leading-5 text-dim lg:inline">/</kbd>
             </button>
+            <ThemeToggle />
             <Link
               href="/#contact"
               className="ml-1 inline-flex min-h-11 items-center rounded-full border border-line bg-night/60 px-4 text-sm font-medium transition-colors hover:border-feather hover:text-feather-soft sm:px-5"

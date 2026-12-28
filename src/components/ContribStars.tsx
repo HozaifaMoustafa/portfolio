@@ -2,17 +2,17 @@ import type { ContribDay, Contributions } from "@/lib/github";
 import { SITE } from "@/lib/site";
 
 /*
- * GitHub contributions as a star field: one star per day, brighter means busier.
- * Same sizes and colours as the profile README's contributions panel (night theme).
+ * GitHub contributions as a star field: one star per day, bigger means busier.
+ * Same sizes and colours as the profile README's contributions panel (night and light, tokens in globals.css).
  * Plain SVG, no JavaScript; each day has a hover title. The busiest days twinkle, except with reduced motion.
  */
 
 const STARS: [r: number, fill: string, opacity: number][] = [
-  [1.3, "#6f72a0", 0.55],
-  [2.2, "#4f86e0", 0.7],
-  [3.0, "#4f86e0", 1],
-  [3.8, "#9ec0f5", 1],
-  [4.8, "#f4efe2", 1],
+  [1.3, "var(--star-1)", 0.55],
+  [2.2, "var(--star-2)", 0.7],
+  [3.0, "var(--star-3)", 1],
+  [3.8, "var(--star-4)", 1],
+  [4.8, "var(--starlight)", 1],
 ];
 const STEP = 15;
 const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -87,7 +87,7 @@ export default function ContribStars({ data }: { data: Contributions }) {
         <Grid weeks={data.weeks.slice(-22)} className="w-full sm:hidden" />
         <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-dim">
           <span className="flex items-center gap-2">
-            One star per day. Brighter means busier.
+            One star per day. Bigger means busier.
             <svg viewBox="0 0 76 12" className="h-3 w-[76px]" aria-hidden>
               {STARS.map(([r, fill, op], i) => (
                 <circle key={i} cx={6 + i * 15} cy={6} r={r} fill={fill} opacity={op} />

@@ -29,7 +29,7 @@ export default function NotFound() {
           </p>
           <Link
             href="/"
-            className="mt-10 inline-block rounded-full bg-feather-deep px-7 py-3.5 text-base font-medium text-starlight transition-colors hover:bg-feather"
+            className="mt-10 inline-block rounded-full bg-feather-deep px-7 py-3.5 text-base font-medium text-on-accent transition-colors hover:bg-feather"
           >
             Back to the sky
           </Link>

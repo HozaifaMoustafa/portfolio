@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 </ul>
                 <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-stretch md:text-center">
                   {p.live && (
-                    <a href={p.live.embed ? "#live" : p.live.url} className="rounded-full bg-starlight px-5 py-2.5 text-sm font-medium text-night transition-colors hover:bg-white">
+                    <a href={p.live.embed ? "#live" : p.live.url} className="rounded-full bg-starlight px-5 py-2.5 text-sm font-medium text-night transition-opacity hover:opacity-90">
                       {p.live.label}
                     </a>
                   )}

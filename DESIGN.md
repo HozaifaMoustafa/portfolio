@@ -21,7 +21,9 @@ A calm desert sky with warm lights below: scattered points of data joined into s
 | `dune` | `#d9c7a0` | Rare secondary detail (charts, second data series, the footer horizon) |
 | `alert` / `alert-soft` | `#f3a8a8` / `#f3c4c4` | **Status only**: errors and "fix first". Never decorative. |
 
-Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). The site is dark only, because it's a night identity.
+Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). Night is the default; a **light theme** (nav button, "Light theme" in More on phones) is the visitor's choice.
+
+**Light theme** (`:root[data-theme="light"]` in `globals.css`): the token *names* stay and the values change, so components never ask which theme is on. `night` is the page (`#fdfcf9`), `night-deep` the brand's starlight paper (`#f4efe2`), `starlight` the ink (`#13162e`), `feather` `#2f62b8`. Use tokens, never hex, in components. Text on a filled `feather-deep` button is `text-on-accent` (same in both). `night-only` / `light-only` show an element in one theme. Covers, the taxi dashboard and the door to Halcyon stay dark on purpose; `/halcyon` ignores the theme.
 
 ## Type
 - **Fraunces** 500–700 for display and headings. Large, tight leading (1.05), sentence case.
@@ -30,7 +32,7 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 
 ## Layout rules
 - **No eyebrow labels above headings.** The heading carries the section; a small grey label over it was the site's most repeated pattern, and it is gone (2026-12-21). Breadcrumbs and group headings are fine.
-- **One primary button:** `bg-feather-deep text-starlight hover:bg-feather` (5.1:1). The hero's "See the work" is the one inverse button (starlight on night). Secondary: `border border-line`, hover feather.
+- **One primary button:** `bg-feather-deep text-on-accent hover:bg-feather` (5.1:1). The hero's "See the work" is the one inverse button (starlight on night). Secondary: `border border-line`, hover feather.
 - **Tap targets:** 44px (`min-h-11`) for nav, chips and buttons on phones.
 - **Every page ends with the horizon footer** (`SiteFooter`, rendered once in the root layout, hidden on /admin).
 - **Search or ask from anywhere:** `/` or Ctrl/Cmd+K opens the palette (`CommandPalette`, list built on the server in `SitePalette`). The nav has a search button (desktop) and "Search or ask" in More (phone). New top-level pages go in `PAGES` there.

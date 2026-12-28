@@ -181,7 +181,7 @@ export default function QualityChecker() {
             <span className="max-w-[46ch] text-sm leading-relaxed text-muted">
               Up to 50 MB. Export from Excel with File → Save As → CSV UTF-8.
             </span>
-            <span className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-starlight">Choose a CSV</span>
+            <span className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-on-accent">Choose a CSV</span>
           </label>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-sm">
             <p className="flex items-center gap-2 text-muted">
@@ -230,7 +230,7 @@ function ReportView({ r, isSample, onReset, onDownload }: { r: Report; isSample:
           <button type="button" onClick={onDownload} className="rounded-full border border-line px-4 py-2 text-sm font-medium text-muted transition-colors hover:border-feather hover:text-starlight">
             Download report (.md)
           </button>
-          <button type="button" onClick={onReset} className="rounded-full bg-feather-deep px-4 py-2 text-sm font-medium text-starlight transition-colors hover:bg-feather">
+          <button type="button" onClick={onReset} className="rounded-full bg-feather-deep px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-feather">
             Check another file
           </button>
         </div>

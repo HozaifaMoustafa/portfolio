@@ -31,14 +31,17 @@ export default function LiveEmbed({ src, title }: { src: string; title: string }
     };
   }, []);
 
+  // The dashboard is drawn for the night: on the light theme it sits in its own dark panel.
   return (
-    <iframe
-      ref={frame}
-      src={src}
-      title={title}
-      loading="lazy"
-      style={height ? { height } : undefined}
-      className="block h-[2980px] w-full border-0 lg:h-[2415px]"
-    />
+    <div className="light-panel">
+      <iframe
+        ref={frame}
+        src={src}
+        title={title}
+        loading="lazy"
+        style={height ? { height } : undefined}
+        className="block h-[2980px] w-full border-0 lg:h-[2415px]"
+      />
+    </div>
   );
 }

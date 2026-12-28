@@ -81,7 +81,7 @@ export default function NowEditor({ body: initialBody, live: initialLive, liveAt
           name="intent"
           value="publish"
           disabled={pending}
-          className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-60"
+          className="rounded-full bg-feather-deep px-5 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-feather disabled:opacity-60"
         >
           {live ? "Update live" : "Publish"}
         </button>

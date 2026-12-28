@@ -1,5 +1,6 @@
 "use client";
 
+import Mark from "@/components/Mark";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import PlanView from "@/components/roadmap/PlanView";
@@ -104,7 +105,7 @@ const btn =
   "inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm text-starlight transition-colors hover:border-feather focus-visible:border-feather disabled:opacity-40";
 const btnOn = "inline-flex min-h-11 items-center rounded-full border border-feather bg-feather/20 px-4 py-2 text-sm text-starlight";
 const primary =
-  "inline-flex min-h-11 items-center rounded-full bg-feather-deep px-5 text-sm font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-40";
+  "inline-flex min-h-11 items-center rounded-full bg-feather-deep px-5 text-sm font-medium text-on-accent transition-colors hover:bg-feather disabled:opacity-40";
 
 export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: boolean; saveEnabled: boolean }) {
   const params = useSearchParams();
@@ -342,8 +343,7 @@ export default function RoadmapGuide({ aiEnabled, saveEnabled }: { aiEnabled: bo
         {msgs.map((m, i) => (
           <li key={i} className={m.from === "you" ? "flex justify-end" : "flex gap-3"}>
             {m.from === "guide" ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src="/brand/mark-small-night.svg" alt="" width={28} height={28} className="mt-0.5 h-7 w-7 shrink-0 rounded-full" />
+              <Mark size={28} className="mt-0.5 h-7 w-7 shrink-0 rounded-full" />
             ) : null}
             <p
               className={

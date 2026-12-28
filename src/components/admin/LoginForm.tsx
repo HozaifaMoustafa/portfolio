@@ -26,7 +26,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="justify-self-start rounded-full bg-feather-deep px-6 py-3 text-sm font-semibold text-starlight hover:bg-feather disabled:opacity-60"
+        className="justify-self-start rounded-full bg-feather-deep px-6 py-3 text-sm font-semibold text-on-accent hover:bg-feather disabled:opacity-60"
       >
         {pending ? "Checking…" : "Log in"}
       </button>

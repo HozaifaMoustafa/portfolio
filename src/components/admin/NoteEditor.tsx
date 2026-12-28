@@ -285,7 +285,7 @@ export default function NoteEditor({ note }: Props) {
           type="button"
           onClick={() => submit("publish")}
           disabled={pending}
-          className="rounded-full bg-feather-deep px-4 py-2.5 text-sm font-medium text-starlight transition-colors hover:bg-feather disabled:opacity-60 sm:px-5"
+          className="rounded-full bg-feather-deep px-4 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-feather disabled:opacity-60 sm:px-5"
         >
           {status === "published" ? "Update live" : "Publish"}
         </button>

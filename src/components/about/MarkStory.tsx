@@ -80,7 +80,7 @@ export default function MarkStory() {
               />
             ))}
             <g className="transition-opacity duration-1000" style={{ opacity: on(3) ? 1 : 0 }}>
-              <path d={poly(VANE)} fill="var(--feather)" fillOpacity={0.62} />
+              <path d={poly(VANE)} fill="var(--feather)" fillOpacity="var(--feather-fill)" />
             </g>
             <clipPath id="shaft-reveal">
               <rect
