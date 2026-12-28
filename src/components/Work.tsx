@@ -6,7 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { SELECTED, SIDE, projectLink, type Project } from "@/content/projects";
+import { SELECTED, SIDE, projectHome, projectLink, type Project } from "@/content/projects";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -111,10 +111,11 @@ export function StatusLine({ project }: { project: Project }) {
 
 export function SelectedCard({ project, wide, stars }: { project: Project; wide?: boolean; stars?: number }) {
   const starCount = stars ?? project.stars ?? 0;
+  const link = projectLink(project);
+  // The title's link covers the whole card; the code link sits above it, so each has its own place to go.
   return (
-    <Link
-      href={`/work/${project.slug}`}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-night-raised transition-colors hover:border-feather ${
+    <div
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-night-raised transition-colors hover:border-feather ${
         wide ? "lg:flex-row" : ""
       }`}
     >
@@ -149,7 +150,11 @@ export function SelectedCard({ project, wide, stars }: { project: Project; wide?
             </span>
           )}
         </div>
-        <h3 className="mt-4 font-serif text-2xl font-semibold tracking-tight">{project.title}</h3>
+        <h3 className="mt-4 font-serif text-2xl font-semibold tracking-tight">
+          <Link href={projectHome(project)} className="after:absolute after:inset-0 after:rounded-2xl">
+            {project.title}
+          </Link>
+        </h3>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.oneLiner}</p>
         {project.headline && (
           <p className="mt-6 flex items-baseline gap-3">
@@ -167,11 +172,26 @@ export function SelectedCard({ project, wide, stars }: { project: Project; wide?
             </li>
           ))}
         </ul>
-        <span className="mt-6 text-sm font-medium text-feather-soft">
-          Read the case study <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
-        </span>
+        <div className="mt-4 flex items-center justify-between gap-4 text-sm font-medium text-feather-soft">
+          <span aria-hidden>
+            {project.live ? project.live.label : "Read the case study"} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          </span>
+          {link && <CodeLink link={link} title={project.title} />}
+        </div>
       </div>
-    </Link>
+    </div>
+  );
+}
+
+function CodeLink({ link, title }: { link: { url: string; label: string }; title: string }) {
+  return (
+    <a href={link.url} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex min-h-11 items-center px-2 text-muted transition-colors hover:text-starlight">
+      Code <span aria-hidden className="ml-1">↗</span>
+      <span className="sr-only">
+        {" "}
+        for {title} on {link.label} (opens in a new tab)
+      </span>
+    </a>
   );
 }
 
@@ -181,22 +201,33 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
   const inner = (
     <>
       <div className="md:w-[34%] md:shrink-0">
-        <p className="font-serif text-xl font-semibold tracking-tight">{project.title}</p>
+        <p className="font-serif text-xl font-semibold tracking-tight">
+          {project.caseStudy ? (
+            <Link href={projectHome(project)} className="after:absolute after:inset-0">
+              {project.title}
+            </Link>
+          ) : (
+            project.title
+          )}
+        </p>
         <p className="mt-1 text-sm">
           <StatusLine project={project} />
         </p>
       </div>
       <p className="text-[15px] leading-relaxed text-muted md:flex-1">{project.oneLiner}</p>
-      <div className="flex shrink-0 items-center gap-4 text-sm md:w-36 md:justify-end">
+      <div className="flex shrink-0 items-center gap-4 text-sm md:w-52 md:justify-end">
         {starCount > 0 && (
           <span className="font-mono text-xs text-feather-soft" aria-label={`${starCount} stars on GitHub`}>
             ★ {starCount}
           </span>
         )}
         {project.caseStudy ? (
-          <span className="font-medium text-feather-soft">
-            Read more <span aria-hidden>→</span>
-          </span>
+          <>
+            {link && <CodeLink link={link} title={project.title} />}
+            <span aria-hidden className="font-medium text-feather-soft">
+              {project.live ? "Dashboard" : "Read more"} →
+            </span>
+          </>
         ) : link ? (
           <span className="font-medium text-feather-soft">
             {link.label} <span aria-hidden>↗</span>
@@ -209,12 +240,7 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
     </>
   );
   const className = "flex flex-col gap-3 border-b border-line py-6 md:flex-row md:items-center md:gap-8";
-  if (project.caseStudy)
-    return (
-      <Link href={`/work/${project.slug}`} className={`group ${className} hover:bg-night-raised/40`}>
-        {inner}
-      </Link>
-    );
+  if (project.caseStudy) return <div className={`group relative ${className} hover:bg-night-raised/40`}>{inner}</div>;
   return link ? (
     <a href={link.url} target="_blank" rel="noopener noreferrer" className={`group ${className} hover:bg-night-raised/40`}>
       {inner}

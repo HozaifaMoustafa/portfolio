@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import Nav from "@/components/Nav";
+import ProjectTabs from "@/components/ProjectTabs";
 import Dashboard, { type ReviewData } from "@/components/reviews/Dashboard";
 import ModelSection, { type ModelScores } from "@/components/reviews/ModelSection";
 import raw from "@/content/samsung-reviews.json";
@@ -33,9 +33,7 @@ export default function ReviewsDashboardPage() {
       <main id="main" tabIndex={-1} className="reviews bg-night pt-20 text-starlight outline-none">
         <header className="bg-[#034ea2] px-[max(5vw,16px)] pt-10 pb-14 text-[#ffffff]">
           <div className="mx-auto max-w-6xl">
-            <Link href="/work/samsung-reviews" className="-my-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-[#d3e2f5] transition-colors hover:text-[#ffffff]">
-              <span aria-hidden>←</span> The case study
-            </Link>
+            <ProjectTabs slug="samsung-reviews" current="dashboard" />
             <div className="mt-8 flex w-fit items-center gap-6 rounded-xl bg-[#ffffff] px-5 py-3">
               <Image src="/work/samsung-logo.webp" alt="Samsung" width={723} height={240} unoptimized className="h-9 w-auto" />
               <Image src="/work/amazon-logo.webp" alt="Amazon" width={794} height={240} unoptimized className="h-7 w-auto translate-y-0.5" />

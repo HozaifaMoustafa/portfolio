@@ -20,6 +20,10 @@ Finished items are deleted from this list.
 
 ## Ready to build
 
+- [ ] Samsung dashboard motion: reviews fall as dots and sort into two groups.
+- [ ] STC dashboard motion: a play button runs through the 14 months.
+- [ ] A live Wikipedia dashboard: each real edit is a pulse.
+- [ ] Then a gallery of the dashboards on the home page (idea agreed with Hozaifa first).
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
 - [ ] Design review of the STC dashboard, like the Samsung one.
 - [ ] Work-card covers repeat a headline above the card title.

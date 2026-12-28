@@ -6,7 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { DISCIPLINES, PROJECTS, projectLink, type Discipline, type Project } from "@/content/projects";
+import { DISCIPLINES, PROJECTS, projectHome, projectLink, type Discipline, type Project } from "@/content/projects";
 import { canRun3D } from "@/lib/canRun3D";
 import { skyPointer } from "./skyPointer";
 
@@ -247,7 +247,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
           const [dx, dy] = POS[p.slug].d;
           const [mx, my] = POS[p.slug].m;
           const on = filter === "All" || p.disciplines.includes(filter);
-          const to = p.caseStudy ? { url: `/work/${p.slug}` } : projectLink(p);
+          const to = p.caseStudy ? { url: projectHome(p) } : projectLink(p);
           const star = {
             // A mouse, a pen or the keyboard shows the details first (hover, focus), so a click opens the project.
             // On touch the first tap shows the details and the second one opens it.
@@ -302,10 +302,10 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
         </div>
         {project.caseStudy ? (
           <Link
-            href={`/work/${project.slug}`}
+            href={projectHome(project)}
             className="shrink-0 text-sm font-medium text-feather-soft hover:underline"
           >
-            Read the case study <span aria-hidden>→</span>
+            {project.live?.label ?? "Read the case study"} <span aria-hidden>→</span>
           </Link>
         ) : link ? (
           <a href={link.url} target="_blank" rel="noreferrer" className="shrink-0 text-sm font-medium text-feather-soft hover:underline">

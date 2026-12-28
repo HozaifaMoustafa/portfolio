@@ -69,12 +69,10 @@ export type Project = {
   repo?: string;
   /** Where the outbound link goes when it isn't the repo's default branch (a branch, or a live app). */
   href?: string;
-  /** Something to open and try, hosted on this site. Shown first on the project's page. */
+  /** The project's dashboard on this site. A click on the project opens it first; the case study is one tab away. */
   live?: {
     url: string;
     label: string;
-    /** Show it inside the project's page too, under this heading. Only for pages in public/. */
-    embed?: { title: string; intro: string };
   };
   /** Label for the outbound link. Defaults to "GitHub". */
   hrefLabel?: string;
@@ -136,12 +134,8 @@ export const PROJECTS: Project[] = [
     repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
     href: "https://github.com/HozaifaMoustafa/nyc-taxi-weather-pipeline/tree/hozaifa/main",
     live: {
-      url: "/dashboards/nyc-taxi.html",
-      label: "Try the dashboard",
-      embed: {
-        title: "The dashboard",
-        intro: "A year of yellow taxi rides, November 2025 to October 2026. Pick a month or a borough and the numbers change.",
-      },
+      url: "/work/nyc-taxi-weather/dashboard",
+      label: "Open the dashboard",
     },
     headline: { value: "43.6M", label: "taxi rides, a full year" },
     image: "/work/nyc-taxi-weather.png",
@@ -548,6 +542,11 @@ export const SELECTED = PROJECTS.filter((p) => p.tier === "selected");
 export const SIDE = PROJECTS.filter((p) => p.tier === "side");
 /** Every project with its own page at /work/[slug]: the case studies, plus the other projects that have one. */
 export const WITH_PAGE = PROJECTS.filter((p) => p.caseStudy);
+
+/** Where a click on the project goes: its dashboard when it has one, or its case study. */
+export function projectHome(p: Project): string {
+  return p.live?.url ?? `/work/${p.slug}`;
+}
 
 /** The outbound link for a project, if it has one. */
 export function projectLink(p: Project): { url: string; label: string } | undefined {
