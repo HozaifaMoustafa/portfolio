@@ -12,6 +12,7 @@ import { CERTIFICATES } from "@/content/certificates";
 import CaseFigure from "@/components/figures/CaseFigure";
 import TaxiFlow from "@/components/taxi/TaxiFlow";
 import TaxiNow from "@/components/taxi/TaxiNow";
+import TaxiSource from "@/components/taxi/TaxiSource";
 import ToolIcon from "@/components/ToolIcon";
 import { askEnabled } from "@/lib/ask/config";
 import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
@@ -171,6 +172,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 </div>
               </section>
             )}
+            {taxi && <TaxiSource />}
           </div>
 
           <div className="px-[max(5vw,16px)] pt-[clamp(56px,7vw,96px)] pb-[clamp(72px,9vw,120px)]">

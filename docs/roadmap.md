@@ -14,6 +14,7 @@ Finished items are deleted from this list.
 - [ ] **Article:** review `drafts/rain-and-taxis.md`.
 - [ ] **Samsung paper:** its 68/22/10% split doesn't match the files, where the stars give 78/13/10%.
 - [ ] **Halcyon:** book authors, YouTube lessons, full-size photos.
+- [ ] **NYC TLC logo:** it is a registered trademark. Ask the city for permission to show it, or drop it from `TaxiSource.tsx`.
 - [ ] **Certificates:** ECPC and TIEC.
 - [ ] **Roadmaps:** data engineering and data science.
 - [ ] A real Power BI "Publish to web" link, to test the showcase with.

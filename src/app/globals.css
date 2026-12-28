@@ -141,7 +141,7 @@
   --bad: #c63d1f;
 }
 
-/* The taxi project wears a New York cab's colours: yellow, black and the checker stripe. The look only, never the city's own logo. */
+/* The taxi project wears a New York cab's colours: yellow, black and the checker stripe. The city's logo appears only in TaxiSource, as the credit for its data. */
 .taxi {
   --cab: #f7b500;
   --night: #131312;
