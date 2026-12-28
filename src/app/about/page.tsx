@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
-import { ABOUT_INTRO, ALSO, EXPERIENCE, type Role } from "@/content/about";
+import { ABOUT_INTRO, ALSO, EXPERIENCE, type Logo, type Role } from "@/content/about";
 import CertificateCard from "@/components/CertificateCard";
 import { CERTIFICATES } from "@/content/certificates";
 import MarkStory from "@/components/about/MarkStory";
@@ -27,6 +27,30 @@ const RESUMES = [
   { href: SITE.resumes.teaching, title: "Teaching resume", for: "Instructor and training roles" },
 ];
 
+/**
+ * A logo next to its role; decorative, since the name is right beside it. Every logo gets the same visual area, so a wide
+ * wordmark and a round seal carry equal weight. `.role-logo` (globals.css) blends the white background into the page.
+ */
+function RoleLogo({ logo }: { logo: Logo }) {
+  const width = Math.min(96, Math.sqrt((logo.tile ? 4096 : 3200) * (logo.width / logo.height)));
+  return (
+    <span
+      className={`flex h-[72px] w-28 items-center justify-center rounded-xl ${logo.tile ? "" : "role-logo"}`}
+      style={logo.tile ? { background: logo.tile } : undefined}
+    >
+      <Image
+        src={logo.src}
+        alt=""
+        width={logo.width}
+        height={logo.height}
+        unoptimized
+        className={logo.tile ? undefined : "mix-blend-multiply"}
+        style={{ width: Math.round(width), height: "auto" }}
+      />
+    </span>
+  );
+}
+
 function Timeline({ items }: { items: Role[] }) {
   return (
     <ol className="border-t border-line">
@@ -39,11 +63,12 @@ function Timeline({ items }: { items: Role[] }) {
                 <p className="font-serif text-xl font-semibold tracking-tight">{r.where}</p>
                 <p className="mt-0.5 text-sm text-muted">{r.role}</p>
               </div>
-              {r.logo && (
-                // Decorative: the name is right beside it.
-                <span className="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-[#ffffff] p-2" style={r.logo.tile ? { background: r.logo.tile, padding: 0 } : undefined}>
-                  <Image src={r.logo.src} alt="" width={r.logo.width} height={r.logo.height} unoptimized className="max-h-full w-auto max-w-full object-contain" />
-                </span>
+              {r.logos && (
+                <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                  {r.logos.map((l) => (
+                    <RoleLogo key={l.src} logo={l} />
+                  ))}
+                </div>
               )}
             </div>
             {r.note && <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted">{r.note}</p>}

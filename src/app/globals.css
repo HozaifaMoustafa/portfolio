@@ -90,6 +90,14 @@
   --pick: #ff375e;
 }
 
+/* Logos on /about: straight on the page in the light theme, on a soft starlight tile at night. */
+.role-logo {
+  background: #f4efe2;
+}
+:root[data-theme="light"] .role-logo {
+  background: transparent;
+}
+
 @theme inline {
   --color-night: var(--night);
   --color-night-deep: var(--night-deep);
