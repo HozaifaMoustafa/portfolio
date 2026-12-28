@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import ThemeLogo from "@/components/ThemeLogo";
 import Gallery from "@/components/gallery/Gallery";
 import { GALLERY } from "@/components/gallery/items";
 import { SELECTED, SIDE, projectHome, projectLink, type Project } from "@/content/projects";
@@ -144,6 +145,7 @@ export function SelectedCard({ project, wide, stars }: { project: Project; wide?
             </span>
           )}
         </div>
+        {project.mark && <ThemeLogo logo={project.mark} className="mt-5 h-10 w-auto max-w-28 self-start object-contain" />}
         <h3 className="mt-4 font-serif text-2xl font-semibold tracking-tight">
           <Link href={projectHome(project)} className="after:absolute after:inset-0 after:rounded-2xl">
             {project.title}
@@ -194,7 +196,11 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
   const starCount = stars ?? project.stars ?? 0;
   const inner = (
     <>
-      <div className="md:w-[34%] md:shrink-0">
+      <div className="flex items-center gap-4 md:w-[38%] md:shrink-0">
+        <span className="flex w-14 shrink-0">
+          {project.mark && <ThemeLogo logo={project.mark} className="h-auto max-h-12 w-auto max-w-full" />}
+        </span>
+        <div>
         <p className="font-serif text-xl font-semibold tracking-tight">
           {project.caseStudy ? (
             <Link href={projectHome(project)} className="no-underline! after:absolute after:inset-0">
@@ -207,6 +213,7 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
         <p className="mt-1 text-sm">
           <StatusLine project={project} />
         </p>
+        </div>
       </div>
       <p className="text-[15px] leading-relaxed text-muted md:flex-1">{project.oneLiner}</p>
       <div className="flex shrink-0 items-center gap-4 text-sm md:w-52 md:justify-end">

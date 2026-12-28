@@ -298,12 +298,9 @@
   100% { transform: translateX(80cqw); opacity: 0; }
 }
 
-/* Logos on /about: straight on the page in the light theme, on a soft starlight tile at night. */
-.role-logo {
-  background: #f4efe2;
-}
-:root[data-theme="light"] .role-logo {
-  background: transparent;
+/* Logos on /about: some originals have a white background, which blends into the light page. */
+:root[data-theme="light"] .light-blend {
+  mix-blend-mode: multiply;
 }
 
 @theme inline {

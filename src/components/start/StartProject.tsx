@@ -113,7 +113,7 @@ export default function StartProject({ formEnabled }: { formEnabled: boolean }) 
                     {p.image ? (
                       <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 370px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
                     ) : p.logo ? (
-                      <Image src={p.logo} alt="" width={88} height={88} className="rounded-2xl" />
+                      <Image src={p.logo} alt="" width={100} height={100} unoptimized className="size-36" />
                     ) : (
                       <Mark size={88} />
                     )}

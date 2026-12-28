@@ -9,6 +9,8 @@
  * Star counts are fetched from GitHub once a day (src/lib/github.ts); `stars` here is the fallback.
  */
 
+import type { LogoFile } from "@/components/ThemeLogo";
+
 export const DISCIPLINES = ["Data engineering", "Analysis", "Data science & AI", "Product"] as const;
 export type Discipline = (typeof DISCIPLINES)[number];
 
@@ -81,14 +83,17 @@ export type Project = {
   stars?: number;
   /** Cover image under /public/work, drawn by scripts/make-project-covers.js (1600 × 1000). */
   image?: string;
-  /** Logos of the organisations the project is about, shown on white at the top of its page. */
-  logos?: { src: string; alt: string; width: number; height: number }[];
+  /** Real logos of the organisations the project is about, straight on the page (no box). `dark` is the version for the night theme. */
+  logos?: (LogoFile & { alt: string })[];
+  /** The project's own small mark, next to its name in lists. Real logos have no frame; the marks we drew have one. */
+  mark?: LogoFile;
   caseStudy?: CaseStudy;
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "upheal-rag",
+    mark: { src: "/work/upheal-mark.svg", dark: "/logos/dark/upheal-mark.svg", width: 980, height: 1010 },
     title: "UpHeal: clinical RAG planner",
     tier: "selected",
     status: "Graduation project · team of 4",
@@ -98,8 +103,8 @@ export const PROJECTS: Project[] = [
     disciplines: ["Data science & AI", "Data engineering"],
     stack: ["Python", "FastAPI", "ChromaDB", "sentence-transformers", "Supabase", "Docker"],
     repo: "Upheal1/Upheal-RAG-System",
-    image: "/work/upheal-cover.png",
-    logos: [{ src: "/work/upheal-logo.svg", alt: "UpHeal", width: 1740, height: 1580 }],
+    image: "/work/upheal-cover-2.png",
+    logos: [{ src: "/work/upheal-logo.svg", dark: "/logos/dark/upheal-logo.svg", alt: "UpHeal", width: 1740, height: 1580 }],
     caseStudy: {
       question:
         "Can an app turn someone's GAD-7 and PHQ-9 answers into a 90-day plan grounded in clinical literature, and flag risk, in English and Arabic?",
@@ -124,6 +129,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "nyc-taxi-weather",
+    mark: { src: "/marks/nyc-taxi.svg", width: 96, height: 96 },
     title: "NYC taxi × weather pipeline",
     tier: "selected",
     status: "Building now · week 18 of 23",
@@ -193,6 +199,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "stc-tv",
+    mark: { src: "/work/stc-logo.svg", dark: "/work/stc-logo-white.svg", width: 1000, height: 500 },
     title: "STC TV viewing analytics",
     tier: "selected",
     status: "Virtual work experience with STC, through Misk Skills · 2024, rebuilt 2026",
@@ -204,7 +211,7 @@ export const PROJECTS: Project[] = [
     repo: "HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System",
     live: { url: "/work/stc-tv/dashboard", label: "Open the dashboard" },
     image: "/work/stc-tv.png",
-    logos: [{ src: "/work/stc-logo.svg", alt: "stc", width: 1000, height: 500 }],
+    logos: [{ src: "/work/stc-logo.svg", dark: "/work/stc-logo-white.svg", alt: "stc", width: 1000, height: 500 }],
     caseStudy: {
       question: "What do STC TV viewers actually watch, where is watch time heading, and what should each viewer see next?",
       data: [
@@ -316,6 +323,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "media-monitoring",
+    mark: { src: "/marks/media-monitoring.svg", width: 96, height: 96 },
     title: "Arabic media-monitoring platform",
     tier: "side",
     status: "Client project · private",
@@ -348,6 +356,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "live-wiki-edits",
+    mark: { src: "/work/wikipedia-w.webp", dark: "/logos/dark/wikipedia-w.webp", width: 400, height: 253 },
     title: "Live Wikipedia edits",
     tier: "side",
     status: "Streaming project · Dec 2026",
@@ -401,6 +410,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "personal-os",
+    mark: { src: "/marks/personal-os.svg", width: 96, height: 96 },
     title: "personal-os",
     tier: "side",
     status: "Building now · v0.1",
@@ -413,6 +423,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "resume-latex",
+    mark: { src: "/marks/resume-latex.svg", width: 96, height: 96 },
     title: "Resume LaTeX",
     tier: "side",
     status: "Open source · maintained",
@@ -426,6 +437,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "paytrack",
+    mark: { src: "/marks/paytrack.svg", width: 96, height: 96 },
     title: "PayTrack",
     tier: "side",
     status: "Web app · built with a friend · 2026",
@@ -463,6 +475,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "samsung-reviews",
+    mark: { src: "/work/samsung-logo.webp", width: 723, height: 240 },
     title: "What makes Samsung phone buyers unhappy",
     tier: "side",
     status: "Research with Asma Magdy · 2024, rebuilt 2026",
@@ -475,7 +488,7 @@ export const PROJECTS: Project[] = [
     image: "/work/samsung-reviews.png",
     logos: [
       { src: "/work/samsung-logo.webp", alt: "Samsung", width: 723, height: 240 },
-      { src: "/work/amazon-logo.webp", alt: "Amazon", width: 794, height: 240 },
+      { src: "/work/amazon-logo.webp", dark: "/logos/dark/amazon.webp", alt: "Amazon", width: 794, height: 240 },
     ],
     caseStudy: {
       question: "What do unhappy Samsung phone buyers write about, and can a model find them from the text alone?",

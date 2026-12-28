@@ -20,7 +20,6 @@ Finished items are deleted from this list.
 
 ## Ready to build
 
-- [ ] A logo for each project: the original where one exists, a simple new mark where none does (Personal OS, PayTrack, Resume LaTeX, taxi; three ideas each were sent on 2026-12-28 and wait for Hozaifa's pick). UpHeal's is done: redrawn as vectors from the team's image.
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
 - [ ] Design review of the STC dashboard, like the Samsung one.
 - [ ] Work-card covers repeat a headline above the card title.

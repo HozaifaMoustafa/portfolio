@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
-import { ABOUT_INTRO, ALSO, EXPERIENCE, type Logo, type Role } from "@/content/about";
+import { ABOUT_INTRO, ALSO, EXPERIENCE, type Role } from "@/content/about";
+import ThemeLogo, { type LogoFile } from "@/components/ThemeLogo";
 import CertificateCard from "@/components/CertificateCard";
 import { CERTIFICATES } from "@/content/certificates";
 import MarkStory from "@/components/about/MarkStory";
@@ -27,26 +28,12 @@ const RESUMES = [
   { href: SITE.resumes.teaching, title: "Teaching resume", for: "Instructor and training roles" },
 ];
 
-/**
- * A logo next to its role; decorative, since the name is right beside it. Every logo gets the same visual area, so a wide
- * wordmark and a round seal carry equal weight. `.role-logo` (globals.css) blends the white background into the page.
- */
-function RoleLogo({ logo }: { logo: Logo }) {
-  const width = Math.min(96, Math.sqrt((logo.tile ? 4096 : 3200) * (logo.width / logo.height)));
+/** A logo next to its role; decorative, since the name is right beside it. A wide wordmark and a round seal get the same visual area. */
+function RoleLogo({ logo }: { logo: LogoFile }) {
+  const width = Math.min(112, Math.sqrt(3800 * (logo.width / logo.height)));
   return (
-    <span
-      className={`flex h-[72px] w-28 items-center justify-center rounded-xl ${logo.tile ? "" : "role-logo"}`}
-      style={logo.tile ? { background: logo.tile } : undefined}
-    >
-      <Image
-        src={logo.src}
-        alt=""
-        width={logo.width}
-        height={logo.height}
-        unoptimized
-        className={logo.tile ? undefined : "mix-blend-multiply"}
-        style={{ width: Math.round(width), height: "auto" }}
-      />
+    <span className="flex h-[72px] w-28 items-center justify-center">
+      <ThemeLogo logo={logo} style={{ width: Math.round(width), height: "auto" }} className="light-blend" />
     </span>
   );
 }

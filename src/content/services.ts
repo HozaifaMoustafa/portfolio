@@ -23,7 +23,7 @@ export const EXAMPLES: Record<string, Example> = {
   "upheal-rag": {
     title: "UpHeal: clinical RAG planner",
     href: "/work/upheal-rag",
-    image: "/work/upheal-cover.png",
+    image: "/work/upheal-cover-2.png",
     needs: { ai: "A chain of AI agents that answers from 26,538 passages of clinical text.", collect: "24 clinical texts in PDF, turned into a tagged, searchable library." },
   },
   "nyc-taxi-weather": {
@@ -65,7 +65,7 @@ export const EXAMPLES: Record<string, Example> = {
   arcay: {
     title: "Arcay: AI-agent booking system",
     href: "/about",
-    logo: "/logos/arcay.webp",
+    logo: "/logos/dark/arcay.webp",
     needs: { ai: "The AI-agent booking system I built for Arcay, a company in KSA." },
   },
   roadmaps: {

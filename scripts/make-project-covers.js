@@ -308,12 +308,12 @@ function inUpHealColours(html) {
     [C.dim]: "#93b5b4", [C.dust]: "#4b7a7c", [C.feather]: "#39a9ad", [C.soft]: "#7fd0cc", "79,134,224": "57,169,173",
   };
   for (const [from, to] of Object.entries(swap)) html = html.replaceAll(from, to);
-  const logo = fs.readFileSync(path.join(outDir, "upheal-logo.svg"), "utf8").replace("<svg", '<svg width="262"');
-  return html.replace("</body>", `<div style="position:absolute;right:96px;top:84px;padding:26px 34px;border-radius:28px;background:#f6f6f6;line-height:0">${logo}</div></body>`);
+  const logo = fs.readFileSync(path.join(root, "public/logos/dark/upheal-logo.svg"), "utf8").replace("<svg", '<svg width="290"');
+  return html.replace("</body>", `<div style="position:absolute;right:96px;top:84px;line-height:0">${logo}</div></body>`);
 }
 
 // A cover that changes its look gets a new file name, so nobody sees the old one from a cache.
-const FILES = { "upheal-rag": "upheal-cover" };
+const FILES = { "upheal-rag": "upheal-cover-2" };
 
 const COVERS = {
   "samsung-reviews": samsung,

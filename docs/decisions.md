@@ -40,6 +40,7 @@ This repo is public.
 
 ## Design
 
+- Real logos have no frame and blend into the page; the marks drawn for projects without a logo keep one. Marks chosen: Personal OS calendar, PayTrack clock-coin, Resume LaTeX braces, taxi raindrop.
 - Each dashboard is a full page on this site, not a separate website, and each gets one motion of its own that explains its data.
 - The home page shows projects as full-screen panels you scroll through. Hozaifa chose it over a grid and a sideways gallery.
 - Night is the default theme. Light is the visitor's choice.

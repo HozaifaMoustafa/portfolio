@@ -31,8 +31,10 @@ function Doors({ item }: { item: GalleryItem }) {
 function Words({ item }: { item: GalleryItem }) {
   return (
     <div>
-      <p className="flex items-center gap-3 font-medium">
-        {item.mark && <Image src={item.mark} alt="" width={980} height={1010} unoptimized className="h-11 w-auto lg:h-16" />}
+      <p className="flex items-center gap-4 font-medium">
+        {item.mark && (
+          <Image src={item.mark.src} alt="" width={item.mark.width} height={item.mark.height} unoptimized className={item.mark.width > item.mark.height * 4 ? "h-4 w-auto lg:h-6" : "h-9 w-auto lg:h-14"} />
+        )}
         {item.name}
       </p>
       <h3 className="mt-3 max-w-[16ch] text-balance font-serif text-[clamp(30px,4.4vw,62px)] font-semibold leading-[1.04] tracking-tight"><WithW text={item.question} /></h3>

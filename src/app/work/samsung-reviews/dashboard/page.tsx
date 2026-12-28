@@ -37,9 +37,9 @@ export default function ReviewsDashboardPage() {
             <ProjectTabs slug="samsung-reviews" current="dashboard" />
             <div className="grid items-end gap-x-14 gap-y-10 lg:grid-cols-[1fr_minmax(0,27rem)]">
               <div>
-                <div className="mt-8 flex w-fit items-center gap-6 rounded-xl bg-[#ffffff] px-5 py-3">
-                  <Image src="/work/samsung-logo.webp" alt="Samsung" width={723} height={240} unoptimized className="h-9 w-auto" />
-                  <Image src="/work/amazon-logo.webp" alt="Amazon" width={794} height={240} unoptimized className="h-7 w-auto translate-y-0.5" />
+                <div className="mt-8 flex w-fit items-center gap-6">
+                  <Image src="/logos/dark/samsung-letters.webp" alt="Samsung" width={523} height={80} unoptimized className="h-6 w-auto" />
+                  <Image src="/logos/dark/amazon.webp" alt="Amazon" width={794} height={240} unoptimized className="h-10 w-auto translate-y-1.5" />
                 </div>
                 <h1 className="mt-7 max-w-3xl text-balance font-sans text-[clamp(34px,4.6vw,58px)] font-bold leading-[1.05] tracking-tight">
                   What makes Samsung phone buyers unhappy?

@@ -11,6 +11,7 @@ import CertificateCard from "@/components/CertificateCard";
 import { CERTIFICATES } from "@/content/certificates";
 import CaseFigure from "@/components/figures/CaseFigure";
 import TaxiFlow from "@/components/taxi/TaxiFlow";
+import ThemeLogo from "@/components/ThemeLogo";
 import ToolIcon from "@/components/ToolIcon";
 import { askEnabled } from "@/lib/ask/config";
 import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
@@ -71,14 +72,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   <span aria-hidden>←</span> All work
                 </Link>
               )}
-              {p.logos && (
-                <div className="mt-8 flex w-fit items-center gap-6 rounded-xl border border-line bg-[#ffffff] px-4 py-3">
-                  {p.logos.map((l) => (
-                    <Image key={l.src} src={l.src} alt={l.alt} width={l.width} height={l.height} unoptimized className={l.height > l.width * 0.6 ? "h-20 w-auto" : "h-8 w-auto"} />
-                  ))}
-                </div>
-              )}
-              <p className={`${p.logos ? "mt-5" : "mt-8"} text-sm font-medium text-dim`}>{p.status}</p>
+              <div className="mt-8 flex items-center gap-8">
+                {p.logos
+                  ? p.logos.map((l) => <ThemeLogo key={l.src} logo={l} alt={l.alt} className={l.height > l.width * 0.6 ? "h-28 w-auto" : "h-11 w-auto"} />)
+                  : p.mark && <ThemeLogo logo={p.mark} className="h-16 w-auto" />}
+              </div>
+              <p className={`${p.logos || p.mark ? "mt-6" : "mt-8"} text-sm font-medium text-dim`}>{p.status}</p>
               <h1 className="mt-3 max-w-4xl text-balance font-serif text-[clamp(38px,5.4vw,68px)] font-semibold leading-[1.04] tracking-tight">
                 {p.title}
               </h1>

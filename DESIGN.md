@@ -32,6 +32,10 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - **Inter** for body text, 16–18 px, lines under 70 characters.
 - **JetBrains Mono** only for code, stack names and data values. Never for eyebrows or labels.
 
+## Logos
+- **A real logo has no frame.** It sits straight on the page through `ThemeLogo`, with a version for each theme (`scripts/make-seamless-logos.py`; only dark ink turns light, never the shape).
+- **A mark we drew has a frame** (`public/marks/`: rounded square, 96 grid). Every project has a `mark` in `projects.ts`.
+
 ## Layout rules
 - **No eyebrow labels above headings.** The heading carries the section; a small grey label over it was the site's most repeated pattern, and it is gone (2026-12-21). Breadcrumbs and group headings are fine.
 - **One primary button:** `bg-feather-deep text-on-accent hover:bg-feather` (5.1:1). The hero's "See the work" is the one inverse button (starlight on night). Secondary: `border border-line`, hover feather.
