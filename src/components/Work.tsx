@@ -6,15 +6,18 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Gallery from "@/components/gallery/Gallery";
+import { GALLERY } from "@/components/gallery/items";
 import { SELECTED, SIDE, projectHome, projectLink, type Project } from "@/content/projects";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
- * Selected work: three case studies (the first one wide), each linking to /work/[slug].
- * Then the side-projects shelf: one line per project, so adding more never crowds the page.
- * Everything, with filters, lives at /work. Live star counts come from page.tsx.
+ * The home page's work: a gallery where each project fills the screen in its own colours (src/components/gallery),
+ * then a shelf with one line for every other project. Everything, with filters, lives at /work.
  */
+
+const SHELF = [...SELECTED, ...SIDE].filter((p) => !GALLERY.some((g) => g.slug === p.slug));
 
 export default function Work({ stars = {} }: { stars?: Record<string, number> }) {
   const root = useRef<HTMLElement>(null);
@@ -39,35 +42,26 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
   );
 
   return (
-    <section
-      id="work"
-      ref={root}
-      aria-labelledby="work-title"
-      className="bg-night px-[max(5vw,16px)] py-[clamp(96px,12vw,160px)]"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div data-rise-group>
+    <section id="work" ref={root} aria-labelledby="work-title" className="bg-night">
+      <div data-rise-group className="px-[max(5vw,16px)] pt-[clamp(96px,12vw,160px)] pb-[clamp(48px,6vw,80px)]">
+        <div className="mx-auto max-w-6xl">
           <h2
             data-rise
             id="work-title"
             className="max-w-3xl text-balance font-serif text-[clamp(34px,4.4vw,56px)] font-semibold leading-[1.05] tracking-tight"
           >
-            Three case studies, one process.
+            Five questions, answered with data.
           </h2>
           <p data-rise className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted">
-            Each one follows the same four steps: the data, the method, what shipped and my part in it.
+            Open any of them for the full answer, how it was built and the code.
           </p>
-
-          <ul className="mt-12 grid gap-6 md:grid-cols-2">
-            {SELECTED.map((p, i) => (
-              <li key={p.slug} data-rise className={i === 0 ? "md:col-span-2" : undefined}>
-                <SelectedCard project={p} wide={i === 0} stars={p.repo ? stars[p.repo] : undefined} />
-              </li>
-            ))}
-          </ul>
         </div>
+      </div>
 
-        <div data-rise-group className="mt-[clamp(72px,9vw,120px)]">
+      <Gallery />
+
+      <div className="relative bg-night px-[max(5vw,16px)] py-[clamp(72px,9vw,120px)]">
+        <div data-rise-group className="mx-auto max-w-6xl">
           <div data-rise className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-dim">More projects</p>
@@ -83,7 +77,7 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
             </Link>
           </div>
           <ul className="mt-8 border-t border-line">
-            {SIDE.map((p) => (
+            {SHELF.map((p) => (
               <li key={p.slug} data-rise>
                 <SideRow project={p} stars={p.repo ? stars[p.repo] : undefined} />
               </li>
@@ -203,7 +197,7 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
       <div className="md:w-[34%] md:shrink-0">
         <p className="font-serif text-xl font-semibold tracking-tight">
           {project.caseStudy ? (
-            <Link href={projectHome(project)} className="after:absolute after:inset-0">
+            <Link href={projectHome(project)} className="no-underline! after:absolute after:inset-0">
               {project.title}
             </Link>
           ) : (

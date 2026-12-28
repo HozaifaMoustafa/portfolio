@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { SCENES, type SceneKind } from "./scenes";
 
 /** Plays a scene once while `active`, then holds its last frame. Reduced motion shows only that frame. */
-export default function SceneCanvas({ kind, active, className = "", button = true }: { kind: SceneKind; active: boolean; className?: string; button?: boolean }) {
+export default function SceneCanvas({ kind, active, className = "" }: { kind: SceneKind; active: boolean; className?: string }) {
   const scene = SCENES[kind];
   const canvas = useRef<HTMLCanvasElement>(null);
   const at = useRef(scene.seconds);
@@ -61,19 +61,17 @@ export default function SceneCanvas({ kind, active, className = "", button = tru
       <canvas ref={canvas} role="img" aria-label={scene.describe} className="block min-h-0 w-full flex-1 rounded-xl" />
       <figcaption className="mt-3 flex min-h-11 items-center justify-between gap-4 text-sm leading-snug">
         <span>{scene.caption}</span>
-        {button && (
-          <button
-            type="button"
-            onClick={() => {
-              if (playing) return setPaused(true);
-              setPaused(false);
-              setRun(run + 1);
-            }}
-            className="min-h-11 shrink-0 cursor-pointer px-2 font-medium underline-offset-4 hover:underline"
-          >
-            {playing ? "Pause" : paused ? "Play" : "Replay"}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            if (playing) return setPaused(true);
+            setPaused(false);
+            setRun(run + 1);
+          }}
+          className="min-h-11 shrink-0 cursor-pointer px-2 font-medium underline-offset-4 hover:underline"
+        >
+          {playing ? "Pause" : paused ? "Play" : "Replay"}
+        </button>
       </figcaption>
     </figure>
   );
