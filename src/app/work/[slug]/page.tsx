@@ -61,7 +61,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <>
       <Nav />
-      <main id="main" tabIndex={-1} className={`${p.slug === "upheal-rag" ? "upheal text-starlight " : ""}bg-night outline-none`}>
+      <main id="main" tabIndex={-1} className={`${p.look ?? ""} bg-night text-starlight outline-none`}>
         <article>
           <header className="px-[max(5vw,16px)] pt-36">
             <div className="mx-auto max-w-6xl">
@@ -146,7 +146,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
           {/* The pipeline wears the taxi project's own look, like its dashboard. */}
           {p.slug === "nyc-taxi-weather" && (
-            <div className="taxi mt-[clamp(72px,9vw,120px)] bg-night pb-[clamp(72px,9vw,120px)] text-starlight">
+            <div className="mt-[clamp(72px,9vw,120px)] bg-night pb-[clamp(72px,9vw,120px)] text-starlight">
               <TaxiFlow />
             </div>
           )}

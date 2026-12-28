@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import OpeningLink from "@/components/OpeningLink";
+import ThemeLogo from "@/components/ThemeLogo";
 import { DISCIPLINES, PROJECTS, projectHome, projectLink, type Discipline, type Project } from "@/content/projects";
 import { canRun3D } from "@/lib/canRun3D";
 import { skyPointer } from "./skyPointer";
@@ -97,6 +98,14 @@ function SkyMap({
           <stop offset="0" stopColor="var(--star-glow)" stopOpacity=".55" />
           <stop offset="1" stopColor="var(--star-glow)" stopOpacity="0" />
         </radialGradient>
+        {/* Each star shines in its project's colour. */}
+        {SKY.map((p) => (
+          <radialGradient key={p.slug} id={`glow-${layout}-${p.slug}`}>
+            <stop offset="0" stopColor={p.color} stopOpacity=".7" />
+            <stop offset=".45" stopColor={p.color} stopOpacity=".22" />
+            <stop offset="1" stopColor={p.color} stopOpacity="0" />
+          </radialGradient>
+        ))}
       </defs>
       {showDust &&
         dots.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--dust)" opacity={s.o} />)}
@@ -127,10 +136,10 @@ function SkyMap({
               y1={y}
               x2={ax}
               y2={ay}
-              stroke={hot ? "var(--feather-soft)" : "var(--muted)"}
+              stroke={p.color}
               strokeWidth={hot ? 1.4 : 1}
               strokeDasharray={i === 0 ? undefined : "3 5"}
-              strokeOpacity={hot ? 0.85 : lit ? (i === 0 ? 0.32 : 0.2) : 0.06}
+              strokeOpacity={hot ? 0.95 : lit ? (i === 0 ? 0.38 : 0.24) : 0.07}
               style={{ transition: "stroke-opacity .3s, stroke .3s" }}
             />
           );
@@ -156,9 +165,9 @@ function SkyMap({
         return (
           <g key={p.slug} data-sky-star>
             <g opacity={on(p) ? 1 : 0.25} style={{ transition: "opacity .3s" }}>
-              <circle cx={x} cy={y} r={big ? 26 : 14} fill={`url(#glow-${layout})`} />
-              <circle cx={x} cy={y} r={big ? 7 : 4.2} fill="var(--starlight)" />
-              {hot && <circle cx={x} cy={y} r={big ? 14 : 10} fill="none" stroke="var(--feather-soft)" strokeWidth="1.5" />}
+              <circle cx={x} cy={y} r={big ? 34 : 21} fill={`url(#glow-${layout}-${p.slug})`} />
+              <circle cx={x} cy={y} r={big ? 7 : 4.6} fill={p.color} />
+              {hot && <circle cx={x} cy={y} r={big ? 14 : 10} fill="none" stroke={p.color} strokeWidth="1.5" />}
             </g>
           </g>
         );
@@ -282,7 +291,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
             </span>
           );
           if (!to) return <button key={p.slug} type="button" {...star}>{name}</button>;
-          if (p.caseStudy) return <Link key={p.slug} href={to.url} {...star}>{name}</Link>;
+          if (p.caseStudy) return <OpeningLink key={p.slug} slug={p.slug} href={to.url} {...star}>{name}</OpeningLink>;
           return <a key={p.slug} href={to.url} target="_blank" rel="noreferrer" {...star}>{name}</a>;
         })}
       </div>
@@ -293,20 +302,24 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
         aria-live="polite"
         className="mx-auto mt-4 flex min-h-[176px] max-w-md flex-col justify-between gap-4 rounded-2xl border border-line bg-night-raised p-6 md:min-h-0 md:max-w-none md:flex-row md:items-end"
       >
-        <div>
+        <div className="flex gap-5">
+          <span className="hidden w-14 shrink-0 pt-1 md:block">{project.mark && <ThemeLogo logo={project.mark} className="h-auto max-h-14 w-auto max-w-full" />}</span>
+          <div>
           <p className="text-sm text-dim">
             {project.tier === "selected" ? "Case study" : "Project"} · {project.status}
           </p>
           <p className="mt-1 font-serif text-xl font-semibold tracking-tight">{project.title}</p>
           <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-muted">{project.oneLiner}</p>
+          </div>
         </div>
         {project.caseStudy ? (
-          <Link
+          <OpeningLink
+            slug={project.slug}
             href={projectHome(project)}
             className="shrink-0 text-sm font-medium text-feather-soft hover:underline"
           >
             {project.live?.label ?? "Read the case study"} <span aria-hidden>→</span>
-          </Link>
+          </OpeningLink>
         ) : link ? (
           <a href={link.url} target="_blank" rel="noreferrer" className="shrink-0 text-sm font-medium text-feather-soft hover:underline">
             {link.label} <span aria-hidden>↗</span>

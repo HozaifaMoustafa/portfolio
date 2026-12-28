@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GALLERY, type GalleryItem } from "./items";
+import OpeningLink from "@/components/OpeningLink";
 import SceneCanvas from "./SceneCanvas";
 import WithW from "@/components/wiki/WithW";
 
@@ -11,10 +11,10 @@ import WithW from "@/components/wiki/WithW";
 function Doors({ item }: { item: GalleryItem }) {
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      <Link href={item.href} className={`inline-flex min-h-12 items-center rounded-full px-6 text-base font-semibold transition-opacity hover:opacity-85 ${item.button}`}>
+      <OpeningLink slug={item.slug} href={item.href} className={`inline-flex min-h-12 items-center rounded-full px-6 text-base font-semibold transition-opacity hover:opacity-85 ${item.button}`}>
         {item.open}
         <span className="sr-only">: {item.title}</span>
-      </Link>
+      </OpeningLink>
       {item.code && (
         <a href={item.code.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline">
           Code&nbsp;<span aria-hidden>↗</span>

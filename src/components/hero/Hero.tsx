@@ -57,9 +57,10 @@ export default function Hero() {
     window.addEventListener("pointermove", onMove, { passive: true });
     // Tell the scene how much room sits between the nav and the copy (used on portrait screens).
     const measure = () => {
+      if (!copy.current) return; // the page was left while a resize was waiting
       const h = el.clientHeight || 1;
       heroState.bandTop = 84 / h;
-      heroState.bandBottom = (copy.current!.offsetTop - 16) / h;
+      heroState.bandBottom = (copy.current.offsetTop - 16) / h;
     };
     measure();
     const ro = new ResizeObserver(measure);

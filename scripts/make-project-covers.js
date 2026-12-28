@@ -1,4 +1,4 @@
-// Draws a 1600 × 1000 cover for each featured project and saves it to public/work/<slug>.png.
+// Draws a 1600 × 1000 cover for each featured project and saves it to public/work/<slug>-cover.png.
 //
 // Usage: PW_EXECUTABLE=/opt/pw-browsers/chromium node scripts/make-project-covers.js [slug]
 // Needs Playwright and network access to Google Fonts.
@@ -297,28 +297,55 @@ function samsung() {
     <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">What unhappy buyers<br>write about</div>
     <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
       ${rows.map(row).join("")}
-      <text x="96" y="934" font-family="Inter" font-size="27" fill="${C.muted}"><tspan fill="${C.soft}" font-weight="600">Blue</tspan>: 452 unhappy buyers. Grey: 2,174 others. 2,626 reviews.</text>
+      <text x="96" y="934" font-family="Inter" font-size="27" fill="${C.muted}"><tspan fill="${C.soft}" font-weight="600">Orange</tspan>: 452 unhappy buyers. Blue: 2,174 others. 2,626 reviews.</text>
     </svg>`, 41);
 }
 
-/** UpHeal's cover wears its own logo's teal and mint, with the logo in the corner. */
-function inUpHealColours(html) {
-  const swap = {
-    [C.deep]: "#081d20", [C.night]: "#0e3034", [C.raised]: "#123438", [C.line]: "#28555a", [C.star]: "#eef7f6", [C.muted]: "#abc8c7",
-    [C.dim]: "#93b5b4", [C.dust]: "#4b7a7c", [C.feather]: "#39a9ad", [C.soft]: "#7fd0cc", "79,134,224": "57,169,173",
-  };
-  for (const [from, to] of Object.entries(swap)) html = html.replaceAll(from, to);
-  const logo = fs.readFileSync(path.join(root, "public/logos/dark/upheal-logo.svg"), "utf8").replace("<svg", '<svg width="290"');
-  return html.replace("</body>", `<div style="position:absolute;right:96px;top:84px;line-height:0">${logo}</div></body>`);
-}
+// Each cover is the same night sky in its project's own colours, with its logo in the corner. Order: deep, night, raised, line, star, muted, dim, dust, feather, soft.
+const LOOKS = {
+  "nyc-taxi-weather": ["#0f0d06", "#1f1a08", "#2a240c", "#4d4216", "#fffbe9", "#cfc6a4", "#b3a87e", "#7d7350", "#f7b500", "#ffcf4d"],
+  "stc-tv": ["#12021f", "#280748", "#35105c", "#56307e", "#f9f3ff", "#cbb5e2", "#ab93c6", "#8a66b3", "#ff375e", "#ff8fa3"],
+  "samsung-reviews": ["#03122a", "#042650", "#0a3266", "#1d4d8a", "#f4f8ff", "#b4cbea", "#8fb0d9", "#3f7fd0", "#ff9900", "#ffb84d"],
+  "live-wiki-edits": ["#0c0f12", "#1a1f24", "#22272d", "#3c434b", "#f8f9fa", "#b5bac2", "#a2a9b1", "#6b737d", "#6f97f0", "#a9c1f8"],
+  "upheal-rag": ["#081d20", "#0e3034", "#123438", "#28555a", "#eef7f6", "#abc8c7", "#93b5b4", "#4b7a7c", "#39a9ad", "#7fd0cc"],
+  "media-monitoring": ["#150d20", "#2a1c3e", "#352549", "#53406b", "#f8f0fa", "#cdb9d8", "#ab96ba", "#7d688f", "#e58fb1", "#f3b5cb"],
+  "personal-os": ["#10132f", "#222859", "#2a3168", "#454e92", "#f3f4ff", "#b8bfea", "#98a0d4", "#6b74b5", "#6f9bea", "#9dbdf6"],
+  paytrack: ["#061a15", "#0e3128", "#143d33", "#2a6152", "#f1faf5", "#b0d3c6", "#8cb5a6", "#5b8a7b", "#f2c14e", "#f7d586"],
+};
+const KEYS = ["deep", "night", "raised", "line", "star", "muted", "dim", "dust", "feather", "soft"];
 
-// A cover that changes its look gets a new file name, so nobody sees the old one from a cache.
-const FILES = { "upheal-rag": "upheal-cover-2" };
+// Logos: file in public/, width on the cover. They sit top right unless `left` says otherwise.
+const LOGOS = {
+  "nyc-taxi-weather": [["marks/nyc-taxi.svg", 170]],
+  "stc-tv": [["work/stc-logo-white.svg", 270]],
+  "samsung-reviews": [["logos/dark/samsung-letters.webp", 300], ["logos/dark/amazon.webp", 230]],
+  "live-wiki-edits": [["logos/dark/wikipedia-w.webp", 230]],
+  "upheal-rag": [["logos/dark/upheal-logo.svg", 290]],
+  "media-monitoring": [["marks/media-monitoring.svg", 170]],
+  "personal-os": [["marks/personal-os.svg", 170]],
+  "resume-latex": [["marks/resume-latex.svg", 160]],
+  paytrack: [["marks/paytrack.svg", 140]],
+};
+
+function dress(slug, html) {
+  const look = LOOKS[slug];
+  if (look) {
+    const swap = Object.fromEntries(KEYS.map((k, i) => [C[k], look[i]]));
+    const rgb = [1, 3, 5].map((i) => parseInt(look[8].slice(i, i + 2), 16)).join(",");
+    html = html.replace(new RegExp(Object.keys(swap).join("|"), "g"), (hex) => swap[hex]).replaceAll("79,134,224", rgb);
+  }
+  const type = (file) => (file.endsWith(".svg") ? "svg+xml" : "webp");
+  const images = LOGOS[slug]
+    .map(([file, width]) => `<img width="${width}" src="data:image/${type(file)};base64,${fs.readFileSync(path.join(root, "public", file)).toString("base64")}">`)
+    .join("");
+  const place = slug === "resume-latex" ? "left:690px;top:470px" : "right:96px;top:84px";
+  return html.replace("</body>", `<div style="position:absolute;${place};display:flex;flex-direction:column;align-items:flex-end;gap:30px">${images}</div></body>`);
+}
 
 const COVERS = {
   "samsung-reviews": samsung,
   paytrack,
-  "upheal-rag": () => inUpHealColours(upheal()), "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
+  "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
@@ -330,10 +357,10 @@ const COVERS = {
   const only = process.argv[2];
   for (const [slug, make] of Object.entries(COVERS)) {
     if (only && only !== slug) continue;
-    await page_.setContent(make(), { waitUntil: "networkidle" });
+    await page_.setContent(dress(slug, make()), { waitUntil: "networkidle" });
     await page_.evaluate(() => document.fonts.ready);
-    await page_.screenshot({ path: path.join(outDir, `${FILES[slug] ?? slug}.png`) });
-    console.log("wrote", `public/work/${slug}.png`);
+    await page_.screenshot({ path: path.join(outDir, `${slug}-cover.png`) });
+    console.log("wrote", `public/work/${slug}-cover.png`);
   }
   await browser.close();
 })();

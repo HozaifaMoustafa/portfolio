@@ -23,6 +23,8 @@ A calm desert sky with warm lights below: scattered points of data joined into s
 
 Five exceptions: `/work/stc-tv/dashboard` uses STC's own colours through the `.stc` wrapper, and `/work/samsung-reviews/dashboard` uses Samsung's blue beside Amazon's orange through `.reviews`. There orange (`--bad`) means unhappy buyers and nothing else; a selection stays blue. The taxi dashboard and pipeline are the third (`.taxi`): cab yellow, black and the checker stripe, Inter headings, never New York City's or the TLC's logo. The live Wikipedia dashboard is paper, ink and link blue (`.wiki`): blue is a person, grey is a bot, and Wikipedia's W opens the heading as a two-line drop cap (`WithW.tsx`). UpHeal's page wears the teal and mint of its team's logo (`.upheal`).
 
+**One sky, each project in its colour.** The layout, type and night sky stay ours; the colour is the project's. `color` in `projects.ts` is its star on the work map, `look` the class on its case study, and `LOOKS` in `scripts/make-project-covers.js` its cover. The rest of the site keeps the feather blue.
+
 Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). **Night is the default** (Hozaifa tried light as the default on 2026-12-28 and went back the same day); a **light theme** (nav button, "Light theme" in More on phones) is the visitor's choice. The Halcyon Continent keeps its own dark look. The work map is a piece of night sky (`.night-panel`: navy, starlight stars) in **both** themes, like the covers; never tint it another colour.
 
 **Light theme** (`:root[data-theme="light"]` in `globals.css`): the token *names* stay and the values change, so components never ask which theme is on. `night` is the page (`#fdfcf9`), `night-deep` the brand's starlight paper (`#f4efe2`), `starlight` the ink (`#13162e`), `feather` `#2f62b8`. Use tokens, never hex, in components. Text on a filled `feather-deep` button is `text-on-accent` (same in both). `night-only` / `light-only` show an element in one theme. Covers, the work map and the door to Halcyon stay dark on purpose; the framed taxi dashboard follows the theme; `/halcyon` ignores the theme.
@@ -48,6 +50,7 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - Motion explains something: data travelling, stars assembling, a path being drawn. No decorative bouncing.
 - Use ease `power3.out` for entrances and `none` for scrubbed scroll. Durations 0.6–1.2 s.
 - One pinned scroll story per page at most.
+- **Opening a project** plays its own motion (`src/lib/openings.ts`, `OpeningLink`): its pieces cover the screen in 0.7 s, the page changes underneath, and they clear in 0.7 s. New projects get their own, built from their data. Reduced motion and new tabs open plainly.
 - `prefers-reduced-motion`: every animation has a static end state that is shown instead.
 - Animate only `transform` and `opacity`. Never animate filters or blurs on large areas.
 

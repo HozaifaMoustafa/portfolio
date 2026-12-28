@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import OpeningLink from "@/components/OpeningLink";
 import ThemeLogo from "@/components/ThemeLogo";
 import Gallery from "@/components/gallery/Gallery";
 import { GALLERY } from "@/components/gallery/items";
@@ -147,9 +148,9 @@ export function SelectedCard({ project, wide, stars }: { project: Project; wide?
         </div>
         {project.mark && <ThemeLogo logo={project.mark} className="mt-5 h-10 w-auto max-w-28 self-start object-contain" />}
         <h3 className="mt-4 font-serif text-2xl font-semibold tracking-tight">
-          <Link href={projectHome(project)} className="after:absolute after:inset-0 after:rounded-2xl">
+          <OpeningLink slug={project.slug} href={projectHome(project)} className="after:absolute after:inset-0 after:rounded-2xl">
             {project.title}
-          </Link>
+          </OpeningLink>
         </h3>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.oneLiner}</p>
         {project.headline && (
@@ -203,9 +204,9 @@ export function SideRow({ project, stars }: { project: Project; stars?: number }
         <div>
         <p className="font-serif text-xl font-semibold tracking-tight">
           {project.caseStudy ? (
-            <Link href={projectHome(project)} className="no-underline! after:absolute after:inset-0">
+            <OpeningLink slug={project.slug} href={projectHome(project)} className="no-underline! after:absolute after:inset-0">
               {project.title}
-            </Link>
+            </OpeningLink>
           ) : (
             project.title
           )}

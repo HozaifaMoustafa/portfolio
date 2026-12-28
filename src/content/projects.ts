@@ -87,12 +87,17 @@ export type Project = {
   logos?: (LogoFile & { alt: string })[];
   /** The project's own small mark, next to its name in lists. Real logos have no frame; the marks we drew have one. */
   mark?: LogoFile;
+  /** Its colour as a star on the map, and the class that gives its case study its colours (globals.css). */
+  color: string;
+  look?: string;
   caseStudy?: CaseStudy;
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "upheal-rag",
+    color: "#5fd0c9",
+    look: "upheal",
     mark: { src: "/work/upheal-mark.svg", dark: "/logos/dark/upheal-mark.svg", width: 980, height: 1010 },
     title: "UpHeal: clinical RAG planner",
     tier: "selected",
@@ -103,7 +108,7 @@ export const PROJECTS: Project[] = [
     disciplines: ["Data science & AI", "Data engineering"],
     stack: ["Python", "FastAPI", "ChromaDB", "sentence-transformers", "Supabase", "Docker"],
     repo: "Upheal1/Upheal-RAG-System",
-    image: "/work/upheal-cover-2.png",
+    image: "/work/upheal-rag-cover.png",
     logos: [{ src: "/work/upheal-logo.svg", dark: "/logos/dark/upheal-logo.svg", alt: "UpHeal", width: 1740, height: 1580 }],
     caseStudy: {
       question:
@@ -129,6 +134,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "nyc-taxi-weather",
+    color: "#f7b500",
+    look: "taxi",
     mark: { src: "/marks/nyc-taxi.svg", width: 96, height: 96 },
     title: "NYC taxi × weather pipeline",
     tier: "selected",
@@ -145,7 +152,7 @@ export const PROJECTS: Project[] = [
       label: "Open the dashboard",
     },
     headline: { value: "43.6M", label: "taxi rides, a full year" },
-    image: "/work/nyc-taxi-weather.png",
+    image: "/work/nyc-taxi-weather-cover.png",
     // Facts from the repo's README and docs/progress.md (weeks 1-18). Update as weeks land.
     caseStudy: {
       question: "How do rain, temperature and wind change NYC taxi demand, trip length, fares and tips across zones and hours?",
@@ -199,6 +206,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "stc-tv",
+    color: "#b56bff",
+    look: "stc",
     mark: { src: "/work/stc-logo.svg", dark: "/work/stc-logo-white.svg", width: 1000, height: 500 },
     title: "STC TV viewing analytics",
     tier: "selected",
@@ -210,7 +219,7 @@ export const PROJECTS: Project[] = [
     stack: ["Python", "pandas", "statsmodels", "scikit-learn", "Matplotlib"],
     repo: "HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System",
     live: { url: "/work/stc-tv/dashboard", label: "Open the dashboard" },
-    image: "/work/stc-tv.png",
+    image: "/work/stc-tv-cover.png",
     logos: [{ src: "/work/stc-logo.svg", dark: "/work/stc-logo-white.svg", alt: "stc", width: 1000, height: 500 }],
     caseStudy: {
       question: "What do STC TV viewers actually watch, where is watch time heading, and what should each viewer see next?",
@@ -323,6 +332,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "media-monitoring",
+    color: "#f08fb8",
+    look: "media",
     mark: { src: "/marks/media-monitoring.svg", width: 96, height: 96 },
     title: "Arabic media-monitoring platform",
     tier: "side",
@@ -332,7 +343,7 @@ export const PROJECTS: Project[] = [
     headline: { value: "800+", label: "public figures tracked" },
     disciplines: ["Data engineering", "Data science & AI", "Product"],
     stack: ["Python", "FastAPI", "Redis/RQ", "PostgreSQL + pgvector", "GLiNER", "Arabic BERT", "Docker"],
-    image: "/work/media-monitoring.png",
+    image: "/work/media-monitoring-cover.png",
     caseStudy: {
       question: "How is each of 800+ public figures covered in Arabic news and social media, and how do people react?",
       data: [
@@ -356,6 +367,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "live-wiki-edits",
+    color: "#ffffff",
+    look: "wiki",
     mark: { src: "/work/wikipedia-w.webp", dark: "/logos/dark/wikipedia-w.webp", width: 400, height: 253 },
     title: "Live Wikipedia edits",
     tier: "side",
@@ -366,7 +379,7 @@ export const PROJECTS: Project[] = [
     repo: "HozaifaMoustafa/live-wiki-edits",
     live: { url: "/work/live-wiki-edits/dashboard", label: "Open the dashboard" },
     headline: { value: "0", label: "of 1,860 edits lost in a live crash test" },
-    image: "/work/live-wiki-edits.png",
+    image: "/work/live-wiki-edits-cover.png",
     // Facts from the repo's README and code, and week 18 of the taxi repo's docs/progress.md.
     caseStudy: {
       question: "People and bots change about 20 Wikipedia pages every second. What happens to those edits when a part of the pipeline crashes?",
@@ -410,6 +423,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "personal-os",
+    color: "#8f9bff",
     mark: { src: "/marks/personal-os.svg", width: 96, height: 96 },
     title: "personal-os",
     tier: "side",
@@ -423,6 +437,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "resume-latex",
+    color: "#ffdfb0",
     mark: { src: "/marks/resume-latex.svg", width: 96, height: 96 },
     title: "Resume LaTeX",
     tier: "side",
@@ -437,6 +452,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "paytrack",
+    color: "#3fd39a",
+    look: "paytrack",
     mark: { src: "/marks/paytrack.svg", width: 96, height: 96 },
     title: "PayTrack",
     tier: "side",
@@ -445,7 +462,7 @@ export const PROJECTS: Project[] = [
     disciplines: ["Product"],
     stack: ["Node.js", "Express", "React", "PostgreSQL"],
     // No live link: paytrack.vercel.app belongs to someone else (checked 2026-12-28). Add `href` once Hozaifa sends the real address.
-    image: "/work/paytrack.png",
+    image: "/work/paytrack-cover.png",
     // Facts from the private repo's README, code and commit history.
     caseStudy: {
       question: "When your salary comes late and in pieces, how much are you still owed?",
@@ -475,6 +492,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "samsung-reviews",
+    color: "#4d9bff",
+    look: "reviews",
     mark: { src: "/work/samsung-logo.webp", width: 723, height: 240 },
     title: "What makes Samsung phone buyers unhappy",
     tier: "side",
@@ -485,7 +504,7 @@ export const PROJECTS: Project[] = [
     stack: ["Python", "scikit-learn", "Keras", "MiniLM", "pandas"],
     repo: "HozaifaMoustafa/amazon-review-sentiment",
     live: { url: "/work/samsung-reviews/dashboard", label: "Open the dashboard" },
-    image: "/work/samsung-reviews.png",
+    image: "/work/samsung-reviews-cover.png",
     logos: [
       { src: "/work/samsung-logo.webp", alt: "Samsung", width: 723, height: 240 },
       { src: "/work/amazon-logo.webp", dark: "/logos/dark/amazon.webp", alt: "Amazon", width: 794, height: 240 },

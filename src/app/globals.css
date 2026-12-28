@@ -77,7 +77,14 @@
 
 /* A case study cover: the same sky as the drawing (scripts/make-project-covers.js), so its sides melt into the panel. */
 .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #13162e 0%, #0c0e20 85%); }
+/* The same sky in each project's colours: LOOKS in scripts/make-project-covers.js. */
+.taxi .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #1f1a08 0%, #0f0d06 85%); }
+.stc .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #280748 0%, #12021f 85%); }
+.reviews .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #042650 0%, #03122a 85%); }
+.wiki .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #1a1f24 0%, #0c0f12 85%); }
 .upheal .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #0e3034 0%, #081d20 85%); }
+.media .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #2a1c3e 0%, #150d20 85%); }
+.paytrack .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #0e3128 0%, #061a15 85%); }
 .cover-fade { mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
 
 /* The STC dashboard wears STC's colours: the logo's purple, and coral for whatever is selected. */
@@ -232,6 +239,60 @@
   --feather: #1c8286;
   --feather-soft: #17696d;
   --feather-deep: #1a7478;
+}
+
+/* The media platform's plum and pink, and PayTrack's green and gold, from their marks. */
+.media {
+  --night: #191024;
+  --night-deep: #120b1b;
+  --night-raised: #281b3a;
+  --line: #49375f;
+  --starlight: #f8f0fa;
+  --muted: #cdb9d8;
+  --dim: #b09cc0;
+  --dust: #7d688f;
+  --feather: #e58fb1;
+  --feather-soft: #f3b5cb;
+  --feather-deep: #a33f6b;
+}
+:root[data-theme="light"] .media {
+  --night: #fdfafc;
+  --night-deep: #f5edf4;
+  --night-raised: #ffffff;
+  --line: #e2d3e2;
+  --starlight: #2b2140;
+  --muted: #5d4d70;
+  --dim: #6d5d80;
+  --dust: #c5b2cc;
+  --feather: #a33f6b;
+  --feather-soft: #a33f6b;
+  --feather-deep: #a33f6b;
+}
+.paytrack {
+  --night: #0a231c;
+  --night-deep: #071a15;
+  --night-raised: #123a30;
+  --line: #28594b;
+  --starlight: #f1faf5;
+  --muted: #b0d3c6;
+  --dim: #93bbac;
+  --dust: #5b8a7b;
+  --feather: #f2c14e;
+  --feather-soft: #f7d586;
+  --feather-deep: #12705a;
+}
+:root[data-theme="light"] .paytrack {
+  --night: #f8fcfa;
+  --night-deep: #e8f3ee;
+  --night-raised: #ffffff;
+  --line: #cbe0d7;
+  --starlight: #0f3d33;
+  --muted: #446359;
+  --dim: #527167;
+  --dust: #a5c8ba;
+  --feather: #12705a;
+  --feather-soft: #12705a;
+  --feather-deep: #12705a;
 }
 
 /* The live Wikipedia dashboard: paper, ink and link blue. Blue is a person, grey is a bot. */
