@@ -13,8 +13,8 @@ export const COURSE_DESIGN =
   "Four tools, and each one ends in a capstone. Every team picks a business domain and keeps it for the whole course. Each domain is a fictional company with a client question, a messy dataset we built so every technique has real work to do, and an exact answer key. Designed with a co-instructor.";
 
 export type Role = { where: string; role: string; when: string; note?: string; href?: string;
-  /** The organisation's own logo, sent by Hozaifa. Always shown on white. */
-  logo?: { src: string; width: number; height: number };
+  /** The organisation's own logo, sent by Hozaifa. Shown on white, or on `tile` when the logo comes with its own background. */
+  logo?: { src: string; width: number; height: number; tile?: string };
   /** Sent by Hozaifa for this role. */
   photo?: { src: string; alt: string; caption: string; width: number; height: number };
 };
@@ -22,6 +22,7 @@ export type Role = { where: string; role: string; when: string; note?: string; h
 export const EXPERIENCE: Role[] = [
   {
     where: "Arcay",
+    logo: { src: "/logos/arcay.webp", width: 100, height: 100, tile: "#1f2227" },
     role: "Operation & automation engineer",
     when: "Jun 2026 – now",
     note: "Built the AI-agent booking system and ran operations for Arcay Studio, an AI agent for architectural engineering. Remote, KSA.",

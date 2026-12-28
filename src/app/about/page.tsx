@@ -41,7 +41,7 @@ function Timeline({ items }: { items: Role[] }) {
               </div>
               {r.logo && (
                 // Decorative: the name is right beside it.
-                <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-xl border border-line bg-[#ffffff] p-2">
+                <span className="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-[#ffffff] p-2" style={r.logo.tile ? { background: r.logo.tile, padding: 0 } : undefined}>
                   <Image src={r.logo.src} alt="" width={r.logo.width} height={r.logo.height} unoptimized className="max-h-full w-auto max-w-full object-contain" />
                 </span>
               )}
