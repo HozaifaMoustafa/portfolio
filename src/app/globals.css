@@ -109,36 +109,39 @@
   --pick: #ff375e;
 }
 
-/* The Samsung reviews dashboard: Samsung's logo blue, and coral for unhappy buyers only. What is selected stays blue and the rest goes grey. */
+/* The Samsung reviews dashboard: Samsung's blue beside Amazon's orange, on Amazon's dark ink.
+   Orange means unhappy buyers only; what is selected stays blue. On white the orange is deeper, so it can be read. */
 .reviews {
-  --night: #080d26;
-  --night-deep: #050818;
-  --night-raised: #101841;
-  --line: #29356f;
-  --starlight: #f2f4fd;
-  --muted: #b3bcdf;
-  --dim: #98a3cd;
-  --dust: #4a588f;
+  --night: #101822;
+  --night-deep: #0b1119;
+  --night-raised: #1a2532;
+  --line: #34455a;
+  --starlight: #f4f7fb;
+  --muted: #b9c4d3;
+  --dim: #9dabbf;
+  --dust: #4f6178;
   --feather: #5b9bea;
   --feather-soft: #93c0f7;
   --feather-deep: #1a5fb8;
   --pick: var(--feather);
-  --bad: #ff7a5c;
+  --bad: #ff9900;
+  --bad-text: #ff9900;
 }
 :root[data-theme="light"] .reviews {
   --night: #ffffff;
-  --night-deep: #f1f4fc;
+  --night-deep: #f3f5f8;
   --night-raised: #ffffff;
-  --line: #d6ddf2;
-  --starlight: #0c1440;
-  --muted: #465180;
-  --dim: #5c6794;
-  --dust: #b3bfe2;
+  --line: #d5dbe4;
+  --starlight: #0f1a28;
+  --muted: #465364;
+  --dim: #5b687a;
+  --dust: #b3bfce;
   --feather: #034ea2;
   --feather-soft: #034ea2;
   --feather-deep: #034ea2;
   --pick: var(--feather);
-  --bad: #c63d1f;
+  --bad: #dd7300;
+  --bad-text: #b85400;
 }
 
 /* The taxi project wears a New York cab's colours: yellow, black and the checker stripe. The look only, never the city's logo. */

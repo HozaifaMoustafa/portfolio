@@ -144,7 +144,7 @@ export default function Dashboard({ data: d }: { data: ReviewData }) {
             <p aria-live="polite" className="max-w-[34ch] text-balance font-sans text-[clamp(22px,2.6vw,30px)] font-semibold leading-snug tracking-tight">
               {lead ? (
                 <>
-                  {lead.name}: <span className="text-(--bad)">{Math.round(lead.bad * 100)}%</span> of unhappy buyers bring it up, against {Math.round(lead.other * 100)}% of everyone else.
+                  {lead.name}: <span className="text-(--bad-text)">{Math.round(lead.bad * 100)}%</span> of unhappy buyers bring it up, against {Math.round(lead.other * 100)}% of everyone else.
                 </>
               ) : (
                 "No subject clearly sets unhappy buyers apart here."

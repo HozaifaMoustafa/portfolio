@@ -3,6 +3,7 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import ProjectTabs from "@/components/ProjectTabs";
 import Dashboard, { type ReviewData } from "@/components/reviews/Dashboard";
+import SortReviews from "@/components/reviews/SortReviews";
 import ModelSection, { type ModelScores } from "@/components/reviews/ModelSection";
 import raw from "@/content/samsung-reviews.json";
 import models from "@/content/samsung-reviews-models.json";
@@ -31,23 +32,28 @@ export default function ReviewsDashboardPage() {
     <>
       <Nav />
       <main id="main" tabIndex={-1} className="reviews bg-night pt-20 text-starlight outline-none">
-        <header className="bg-[#034ea2] px-[max(5vw,16px)] pt-10 pb-14 text-[#ffffff]">
+        <header className="border-b-8 border-[#ff9900] bg-[#034ea2] px-[max(5vw,16px)] pt-6 pb-14 text-[#ffffff]">
           <div className="mx-auto max-w-6xl">
             <ProjectTabs slug="samsung-reviews" current="dashboard" />
-            <div className="mt-8 flex w-fit items-center gap-6 rounded-xl bg-[#ffffff] px-5 py-3">
-              <Image src="/work/samsung-logo.webp" alt="Samsung" width={723} height={240} unoptimized className="h-9 w-auto" />
-              <Image src="/work/amazon-logo.webp" alt="Amazon" width={794} height={240} unoptimized className="h-7 w-auto translate-y-0.5" />
+            <div className="grid items-end gap-x-14 gap-y-10 lg:grid-cols-[1fr_minmax(0,27rem)]">
+              <div>
+                <div className="mt-8 flex w-fit items-center gap-6 rounded-xl bg-[#ffffff] px-5 py-3">
+                  <Image src="/work/samsung-logo.webp" alt="Samsung" width={723} height={240} unoptimized className="h-9 w-auto" />
+                  <Image src="/work/amazon-logo.webp" alt="Amazon" width={794} height={240} unoptimized className="h-7 w-auto translate-y-0.5" />
+                </div>
+                <h1 className="mt-7 max-w-3xl text-balance font-sans text-[clamp(34px,4.6vw,58px)] font-bold leading-[1.05] tracking-tight">
+                  What makes Samsung phone buyers unhappy?
+                </h1>
+                <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-[#d3e2f5]">
+                  {models.reviews.toLocaleString("en-US")} Amazon reviews, {data.years[0]} to {data.years.at(-1)}. Filter them by phone and year, then try the model on your own words.
+                </p>
+                <a href="#model" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#ff9900] px-6 text-sm font-bold text-[#0f1111] transition-colors hover:bg-[#ffb84d]">
+                  Try the model
+                </a>
+                <p className="mt-6 text-sm text-[#d3e2f5]">An independent project by Hozaifa Moustafa and Asma Magdy, not a Samsung or Amazon product.</p>
+              </div>
+              <SortReviews total={models.reviews} unhappy={models.unhappy} />
             </div>
-            <h1 className="mt-7 max-w-3xl text-balance font-sans text-[clamp(34px,4.6vw,58px)] font-bold leading-[1.05] tracking-tight">
-              What makes Samsung phone buyers unhappy?
-            </h1>
-            <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-[#d3e2f5]">
-              {models.reviews.toLocaleString("en-US")} Amazon reviews, {data.years[0]} to {data.years.at(-1)}. Filter them by phone and year, then try the model on your own words.
-            </p>
-            <a href="#model" className="mt-6 inline-flex min-h-11 items-center rounded-full border border-[#ffffff]/60 px-5 text-sm font-medium transition-colors hover:bg-[#ffffff] hover:text-[#034ea2]">
-              Try the model
-            </a>
-            <p className="mt-6 text-sm text-[#d3e2f5]">An independent project by Hozaifa Moustafa and Asma Magdy, not a Samsung or Amazon product.</p>
           </div>
         </header>
         <div className="mx-auto max-w-6xl px-4 pt-8 pb-[clamp(72px,9vw,120px)] xl:px-0">
