@@ -275,7 +275,12 @@ function paytrack() {
   return page(`
     <div class="eyebrow">PayTrack · the real app, with sample numbers</div>
     <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">What am I still owed?</div>
-    <img src="data:image/png;base64,${shot}" style="position:absolute;left:96px;top:290px;width:1408px;border-radius:24px 24px 0 0;border:3px solid ${C.line};border-bottom:0">`, 61);
+    <!-- The top of the dashboard, framed whole: what is owed and the two charts (x 496-2432, y 225-1232 of the 2480 wide screenshot). -->
+    <div style="position:absolute;left:96px;top:262px;padding:32px;border-radius:24px;border:3px solid ${C.line};background:#0e111b">
+      <div style="position:relative;width:1181px;height:614px;overflow:hidden">
+        <img src="data:image/png;base64,${shot}" style="position:absolute;width:1512.8px;left:-302.6px;top:-137.3px">
+      </div>
+    </div>`, 61);
 }
 
 const COVERS = {

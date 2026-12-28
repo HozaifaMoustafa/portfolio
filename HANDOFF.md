@@ -593,6 +593,7 @@ Rules that apply throughout:
 - A star on the work map now **opens** its project (before, it only changed the card under the map). Touch: the first tap shows the card, the second opens it.
 - The framed taxi dashboard follows the site's theme. `scripts/sync-taxi-dashboard.sh` adds the light colours and stops if the chart colours in the taxi repo were renamed.
 - 404 pages inside a section (`/work/x`, `/notes/x`) kept the night theme for light visitors. Fixed with `RestoreTheme` (`src/lib/theme.ts`).
+- Case study covers never grow taller than the screen: `.cover-stage` caps the height at `100svh - 9rem` and `.cover-fade` melts the sides of the drawing into the same sky. The PayTrack cover frames its dashboard whole.
 - `/work/nyc-taxi-weather` was reported as not opening. The address itself always answered; the likely cause is the star that did not open anything.
 
 **2026-12-28 (cloud, PayTrack page, white stars, night default again)**

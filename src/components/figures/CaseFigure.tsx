@@ -14,7 +14,7 @@ const pct = (n: number) => `${Math.round(n * 100)}%`;
 /** The hover/focus note above a row. Kept in the DOM so screen readers read it with the row. */
 function Note({ text }: { text: string }) {
   return (
-    <span className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-max max-w-[min(18rem,80vw)] rounded-md border border-line bg-night-deep px-3 py-2 text-xs leading-snug text-starlight opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100 sm:left-[var(--label,4.5rem)]">
+    <span className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-max max-w-[min(18rem,100%)] rounded-md border border-line bg-night-deep px-3 py-2 text-xs leading-snug text-starlight opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100 sm:left-[var(--label,4.5rem)] sm:max-w-[min(18rem,calc(100%-var(--label,4.5rem)))]">
       <span className="sr-only">. </span>
       {text}
     </span>

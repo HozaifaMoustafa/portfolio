@@ -115,8 +115,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
           {p.image && (
             <div className="px-[max(5vw,16px)] pt-12">
-              <div className="relative mx-auto aspect-[16/10] max-w-6xl overflow-hidden rounded-2xl border border-line">
-                <Image src={p.image} alt="" fill priority sizes="(min-width: 1200px) 1152px, 100vw" className="object-cover" />
+              {/* The whole cover is always in view: as wide as the text, never taller than the space under the nav. */}
+              <div className="cover-stage mx-auto flex aspect-[16/10] max-h-[max(18rem,calc(100svh-9rem))] w-full max-w-6xl justify-center overflow-hidden rounded-2xl border border-line">
+                <div className="cover-fade relative aspect-[16/10] h-full max-w-full">
+                  <Image src={p.image} alt="" fill priority sizes="(min-width: 1200px) 1152px, 100vw" className="object-contain" />
+                </div>
               </div>
             </div>
           )}

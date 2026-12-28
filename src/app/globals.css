@@ -75,6 +75,10 @@
   --star-glow: #f4efe2;
 }
 
+/* A case study cover: the same sky as the drawing (scripts/make-project-covers.js), so its sides melt into the panel. */
+.cover-stage { background: radial-gradient(110% 90% at 60% 40%, #13162e 0%, #0c0e20 85%); }
+.cover-fade { mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+
 /* The STC dashboard wears STC's colours: the logo's purple, and coral for whatever is selected. */
 .stc {
   --night: #170628;
