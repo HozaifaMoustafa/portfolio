@@ -11,8 +11,8 @@ import WithW from "@/components/wiki/WithW";
 /** The first link covers the whole panel, so a click anywhere opens the project. Code and the scene's button sit above it. */
 function Doors({ item }: { item: GalleryItem }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      <OpeningLink slug={item.slug} href={item.href} className={`inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-base font-semibold transition-shadow duration-300 after:absolute after:inset-0 group-hover/panel:shadow-[0_0_0_6px_rgb(128_128_128/0.35)] ${item.button}`}>
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-5">
+      <OpeningLink slug={item.slug} href={item.href} className={`inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-base sm:px-6 font-semibold transition-shadow duration-300 after:absolute after:inset-0 group-hover/panel:shadow-[0_0_0_6px_rgb(128_128_128/0.35)] ${item.button}`}>
         {item.open}
         <span className="sr-only">: {item.title}</span>
         <span aria-hidden className="transition-transform duration-300 ease-out group-hover/panel:translate-x-1.5 motion-reduce:transition-none">→</span>
@@ -30,16 +30,18 @@ function Doors({ item }: { item: GalleryItem }) {
   );
 }
 
+/** Wide wordmarks, compact logos and small symbols get the same visual weight. */
+function size({ width, height }: { width: number; height: number }) {
+  if (width > height * 4) return "h-6 lg:h-9";
+  return width > height ? "h-11 sm:h-14 lg:h-24" : "h-9 sm:h-11 lg:h-16";
+}
+
 function Words({ item }: { item: GalleryItem }) {
   return (
     <div>
-      <p className="flex items-center gap-4 font-medium">
-        {item.mark && (
-          <Image src={item.mark.src} alt="" width={item.mark.width} height={item.mark.height} unoptimized className={item.mark.width > item.mark.height * 4 ? "h-4 w-auto lg:h-6" : "h-9 w-auto lg:h-14"} />
-        )}
-        {item.name}
-      </p>
-      <h3 className="mt-3 max-w-[16ch] text-balance font-serif text-[clamp(30px,4.4vw,62px)] font-semibold leading-[1.04] tracking-tight"><WithW text={item.question} /></h3>
+      {/* The logo says the name, so the question doesn't repeat it. */}
+      {item.mark && <Image src={item.mark.src} alt={item.logo ?? ""} width={item.mark.width} height={item.mark.height} unoptimized className={`mb-3 w-auto sm:mb-4 lg:mb-7 ${size(item.mark)}`} />}
+      <h3 className="max-w-[16ch] text-balance font-serif text-[clamp(30px,4.4vw,62px)] font-semibold leading-[1.04] tracking-tight"><WithW text={item.question} /></h3>
       <p className="mt-4 flex items-baseline gap-3 lg:mt-8">
         <span className="shrink-0 text-3xl font-bold tracking-tight lg:text-5xl">{item.value}</span>
         <span className="max-w-[24ch] leading-snug">{item.label}</span>
@@ -78,7 +80,7 @@ export default function Gallery() {
         <article key={item.slug} className={`group/panel relative top-0 flex min-h-svh cursor-pointer items-stretch px-[max(5vw,16px)] pt-24 pb-6 [@media(min-height:640px)]:sticky ${item.look}`}>
           <div className="mx-auto grid w-full max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:items-center">
             <Words item={item} />
-            <SceneCanvas kind={item.scene} active={active === i} className="h-full min-h-56 lg:h-[min(66svh,34rem)]" />
+            <SceneCanvas kind={item.scene} active={active === i} className="h-full min-h-48 lg:h-[min(66svh,34rem)]" />
           </div>
         </article>
       ))}
