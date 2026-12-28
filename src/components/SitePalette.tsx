@@ -16,6 +16,7 @@ const PAGES: PaletteItem[] = [
   { title: "Lab: inbox triage", href: "/lab/inbox-triage", hint: "Do, park or drop what is on your mind" },
   { title: "Lab", href: "/lab", hint: "Small tools you can use" },
   { title: "NYC taxi dashboard", href: "/work/nyc-taxi-weather/dashboard", hint: "Play a day of New York taxis" },
+  { title: "Live Wikipedia dashboard", href: "/work/live-wiki-edits/dashboard", hint: "Real edits, as they happen" },
   { title: "STC TV dashboard", href: "/work/stc-tv/dashboard", hint: "Explore a year of TV viewing" },
   { title: "Samsung reviews dashboard", href: "/work/samsung-reviews/dashboard", hint: "What unhappy phone buyers write about" },
   { title: "About", href: "/about", hint: "Experience, ventures, education" },

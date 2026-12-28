@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import ProjectTabs from "@/components/ProjectTabs";
+import PlayMonths from "@/components/stc/PlayMonths";
 import CertificateCard from "@/components/CertificateCard";
 import Dashboard, { type DashboardData } from "@/components/stc/Dashboard";
 import { CERTIFICATES } from "@/content/certificates";
@@ -48,7 +49,9 @@ export default function StcDashboardPage() {
           </div>
         </header>
         <div className="mx-auto max-w-6xl px-4 pt-8 pb-[clamp(72px,9vw,120px)] xl:px-0">
-          <div>
+          <PlayMonths data={{ months: data.months, titles: data.titles }} />
+          <div className="mt-[clamp(56px,7vw,88px)]">
+            <h2 className="mb-6 font-sans text-[clamp(28px,3.4vw,42px)] font-bold leading-[1.1] tracking-tight">Explore the fourteen months</h2>
             <Dashboard data={data} />
           </div>
 

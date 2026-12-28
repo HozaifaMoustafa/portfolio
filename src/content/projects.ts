@@ -354,6 +354,7 @@ export const PROJECTS: Project[] = [
     disciplines: ["Data engineering"],
     stack: ["Python", "Kafka", "PostgreSQL", "SQL", "Docker", "GitHub Actions"],
     repo: "HozaifaMoustafa/live-wiki-edits",
+    live: { url: "/work/live-wiki-edits/dashboard", label: "Open the dashboard" },
     headline: { value: "0", label: "of 1,860 edits lost in a live crash test" },
     image: "/work/live-wiki-edits.png",
     // Facts from the repo's README and code, and week 18 of the taxi repo's docs/progress.md.
