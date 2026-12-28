@@ -1,5 +1,7 @@
 import { getDb } from "@/lib/db";
-import { creditNames, detectEmbed, type Status, type SubmissionDoc } from "@/lib/showcase-db";
+import Embed from "@/components/showcase/Embed";
+import { detectEmbed } from "@/lib/showcase-link";
+import { creditNames, type Status, type SubmissionDoc } from "@/lib/showcase-db";
 import { review } from "@/app/admin/actions";
 
 /* The showcase review queue on /admin: pending, live and rejected submissions. */
@@ -126,6 +128,14 @@ function Card({ d }: { d: SubmissionDoc }) {
           />
         )}
       </div>
+      {embed && d.status !== "rejected" && (
+        <details className="mt-6 border-t border-line pt-5">
+          <summary className="cursor-pointer text-sm font-medium text-feather-soft">Check the live dashboard here</summary>
+          <div className="mt-4">
+            <Embed kind={embed.kind} src={embed.src} title={d.title} />
+          </div>
+        </details>
+      )}
       <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
         {d.status !== "approved" && (
           <Btn id={id} action="approve" tone="go">

@@ -7,7 +7,7 @@ import { underLimit } from "@/lib/admin-auth";
 import { alertHozaifa } from "@/lib/email";
 import { SITE } from "@/lib/site";
 import type { SubmissionDoc } from "@/lib/showcase-db";
-import { DOMAINS, TOOLS } from "@/content/showcase";
+import { DOMAINS, TOOLS, linkProblem, pastedLink } from "@/content/showcase";
 
 export type SubmitState =
   | { status: "idle" }
@@ -42,7 +42,11 @@ const schema = z
       .trim()
       .url("Paste a full link starting with https://")
       .refine((u) => u.startsWith("https://"), "The link must start with https://")
-      .max(500),
+      .max(500)
+      .superRefine((u, ctx) => {
+        const problem = linkProblem(u);
+        if (problem) ctx.addIssue({ code: "custom", message: problem });
+      }),
     team: lines(600, 8).refine((t) => t.length >= 1, "Add at least one name."),
     credit: z.enum(["full", "first", "team"], { error: "Choose how to credit your team." }),
     teamName: z.string().trim().max(60).optional(),
@@ -75,7 +79,7 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     company: form.get("company"),
     summary: form.get("summary"),
     findings: form.get("findings") ?? "",
-    link: form.get("link"),
+    link: pastedLink(String(form.get("link") ?? "")),
     team: form.get("team"),
     credit: form.get("credit"),
     teamName: form.get("teamName") || undefined,

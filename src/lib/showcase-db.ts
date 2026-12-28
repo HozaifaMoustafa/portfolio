@@ -2,7 +2,8 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
-import { SHOWCASE, embedSrc, type Domain, type EmbedKind, type ShowcaseEntry, type Tool } from "@/content/showcase";
+import { SHOWCASE, type Domain, type ShowcaseEntry, type Tool } from "@/content/showcase";
+import { detectEmbed } from "@/lib/showcase-link";
 
 /*
  * Student showcase submissions stored in MongoDB (collection "submissions", screenshots in "images").
@@ -38,14 +39,6 @@ export type SubmissionDoc = {
 
 export const SHOWCASE_TAG = "showcase";
 
-const EMBED_KINDS: EmbedKind[] = ["powerbi", "tableau", "looker", "streamlit", "hf"];
-
-/** Which embeddable service a share link belongs to, if any. */
-export function detectEmbed(link: string): { kind: EmbedKind; url: string } | undefined {
-  for (const kind of EMBED_KINDS) if (embedSrc(kind, link)) return { kind, url: link };
-  return undefined;
-}
-
 export function creditNames(doc: Pick<SubmissionDoc, "team" | "credit" | "teamName">): string[] {
   if (doc.credit === "team" && doc.teamName) return [doc.teamName];
   if (doc.credit === "first") return doc.team.map((n) => n.trim().split(/\s+/)[0]);
@@ -67,7 +60,8 @@ function linkLabel(link: string): string {
 }
 
 export function toEntry(doc: SubmissionDoc): ShowcaseEntry {
-  const embed = detectEmbed(doc.link);
+  const found = detectEmbed(doc.link);
+  const embed = found && { kind: found.kind, url: doc.link };
   const names = creditNames(doc);
   return {
     slug: doc.slug!,

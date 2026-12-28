@@ -78,6 +78,33 @@ export function embedSrc(kind: EmbedKind, raw: string): string | null {
   }
 }
 
+/** Power BI hands out a link and an <iframe> code. Either can be pasted: this keeps only the link inside. */
+export function pastedLink(raw: string): string {
+  const src = raw.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i)?.[1];
+  return (src ?? raw).trim().replace(/&amp;/g, "&");
+}
+
+/** What to do about a dashboard link that only opens for people signed in to the owner's workspace. Null if it's fine. */
+export function linkProblem(raw: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    return null;
+  }
+  const publish = "Open the report in Power BI and choose File, Embed report, Publish to web, then paste the link it gives you.";
+  if (/(^|\.)powerbi\.com$/.test(u.hostname) && !embedSrc("powerbi", raw)) {
+    return `This Power BI link only opens for people in your workspace. ${publish}`;
+  }
+  if (u.pathname.toLowerCase().endsWith(".pbix")) {
+    return `This is the Power BI file, so visitors can't open it in the browser. ${publish}`;
+  }
+  if (u.hostname.endsWith(".online.tableau.com")) {
+    return "This Tableau link needs a sign-in. Save the workbook to Tableau Public and paste that link.";
+  }
+  return null;
+}
+
 export const EMBED_LABEL: Record<EmbedKind, string> = {
   powerbi: "Power BI report",
   tableau: "Tableau dashboard",

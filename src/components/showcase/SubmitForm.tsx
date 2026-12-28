@@ -3,7 +3,9 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { submitProject, type SubmitState } from "@/app/showcase/submit/actions";
-import { DOMAINS, TOOLS } from "@/content/showcase";
+import Embed from "@/components/showcase/Embed";
+import { DOMAINS, TOOLS, linkProblem, pastedLink } from "@/content/showcase";
+import { detectEmbed } from "@/lib/showcase-link";
 import { toWebp } from "@/lib/to-webp";
 
 /*
@@ -86,6 +88,9 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
   const [credit, setCredit] = useState("full");
   const [cohort, setCohort] = useState("EraaSoft, 2026");
   const [shot, setShot] = useState<{ url: string; kb: number } | null>(null);
+  const [link, setLink] = useState("");
+  const embed = detectEmbed(link);
+  const problem = linkProblem(link);
   const fileRef = useRef<HTMLInputElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
   // When the visitor first saw the form (bots submit instantly). Set on the client only.
@@ -188,11 +193,32 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           </h2>
           <Field
             label="Project link"
-            hint='Power BI: File → Embed report → Publish to web. Tableau: your Tableau Public link. SQL or Python: GitHub or Kaggle. Excel: a Google Drive or OneDrive link set to "anyone with the link can view".'
+            hint='Power BI: File → Embed report → Publish to web, then paste the link or the embed code. This makes the report public to anyone. Tableau: your Tableau Public link. SQL or Python: GitHub or Kaggle. Excel: a Google Drive or OneDrive link set to "anyone with the link can view".'
             htmlFor="link"
-            error={f.link}
+            error={problem ?? f.link}
           >
-            <input id="link" name="link" type="url" required inputMode="url" placeholder="https://" className={field} aria-invalid={!!f.link} />
+            <input
+              id="link"
+              name="link"
+              type="text"
+              required
+              inputMode="url"
+              autoComplete="off"
+              placeholder="https://"
+              value={link}
+              onChange={(e) => setLink(pastedLink(e.target.value))}
+              className={field}
+              aria-invalid={!!(problem ?? f.link)}
+              aria-describedby={problem ?? f.link ? "link-error" : undefined}
+            />
+            {embed && (
+              <div className="mt-4">
+                <p className="mb-3 text-sm leading-relaxed text-dim">
+                  This is how it will look on the site. Load it and check that it opens before you send it.
+                </p>
+                <Embed key={embed.src} kind={embed.kind} src={embed.src} title="Your dashboard" />
+              </div>
+            )}
           </Field>
           <Field label="Screenshot (optional)" hint="One clear picture of your best page. PNG, JPG or WebP." htmlFor="screenshot" error={f.screenshot}>
             <input
