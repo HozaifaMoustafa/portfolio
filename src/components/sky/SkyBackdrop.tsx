@@ -13,8 +13,8 @@ import { skyPointer } from "./skyPointer";
  */
 
 const NIGHT_INKS = { star: new THREE.Color("#f4efe2"), feather: new THREE.Color("#4f86e0"), dust: new THREE.Color("#8d90c4") };
-// On the light theme the same sky is drawn in ink on paper: no additive light, dark stars.
-const LIGHT_INKS = { star: new THREE.Color("#13162e"), feather: new THREE.Color("#2f62b8"), dust: new THREE.Color("#9a94b4") };
+// On the light theme the map is a pale morning sky (--sky in globals.css) with white stars, so no additive light.
+const LIGHT_INKS = { star: new THREE.Color("#ffffff"), feather: new THREE.Color("#6f9bea"), dust: new THREE.Color("#ffffff") };
 
 function rng(seed: number) {
   return () => {

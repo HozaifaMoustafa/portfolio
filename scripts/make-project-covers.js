@@ -269,7 +269,17 @@ function media() {
     </svg>`, 37);
 }
 
+// ---------- PayTrack: the real dashboard, filled with sample numbers ----------
+function paytrack() {
+  const shot = fs.readFileSync(path.join(__dirname, "assets/paytrack-dashboard.png")).toString("base64");
+  return page(`
+    <div class="eyebrow">PayTrack · the real app, with sample numbers</div>
+    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">What am I still owed?</div>
+    <img src="data:image/png;base64,${shot}" style="position:absolute;left:96px;top:290px;width:1408px;border-radius:24px 24px 0 0;border:3px solid ${C.line};border-bottom:0">`, 61);
+}
+
 const COVERS = {
+  paytrack,
   "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
 
 (async () => {

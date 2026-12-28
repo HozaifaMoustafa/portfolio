@@ -587,13 +587,18 @@ Rules that apply throughout:
 - The GDSC core-team certificate and the longer Pharos Foresight dates (from LinkedIn: to Jul 2025) are on /about; the teaching resume still says Jun 2024.
 - Waiting for: ECPC and TIEC certificates (the Drive links aren't open to the connected account).
 
+**2026-12-28 (cloud, PayTrack page, white stars, night default again)**
+- New page `/work/paytrack`: what the app does, before any link out. The cover is a screenshot of the real app with sample numbers (`scripts/assets/paytrack-dashboard.png`).
+- **The old "Live app" link was wrong.** paytrack.vercel.app is another person's Next.js app that shares the name (our app is Vite, and none of its routes exist there). The link is removed. When Hozaifa sends the real address, add `href` and `hrefLabel: "Live app"` to the `paytrack` entry.
+- The PayTrack repo has a new landing page for signed-out visitors on the branch `feat/landing-showcase`, waiting for a merge. `frontend/vercel.json` there still has a placeholder for the backend address.
+
 **2026-12-28 (cloud, STC rerun on the original files)**
 - Hozaifa found the original STC files. The STC repo's code now ran on them for the first time; its README, figures and `results/real_extract.json` are new. The files are confidential: they stay in a private place Hozaifa controls, never in this repo, the STC repo or the site. Only aggregates are published.
 - The 2024 recorded numbers matched the files exactly. What changed is the reading: the session file is a thinned sample (not cut off), the daily file lacks weekends only, the falling trend is real, the "ratings" are session length in quartiles, and recent popularity beats item-KNN (a blend of both beats it on average).
 - The site now shows cleaned numbers (662,660 sessions): 9,529 / 3,259 viewers, 7.9 / 57.3 hours each. The 71% headline did not change. The resume needed no change.
 
 **2026-12-28 (cloud, light theme, taxi article draft)**
-- Light theme: `src/lib/theme.ts` (state, localStorage `theme`), `ThemeToggle.tsx` (nav, More on phones), tokens in `globals.css`, rules in DESIGN.md. **Light is the default since 2026-12-28** (Hozaifa asked): `data-theme="light"` is on `<html>` from the server, and the script in `layout.tsx` only removes it for a saved `night`. Both 3D skies have an ink-on-paper version.
+- Light theme: `src/lib/theme.ts` (state, localStorage `theme`), `ThemeToggle.tsx` (nav, More on phones), tokens in `globals.css`, rules in DESIGN.md. **Night is the default** (light was the default for a few hours on 2026-12-28, then Hozaifa changed it back). Both 3D skies have an ink-on-paper version.
 - `drafts/rain-and-taxis.md` + `drafts/rain-effect.svg`: article about how the rain effect went from +10.6% to +4.1%. **Not published: waiting for Hozaifa's review.** Every number is from the taxi repo's `docs/progress.md` and `docs/notes/`. To publish: move the figure to `public/notes/rain-effect.svg`, then put the text in /admin/notes (or in `articles.ts` with `source` made optional).
 
 **2026-12-28 (cloud, taxi at week 18, new project: live Wikipedia edits)**
@@ -646,7 +651,7 @@ Rules that apply throughout:
 - Arabian Academy ends Oct 2026 on both resumes. The heading now links github.com/HozaifaMoustafa and the portfolio.
 
 **2026-12-19 (cloud, answers + story rethink)**
-- Hozaifa's answers: PayTrack card OK and the app is live (https://paytrack.vercel.app). Fix the resume: yes. Arcay: show **Booking only**, as proof of AI agents in a real company (repo `Arcay-Ai/booking-product-`; access not granted to this session yet).
+- Hozaifa's answers: PayTrack card OK. (The address given then, paytrack.vercel.app, turned out on 2026-12-28 to be someone else's app.) Fix the resume: yes. Arcay: show **Booking only**, as proof of AI agents in a real company (repo `Arcay-Ai/booking-product-`; access not granted to this session yet).
 - Resume (`hozaifamoustafa-resume-latex`, commit aa3b323): STC "28%" removed and replaced with verified findings; UpHeal, Media Station (now "Arabic Media-Monitoring Platform") and PayTrack lines match the code. The STC date still says Aug 2024 (Hozaifa said "2023 I think"); not changed until confirmed. The original STC notebooks did use TF-IDF and SVD.
 - From the resume, useful for later sections: Data Analysis Instructor at Arabian Academy (400+ graduates, Sep 2025–now); Operation & Automation Engineer at Alshaya AI; "Amazon Reviews Sentiment Analysis" (Oct 2024, presented at ESPC IEEE) may be the Samsung research Hozaifa couldn't find.
 - PayTrack repo: branch `fix/node-ical-lock` (cf1da3b) upgrades node-ical to ^0.27.7 so clean installs work again, and keeps the 400 for broken repeat rules. 359 tests pass. Not merged; no PR opened.
@@ -780,7 +785,7 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | on site (Building now) |
 | 2 | Samsung products CX research on Amazon | not found | ? | Data science | skipped: Hozaifa couldn't find it |
 | 3 | Media Station (scraping, media, microservices) | private client repos (backend + frontend) | private | Scraping, microservices architecture | on site as "Arabic media-monitoring platform" (approved; no link, private) |
-| 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | card approved; live at https://paytrack.vercel.app; goes in the side-projects shelf |
+| 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | card approved; has a page at /work/paytrack; no live link until Hozaifa sends the real address |
 | 5 | Studio (Arcay): an architectural-engineer AI agent | `HozaifaMoustafa/arcay` is empty | private | AI agents, product | dropped: Hozaifa chose Booking only |
 | 6 | Booking (Arcay) | `Arcay-Ai/booking-product-` | private | AI agents in a real company | waiting: Hozaifa will give repo access (2026-12-21). Adding it failed: the Claude GitHub App needs access to the Arcay-Ai org (github.com/settings/installations, an org admin approves). Card shows no code or client data |
 | 7 | Resume LaTeX | `HozaifaMoustafa/hozaifamoustafa-resume-latex` | public | Open source (stars) | on site (Open source · maintained) |

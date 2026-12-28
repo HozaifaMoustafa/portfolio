@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from "react";
 
 /*
- * Light (the default) or night. The choice lives on <html data-theme> and in localStorage.
- * A script at the top of <body> (layout.tsx) sets it before the first paint, so a saved night theme never flashes white.
+ * Night (the default) or light. The choice lives on <html data-theme> and in localStorage.
+ * A script at the top of <body> (layout.tsx) sets it before the first paint, so a saved light theme never flashes dark.
  * Colours: the tokens in globals.css.
  */
 
@@ -18,7 +18,7 @@ function subscribe(cb: () => void) {
   return () => window.removeEventListener(EVENT, cb);
 }
 
-export const useTheme = (): Theme => useSyncExternalStore(subscribe, read, () => "light");
+export const useTheme = (): Theme => useSyncExternalStore(subscribe, read, () => "night");
 
 export function toggleTheme() {
   const next: Theme = read() === "light" ? "night" : "light";

@@ -432,12 +432,38 @@ export const PROJECTS: Project[] = [
     slug: "paytrack",
     title: "PayTrack",
     tier: "side",
-    status: "Live · built with a friend",
+    status: "Web app · built with a friend · 2026",
     oneLiner: "A web app that checks logged work hours against salary that arrives late and in pieces.",
     disciplines: ["Product"],
     stack: ["Node.js", "Express", "React", "PostgreSQL"],
-    href: "https://paytrack.vercel.app",
-    hrefLabel: "Live app",
+    // No live link: paytrack.vercel.app belongs to someone else (checked 2026-12-28). Add `href` once Hozaifa sends the real address.
+    image: "/work/paytrack.png",
+    // Facts from the private repo's README, code and commit history.
+    caseStudy: {
+      question: "When your salary comes late and in pieces, how much are you still owed?",
+      data: [
+        "Work sessions, added by hand, imported from a calendar file (.ics), or synced from Google Calendar.",
+        "Payments, recorded as they arrive, whatever the amount.",
+        "Every client has its own currency, rates and pay cycle, so two jobs never mix.",
+      ],
+      method: [
+        "Each session is priced by its type of work: per hour, per session, or a fixed amount for a milestone.",
+        "What you earned, minus what you received, is what you are owed. It updates with every session and payment.",
+        "Sessions are grouped into salary months that can start on any day. Each month has a window when the money is due, and after it the month counts as overdue.",
+      ],
+      shipped: [
+        "A dashboard that opens with one number: what you are still owed.",
+        "A PDF invoice for each salary month, and a formal payment request that lists the unpaid months with every session as evidence.",
+        "Overdue reminders inside the app and by email, and Excel export.",
+        "Private accounts, a free plan and a paid one. It installs on a phone like an app.",
+      ],
+      role: [
+        "My idea. It started as a small Python script that compared the hours in my calendar with the salary I received, and I built the first web app from it.",
+        "A friend then added accounts, several clients per user, the PDF documents, email alerts and the paid plan.",
+        "I added the calendar file import, the due dates, dark mode, phone install, the setup steps for new users, and most of the automatic tests.",
+        "The code is private.",
+      ],
+    },
   },
   {
     slug: "samsung-reviews",

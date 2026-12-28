@@ -94,12 +94,12 @@ function SkyMap({
     <svg viewBox={`0 0 ${box.w} ${box.h}`} className="absolute inset-0 h-full w-full" aria-hidden>
       <defs>
         <radialGradient id={`glow-${layout}`}>
-          <stop offset="0" stopColor="var(--star-glow)" stopOpacity=".55" />
+          <stop offset="0" stopColor="var(--star-glow)" stopOpacity=".7" />
           <stop offset="1" stopColor="var(--star-glow)" stopOpacity="0" />
         </radialGradient>
       </defs>
       {showDust &&
-        dots.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--dust)" opacity={s.o} />)}
+        dots.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--sky-dust)" opacity={s.o} />)}
 
       {/* The pipeline itself: the four stages joined in order. */}
       <path
@@ -157,7 +157,7 @@ function SkyMap({
           <g key={p.slug} data-sky-star>
             <g opacity={on(p) ? 1 : 0.25} style={{ transition: "opacity .3s" }}>
               <circle cx={x} cy={y} r={big ? 26 : 14} fill={`url(#glow-${layout})`} />
-              <circle cx={x} cy={y} r={big ? 7 : 4.2} fill="var(--starlight)" />
+              <circle cx={x} cy={y} r={big ? 7 : 4.2} fill="var(--star-core)" stroke="var(--star-edge)" strokeWidth="1.25" />
               {hot && <circle cx={x} cy={y} r={big ? 14 : 10} fill="none" stroke="var(--feather-soft)" strokeWidth="1.5" />}
             </g>
           </g>
@@ -213,7 +213,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
 
   return (
     <div ref={root} className="mt-12">
-      <div className="relative mx-auto aspect-[360/640] w-full max-w-md overflow-hidden rounded-3xl border border-line bg-night-deep md:aspect-[1000/460] md:max-w-none">
+      <div className="relative mx-auto aspect-[360/640] w-full max-w-md overflow-hidden rounded-3xl border border-line bg-[var(--sky)] md:aspect-[1000/460] md:max-w-none">
         {mode === "3d" && <SkyBackdrop active={inView} />}
         <div className="md:hidden">
           <SkyMap layout="m" focus={focus} filter={filter} showDust={mode !== "3d"} />
