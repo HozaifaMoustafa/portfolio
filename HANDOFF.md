@@ -427,7 +427,8 @@ Rules that apply throughout:
 **2026-12-28 (cloud, live form check)**
 - Sent one labelled test through each live form with a browser: contact (desktop), newsletter and showcase with a screenshot (phone). All saved; a bad email shows its error and keeps the answers; the pending project stays off `/showcase`; no console errors. They were the only entries in `messages`, `subscribers` and `submissions`.
 - `RESEND_API_KEY` is not set, so nothing emails Hozaifa about a new message or project: check `/admin` by hand until it is.
-- Open, small: on phones the "Thank you. Your project is in." heading lands partly under the header (the success box in `SubmitForm.tsx` has no `scroll-mt-28`).
+- Fixed: on phones the "Thank you. Your project is in." heading landed partly under the header; the success box in `SubmitForm.tsx` now has `scroll-mt-28`. To see that screen without saving anything, fill the hidden `website` field (the honeypot) and submit.
+- Hozaifa asked for chat replies in Arabic (2026-12-28).
 
 **2026-12-27 (cloud, Words, the right-to-left novel and its admin)**
 - **Words** (`/halcyon/words` and `/halcyon/words/[id]`): seven texts by Hozaifa in `src/content/words.ts`, wording exactly as sent; 20 plain spelling slips were corrected with Hozaifa's OK (don't change more without asking). "Ayn" in the loneliness text is an imaginary character. Each has its own scene in `src/lib/halcyon/scenes/` drawn in code on a canvas. The text is cut into steps (`data-step`); each step that reaches the reading line adds its objects (`on(k)` in a scene is how far step k has arrived). `Painting.tsx` runs them. New text: add it to `WORKS`, write a scene, register it in `SCENES`.

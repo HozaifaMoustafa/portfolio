@@ -107,7 +107,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
 
   if (state.status === "ok") {
     return (
-      <div ref={topRef} className="mt-10 rounded-3xl border border-line bg-night-raised/40 p-8 md:p-12" role="status">
+      <div ref={topRef} className="mt-10 scroll-mt-28 rounded-3xl border border-line bg-night-raised/40 p-8 md:p-12" role="status">
         <p className="font-serif text-3xl font-semibold tracking-tight">Thank you. Your project is in.</p>
         <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted">
           I&apos;ll review it and reply by email. Once it&apos;s approved, it gets its own page on the showcase that you can share.
