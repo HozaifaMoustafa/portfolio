@@ -13,7 +13,7 @@ All code for round 2 is done and live (Phases 1–9, see the Round 2 plan and th
 
 **Next steps, in order:**
 1. ~~`MONGODB_URI`~~ done. ~~`ADMIN_PASSWORD`~~ done (2026-12-27). Never ask for or print these values in chat.
-2. Open `/admin`, log in, then one live test each: showcase submission (submit, approve, delete), a contact message (shows in /admin → Messages), a subscription.
+2. Live forms: **sending works** (2026-12-28; contact, newsletter and showcase each saved to the database). Still to do by Hozaifa in `/admin`: approve then delete the test project, and delete the test message and subscriber (all from `forms-test-1228@example.com`).
 3. Later keys, each turns on one feature: `RESEND_API_KEY` (email alerts; Resend account with hozaifa.dev@gmail.com), `GITHUB_TOKEN` (fine-grained, public, read-only; star field), `ANTHROPIC_API_KEY` (Ask; optional `ASK_DAILY_CAP`, default 200), `EMAIL_FROM` once a domain is verified in Resend.
 4. ~~/now~~ approved by Hozaifa on 2026-12-21 and live (`approved: true` in `src/content/now.ts`). Edits from now on go through /admin → Now.
 5. ~~Function region~~ done 2026-12-21: `vercel.json` sets `"regions": ["sin1"]` (Singapore, next to the Atlas cluster). Hozaifa approved.
@@ -423,6 +423,11 @@ Rules that apply throughout:
 3. Skills this site was built with: `frontend-design` (pages), `impeccable` (critique and polish), `gsap-react` + `gsap-scrolltrigger` (motion), `threejs-react-three-fiber` (3D), `dataviz` (charts), `claude-api` (Ask my work). The last two come with Claude Code.
 
 ## Session log
+
+**2026-12-28 (cloud, live form check)**
+- Sent one labelled test through each live form with a browser: contact (desktop), newsletter and showcase with a screenshot (phone). All saved; a bad email shows its error and keeps the answers; the pending project stays off `/showcase`; no console errors. They were the only entries in `messages`, `subscribers` and `submissions`.
+- `RESEND_API_KEY` is not set, so nothing emails Hozaifa about a new message or project: check `/admin` by hand until it is.
+- Open, small: on phones the "Thank you. Your project is in." heading lands partly under the header (the success box in `SubmitForm.tsx` has no `scroll-mt-28`).
 
 **2026-12-27 (cloud, Words, the right-to-left novel and its admin)**
 - **Words** (`/halcyon/words` and `/halcyon/words/[id]`): seven texts by Hozaifa in `src/content/words.ts`, wording exactly as sent; 20 plain spelling slips were corrected with Hozaifa's OK (don't change more without asking). "Ayn" in the loneliness text is an imaginary character. Each has its own scene in `src/lib/halcyon/scenes/` drawn in code on a canvas. The text is cut into steps (`data-step`); each step that reaches the reading line adds its objects (`on(k)` in a scene is how far step k has arrived). `Painting.tsx` runs them. New text: add it to `WORKS`, write a scene, register it in `SCENES`.
