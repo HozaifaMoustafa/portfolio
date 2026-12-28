@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import data from "@/content/taxi-hours.json";
+import { drawCab } from "@/lib/draw-cab";
 
 /*
  * A day of New York taxis in 24 seconds. One cab on the road is 100 rides an hour, so the road fills and empties
@@ -47,37 +48,6 @@ function roadFor(width: number): Road {
   const perLane = Math.max(4, Math.min(Math.floor((width + 60) / 48), Math.ceil(CABS / 6)));
   const lanes = Math.ceil(CABS / perLane);
   return { lanes, perLane, laneHeight: lanes > 8 ? 24 : 36, order: shuffled(lanes * perLane) };
-}
-
-function drawCab(c: CanvasRenderingContext2D, x: number, y: number, dir: number, alpha: number, dark: number) {
-  c.save();
-  c.translate(x, y);
-  c.scale(dir, 1);
-  if (dark > 0.05) {
-    const beam = c.createLinearGradient(16, 0, 46, 0);
-    beam.addColorStop(0, `rgba(255,240,190,${0.5 * dark * alpha})`);
-    beam.addColorStop(1, "rgba(255,240,190,0)");
-    c.fillStyle = beam;
-    c.beginPath();
-    c.moveTo(16, -5);
-    c.lineTo(46, -10);
-    c.lineTo(46, 10);
-    c.lineTo(16, 5);
-    c.fill();
-  }
-  c.globalAlpha = alpha;
-  c.fillStyle = "#f7b500";
-  c.beginPath();
-  c.roundRect(-17, -8, 34, 16, 5);
-  c.fill();
-  c.fillStyle = "#161204";
-  c.beginPath();
-  c.roundRect(5, -6, 5, 12, 1.5);
-  c.roundRect(-12, -5.5, 4, 11, 1.5);
-  c.fill();
-  c.fillStyle = "#fffbe9";
-  c.fillRect(-3.5, -3, 4, 6);
-  c.restore();
 }
 
 export default function PlayTheDay() {

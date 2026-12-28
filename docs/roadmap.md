@@ -20,7 +20,8 @@ Finished items are deleted from this list.
 
 ## Ready to build
 
-- [ ] Then a gallery of the dashboards on the home page (idea agreed with Hozaifa first).
+- [ ] Home gallery: Hozaifa picks one of `/gallery-examples/1` to `3` (staging only). Put it in place of the home page's project cards, then delete the examples.
+- [ ] A logo for each project: the original where one exists, a simple new mark where none does (Personal OS).
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
 - [ ] Design review of the STC dashboard, like the Samsung one.
 - [ ] Work-card covers repeat a headline above the card title.

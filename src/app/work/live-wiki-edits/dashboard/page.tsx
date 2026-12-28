@@ -3,6 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import ProjectTabs from "@/components/ProjectTabs";
 import LiveEdits from "@/components/wiki/LiveEdits";
+import WithW from "@/components/wiki/WithW";
 
 /* The live Wikipedia dashboard. The feed comes to the visitor's browser; the project's Kafka pipeline isn't running behind it, and the page says so. */
 
@@ -31,7 +32,7 @@ export default function WikiDashboardPage() {
           <div className="mx-auto max-w-6xl">
             <ProjectTabs slug="live-wiki-edits" current="dashboard" />
             <h1 className="mt-8 max-w-4xl text-balance font-serif text-[clamp(36px,5vw,64px)] font-semibold leading-[1.04] tracking-tight">
-              Who is editing Wikipedia right now?
+              <WithW text="Who is editing Wikipedia right now?" />
             </h1>
             <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">People and bots, in every language, at this second.</p>
           </div>
@@ -67,7 +68,7 @@ export default function WikiDashboardPage() {
                 Wikimedia&apos;s public feed
               </a>{" "}
               directly, not through my pipeline, which runs on one computer. Nothing is saved, and user names and page titles aren&apos;t shown. This is an
-              independent project: the Wikimedia Foundation didn&apos;t make or review it.
+              independent project: the Wikimedia Foundation didn&apos;t make or review it, and Wikipedia and its W are the foundation&apos;s trademarks.
             </p>
           </section>
         </div>
