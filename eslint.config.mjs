@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copied from the profile repo, and old prototypes: not part of the site.
+    "brand/**",
+    "docs/red-world/**",
   ]),
 ]);
 

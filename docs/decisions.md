@@ -1,0 +1,48 @@
+# Decisions
+
+What Hozaifa decided, so nobody undoes it by accident. Newest rule wins; replace an entry instead of adding a second one.
+
+## Facts and wording
+
+- Nothing invented: every number on a project page comes from that project's own outputs.
+- **Role at Arcay:** Operation & Automation Engineer. The company is "Arcay", not "Arcay AI".
+- **Ventures:** name only Arcay and Paradox Academy, briefly. Don't add others.
+- **STC** is a virtual work experience through Misk Skills, never an internship.
+- **Teaching:** the course and the roadmap come from all of Hozaifa's teaching, not one employer. No per-class numbers.
+- One email everywhere: hozaifa.dev@gmail.com.
+- Text by Hozaifa (Words, the article from Medium) stays exactly as written. Ask before fixing even a typo.
+
+## People
+
+- Refer to Hozaifa by name or in the first person on the site.
+- Don't name teammates without asking. Named with approval: **Asma Magdy**, joint author of the data analysis roadmap and of the Samsung reviews project, where both worked on every part, and Sara Beshir for the published review.
+- No personal photo, apart from the two event photos on /about, cropped to show only Hozaifa.
+
+## Private and confidential
+
+This repo is public.
+
+- **STC:** the original files are confidential. Totals only. Titles need 100 viewers, monthly cells 10.
+- **Samsung reviews:** the review text, the paper and the IEEE form stay out of every repo. Counts and word weights only.
+- **Course files and the `roadmaps` repo:** never linked, never copied. A student project on the course files shows a screenshot, not a live dashboard.
+- **Media monitoring:** client work. No client name, people, data or screenshots.
+- **The novel:** no title, character or story text in the repo. Chapters go through `/admin/novel`, and only Hozaifa publishes.
+
+## Projects
+
+- Home shows three case studies: UpHeal, NYC taxi, STC TV. The rest are under "More projects".
+- UpHeal is the lead project.
+- **Samsung reviews:** simple word weights (62%) beat deep learning (59%). Say it that way.
+- **PayTrack:** no live link. paytrack.vercel.app is someone else's app.
+- Work in progress says "Building now". Resume LaTeX says "Open source · maintained".
+- A company logo appears only with a file Hozaifa sent, next to real work, and with the line that the project is independent.
+
+## Design
+
+- Night is the default theme. Light is the visitor's choice.
+- The STC and Samsung dashboards wear those companies' colours. Everything else is Desert Night, and Halcyon keeps its own look.
+- In Halcyon: a red treasure map reached through the stars, flat black and white chess, Für Elise only, no hosted songs under copyright. The map shows games as decoration, with our own art.
+
+## Search
+
+- Keep both Google verifications: the tag in `layout.tsx` and `public/google30f023b5f7c07a3a.html`.

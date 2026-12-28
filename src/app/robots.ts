@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
-// Preview deployments stay out of search results; only the live site is indexed.
+// Staging and previews stay out of search results (see also the noindex header in next.config.ts).
 export default function robots(): MetadataRoute.Robots {
   if (process.env.VERCEL_ENV === "preview") {
     return { rules: { userAgent: "*", disallow: "/" } };

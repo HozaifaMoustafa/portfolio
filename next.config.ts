@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     "/notes/[slug]/opengraph-image": ["./src/lib/og/fonts/*.ttf", "./public/brand/mark-night-transparent.svg"],
     "/showcase/[slug]/opengraph-image": ["./src/lib/og/fonts/*.ttf", "./public/brand/mark-night-transparent.svg"],
   },
+  // Staging and previews must never show up in search results.
+  headers: async () => (process.env.VERCEL_ENV === "preview" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] : []),
   turbopack: {
     rules: {
       "*.css": {

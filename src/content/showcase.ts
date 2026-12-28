@@ -1,7 +1,7 @@
 /*
  * Student showcase: data projects students build with Hozaifa, from the courses or from outside them.
  *
- * Rules (see HANDOFF.md → "Student showcase"):
+ * Rules (see docs/architecture.md → "How the student showcase works"):
  * - Only real student work, added after Hozaifa approves it. Never sample or placeholder entries.
  * - Every entry records the team's consent (who agreed and when). No consent, no entry.
  * - Names exactly as the students asked to be shown (a team name is fine).
