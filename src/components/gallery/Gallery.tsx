@@ -30,17 +30,18 @@ function Doors({ item }: { item: GalleryItem }) {
   );
 }
 
-/** Wide wordmarks, compact logos and small symbols get the same visual weight. */
-function size({ width, height }: { width: number; height: number }) {
-  if (width > height * 4) return "h-6 lg:h-9";
-  return width > height ? "h-11 sm:h-14 lg:h-24" : "h-9 sm:h-11 lg:h-16";
-}
-
 function Words({ item }: { item: GalleryItem }) {
   return (
     <div>
-      {/* The logo says the name, so the question doesn't repeat it. */}
-      {item.mark && <Image src={item.mark.src} alt={item.logo ?? ""} width={item.mark.width} height={item.mark.height} unoptimized className={`mb-3 w-auto sm:mb-4 lg:mb-7 ${size(item.mark)}`} />}
+      {item.name ? (
+        <p className="mb-3 flex items-center gap-4 font-medium">
+          {item.mark && <Image src={item.mark.src} alt="" width={item.mark.width} height={item.mark.height} unoptimized className="h-9 w-auto lg:h-14" />}
+          {item.name}
+        </p>
+      ) : (
+        // The logo says the name, so nothing repeats it.
+        item.mark && <Image src={item.mark.src} alt={item.logo ?? ""} width={item.mark.width} height={item.mark.height} unoptimized className={`mb-3 w-auto sm:mb-4 lg:mb-7 ${item.mark.width > item.mark.height * 4 ? "h-6 lg:h-9" : "h-11 sm:h-14 lg:h-24"}`} />
+      )}
       <h3 className="max-w-[16ch] text-balance font-serif text-[clamp(30px,4.4vw,62px)] font-semibold leading-[1.04] tracking-tight"><WithW text={item.question} /></h3>
       <p className="mt-4 flex items-baseline gap-3 lg:mt-8">
         <span className="shrink-0 text-3xl font-bold tracking-tight lg:text-5xl">{item.value}</span>
