@@ -41,7 +41,7 @@ This repo is public.
 ## Design
 
 - Night is the default theme. Light is the visitor's choice.
-- The STC and Samsung dashboards wear those companies' colours, and the taxi project a New York cab's. Everything else is Desert Night, and Halcyon keeps its own look.
+- The STC and Samsung dashboards wear those companies' colours, and the taxi project a New York cab's. The TLC logo is a registered trademark: Hozaifa chose to publish without it. Everything else is Desert Night, and Halcyon keeps its own look.
 - In Halcyon: a red treasure map reached through the stars, flat black and white chess, Für Elise only, no hosted songs under copyright. The map shows games as decoration, with our own art.
 
 ## Search

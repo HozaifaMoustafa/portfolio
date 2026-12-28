@@ -21,7 +21,7 @@ A calm desert sky with warm lights below: scattered points of data joined into s
 | `dune` | `#d9c7a0` | Rare secondary detail (charts, second data series, the footer horizon) |
 | `alert` / `alert-soft` | `#f3a8a8` / `#f3c4c4` | **Status only**: errors and "fix first". Never decorative. |
 
-Three exceptions: `/work/stc-tv/dashboard` uses STC's own colours through the `.stc` wrapper, and `/work/samsung-reviews/dashboard` uses Samsung's blue through `.reviews`. There coral (`--bad`) means unhappy buyers and nothing else; a selection stays blue. The live part of the taxi case study is the third (`.taxi`): cab yellow, black and the checker stripe, Inter headings, with the city's logo only as the credit for its data (`TaxiSource.tsx`), next to the line that the project is independent.
+Three exceptions: `/work/stc-tv/dashboard` uses STC's own colours through the `.stc` wrapper, and `/work/samsung-reviews/dashboard` uses Samsung's blue through `.reviews`. There coral (`--bad`) means unhappy buyers and nothing else; a selection stays blue. The live part of the taxi case study is the third (`.taxi`): cab yellow, black and the checker stripe, Inter headings, never New York City's or the TLC's logo.
 
 Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). **Night is the default** (Hozaifa tried light as the default on 2026-12-28 and went back the same day); a **light theme** (nav button, "Light theme" in More on phones) is the visitor's choice. The Halcyon Continent keeps its own dark look. The work map is a piece of night sky (`.night-panel`: navy, starlight stars) in **both** themes, like the covers; never tint it another colour.
 
