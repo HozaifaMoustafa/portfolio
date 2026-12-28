@@ -5,7 +5,7 @@
  */
 export const NOW_DRAFT = {
   approved: true,
-  updated: "2026-12-21",
+  updated: "2026-12-28",
   body: `## Work
 
 Operation and automation engineer at **Arcay** since June 2026, remote. I built the AI-agent booking system for Arcay Studio, an AI agent for architectural engineering.
@@ -16,7 +16,7 @@ Teaching data analysis at **EraaSoft** since September 2026: Excel, Power BI, SQ
 
 ## Building
 
-The [NYC taxi × weather pipeline](/work/nyc-taxi-weather), in public, on a 23-week data engineering roadmap. The download script, the profiler and the Docker stack are done. Next: a data lake, BigQuery and dbt.
+The [NYC taxi × weather pipeline](/work/nyc-taxi-weather), in public, on a 23-week data engineering roadmap. Week 18 is done: a full year of rides, a monthly Airflow run, Databricks, and a [dashboard](/dashboards/nyc-taxi.html) you can open. The latest step was streaming: [live Wikipedia edits](/work/live-wiki-edits) through Kafka.
 
 ## On this site
 

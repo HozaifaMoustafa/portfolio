@@ -34,6 +34,7 @@ const ANCHOR_M: XY[] = [95, 245, 395, 545].map((y) => [34, y] as XY);
 const POS: Record<string, { d: XY; m: XY }> = {
   "media-monitoring": { d: [95, 150], m: [182, 66] },
   "nyc-taxi-weather": { d: [190, 270], m: [286, 124] },
+  "live-wiki-edits": { d: [225, 72], m: [108, 158] },
   "stc-tv": { d: [375, 185], m: [210, 240] },
   "upheal-rag": { d: [585, 105], m: [176, 372] },
   "samsung-reviews": { d: [695, 255], m: [282, 420] },
@@ -45,6 +46,7 @@ const POS: Record<string, { d: XY; m: XY }> = {
 const SHORT: Record<string, string> = {
   "media-monitoring": "Media monitoring",
   "nyc-taxi-weather": "NYC taxi × weather",
+  "live-wiki-edits": "Live wiki edits",
   "stc-tv": "STC TV",
   "upheal-rag": "UpHeal",
   "samsung-reviews": "Samsung reviews",

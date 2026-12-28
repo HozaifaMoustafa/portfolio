@@ -80,19 +80,26 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                     </li>
                   ))}
                 </ul>
-                {link ? (
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="justify-self-start rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-feather hover:text-feather-soft md:justify-self-end"
-                  >
-                    View on {link.label} <span aria-hidden>↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                ) : (
-                  <p className="text-sm text-dim md:text-right">Private code · happy to walk through it</p>
-                )}
+                <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-stretch md:text-center">
+                  {p.live && (
+                    <a href={p.live.url} className="rounded-full bg-starlight px-5 py-2.5 text-sm font-medium text-night transition-colors hover:bg-white">
+                      {p.live.label}
+                    </a>
+                  )}
+                  {link ? (
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="justify-self-start rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-feather hover:text-feather-soft md:justify-self-end"
+                    >
+                      View on {link.label} <span aria-hidden>↗</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <p className="text-sm text-dim md:text-right">Private code · happy to walk through it</p>
+                  )}
+                </div>
               </div>
             </div>
           </header>

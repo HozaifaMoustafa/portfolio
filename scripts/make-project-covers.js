@@ -43,14 +43,14 @@ const page = (body, seed) => `<!doctype html><html><head>
 ${body}
 </body></html>`;
 
-// ---------- NYC taxi × weather: the real planned pipeline, with what's built lit up ----------
+// ---------- NYC taxi × weather: the real pipeline ----------
 function taxi() {
   const stages = [
     { x: 230, label: "Trips +\nweather", sub: "TLC · Open-Meteo", done: true },
-    { x: 515, label: "Data\nlake", sub: "GCS", done: false },
-    { x: 800, label: "Ware-\nhouse", sub: "BigQuery", done: false },
-    { x: 1085, label: "Star\nschema", sub: "dbt", done: false },
-    { x: 1370, label: "Dash-\nboard", sub: "Looker Studio", done: false },
+    { x: 515, label: "Data\nlake", sub: "Databricks", done: true },
+    { x: 800, label: "Star\nschema", sub: "dbt", done: true },
+    { x: 1085, label: "Rain\neffect", sub: "Spark", done: true },
+    { x: 1370, label: "Dash-\nboard", sub: "43.6M rides", done: true },
   ];
   const y = 520;
   const nodes = stages.map((s, i) => {
@@ -67,17 +67,38 @@ function taxi() {
       <text x="${s.x}" y="${y + 168}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="${s.done ? C.soft : C.dim}">${s.sub}</text>`;
   }).join("");
   return page(`
-    <div class="eyebrow">Week 5 of 23 · built in public</div>
+    <div class="eyebrow">Week 18 of 23 · built in public</div>
     <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Rain, cabs<br>and fares.</div>
     <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
       <path d="M230 ${y + 230} H1370" stroke="${C.line}" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
       <text x="800" y="${y + 290}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="${C.dim}">Airflow · monthly run</text>
       ${nodes}
-      <g transform="translate(1180 220)">
-        <circle r="10" fill="${C.feather}"/><text x="26" y="10" font-size="28" fill="${C.muted}" font-family="Inter">built</text>
-        <circle cy="54" r="10" fill="none" stroke="${C.dust}" stroke-width="3" stroke-dasharray="4 4"/><text x="26" y="64" font-size="28" fill="${C.muted}" font-family="Inter">planned</text>
-      </g>
     </svg>`, 11);
+}
+
+// ---------- Live Wikipedia edits: the live run in the README, with one consumer killed ----------
+function wiki() {
+  const parts = [[400, 953], [540, 660], [680, 247]];
+  const dots = (y, n) => Array.from({ length: Math.round(n / 48) }, (_, i) => `<circle cx="${594 + i * 17}" cy="${y}" r="5.5" fill="${C.soft}"/>`).join("");
+  const box = (x, y, w, h, dead) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${dead ? "transparent" : "rgba(79,134,224,.16)"}" stroke="${dead ? C.dust : C.feather}" stroke-width="4" ${dead ? 'stroke-dasharray="10 10"' : ""}/>`;
+  const name = (x, y, t, c = C.star, size = 34) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="${size}" fill="${c}">${t}</text>`;
+  const mono = (x, y, t, c = C.dim) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" fill="${c}">${t}</text>`;
+  const wire = (d, dead) => `<path d="${d}" fill="none" stroke="${dead ? C.dust : C.feather}" stroke-width="4" ${dead ? 'stroke-dasharray="4 12" stroke-linecap="round"' : ""}/>`;
+  return page(`
+    <div class="eyebrow">Streaming with Kafka · Dec 2026</div>
+    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Crash it. Count again.</div>
+    <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
+      ${box(96, 450, 270, 180)}${name(231, 534, "Wikipedia")}${mono(231, 580, "live edits", C.soft)}
+      ${parts.map(([y]) => wire(`M366 540 C450 540 470 ${y} 556 ${y}`)).join("")}
+      ${parts.map(([y, n]) => `<rect x="556" y="${y - 40}" width="400" height="80" rx="20" fill="${C.raised}" stroke="${C.line}" stroke-width="3"/>${dots(y, n)}`).join("")}
+      ${mono(756, 780, "Kafka · 3 partitions")}
+      ${wire("M956 400 H1056")}${wire("M956 540 C1000 540 1010 430 1056 430")}${wire("M956 680 C1030 680 1000 470 1056 460")}${wire("M956 680 H1056", true)}
+      ${box(1056, 350, 210, 140)}${name(1161, 414, "Consumer", C.star, 32)}${mono(1161, 454, "takes over", C.soft)}
+      ${box(1056, 610, 210, 140, true)}${name(1161, 674, "Consumer", C.dim, 32)}${mono(1161, 714, "killed")}
+      ${wire("M1266 420 C1310 420 1296 540 1334 540")}
+      ${box(1334, 450, 170, 180)}${name(1419, 534, "Postgres", C.star, 30)}${mono(1419, 580, "rows", C.soft)}
+      <text x="96" y="908" font-family="Inter" font-size="34" fill="${C.muted}"><tspan fill="${C.star}" font-weight="600">1,860</tspan> edits sent, <tspan fill="${C.star}" font-weight="600">1,860</tspan> rows stored</text>
+    </svg>`, 29);
 }
 
 // ---------- STC TV: the real recorded numbers ----------
@@ -249,7 +270,7 @@ function media() {
 }
 
 const COVERS = {
-  "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
+  "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });

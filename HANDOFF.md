@@ -146,7 +146,7 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 A case study can carry `figures` in `src/content/projects.ts`; each names the step it sits under (`data`, `method` or `shipped`). `src/components/figures/CaseFigure.tsx` draws them as server-rendered HTML (no JavaScript): `kind: "bars"` is small multiples (one panel per measure, own scale, `max: 100` for percentages), `kind: "meters"` is part of a whole. Notes show on hover or keyboard/tap focus; every figure has a "Show as a table" view and a source line.
 
 - **Only numbers recorded in the project's own outputs.** STC uses `results/recorded_2024.json` from its repo (hand-copied 2024 notebook outputs): "How much of the data survived" under The data, "Movies vs. series, four ways" under What shipped.
-- No figure for UpHeal, media monitoring or the taxi pipeline: no recorded series worth a chart yet (the taxi profiling is single numbers). No line chart either: the only time series (STC Jan–Apr 2018) is missing 34 of 120 days, so monthly totals would mislead.
+- No figure for UpHeal or media monitoring: no recorded series worth a chart yet. No line chart either: the only time series (STC Jan–Apr 2018) is missing 34 of 120 days, so monthly totals would mislead.
 - One hue (feather) on night, labels on the axis instead of a legend, values in text colours (dataviz skill).
 
 ## How the now page works
@@ -571,6 +571,12 @@ Rules that apply throughout:
 - Reviews: Hozaifa is collecting them (friends, teachers, coworkers; one LinkedIn recommendation exists). Each needs: quote, full name, role + organisation, how they know Hozaifa, written OK to publish, optional photo/link. Build the Reviews section when the first 3 arrive.
 - **Student showcase (proposed; phase 1 built the same day, see above):** Hozaifa wants students (EraaSoft first) to publish their projects, and later a regional platform on a subdomain for anyone's data projects. Plan: phase 1 = curated showcase on this site (`/showcase`): a submission form → Hozaifa approves → entry in a content file; embeds from an allowlist (Tableau Public, Power BI "Publish to web", Looker Studio, GitHub, Kaggle, Streamlit, Hugging Face Spaces) inside sandboxed iframes, with a cover image fallback. Phase 2 = own app on a subdomain with accounts, uploads, moderation and a database. Needs: consent wording, a name, the domain.
 - Domain + email: Hozaifa wants a professional domain and email. Waiting on the domain choice (availability couldn't be checked from the cloud session). When the domain exists: point it at Vercel, change `SITE.url`, set up mail (Zoho free or Google Workspace, or Cloudflare Email Routing to Gmail), and Resend for a contact form.
+
+**2026-12-28 (cloud, taxi at week 18, new project: live Wikipedia edits)**
+- Scanned both repos. Taxi: `hozaifa/main` has weeks 1-18 merged and CI is green; `main` is still at week 2, so the card keeps linking to `tree/hozaifa/main`. Weeks 19-23 are not described in the repo.
+- `/work/nyc-taxi-weather` rewritten from the README and `docs/progress.md` (43.6M rides, rain and snow with their 95% ranges, the correction from +10.6%). BigQuery, GCS and Looker Studio are gone: the project uses Databricks.
+- The dashboard is copied into this site: `/dashboards/nyc-taxi.html`, because the repo's GitHub Pages link is not switched on. **After it is rebuilt in the taxi repo, run `scripts/sync-taxi-dashboard.sh`.** Projects have a new optional `live` link, shown as the first button on their page.
+- New side project `/work/live-wiki-edits` (Kafka, week 18 of the same roadmap). New covers for both, `/now` updated.
 
 **2026-12-19 (cloud, taxi gets its own page)**
 - Hozaifa asked why the taxi project didn't show under data engineering. Only case studies had proof links in "How I work" and their own pages (so Google had no taxi page to index).

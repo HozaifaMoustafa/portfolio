@@ -66,6 +66,8 @@ export type Project = {
   repo?: string;
   /** Where the outbound link goes when it isn't the repo's default branch (a branch, or a live app). */
   href?: string;
+  /** Something to open and try, hosted on this site. Shown first on the project's page. */
+  live?: { url: string; label: string };
   /** Label for the outbound link. Defaults to "GitHub". */
   hrefLabel?: string;
   license?: string;
@@ -244,36 +246,117 @@ export const PROJECTS: Project[] = [
     slug: "nyc-taxi-weather",
     title: "NYC taxi × weather pipeline",
     tier: "side",
-    status: "Building now · week 5 of 23",
+    status: "Building now · week 18 of 23",
     building: true,
-    oneLiner: "How does weather change NYC taxi demand, fares and tips? An end-to-end pipeline, built in public week by week.",
-    disciplines: ["Data engineering"],
-    stack: ["Bash", "Python", "PyArrow", "Docker", "PostgreSQL"],
-    planned: ["BigQuery", "dbt", "Airflow"],
+    oneLiner:
+      "Does weather change how New York takes taxis? A monthly pipeline over a full year of rides, from raw files to a public dashboard, built in public week by week.",
+    disciplines: ["Data engineering", "Analysis"],
+    stack: ["Python", "SQL", "PostgreSQL", "dbt", "Airflow", "Databricks", "PySpark", "Docker", "GitHub Actions"],
     repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
     href: "https://github.com/HozaifaMoustafa/nyc-taxi-weather-pipeline/tree/hozaifa/main",
-    headline: { value: "3.9M", label: "trips profiled in a single month" },
+    live: { url: "/dashboards/nyc-taxi.html", label: "Open the dashboard" },
+    headline: { value: "43.6M", label: "taxi rides, a full year" },
     image: "/work/nyc-taxi-weather.png",
-    // Facts from the repo's docs/progress.md (weeks 1-4). Update as weeks land.
+    // Facts from the repo's README and docs/progress.md (weeks 1-18). Update as weeks land.
     caseStudy: {
       question: "How do rain, temperature and wind change NYC taxi demand, trip length, fares and tips across zones and hours?",
       data: [
-        "NYC TLC yellow-taxi trips (monthly Parquet, 60–67 MB each), the taxi zone lookup and hourly weather from the Open-Meteo archive. All free, with no API keys.",
-        "A rerun-safe download script: each file is staged, checked (Parquet markers, CSV header) and only then moved into a year/month partition. Files it already has are skipped.",
-        "Profiling the September 2026 file (3,876,044 trips, 21 columns) caught trips dated back to 2009, a 232,644-mile trip and fares from −$1,800 to $9,999.70.",
+        "NYC TLC yellow-taxi trips, the taxi zone lookup and hourly weather from Open-Meteo. All free, with no API keys.",
+        "November 2025 to October 2026: 46,431,943 source rows, 43,598,300 clean rides.",
+        "Profiling one month caught trips dated back to 2009, a 232,644-mile trip and fares from −$1,800 to $9,999.70.",
+        "194,489 clean trips in August and September were in the source twice, once as a flex fare and once as a meter trip. Each ride now counts once.",
       ],
       method: [
-        "Raw files are never edited. Cleaning happens in code, driven by what the profiling found.",
-        "Postgres and pgAdmin run in Docker Compose, and a scripts image reproduces the profiling sample byte for byte (same sha256).",
-        "Next on the roadmap: a data lake, BigQuery, dbt staging and star-schema marts with tests, PySpark backfills and monthly Airflow runs.",
+        "Raw files are never edited. A rerun replaces a whole month in one step, so a crash halfway changes nothing.",
+        "dbt builds the star schema, one row per ride, on Postgres and on Databricks. Trips, sums and all 9.9 million trip keys of three months matched on both.",
+        "Airflow runs it every month. A separate check step stops bad data before it reaches the star schema, and a failed run can open a GitHub issue.",
+        "A Spark job compares rainy and snowy hours with dry hours of the same month, weekday and hour, and gives each answer a 95% range.",
       ],
       shipped: [
-        "So far: the download script, the profiler and the Docker stack, each merged through its own pull request.",
-        "A public progress log with every week's checks, findings and decisions, such as CloudFront answering 403, not 404, for a month that isn't published yet.",
-        "The goal is a dashboard that answers the weather question, refreshed every month.",
+        "Rain brings about 4% more rides (95% range −0.5% to +8.7%) and snow about 18% fewer (−38% to +5%). Both ranges include zero, so neither is certain.",
+        "The first answer, from two months, was +10.6%. A full year of data and the range corrected it.",
+        "A public dashboard to filter by month and borough, and a second one inside Databricks.",
+        "Lint and tests run on GitHub at every push, and every week has its own pull request, notes and entry in a public log.",
       ],
       role: [
-        "My build, week by week, on my own branch of a 23-week data engineering roadmap.",
+        "My build, week by week, on my own branch of a 23-week data engineering roadmap. Weeks 1 to 18 are merged.",
+        "Week 18 was a streaming side project with its own page: live Wikipedia edits.",
+      ],
+      figures: [
+        {
+          step: "method",
+          kind: "bars",
+          title: "One month of trips as CSV and as Parquet",
+          source: "Measured in week 14 on the September 2026 file (docs/progress.md).",
+          panels: [
+            {
+              title: "File size",
+              bars: [
+                { label: "CSV", value: 441, display: "441 MB" },
+                { label: "Parquet", value: 81, display: "81 MB", note: "5.4× smaller" },
+              ],
+            },
+            {
+              title: "Time to read one column",
+              bars: [
+                { label: "CSV", value: 279, display: "279 ms" },
+                { label: "Parquet", value: 13, display: "13 ms", note: "21× faster" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "live-wiki-edits",
+    title: "Live Wikipedia edits",
+    tier: "side",
+    status: "Streaming project · Dec 2026",
+    oneLiner: "Wikipedia's live feed of edits, streamed through Kafka into Postgres, and built to survive a crash without losing or double-counting one.",
+    disciplines: ["Data engineering"],
+    stack: ["Python", "Kafka", "PostgreSQL", "SQL", "Docker", "GitHub Actions"],
+    repo: "HozaifaMoustafa/live-wiki-edits",
+    headline: { value: "0", label: "of 1,860 edits lost in a live crash test" },
+    image: "/work/live-wiki-edits.png",
+    // Facts from the repo's README and code, and week 18 of the taxi repo's docs/progress.md.
+    caseStudy: {
+      question: "People and bots change about 20 Wikipedia pages every second. What happens to those edits when a part of the pipeline crashes?",
+      data: [
+        "Wikimedia's public feed of changes: one HTTP answer that never ends. No key and no account.",
+        "User names, page titles and comments are dropped before Kafka, so no personal data is ever stored.",
+        "If the feed breaks, the producer reconnects and asks for everything after the last event it saw.",
+      ],
+      method: [
+        "A Python producer sends each edit to a Kafka topic with three partitions. The key is the wiki, so all edits of one wiki stay in order.",
+        "Consumers share the partitions and write to Postgres in batches.",
+        "Each batch is saved in Postgres first, and only then marked as read in Kafka. After a crash the same edits can come again, but none are missing.",
+        "Every edit has an id from Wikimedia, and Postgres ignores an id it already has. So nothing counts twice.",
+      ],
+      shipped: [
+        "In a live run of 90 seconds, one of two consumers was killed. Kafka gave its work to the other after 10 seconds: 1,860 edits sent, 1,860 rows stored.",
+        "Half of the edits were in the table within 0.9 seconds.",
+        "Automatic tests kill a consumer during 40,000 edits, and crash one between the two steps. The counts are exact both times.",
+        "The whole thing starts with one Docker command, and SQL views show edits per minute, the busiest wikis and the delay.",
+      ],
+      role: ["My build, as week 18 of the data engineering roadmap behind the NYC taxi pipeline. It is for learning: one broker, on one computer."],
+      figures: [
+        {
+          step: "method",
+          kind: "bars",
+          title: "The price of keeping each wiki in order",
+          source: "The live run of 90 seconds in the repo's README: 1,860 edits.",
+          panels: [
+            {
+              title: "Edits per partition",
+              bars: [
+                { label: "Fullest", value: 953, display: "953", note: "51% of all edits: big wikis fill one partition" },
+                { label: "Middle", value: 660, display: "660" },
+                { label: "Emptiest", value: 247, display: "247" },
+              ],
+            },
+          ],
+        },
       ],
     },
   },
