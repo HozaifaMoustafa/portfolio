@@ -19,6 +19,7 @@ Finished items are deleted from this list.
 
 ## Ready to build
 
+- [ ] **Eden ISS:** listed as "just started" with a mark. Once Hozaifa settles the idea and the name, write its question, give it a cover, a case study and an opening motion. Only results that exist.
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
 - [ ] Design review of the STC dashboard, like the Samsung one.
 - [ ] Work-card covers repeat a headline above the card title.

@@ -38,7 +38,7 @@ export async function siteContext(): Promise<string> {
     const lines = [
       `## Project: ${p.title} (page: ${page})`,
       `Status: ${p.status}. ${p.oneLiner}`,
-      `Areas: ${p.disciplines.join(", ")}. Stack: ${p.stack.join(", ")}${p.planned?.length ? `. Planned: ${p.planned.join(", ")}` : ""}.`,
+      `Areas: ${p.disciplines.join(", ")}. Stack: ${p.stack.join(", ") || "not chosen yet"}${p.planned?.length ? `. Planned: ${p.planned.join(", ")}` : ""}.`,
     ];
     if (p.headline) lines.push(`Headline: ${p.headline.value} ${p.headline.label}.`);
     if (p.repo) lines.push(`Public code: https://github.com/${p.repo}`);

@@ -422,6 +422,20 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "eden-iss",
+    color: "#b5e853",
+    mark: { src: "/marks/eden-iss.svg", width: 96, height: 96 },
+    // A working title: more sources than EDEN ISS will be used, so the name may change (Hozaifa, 2026-12-28).
+    title: "Eden ISS",
+    tier: "side",
+    status: "Just started · research",
+    building: true,
+    oneLiner: "Early research on greenhouse sensor data. It starts with EDEN ISS, a test greenhouse for space in Antarctica, and will add more open sources.",
+    disciplines: ["Data science & AI", "Data engineering"],
+    stack: [],
+    repo: "HozaifaMoustafa/eden-iss",
+  },
+  {
     slug: "personal-os",
     color: "#8f9bff",
     mark: { src: "/marks/personal-os.svg", width: 96, height: 96 },
