@@ -50,7 +50,7 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - Motion explains something: data travelling, stars assembling, a path being drawn. No decorative bouncing.
 - Use ease `power3.out` for entrances and `none` for scrubbed scroll. Durations 0.6–1.2 s.
 - One pinned scroll story per page at most.
-- **Opening a project** plays its own motion (`src/lib/openings.ts`, `OpeningLink`): its pieces cover the screen in 0.7 s, the page changes underneath, and they clear in 0.7 s. New projects get their own, built from their data. Reduced motion and new tabs open plainly.
+- **Opening a project** plays its own motion (`src/lib/openings.ts`, `OpeningLink`): its pieces cover the screen in 0.7 s, the page changes underneath, and they clear in 0.7 s. New projects get their own, built from their data. Reduced motion and new tabs open plainly. On the home page a click anywhere on a panel opens it.
 - `prefers-reduced-motion`: every animation has a static end state that is shown instead.
 - Animate only `transform` and `opacity`. Never animate filters or blurs on large areas.
 

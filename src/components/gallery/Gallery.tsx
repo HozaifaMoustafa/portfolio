@@ -8,15 +8,17 @@ import SceneCanvas from "./SceneCanvas";
 import WithW from "@/components/wiki/WithW";
 
 
+/** The first link covers the whole panel, so a click anywhere opens the project. Code and the scene's button sit above it. */
 function Doors({ item }: { item: GalleryItem }) {
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      <OpeningLink slug={item.slug} href={item.href} className={`inline-flex min-h-12 items-center rounded-full px-6 text-base font-semibold transition-opacity hover:opacity-85 ${item.button}`}>
+      <OpeningLink slug={item.slug} href={item.href} className={`inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-base font-semibold transition-shadow duration-300 after:absolute after:inset-0 group-hover/panel:shadow-[0_0_0_6px_rgb(128_128_128/0.35)] ${item.button}`}>
         {item.open}
         <span className="sr-only">: {item.title}</span>
+        <span aria-hidden className="transition-transform duration-300 ease-out group-hover/panel:translate-x-1.5 motion-reduce:transition-none">→</span>
       </OpeningLink>
       {item.code && (
-        <a href={item.code.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline">
+        <a href={item.code.url} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex min-h-11 items-center px-2 font-medium underline-offset-4 hover:underline">
           Code&nbsp;<span aria-hidden>↗</span>
           <span className="sr-only">
             {" "}
@@ -73,7 +75,7 @@ export default function Gallery() {
   return (
     <div ref={box}>
       {GALLERY.map((item, i) => (
-        <article key={item.slug} className={`top-0 flex min-h-svh items-stretch px-[max(5vw,16px)] pt-24 pb-6 [@media(min-height:640px)]:sticky ${item.look}`}>
+        <article key={item.slug} className={`group/panel relative top-0 flex min-h-svh cursor-pointer items-stretch px-[max(5vw,16px)] pt-24 pb-6 [@media(min-height:640px)]:sticky ${item.look}`}>
           <div className="mx-auto grid w-full max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:items-center">
             <Words item={item} />
             <SceneCanvas kind={item.scene} active={active === i} className="h-full min-h-56 lg:h-[min(66svh,34rem)]" />

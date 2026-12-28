@@ -68,7 +68,7 @@ export default function SceneCanvas({ kind, active, className = "" }: { kind: Sc
             setPaused(false);
             setRun(run + 1);
           }}
-          className="min-h-11 shrink-0 cursor-pointer px-2 font-medium underline-offset-4 hover:underline"
+          className="relative z-10 min-h-11 shrink-0 cursor-pointer px-2 font-medium underline-offset-4 hover:underline"
         >
           {playing ? "Pause" : paused ? "Play" : "Replay"}
         </button>
