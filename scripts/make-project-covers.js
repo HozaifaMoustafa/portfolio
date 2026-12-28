@@ -283,7 +283,26 @@ function paytrack() {
     </div>`, 61);
 }
 
+// ---------- Samsung reviews: what sets unhappy buyers apart (results/summary.json) ----------
+function samsung() {
+  const rows = [["Returns and warranty", 33, 9], ["Unlocking and carrier", 30, 23], ["Camera", 12, 27]];
+  const w = (v) => (v / 33) * 1180;
+  const row = ([label, bad, other], i) => {
+    const y = 440 + i * 168;
+    const bar = (yy, v, c, t) => `<rect x="96" y="${yy}" width="${w(v)}" height="42" rx="10" fill="${c}"/><text x="${96 + w(v) + 20}" y="${yy + 33}" font-family="JetBrains Mono, monospace" font-size="32" fill="${t}">${v}%</text>`;
+    return `<text x="96" y="${y - 16}" font-family="Inter" font-size="32" font-weight="500" fill="${C.star}">${label}</text>${bar(y, bad, C.feather, C.star)}${bar(y + 50, other, C.dust, C.muted)}`;
+  };
+  return page(`
+    <div class="eyebrow">Samsung phones · Amazon reviews</div>
+    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">What unhappy buyers<br>write about</div>
+    <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
+      ${rows.map(row).join("")}
+      <text x="96" y="934" font-family="Inter" font-size="27" fill="${C.muted}"><tspan fill="${C.soft}" font-weight="600">Blue</tspan>: 452 unhappy buyers. Grey: 2,174 others. 2,626 reviews.</text>
+    </svg>`, 41);
+}
+
 const COVERS = {
+  "samsung-reviews": samsung,
   paytrack,
   "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
 

@@ -65,12 +65,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <Link href="/work" className="text-sm text-muted transition-colors hover:text-starlight">
                 <span aria-hidden>←</span> All work
               </Link>
-              {p.logo && (
-                <div className="mt-8 w-fit rounded-xl border border-line bg-[#ffffff] px-4 py-3">
-                  <Image src={p.logo.src} alt={p.logo.alt} width={1000} height={500} unoptimized className="h-8 w-auto" />
+              {p.logos && (
+                <div className="mt-8 flex w-fit items-center gap-6 rounded-xl border border-line bg-[#ffffff] px-4 py-3">
+                  {p.logos.map((l) => (
+                    <Image key={l.src} src={l.src} alt={l.alt} width={l.width} height={l.height} unoptimized className="h-8 w-auto" />
+                  ))}
                 </div>
               )}
-              <p className={`${p.logo ? "mt-5" : "mt-8"} text-sm font-medium text-dim`}>{p.status}</p>
+              <p className={`${p.logos ? "mt-5" : "mt-8"} text-sm font-medium text-dim`}>{p.status}</p>
               <h1 className="mt-3 max-w-4xl text-balance font-serif text-[clamp(38px,5.4vw,68px)] font-semibold leading-[1.04] tracking-tight">
                 {p.title}
               </h1>

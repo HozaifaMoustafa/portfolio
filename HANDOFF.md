@@ -430,6 +430,13 @@ Rules that apply throughout:
 - Fixed: on phones the "Thank you. Your project is in." heading landed partly under the header; the success box in `SubmitForm.tsx` now has `scroll-mt-28`. To see that screen without saving anything, fill the hidden `website` field (the honeypot) and submit.
 - Hozaifa asked for chat replies in Arabic (2026-12-28).
 
+**2026-12-28 (cloud, Samsung reviews: repo, case study, dashboard)**
+- Hozaifa found the 2024 files and sent them in chat. New public repo `HozaifaMoustafa/amazon-review-sentiment` (its `main`): cleaning, subjects, five methods on the same splits, 22 tests, CI. **The reviews, the paper and the IEEE form never go in any repo** (other people's text, personal data, copyright); only counts and word weights are published.
+- `/work/samsung-reviews` (case study) and `/work/samsung-reviews/dashboard`, built like the STC one. Shared `Panel` and `Rows` moved to `src/components/dash/parts.tsx`. Data copied from the repo's `results/`: `dashboard.json` → `src/content/samsung-reviews.json`, `models.json` → `src/content/samsung-reviews-models.json`, `browser_model.json` → `public/work/samsung-reviews/model.json`. "Try the model" runs in the browser (`src/lib/review-model.ts`), nothing is sent anywhere.
+- The old card said "a deep sequential model". Hozaifa couldn't reach that code, so two Keras Sequential networks were trained fresh. They found 56% and 59% of unhappy buyers; simple word weights found 62%, the 2024 TextBlob list 50%. Say it that way.
+- Hozaifa supplied the Samsung and Amazon logos (`public/work/samsung-logo.webp`, `amazon-logo.webp`). Keep the line that it is an independent project. `logo` in `projects.ts` is now `logos`, a list.
+- Asma Magdy is credited as co-author (Hozaifa's decision). **To confirm with Hozaifa:** who did which part in 2024, and the paper's 68/22/10% split, which the files don't give (stars give 78/13/10 on all rows).
+
 **2026-12-27 (cloud, Words, the right-to-left novel and its admin)**
 - **Words** (`/halcyon/words` and `/halcyon/words/[id]`): seven texts by Hozaifa in `src/content/words.ts`, wording exactly as sent; 20 plain spelling slips were corrected with Hozaifa's OK (don't change more without asking). "Ayn" in the loneliness text is an imaginary character. Each has its own scene in `src/lib/halcyon/scenes/` drawn in code on a canvas. The text is cut into steps (`data-step`); each step that reaches the reading line adds its objects (`on(k)` in a scene is how far step k has arrived). `Painting.tsx` runs them. New text: add it to `WORKS`, write a scene, register it in `SCENES`.
 - **Novel** (`LivingBook`): **Arabic is the default edition and turns right to left**; the English switch turns left to right. Text is cut into pages in the browser; upright phones show one page. Pages fold like paper (`src/lib/halcyon/fold.ts`): pull any corner, or drag anywhere by touch; buttons and arrow keys play the same fold, and with reduced motion the page just changes. With nothing published, it shows only three true facts.
@@ -816,7 +823,7 @@ Private repos: show only what Hozaifa approves (description, screenshots), never
 | # | Project | Repo (to confirm) | Visibility | Meant to show | Status |
 |---|---|---|---|---|---|
 | 1 | NYC Taxi + weather pipeline | `HozaifaMoustafa/nyc-taxi-weather-pipeline` | public | Data engineering | on site (Building now) |
-| 2 | Samsung products CX research on Amazon | not found | ? | Data science | skipped: Hozaifa couldn't find it |
+| 2 | Samsung products CX research on Amazon | `HozaifaMoustafa/amazon-review-sentiment` | public | Data science | on site with a page and a dashboard (2026-12-28) |
 | 3 | Media Station (scraping, media, microservices) | private client repos (backend + frontend) | private | Scraping, microservices architecture | on site as "Arabic media-monitoring platform" (approved; no link, private) |
 | 4 | SalaryTracker (tracking freelance salary payments) | maybe `HozaifaMoustafa/tracking-bad-managers-salary-payment` | private, Hozaifa wants it public | Practical problem-solving | card approved; has a page at /work/paytrack; no live link until Hozaifa sends the real address |
 | 5 | Studio (Arcay): an architectural-engineer AI agent | `HozaifaMoustafa/arcay` is empty | private | AI agents, product | dropped: Hozaifa chose Booking only |

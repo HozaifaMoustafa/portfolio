@@ -83,8 +83,8 @@ export type Project = {
   stars?: number;
   /** Cover image under /public/work, drawn by scripts/make-project-covers.js (1600 × 1000). */
   image?: string;
-  /** Logo of the organisation behind the project, shown on white at the top of its page. */
-  logo?: { src: string; alt: string };
+  /** Logos of the organisations the project is about, shown on white at the top of its page. */
+  logos?: { src: string; alt: string; width: number; height: number }[];
   caseStudy?: CaseStudy;
 };
 
@@ -209,7 +209,7 @@ export const PROJECTS: Project[] = [
     repo: "HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System",
     live: { url: "/work/stc-tv/dashboard", label: "Open the dashboard" },
     image: "/work/stc-tv.png",
-    logo: { src: "/work/stc-logo.svg", alt: "stc" },
+    logos: [{ src: "/work/stc-logo.svg", alt: "stc", width: 1000, height: 500 }],
     caseStudy: {
       question: "What do STC TV viewers actually watch, where is watch time heading, and what should each viewer see next?",
       data: [
@@ -467,12 +467,80 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "samsung-reviews",
-    title: "Samsung reviews sentiment",
+    title: "What makes Samsung phone buyers unhappy",
     tier: "side",
-    status: "Research · Oct 2024",
-    oneLiner: "A deep sequential model that classifies the sentiment of Amazon reviews; presented at ESPC, IEEE Section Egypt.",
-    disciplines: ["Data science & AI"],
-    stack: ["Python", "Deep learning"],
+    status: "Research with Asma Magdy · 2024, rebuilt 2026",
+    oneLiner: "2,626 Amazon reviews of Samsung phones: what unhappy buyers write about, and which model finds them best.",
+    headline: { value: "33%", label: "of unhappy buyers write about a return or warranty" },
+    disciplines: ["Data science & AI", "Analysis"],
+    stack: ["Python", "scikit-learn", "Keras", "MiniLM", "pandas"],
+    repo: "HozaifaMoustafa/amazon-review-sentiment",
+    live: { url: "/work/samsung-reviews/dashboard", label: "Open the dashboard" },
+    image: "/work/samsung-reviews.png",
+    logos: [
+      { src: "/work/samsung-logo.webp", alt: "Samsung", width: 723, height: 240 },
+      { src: "/work/amazon-logo.webp", alt: "Amazon", width: 794, height: 240 },
+    ],
+    caseStudy: {
+      question: "What do unhappy Samsung phone buyers write about, and can a model find them from the text alone?",
+      data: [
+        "4,892 rows of public Amazon reviews, collected in 2024 and written between 2012 and 2024.",
+        "The search also returned cases, chargers, watches and other brands. 909 rows were not about a Samsung phone.",
+        "Amazon repeats one review under every colour and size of a phone, which had put 1,157 repeats in the file.",
+        "What is left is 2,626 English reviews. 452 of them gave 1 or 2 stars, and those are the unhappy buyers.",
+      ],
+      method: [
+        "Eleven subjects, from battery to returns, found with word lists that anyone can read and check.",
+        "Five ways to spot an unhappy buyer: the word list we used in 2024, word weights, two deep-learning networks, and a mix.",
+        "The networks are Keras Sequential models that read the words in order. One starts from nothing, the other reads the output of a pretrained transformer.",
+        "Every method is scored on the same five splits, and no review is scored by a model that trained on it.",
+      ],
+      shipped: [
+        "Returns, refunds and warranty set unhappy buyers apart: 33% bring them up, against 9% of everyone else. Happy buyers talk about the camera.",
+        "Word weights found 62% of the unhappy buyers. The 2024 word list found 50%.",
+        "Deep learning reached 59%, so it didn't beat the simple model on this few reviews. Mixing the two reached 66%, a lead small enough to be chance.",
+        "An interactive dashboard: filter by phone and year, and try the model on your own words.",
+        "A tested Python package with CI. The reviews belong to the people who wrote them, so only counts are published.",
+      ],
+      role: [
+        "A project by two: Asma Magdy and me. The 2024 work was presented at ESPC, IEEE Section Egypt.",
+        "In 2026 I rebuilt it from the same files: new cleaning, the model comparison and the dashboard.",
+        "An independent project, not made with Samsung or Amazon.",
+      ],
+      // Every number below is from the repo's results/summary.json and results/models.json.
+      figures: [
+        {
+          step: "data",
+          kind: "meters",
+          title: "From scraped rows to real reviews",
+          source: "The 2024 files, cleaned again in December 2026.",
+          rows: [
+            { label: "About a Samsung phone", part: 3983, whole: 4892, display: "3,983 of 4,892", note: "The rest are cases, chargers, watches, tablets and other brands." },
+            { label: "Of those, not a repeat or empty", part: 2824, whole: 3983, display: "2,824 of 3,983", note: "The same review appears under every colour and size." },
+            { label: "Of those, in English", part: 2626, whole: 2824, display: "2,626 of 2,824" },
+          ],
+        },
+        {
+          step: "shipped",
+          kind: "bars",
+          title: "Unhappy buyers found by each method",
+          source: "2,626 reviews, five-fold cross-validation. Each method flags 452 reviews; picking at random finds 17%.",
+          panels: [
+            {
+              title: "Share found",
+              max: 100,
+              bars: [
+                { label: "Word weights + transformer network", value: 66, display: "66%", note: "95% range: 62 to 69%" },
+                { label: "Word weights", value: 62, display: "62%", note: "95% range: 59 to 67%" },
+                { label: "Network on a pretrained transformer", value: 59, display: "59%", note: "95% range: 55 to 63%" },
+                { label: "Network from scratch", value: 56, display: "56%", note: "95% range: 52 to 60%" },
+                { label: "TextBlob word list (2024)", value: 50, display: "50%", note: "95% range: 45 to 54%" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
   },
 ];
 

@@ -38,6 +38,12 @@ export const EXAMPLES: Record<string, Example> = {
     image: "/work/stc-tv.png",
     needs: { predict: "A week-ahead forecast and five recommenders, tested against simple baselines.", dashboard: "An interactive dashboard over 14 months of viewing.", collect: "A broken export, audited and rebuilt from its raw sessions." },
   },
+  "samsung-reviews": {
+    title: "What makes Samsung phone buyers unhappy",
+    href: "/work/samsung-reviews",
+    image: "/work/samsung-reviews.png",
+    needs: { ai: "Five ways to find unhappy buyers from what they write, tested against each other.", dashboard: "A dashboard of what buyers complain about, by phone and year." },
+  },
   "media-monitoring": {
     title: "Arabic media-monitoring platform",
     href: "/work/media-monitoring",
@@ -124,6 +130,7 @@ export const DOMAINS: Domain[] = [
     close: [
       { id: "stc-tv", why: "The same question in another field: what does each person want next? Tested against what is simply trending." },
       { id: "nyc-taxi-weather", why: "The same question in another field: what makes demand go up or down?" },
+      { id: "samsung-reviews", why: "Close to shops: what buyers complain about, in 2,626 product reviews." },
       { id: "media-monitoring", why: "Close to reviews: it reads what people write in Arabic and scores how they feel." },
     ],
     ideas: ["One dashboard for sales, stock and best sellers", "Suggest products to each customer"],

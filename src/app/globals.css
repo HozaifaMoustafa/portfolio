@@ -109,6 +109,36 @@
   --pick: #ff375e;
 }
 
+/* The Samsung reviews dashboard: Samsung's logo blue, and coral for unhappy buyers and whatever is selected. */
+.reviews {
+  --night: #080d26;
+  --night-deep: #050818;
+  --night-raised: #101841;
+  --line: #29356f;
+  --starlight: #f2f4fd;
+  --muted: #b3bcdf;
+  --dim: #98a3cd;
+  --dust: #4a588f;
+  --feather: #5b9bea;
+  --feather-soft: #93c0f7;
+  --feather-deep: #1a5fb8;
+  --pick: #ff7a5c;
+}
+:root[data-theme="light"] .reviews {
+  --night: #ffffff;
+  --night-deep: #f1f4fc;
+  --night-raised: #ffffff;
+  --line: #d6ddf2;
+  --starlight: #0c1440;
+  --muted: #465180;
+  --dim: #5c6794;
+  --dust: #b3bfe2;
+  --feather: #034ea2;
+  --feather-soft: #034ea2;
+  --feather-deep: #034ea2;
+  --pick: #e2502f;
+}
+
 /* Logos on /about: straight on the page in the light theme, on a soft starlight tile at night. */
 .role-logo {
   background: #f4efe2;

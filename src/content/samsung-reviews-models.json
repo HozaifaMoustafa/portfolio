@@ -1,0 +1,88 @@
+{
+  "reviews": 2626,
+  "unhappy": 452,
+  "methods": [
+    {
+      "key": "textblob",
+      "name": "TextBlob word list (the 2024 method)",
+      "found": 0.4978,
+      "found_95": [
+        0.4502,
+        0.535
+      ],
+      "average_precision": 0.4861,
+      "vs_words_95": [
+        -0.182,
+        -0.0873
+      ]
+    },
+    {
+      "key": "scratch",
+      "name": "Network from scratch",
+      "found": 0.5619,
+      "found_95": [
+        0.5222,
+        0.5991
+      ],
+      "average_precision": 0.568,
+      "vs_words_95": [
+        -0.1054,
+        -0.0345
+      ]
+    },
+    {
+      "key": "transformer",
+      "name": "Network on a pretrained transformer",
+      "found": 0.5885,
+      "found_95": [
+        0.5489,
+        0.6262
+      ],
+      "average_precision": 0.5883,
+      "vs_words_95": [
+        -0.0861,
+        0.0022
+      ]
+    },
+    {
+      "key": "words",
+      "name": "Word weights",
+      "found": 0.6239,
+      "found_95": [
+        0.5876,
+        0.6724
+      ],
+      "average_precision": 0.6501,
+      "vs_words_95": null
+    },
+    {
+      "key": "browser",
+      "name": "Word weights, small version for the web page",
+      "found": 0.635,
+      "found_95": [
+        0.5966,
+        0.6731
+      ],
+      "average_precision": 0.6321,
+      "vs_words_95": [
+        -0.0204,
+        0.0321
+      ]
+    },
+    {
+      "key": "blend",
+      "name": "Word weights + transformer network",
+      "found": 0.6571,
+      "found_95": [
+        0.6169,
+        0.6886
+      ],
+      "average_precision": 0.6775,
+      "vs_words_95": [
+        -0.0091,
+        0.0593
+      ]
+    }
+  ],
+  "guessing": 0.1721
+}
