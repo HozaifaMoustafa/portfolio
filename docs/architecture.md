@@ -254,6 +254,8 @@ Phase 2 (later): accounts for students, open submissions from across the region,
 - **Samsung reviews** (`/work/samsung-reviews/dashboard`): `src/components/reviews/`, colours in `.reviews`, where coral (`--bad`) means unhappy buyers only. Copied from `results/` in `HozaifaMoustafa/amazon-review-sentiment`: `dashboard.json` → `src/content/samsung-reviews.json`, `models.json` → `src/content/samsung-reviews-models.json`, `browser_model.json` → `public/work/samsung-reviews/model.json`. Subjects are grouped by whether the gap is clear at 99% (`SURE` in `Dashboard.tsx`). "Try it" runs in the browser (`src/lib/review-model.ts`).
 - Both share `Panel` and `Rows` from `src/components/dash/parts.tsx`. Percentages need at least 30 reviews.
 - **NYC taxi:** a built page at `public/dashboards/nyc-taxi.html`, framed in the case study by `LiveEmbed.tsx`. After it is rebuilt in the taxi repo, run `scripts/sync-taxi-dashboard.sh`.
+- **New York right now** (`src/components/taxi/TaxiNow.tsx`, on the taxi case study): live weather from Open-Meteo, asked by the visitor's browser because shared servers hit its daily limit, read with the same rain and snow limits as `spark/rain_effect.py`. Rides are averages from `src/content/taxi-hours.json` (`scripts/make-taxi-hours.py`, run by the sync script) and the page says they are not live. `TaxiFlow.tsx` beside it shows the pipeline.
+- **Tool logos:** `ToolIcon.tsx`, from Simple Icons (CC0).
 
 ## How project pages and covers work
 

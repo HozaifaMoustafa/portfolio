@@ -141,6 +141,39 @@
   --bad: #c63d1f;
 }
 
+/* The taxi pipeline: a line joins the five stages, and rides travel along it. */
+.taxi-flow::before {
+  content: "";
+  position: absolute;
+  background: var(--line);
+  inset: 1.5rem auto 3rem calc(1.5rem - 0.5px);
+  width: 1px;
+}
+.taxi-flow::after {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: calc(1.5rem - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--starlight);
+  opacity: 0;
+}
+@media (min-width: 64rem) {
+  .taxi-flow { container-type: inline-size; }
+  .taxi-flow::before { inset: calc(1.5rem - 0.5px) 17% auto 1.5rem; width: auto; height: 1px; }
+  .taxi-flow::after { top: calc(1.5rem - 3px); left: 1.5rem; }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .taxi-flow::after { animation: taxi-ride 7s linear infinite; }
+}
+@keyframes taxi-ride {
+  0% { transform: translateX(0); opacity: 0; }
+  6%, 92% { opacity: 1; }
+  100% { transform: translateX(80cqw); opacity: 0; }
+}
+
 /* Logos on /about: straight on the page in the light theme, on a soft starlight tile at night. */
 .role-logo {
   background: #f4efe2;

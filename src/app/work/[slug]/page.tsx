@@ -10,6 +10,9 @@ import { SelectedCard } from "@/components/Work";
 import CertificateCard from "@/components/CertificateCard";
 import { CERTIFICATES } from "@/content/certificates";
 import CaseFigure from "@/components/figures/CaseFigure";
+import TaxiFlow from "@/components/taxi/TaxiFlow";
+import TaxiNow from "@/components/taxi/TaxiNow";
+import ToolIcon from "@/components/ToolIcon";
 import { askEnabled } from "@/lib/ask/config";
 import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
 
@@ -87,7 +90,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 )}
                 <ul className="flex flex-wrap gap-2" aria-label="Stack">
                   {p.stack.map((s) => (
-                    <li key={s} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
+                    <li key={s} className="flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
+                      <ToolIcon name={s} />
                       {s}
                     </li>
                   ))}
@@ -137,6 +141,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </p>
             </div>
           </section>
+
+          {p.slug === "nyc-taxi-weather" && (
+            <>
+              <TaxiNow />
+              <TaxiFlow />
+            </>
+          )}
 
           {p.live?.embed && (
             <section id="live" aria-labelledby="live-title" className="scroll-mt-20 px-[max(5vw,16px)] pt-[clamp(72px,9vw,120px)]">

@@ -35,7 +35,8 @@ This repo is public.
 - **Samsung reviews:** simple word weights (62%) beat deep learning (59%). Say it that way.
 - **PayTrack:** no live link. paytrack.vercel.app is someone else's app.
 - Work in progress says "Building now". Resume LaTeX says "Open source · maintained".
-- A company logo appears only with a file Hozaifa sent, next to real work, and with the line that the project is independent.
+- A company logo appears only with a file Hozaifa sent, next to real work, and with the line that the project is independent. Logos of tools a project really uses come from Simple Icons, in one colour.
+- Only call something live if it is. Taxi rides are published about two months late; the weather is live.
 
 ## Design
 

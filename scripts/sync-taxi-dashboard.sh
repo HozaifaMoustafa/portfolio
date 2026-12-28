@@ -20,3 +20,4 @@ colours="s/BLUE='#4f86e0',DUNE='#d9c7a0',LINE='#2a2f57',NIGHT='#1a1e3d',MUTED='#
 sed -E 's#\.\./notes/pdf/design/(fonts/)?#assets/#g' <<<"$page" | sed "s|^</head>|$embed\n</head>|" | sed "$colours" > "$out/nyc-taxi.html"
 grep -q 'classList.add("embed")' "$out/nyc-taxi.html"
 grep -q "BLUE='var(--blue)'" "$out/nyc-taxi.html"
+python3 "$(dirname "$0")/make-taxi-hours.py"
