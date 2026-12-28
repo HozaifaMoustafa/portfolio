@@ -48,7 +48,7 @@ export default function StcDashboardPage() {
             <p className="mt-3 text-sm text-[#e6d5f5]">An independent project by Hozaifa Moustafa, not an STC product.</p>
           </div>
         </header>
-        <div className="mx-auto max-w-6xl px-4 pt-8 pb-[clamp(72px,9vw,120px)] xl:px-0">
+        <div className="mx-auto max-w-[calc(72rem+2*max(5vw,16px))] px-[max(5vw,16px)] pt-8 pb-[clamp(72px,9vw,120px)]">
           <PlayMonths data={{ months: data.months, titles: data.titles }} />
           <div className="mt-[clamp(56px,7vw,88px)]">
             <h2 className="mb-6 font-sans text-[clamp(28px,3.4vw,42px)] font-bold leading-[1.1] tracking-tight">Explore the fourteen months</h2>

@@ -56,7 +56,7 @@ export default function ReviewsDashboardPage() {
             </div>
           </div>
         </header>
-        <div className="mx-auto max-w-6xl px-4 pt-8 pb-[clamp(72px,9vw,120px)] xl:px-0">
+        <div className="mx-auto max-w-[calc(72rem+2*max(5vw,16px))] px-[max(5vw,16px)] pt-8 pb-[clamp(72px,9vw,120px)]">
           <Dashboard data={data} />
           <ModelSection scores={scores} modelSrc="/work/samsung-reviews/model.json" />
 

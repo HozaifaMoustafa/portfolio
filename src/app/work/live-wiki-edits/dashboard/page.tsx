@@ -32,12 +32,12 @@ export default function WikiDashboardPage() {
           <div className="mx-auto max-w-6xl">
             <ProjectTabs slug="live-wiki-edits" current="dashboard" />
             <h1 className="mt-8 max-w-4xl text-balance font-serif text-[clamp(36px,5vw,64px)] font-semibold leading-[1.04] tracking-tight">
-              <WithW text="Who is editing Wikipedia right now?" />
+              <WithW text="Wikipedia: who is editing it right now?" />
             </h1>
             <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">People and bots, in every language, at this second.</p>
           </div>
         </header>
-        <div className="mx-auto max-w-6xl px-4 pt-12 pb-[clamp(72px,9vw,120px)] xl:px-0">
+        <div className="mx-auto max-w-[calc(72rem+2*max(5vw,16px))] px-[max(5vw,16px)] pt-12 pb-[clamp(72px,9vw,120px)]">
           <LiveEdits />
           <section aria-labelledby="crash" className="mt-[clamp(64px,8vw,104px)] border-t border-line pt-10">
             <h2 id="crash" className="max-w-3xl text-balance font-serif text-[clamp(28px,3.4vw,42px)] font-semibold leading-[1.1] tracking-tight">

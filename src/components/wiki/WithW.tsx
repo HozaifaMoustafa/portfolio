@@ -7,7 +7,7 @@ export default function WithW({ text }: { text: string }) {
       {before}
       <span className="sr-only">Wikipedia</span>
       <span aria-hidden className="whitespace-nowrap">
-        <span className="mr-[0.02em] inline-block h-[0.74em] bg-current align-baseline [mask:url(/work/wikipedia-w.webp)_center/contain_no-repeat]" style={{ aspectRatio: "400 / 253" }} />
+        <span className="mr-[-0.02em] inline-block h-[0.96em] bg-current align-baseline [mask:url(/work/wikipedia-w.webp)_center/contain_no-repeat]" style={{ aspectRatio: "400 / 253" }} />
         ikipedia
       </span>
       {after}
