@@ -13,8 +13,8 @@ export const EMAIL = SITE.email;
 const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE));
 
 // On phones only the `phone` links fit in the bar; the rest sit behind "More".
-// "Get in touch" goes to the contact section ("/#contact" also works from other pages), where the
-// email link, a copy button and the form all live; a bare mailto did nothing on machines without a mail app.
+// The button goes to /start: two questions, the closest projects, then the form. The plain contact section
+// ("/#contact") stays on the home page, in the hero and in the footer.
 const LINKS = [
   { href: "/work", label: "Work", phone: true },
   { href: "/notes", label: "Notes" },
@@ -170,11 +170,11 @@ export default function Nav() {
             </button>
             <ThemeToggle />
             <Link
-              href="/#contact"
-              className="ml-1 inline-flex min-h-11 items-center rounded-full border border-line bg-night/60 px-4 text-sm font-medium transition-colors hover:border-feather hover:text-feather-soft sm:px-5"
+              href="/start"
+              className="ml-1 inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-line bg-night/60 px-3 min-[380px]:px-4 text-sm font-medium transition-colors hover:border-feather hover:text-feather-soft sm:px-5"
             >
-              <span className="sm:hidden">Contact</span>
-              <span className="hidden sm:inline">Get in touch</span>
+              <span className="sm:hidden">Hire me</span>
+              <span className="hidden sm:inline">Start a project</span>
             </Link>
           </div>
         </nav>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
+import { startHref } from "@/content/services";
 import LiveEmbed from "@/components/LiveEmbed";
 import { SelectedCard } from "@/components/Work";
 import CertificateCard from "@/components/CertificateCard";
@@ -191,6 +192,22 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </ol>
           </div>
         </article>
+
+        <section aria-labelledby="yours" className="border-t border-line bg-night px-[max(5vw,16px)] py-[clamp(56px,7vw,88px)]">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-10 gap-y-6">
+            <div>
+              <h2 id="yours" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight">
+                Need something like this?
+              </h2>
+              <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-muted">
+                Tell me your field and what it should do. It takes two questions.
+              </p>
+            </div>
+            <Link href={startHref(p.slug)} className="rounded-full bg-feather-deep px-6 py-3 text-base font-medium text-on-accent transition-colors hover:bg-feather">
+              Start a project
+            </Link>
+          </div>
+        </section>
 
         <section aria-labelledby="more" className="border-t border-line bg-night-deep px-[max(5vw,16px)] py-[clamp(72px,9vw,120px)]">
           <div className="mx-auto max-w-6xl">

@@ -63,6 +63,8 @@ export async function siteContext(): Promise<string> {
     out.push(lines.join("\n"));
   }
 
+  out.push("## Hiring Hozaifa (page: /start)\nHozaifa takes on data projects end to end. The page asks for the visitor's field and need, shows the closest projects, and sends a message.");
+
   out.push(`## The Lab (page: /lab)\nFree tools that run in the browser.\n${LAB_TOOLS.map((t) => `- ${t.title} (page: /lab/${t.slug}): ${t.summary} ${t.forWho}`).join("\n")}`);
 
   out.push(

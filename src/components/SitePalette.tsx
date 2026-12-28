@@ -7,10 +7,13 @@ import { askEnabled } from "@/lib/ask/config";
 const PAGES: PaletteItem[] = [
   { title: "Home", href: "/", hint: "Start here" },
   { title: "Work", href: "/work", hint: "Every project, filtered by discipline" },
+  { title: "Start a project", href: "/start", hint: "Tell me your field, see the closest work" },
   { title: "Data analysis roadmap", href: "/roadmaps/data-analysis", hint: "Answer a few questions and get your own plan" },
   { title: "Roadmaps", href: "/roadmaps", hint: "Data analysis, data science, data engineering" },
   { title: "Notes", href: "/notes", hint: "Articles on data work" },
   { title: "Lab: data-quality checker", href: "/lab/data-quality", hint: "Check a CSV in your browser" },
+  { title: "Lab: resume bullet checker", href: "/lab/resume-check", hint: "Check each line of your resume" },
+  { title: "Lab: inbox triage", href: "/lab/inbox-triage", hint: "Do, park or drop what is on your mind" },
   { title: "Lab", href: "/lab", hint: "Small tools you can use" },
   { title: "STC TV dashboard", href: "/work/stc-tv/dashboard", hint: "Explore a year of TV viewing" },
   { title: "About", href: "/about", hint: "Experience, ventures, education" },

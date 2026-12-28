@@ -60,6 +60,7 @@ export default async function SiteFooter() {
     {
       title: "The work",
       links: [
+        { href: "/start", label: "Start a project" },
         { href: "/work", label: "Work" },
         { href: "/notes", label: "Notes" },
         { href: "/lab", label: "Lab" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { startTransition, useActionState, useRef } from "react";
 import { sendMessage, type ContactState } from "@/app/contact/actions";
 
 /* The contact form. Only rendered when the database is set up; the email link always stays next to it. */
@@ -8,7 +8,14 @@ import { sendMessage, type ContactState } from "@/app/contact/actions";
 const field =
   "mt-2 w-full rounded-xl border border-line bg-night-deep px-4 py-3 text-base text-starlight outline-none transition-colors placeholder:text-dim focus:border-feather aria-invalid:border-alert/70";
 
-export default function ContactForm() {
+export default function ContactForm({
+  context = "",
+  placeholder = "A project, a role, a class, or a question about my work.",
+}: {
+  /** Lines sent above the message (the answers from /start). */
+  context?: string;
+  placeholder?: string;
+}) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendMessage, { status: "idle" });
   const startedAt = useRef(0); // set on first focus; bots that post instantly are turned away
   const err = state.status === "error" ? state.fields ?? {} : {};
@@ -23,9 +30,13 @@ export default function ContactForm() {
 
   return (
     <form
-      action={(fd) => {
+      // Not `action`: React empties a form after its action, so one wrong field wiped the whole message.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
         fd.set("started", String(startedAt.current));
-        action(fd);
+        if (context) fd.set("message", `${context}\n\n${fd.get("message") ?? ""}`);
+        startTransition(() => action(fd));
       }}
       onFocus={() => {
         if (!startedAt.current) startedAt.current = Date.now();
@@ -55,9 +66,9 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
-          maxLength={4000}
+          maxLength={context ? 3400 : 4000}
           dir="auto"
-          placeholder="A project, a role, a class, or a question about my work."
+          placeholder={placeholder}
           aria-invalid={Boolean(err.message)}
           aria-describedby={err.message ? "cf-message-err" : undefined}
           className={`${field} resize-y`}

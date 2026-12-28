@@ -132,10 +132,22 @@ To add one: `quote` (their words; trim with "…", never rewrite), `name`, `role
 
 Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews of a person and can flag them.
 
+## How "Start a project" works
+
+**`/start`** is for someone who wants a project built: two questions (field, what it should do), then up to three of Hozaifa's closest projects with the reason each is close, two ideas, and the contact form with the answers attached. Entry points: the nav button, a home section after Work (`src/components/home/StartTeaser.tsx`, a GET form to `/start?domain=…`), the end of every project page, the footer and the palette.
+
+- **Matching:** `src/content/services.ts`. Plain word matching in the browser, English and Arabic, no AI and no cost. To add a field, add a `DOMAINS` entry; to add a project, add it to `EXAMPLES` and to the fields it is close to.
+- **Honesty rules:** each reason must be true of the project. `direct: false` (Shops) or no match shows "I haven't built for … yet" above the cards. Ideas are suggestions, not past work. No prices, clients or results are promised.
+- The answers go above the message (`context` in `ContactForm.tsx`) and arrive in /admin → Messages like any other message.
+- `ContactForm` submits with `onSubmit`, not `action`: React empties a form after its action, so one wrong field used to wipe the whole message.
+
 ## How the Lab works
 
 **`/lab`** lists practical tools (`src/content/lab.ts`); each has a page under `src/app/lab/<slug>/`. Everything runs in the visitor's browser: no uploads, no logging.
 
+- **Resume bullet checker** (`/lab/resume-check`): rules from `RESUME_GUIDE.md` sections 5 and 10 in the resume repo (`src/lib/lab/resume.ts`), plus the skills a pasted posting names. It never rewrites a bullet or guesses a number.
+- **Inbox triage** (`/lab/inbox-triage`): the front door of personal-os. `src/lib/lab/capture.ts` is a port of `split_dictated()` and `parse_when()` in its `tools/_fomo.py`: change both together (992 test lines gave the same result on 2026-12-28). At most five commitments, saved in localStorage, and the Markdown download reads back with personal-os's own `parse_item()`.
+- **Tools you run yourself** (`INSTALL_TOOLS` in `src/content/lab.ts`): personal-os, the resume template and Steal this portfolio need a coding agent and your own files, so the Lab links to GitHub.
 - **CSV data-quality checker** (`/lab/data-quality`): drop a CSV (≤ 50 MB; the first 300,000 rows are checked) or "Try a sample" (`src/content/lab-sample.ts`, served at `/lab/sample-orders.csv`; fictional, made for the tool with planted problems). Shows a score out of 100, problems ordered "Fix first / Should fix / Worth a look", each with steps for Excel/Power Query and a pandas line, plus column-by-column details. Downloads the report as Markdown.
 - **Code:** `src/lib/lab/profile.ts` (all checks and the score; pure, no DOM), `analyze.ts` (Papa Parse), `profile.worker.ts` (Web Worker, main-thread fallback), `fixes.ts` (fix texts), `src/components/lab/QualityChecker.tsx`.
 - **Checks:** blanks hiding as NA/null/-, empty share ≥ 5%, stray spaces, casing variants, numbers with commas/currency/%, mixed types, several date formats, dates readable two ways, extreme values (outside 3× IQR *and* far from the median, so normal skew isn't flagged), constant columns, duplicate/blank/spaced headers, duplicate rows, rows with the wrong number of cells, broken characters.

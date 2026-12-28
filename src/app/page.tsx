@@ -14,6 +14,7 @@ import { getShowcase } from "@/lib/showcase-db";
 import { getPublishedNotes } from "@/lib/notes-db";
 import { hasDb } from "@/lib/db";
 import { askEnabled } from "@/lib/ask/config";
+import StartTeaser from "@/components/home/StartTeaser";
 import AskTeaser from "@/components/home/AskTeaser";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/content/projects";
@@ -55,6 +56,7 @@ export default async function Home() {
         <Hero />
         <Pipeline />
         <Work stars={stars} />
+        <StartTeaser />
         {askEnabled() && <AskTeaser />}
         <LabTeaser />
         <Teaching showcase={showcase} submitHref={hasDb() ? "/showcase/submit" : SITE.showcaseForm} />
