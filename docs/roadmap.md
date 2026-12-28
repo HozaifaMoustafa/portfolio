@@ -4,7 +4,6 @@ Finished items are deleted from this list.
 
 ## Waiting on Hozaifa
 
-- [ ] **Email alerts:** add `RESEND_API_KEY` in Vercel. Until then nobody is told about a new message or project, so check `/admin` by hand.
 - [ ] **Test entries:** in `/admin`, approve then delete the project TEST-1228, and delete the message and subscriber from `forms-test-1228@example.com`.
 - [ ] **Domain:** buy one, then point it at Vercel, change `SITE.url` in `src/lib/site.ts`, verify it in Resend and set `EMAIL_FROM`, and use Change of address in Search Console.
 - [ ] `GITHUB_TOKEN` (fine-grained, public, read-only) turns on the contribution stars. `ANTHROPIC_API_KEY` turns on Ask my work.
