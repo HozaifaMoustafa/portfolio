@@ -12,7 +12,7 @@ export function Panel({ title, note, children, className = "" }: { title: string
   );
 }
 
-export type Row = { key: string; label: string; value: number; display: string; on?: boolean };
+export type Row = { key: string; label: string; value: number; display: string; on?: boolean; /** Bar colour while nothing is selected, or while this row is. Defaults to the accent. */ fill?: string };
 
 /** Horizontal bars with the value written beside each one. With `onPick`, every row is a button. */
 export function Rows({ rows, onPick, max }: { rows: Row[]; onPick?: (key: string) => void; max?: number }) {
@@ -29,7 +29,7 @@ export function Rows({ rows, onPick, max }: { rows: Row[]; onPick?: (key: string
             </span>
             <span
               aria-hidden
-              className={`mt-1.5 block h-2 rounded-r-[4px] ${!anyOn ? "bg-feather" : r.on ? "bg-(--pick)" : "bg-dust"}`}
+              className={`mt-1.5 block h-2 rounded-r-[4px] ${!anyOn ? (r.fill ?? "bg-feather") : r.on ? (r.fill ?? "bg-(--pick)") : "bg-dust"}`}
               style={{ width: `max(2px, ${((r.value / top) * 100).toFixed(2)}%)` }}
             />
           </>

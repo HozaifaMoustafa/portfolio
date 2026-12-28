@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { Panel, Rows } from "@/components/dash/parts";
-import TryModel from "./TryModel";
 
 /** Counts by phone line, then year. Written by the amazon-review-sentiment repo. */
 type Cube = number[][];
@@ -15,19 +14,15 @@ export type ReviewData = {
   first: string;
   last: string;
 };
-export type ModelScores = {
-  reviews: number;
-  unhappy: number;
-  guessing: number;
-  methods: { key: string; name: string; found: number }[];
-};
 
 /** Below this many reviews a percentage says little, so none is shown. */
 const MIN = 30;
 const n0 = (v: number) => v.toLocaleString("en-US");
+/** How sure to be before saying two groups differ: 2.6 standard errors, about 99%, because eleven subjects are compared at once. */
+const SURE = 2.6;
 const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`;
 
-export default function Dashboard({ data: d, scores, modelSrc }: { data: ReviewData; scores: ModelScores; modelSrc: string }) {
+export default function Dashboard({ data: d }: { data: ReviewData }) {
   const last = d.years.length - 1;
   const [line, setLine] = useState<number | null>(null);
   const [[from, to], setRange] = useState<[number, number]>([0, last]);
@@ -58,8 +53,24 @@ export default function Dashboard({ data: d, scores, modelSrc }: { data: ReviewD
 
   const enough = view.total >= MIN;
   const compare = view.unhappy >= MIN && view.total - view.unhappy >= MIN;
-  const topics = [...view.topics].sort((a, b) => b.bad / Math.max(1, view.unhappy) - b.other / Math.max(1, view.total - view.unhappy) - (a.bad / Math.max(1, view.unhappy) - a.other / Math.max(1, view.total - view.unhappy)));
-  const topicMax = Math.max(...topics.flatMap((t) => [t.bad / Math.max(1, view.unhappy), t.other / Math.max(1, view.total - view.unhappy)]));
+  const good = view.total - view.unhappy;
+  const topics = view.topics
+    .map((t) => {
+      const bad = t.bad / Math.max(1, view.unhappy);
+      const other = t.other / Math.max(1, good);
+      const p = t.all / Math.max(1, view.total);
+      const error = Math.sqrt(p * (1 - p) * (1 / Math.max(1, view.unhappy) + 1 / Math.max(1, good)));
+      const gap = bad - other;
+      return { name: t.name, bad, other, gap, side: Math.abs(gap) <= SURE * error ? 0 : gap > 0 ? 1 : -1 };
+    })
+    .sort((x, y) => y.gap - x.gap);
+  const topicMax = Math.max(0.01, ...topics.flatMap((t) => [t.bad, t.other]));
+  const groups = [
+    { title: "Unhappy buyers bring these up more", rows: topics.filter((t) => t.side === 1) },
+    { title: "No clear difference", rows: topics.filter((t) => t.side === 0) },
+    { title: "Everyone else brings these up more", rows: topics.filter((t) => t.side === -1) },
+  ].filter((g) => g.rows.length);
+  const lead = topics[0].side === 1 ? topics[0] : null;
   const filtered = line !== null || from !== 0 || to !== last;
   const whole = from === 0 && to === last;
   const yearTop = Math.max(1, ...view.years);
@@ -127,39 +138,50 @@ export default function Dashboard({ data: d, scores, modelSrc }: { data: ReviewD
       </dl>
       {!enough && <p className="-mt-2 px-2 text-sm text-muted">Fewer than {MIN} reviews here, too few for percentages. Choose more years or all phones.</p>}
 
-      <Panel
-        title="What unhappy buyers write about"
-        note="How many of each group bring a subject up. The subjects that set unhappy buyers apart come first."
-      >
+      <Panel title="What unhappy buyers write about">
         {compare ? (
           <>
-            <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            <p aria-live="polite" className="max-w-[34ch] text-balance font-sans text-[clamp(22px,2.6vw,30px)] font-semibold leading-snug tracking-tight">
+              {lead ? (
+                <>
+                  {lead.name}: <span className="text-(--bad)">{Math.round(lead.bad * 100)}%</span> of unhappy buyers bring it up, against {Math.round(lead.other * 100)}% of everyone else.
+                </>
+              ) : (
+                "No subject clearly sets unhappy buyers apart here."
+              )}
+            </p>
+            <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
               <span className="flex items-center gap-2">
-                <span aria-hidden className="size-3 rounded-[3px] bg-(--pick)" /> {n0(view.unhappy)} unhappy buyers
+                <span aria-hidden className="size-3 rounded-[3px] bg-(--bad)" /> {n0(view.unhappy)} unhappy buyers
               </span>
               <span className="flex items-center gap-2">
-                <span aria-hidden className="size-3 rounded-[3px] bg-feather" /> {n0(view.total - view.unhappy)} everyone else
+                <span aria-hidden className="size-3 rounded-[3px] bg-feather" /> {n0(good)} everyone else
               </span>
             </p>
-            <ul className="mt-5 grid gap-x-10 gap-y-5 lg:grid-cols-2">
-              {topics.map((t) => (
-                <li key={t.name}>
-                  <p className="text-sm">{t.name}</p>
-                  {[
-                    { k: "unhappy buyers", v: t.bad / view.unhappy, c: "bg-(--pick)" },
-                    { k: "everyone else", v: t.other / (view.total - view.unhappy), c: "bg-feather" },
-                  ].map((b) => (
-                    <p key={b.k} className="mt-1 flex items-center gap-3">
-                      <span className="min-w-0 flex-1">
-                        <span aria-hidden className={`block h-2 rounded-r-[4px] ${b.c}`} style={{ width: `max(2px, ${((b.v / topicMax) * 100).toFixed(1)}%)` }} />
-                      </span>
-                      <span className="w-10 shrink-0 text-right font-mono text-sm tabular-nums">{Math.round(b.v * 100)}%</span>
-                      <span className="sr-only">of {b.k}</span>
-                    </p>
+            {groups.map((g) => (
+              <div key={g.title} className="mt-8 border-t border-line pt-5">
+                <h3 className="font-sans text-base font-semibold">{g.title}</h3>
+                <ul className="mt-4 grid gap-5 md:gap-3">
+                  {g.rows.map((t) => (
+                    <li key={t.name} className="grid gap-x-8 md:grid-cols-[15rem_1fr] md:items-center">
+                      <p className="text-sm">{t.name}</p>
+                      <div>
+                        {[
+                          { k: "unhappy buyers", v: t.bad, c: "bg-(--bad)" },
+                          { k: "everyone else", v: t.other, c: "bg-feather" },
+                        ].map((b) => (
+                          <p key={b.k} className="flex items-center gap-2.5 pr-12">
+                            <span aria-hidden className={`block h-2 rounded-r-[4px] ${b.c}`} style={{ width: `max(2px, ${((b.v / topicMax) * 100).toFixed(1)}%)` }} />
+                            <span className="-mr-12 w-10 shrink-0 font-mono text-sm leading-5 tabular-nums">{Math.round(b.v * 100)}%</span>
+                            <span className="sr-only">of {b.k}</span>
+                          </p>
+                        ))}
+                      </div>
+                    </li>
                   ))}
-                </li>
-              ))}
-            </ul>
+                </ul>
+              </div>
+            ))}
           </>
         ) : (
           <p className="text-sm text-muted">
@@ -169,18 +191,19 @@ export default function Dashboard({ data: d, scores, modelSrc }: { data: ReviewD
       </Panel>
 
       <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
-        <Panel title="Unhappy buyers by phone" note="Share of reviews with 1 or 2 stars. Pick a phone to filter everything.">
+        <Panel title="Unhappy buyers by phone" note="Share of reviews with 1 or 2 stars. Pick a phone to filter the page. A gap of a few points can be chance.">
           <Rows
             rows={view.phones
               .filter((p) => p.n >= MIN)
               .sort((a, b) => b.bad / b.n - a.bad / a.n)
-              .map((p) => ({ key: String(p.l), label: p.name, value: p.bad / p.n, display: `${pct(p.bad, p.n)} of ${n0(p.n)}`, on: p.l === line }))}
+              .map((p) => ({ key: String(p.l), label: p.name, value: p.bad / p.n, display: `${pct(p.bad, p.n)} of ${n0(p.n)}`, on: p.l === line, fill: "bg-(--bad)" }))}
             max={Math.max(0.01, ...view.phones.filter((p) => p.n >= MIN).map((p) => p.bad / p.n))}
             onPick={(k) => setLine(+k === line ? null : +k)}
           />
-          {view.phones.some((p) => p.n < MIN) && <p className="mt-4 text-sm text-muted">Phones with fewer than {MIN} reviews in these years are left out.</p>}
+          <p className="mt-4 text-sm text-muted">Other Galaxy is the J3, Nexus, Express and XCover.</p>
+          {view.phones.some((p) => p.n < MIN) && <p className="mt-1 text-sm text-muted">Phones with fewer than {MIN} reviews in these years are left out.</p>}
         </Panel>
-        <Panel title="Stars given">
+        <Panel title="Stars given" note="1 and 2 stars are the unhappy buyers.">
           <Rows
             max={1}
             rows={[4, 3, 2, 1, 0].map((s) => ({
@@ -188,6 +211,7 @@ export default function Dashboard({ data: d, scores, modelSrc }: { data: ReviewD
               label: s === 0 ? "1 star" : `${s + 1} stars`,
               value: view.stars[s] / Math.max(1, view.total),
               display: enough ? pct(view.stars[s], view.total) : n0(view.stars[s]),
+              fill: s < 2 ? "bg-(--bad)" : undefined,
             }))}
           />
         </Panel>
@@ -199,7 +223,7 @@ export default function Dashboard({ data: d, scores, modelSrc }: { data: ReviewD
             const on = i >= from && i <= to;
             return (
               <button key={y} type="button" aria-pressed={on} aria-label={`${y}: ${n0(view.years[i])} reviews. Show only this year`} onClick={() => setRange([i, i])} className="group min-w-0 flex-1 cursor-pointer">
-                <span className="block text-center font-mono text-[10px] tabular-nums text-muted">{n0(view.years[i])}</span>
+                <span className="block text-center font-mono text-xs tabular-nums text-muted max-sm:hidden">{n0(view.years[i])}</span>
                 <span className="mt-1 flex h-28 items-end">
                   <span
                     className={`block w-full rounded-t-[4px] transition-colors ${whole ? "bg-feather group-hover:bg-feather-soft" : on ? "bg-(--pick)" : "bg-dust/50 group-hover:bg-dust"}`}
@@ -216,28 +240,8 @@ export default function Dashboard({ data: d, scores, modelSrc }: { data: ReviewD
         </div>
       </Panel>
 
-      <Panel
-        title="Try the model"
-        note="It learned from these reviews which words unhappy buyers use. It counts words and doesn't understand them, so sarcasm fools it. What you type stays on this page."
-      >
-        <TryModel src={modelSrc} />
-      </Panel>
-
-      <Panel
-        title="Which method finds the unhappy buyers?"
-        note={`Each method read ${n0(scores.reviews)} reviews without seeing the stars, and picked the ${n0(scores.unhappy)} it found most negative. This is the share it got right. The filters above don't change this chart.`}
-      >
-        <Rows
-          max={1}
-          rows={[
-            ...scores.methods.map((m) => ({ key: m.key, label: m.name, value: m.found, display: `${Math.round(m.found * 100)}%` })).sort((a, b) => b.value - a.value),
-            { key: "guess", label: "Picking at random", value: scores.guessing, display: `${Math.round(scores.guessing * 100)}%` },
-          ]}
-        />
-      </Panel>
-
       <details className="group rounded-2xl border border-line p-5 sm:px-7">
-        <summary className="cursor-pointer text-sm font-medium text-feather-soft">Show the numbers by phone as a table</summary>
+        <summary className="-my-3 min-h-11 cursor-pointer py-3 text-sm font-medium text-feather-soft">Show the numbers by phone as a table</summary>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

@@ -503,7 +503,7 @@ export const PROJECTS: Project[] = [
         "A tested Python package with CI. The reviews belong to the people who wrote them, so only counts are published.",
       ],
       role: [
-        "A project by two: Asma Magdy and me. The 2024 work was presented at ESPC, IEEE Section Egypt.",
+        "A project by two: Asma Magdy and I worked on every part of it together. The 2024 work was presented at ESPC, IEEE Section Egypt.",
         "In 2026 I rebuilt it from the same files: new cleaning, the model comparison and the dashboard.",
         "An independent project, not made with Samsung or Amazon.",
       ],

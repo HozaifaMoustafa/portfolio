@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import Dashboard, { type ModelScores, type ReviewData } from "@/components/reviews/Dashboard";
+import Dashboard, { type ReviewData } from "@/components/reviews/Dashboard";
+import ModelSection, { type ModelScores } from "@/components/reviews/ModelSection";
 import raw from "@/content/samsung-reviews.json";
 import models from "@/content/samsung-reviews-models.json";
 
@@ -32,7 +33,7 @@ export default function ReviewsDashboardPage() {
       <main id="main" tabIndex={-1} className="reviews bg-night pt-20 text-starlight outline-none">
         <header className="bg-[#034ea2] px-[max(5vw,16px)] pt-10 pb-14 text-[#ffffff]">
           <div className="mx-auto max-w-6xl">
-            <Link href="/work/samsung-reviews" className="text-sm text-[#d3e2f5] transition-colors hover:text-[#ffffff]">
+            <Link href="/work/samsung-reviews" className="-my-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-[#d3e2f5] transition-colors hover:text-[#ffffff]">
               <span aria-hidden>←</span> The case study
             </Link>
             <div className="mt-8 flex w-fit items-center gap-6 rounded-xl bg-[#ffffff] px-5 py-3">
@@ -43,13 +44,17 @@ export default function ReviewsDashboardPage() {
               What makes Samsung phone buyers unhappy?
             </h1>
             <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-[#d3e2f5]">
-              {models.reviews.toLocaleString("en-US")} Amazon reviews, {data.years[0]} to {data.years.at(-1)}. Change the filters and the charts follow, then try the model on your own words.
+              {models.reviews.toLocaleString("en-US")} Amazon reviews, {data.years[0]} to {data.years.at(-1)}. Filter them by phone and year, then try the model on your own words.
             </p>
-            <p className="mt-3 text-sm text-[#d3e2f5]">An independent project by Hozaifa Moustafa and Asma Magdy, not a Samsung or Amazon product.</p>
+            <a href="#model" className="mt-6 inline-flex min-h-11 items-center rounded-full border border-[#ffffff]/60 px-5 text-sm font-medium transition-colors hover:bg-[#ffffff] hover:text-[#034ea2]">
+              Try the model
+            </a>
+            <p className="mt-6 text-sm text-[#d3e2f5]">An independent project by Hozaifa Moustafa and Asma Magdy, not a Samsung or Amazon product.</p>
           </div>
         </header>
         <div className="mx-auto max-w-6xl px-4 pt-8 pb-[clamp(72px,9vw,120px)] xl:px-0">
-          <Dashboard data={data} scores={scores} modelSrc="/work/samsung-reviews/model.json" />
+          <Dashboard data={data} />
+          <ModelSection scores={scores} modelSrc="/work/samsung-reviews/model.json" />
 
           <section aria-labelledby="about-data" className="mt-16 border-t border-line pt-10">
             <h2 id="about-data" className="font-sans text-2xl font-semibold tracking-tight">

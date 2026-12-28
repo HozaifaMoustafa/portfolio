@@ -49,7 +49,8 @@ export default function TryModel({ src }: { src: string }) {
         <ul className="mt-1">
           {EXAMPLES.map((e) => (
             <li key={e} className="border-b border-line">
-              <button type="button" aria-pressed={text === e} onClick={() => setText(e)} className="min-h-11 w-full cursor-pointer py-2.5 text-left text-sm leading-snug hover:text-feather-soft">
+              <button type="button" aria-pressed={text === e} onClick={() => setText(e)} className="flex min-h-11 w-full cursor-pointer items-start gap-3 py-3 text-left text-sm leading-snug text-muted hover:text-starlight aria-pressed:text-starlight">
+                <span aria-hidden className={`mt-1 size-2.5 shrink-0 rounded-full border ${text === e ? "border-feather bg-feather" : "border-dust"}`} />
                 {e}
               </button>
             </li>
@@ -75,7 +76,7 @@ export default function TryModel({ src }: { src: string }) {
                         <span className="flex justify-end border-r border-dust">
                           {p.push < 0 && <span aria-hidden className="h-3 rounded-l-[4px] bg-feather" style={{ width: `${(-p.push / max) * 100}%` }} />}
                         </span>
-                        <span className="flex">{p.push > 0 && <span aria-hidden className="h-3 rounded-r-[4px] bg-(--pick)" style={{ width: `${(p.push / max) * 100}%` }} />}</span>
+                        <span className="flex">{p.push > 0 && <span aria-hidden className="h-3 rounded-r-[4px] bg-(--bad)" style={{ width: `${(p.push / max) * 100}%` }} />}</span>
                       </span>
                       <span className="sr-only">{p.push > 0 ? "towards unhappy" : "towards happy"}</span>
                     </li>
