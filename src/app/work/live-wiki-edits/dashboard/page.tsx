@@ -31,7 +31,7 @@ export default function WikiDashboardPage() {
         <header className="border-b border-line bg-night-deep px-[max(5vw,16px)] pt-6 pb-10">
           <div className="mx-auto max-w-6xl">
             <ProjectTabs slug="live-wiki-edits" current="dashboard" />
-            <h1 className="mt-8 max-w-4xl text-balance font-serif text-[clamp(36px,5vw,64px)] font-semibold leading-[1.04] tracking-tight">
+            <h1 className="mt-8 max-w-[12.5em] font-serif text-[clamp(36px,5.4vw,72px)] font-semibold leading-[1.04] tracking-tight">
               <WithW text="Wikipedia: who is editing it right now?" />
             </h1>
             <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">People and bots, in every language, at this second.</p>

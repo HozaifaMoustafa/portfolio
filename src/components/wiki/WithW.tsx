@@ -1,16 +1,17 @@
-/* Wikipedia's own W (Hozaifa's file) as the first letter of the word in a heading, in the text's colour. The dashboard says whose trademark it is. */
+/*
+ * A heading that starts with "Wikipedia" opens like an old book: Wikipedia's own W (Hozaifa's file) as a drop cap
+ * two lines tall, and the rest of the word beside it. The dashboard says whose trademark the W is.
+ */
 export default function WithW({ text }: { text: string }) {
-  const [before, after] = text.split("Wikipedia");
-  if (after === undefined) return text;
+  if (!text.startsWith("Wikipedia")) return text;
   return (
     <>
-      {before}
-      <span className="sr-only">Wikipedia</span>
-      <span aria-hidden className="whitespace-nowrap">
-        <span className="mr-[-0.02em] inline-block h-[0.96em] bg-current align-baseline [mask:url(/work/wikipedia-w.webp)_center/contain_no-repeat]" style={{ aspectRatio: "400 / 253" }} />
-        ikipedia
+      <span className="sr-only">{text}</span>
+      <span aria-hidden className="flow-root">
+        {/* Its top meets the top of the first line's tall letters, its foot the second line's baseline. */}
+        <span className="float-left mt-[0.16em] mr-[0.06em] h-[1.77em] bg-current [mask:url(/work/wikipedia-w.webp)_center/contain_no-repeat]" style={{ aspectRatio: "400 / 253" }} />
+        {text.slice(1)}
       </span>
-      {after}
     </>
   );
 }

@@ -42,7 +42,7 @@ This repo is public.
 
 - Each dashboard is a full page on this site, not a separate website, and each gets one motion of its own that explains its data.
 - Night is the default theme. Light is the visitor's choice.
-- The STC and Samsung dashboards wear those companies' colours, and the taxi project a New York cab's. The TLC logo is a registered trademark: Hozaifa chose to publish without it. For Wikipedia he chose the W as the first letter of its name in the heading, with a trademark line on the page. Everything else is Desert Night, and Halcyon keeps its own look.
+- The STC and Samsung dashboards wear those companies' colours, and the taxi project a New York cab's. The TLC logo is a registered trademark: Hozaifa chose to publish without it. For Wikipedia he chose the W as a drop cap, like an old book, with a trademark line on the page. Everything else is Desert Night, and Halcyon keeps its own look.
 - In Halcyon: a red treasure map reached through the stars, flat black and white chess, Für Elise only, no hosted songs under copyright. The map shows games as decoration, with our own art.
 
 ## Search
