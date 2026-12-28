@@ -45,6 +45,7 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - **Every page ends with the horizon footer** (`SiteFooter`, rendered once in the root layout, hidden on /admin).
 - **Search or ask from anywhere:** `/` or Ctrl/Cmd+K opens the palette (`CommandPalette`, list built on the server in `SitePalette`). The nav has a search button (desktop) and "Search or ask" in More (phone). New top-level pages go in `PAGES` there.
 - **The mark is drawn from geometry, never redrawn by hand:** `src/lib/markGeometry.ts` (brand grid: x = 305 + 100·x, y = 313 − 100·y). About uses it for the scroll story (`src/components/about/MarkStory.tsx`).
+- **As an app on a phone:** `src/app/manifest.ts`, with the full mark on a circle of night (`scripts/make-app-icons.js`). No maskable icon, so the circle stays a circle.
 
 ## Motion (GSAP + ScrollTrigger + Lenis)
 - Motion explains something: data travelling, stars assembling, a path being drawn. No decorative bouncing.
