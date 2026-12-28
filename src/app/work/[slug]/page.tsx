@@ -48,6 +48,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   if (!p?.caseStudy) notFound();
   const cs = p.caseStudy;
   const link = projectLink(p);
+  const taxi = p.slug === "nyc-taxi-weather";
   const certificate = CERTIFICATES.find((c) => c.id === cs.certificate);
   const others = SELECTED.filter((x) => x.slug !== p.slug).slice(0, 2);
 
@@ -142,33 +143,35 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </div>
           </section>
 
-          {p.slug === "nyc-taxi-weather" && (
-            <>
-              <TaxiNow />
-              <TaxiFlow />
-            </>
-          )}
-
-          {p.live?.embed && (
-            <section id="live" aria-labelledby="live-title" className="scroll-mt-20 px-[max(5vw,16px)] pt-[clamp(72px,9vw,120px)]">
-              <div className="mx-auto max-w-6xl">
-                <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-                  <div>
-                    <h2 id="live-title" className="font-serif text-[clamp(30px,3.6vw,44px)] font-semibold tracking-tight">
-                      {p.live.embed.title}
-                    </h2>
-                    <p className="mt-3 max-w-[58ch] leading-relaxed text-muted">{p.live.embed.intro}</p>
+          {/* The taxi project's own look covers its live part, the pipeline and the dashboard. */}
+          <div className={taxi ? "taxi mt-[clamp(72px,9vw,120px)] bg-night pb-[clamp(72px,9vw,120px)] text-starlight" : ""}>
+            {taxi && (
+              <>
+                <TaxiNow />
+                <TaxiFlow />
+              </>
+            )}
+            {p.live?.embed && (
+              <section id="live" aria-labelledby="live-title" className="scroll-mt-20 px-[max(5vw,16px)] pt-[clamp(72px,9vw,120px)]">
+                <div className="mx-auto max-w-6xl">
+                  <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                    <div>
+                      <h2 id="live-title" className={`${taxi ? "font-sans font-bold" : "font-serif font-semibold"} text-[clamp(30px,3.6vw,44px)] tracking-tight`}>
+                        {p.live.embed.title}
+                      </h2>
+                      <p className="mt-3 max-w-[58ch] leading-relaxed text-muted">{p.live.embed.intro}</p>
+                    </div>
+                    <a href={p.live.url} className="py-2 text-sm font-medium text-feather-soft hover:underline">
+                      Open it on its own page
+                    </a>
                   </div>
-                  <a href={p.live.url} className="py-2 text-sm font-medium text-feather-soft hover:underline">
-                    Open it on its own page
-                  </a>
+                  <div className="mt-8">
+                    <LiveEmbed src={p.live.url} title={`${p.title}: ${p.live.embed.title.toLowerCase()}`} />
+                  </div>
                 </div>
-                <div className="mt-8">
-                  <LiveEmbed src={p.live.url} title={`${p.title}: ${p.live.embed.title.toLowerCase()}`} />
-                </div>
-              </div>
-            </section>
-          )}
+              </section>
+            )}
+          </div>
 
           <div className="px-[max(5vw,16px)] pt-[clamp(56px,7vw,96px)] pb-[clamp(72px,9vw,120px)]">
             <ol className="mx-auto max-w-6xl">

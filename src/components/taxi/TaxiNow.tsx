@@ -91,14 +91,17 @@ export default function TaxiNow() {
 
   return (
     <section aria-labelledby="now-title" className="px-[max(5vw,16px)] pt-[clamp(72px,9vw,120px)]">
-      <div className="mx-auto max-w-6xl rounded-3xl border border-line bg-night-raised/40 p-5 sm:p-8 md:p-10">
-        <h2 id="now-title" className="font-serif text-[clamp(30px,3.6vw,44px)] font-semibold tracking-tight">
+      <div className="cab-card mx-auto max-w-6xl overflow-hidden rounded-3xl">
+        <div aria-hidden className="checker" />
+        <div className="p-5 sm:p-8 md:p-10">
+        <h2 id="now-title" className="font-sans text-[clamp(28px,3.4vw,42px)] font-bold leading-[1.1] tracking-tight">
           New York right now
         </h2>
         {/* Room for the live text is kept, so nothing jumps when it arrives. */}
         <div className="mt-6 grid min-h-[15rem] content-start gap-x-12 gap-y-6 sm:min-h-[9rem] md:grid-cols-[auto_1fr]">
           <p className="flex items-baseline gap-4">
-            <span className="font-serif text-6xl font-semibold leading-none tracking-tight tabular-nums">{ny?.clock ?? "--:--"}</span>
+            {/* The lit sign on a cab's roof. */}
+            <span className="rounded-xl border-2 border-starlight bg-[#fffbe9] px-4 py-2 font-sans text-5xl font-bold leading-none tracking-tight tabular-nums">{ny?.clock ?? "--:--"}</span>
             {w && ny && <span className="text-3xl text-muted">{Math.round(w.temp[ny.hour])}°C</span>}
           </p>
           <div>
@@ -106,7 +109,7 @@ export default function TaxiNow() {
               {rides && ny ? (
                 <>
                   {kind && <>It is {SKY[kind]}. </>}
-                  On a {ny.weekend ? "weekend" : "weekday"} like this, about <strong className="font-semibold text-feather-soft">{n0(Math.round(rides[ny.hour] / 100) * 100)} yellow taxi rides</strong> start in this hour.
+                  On a {ny.weekend ? "weekend" : "weekday"} like this, about <strong className="font-bold">{n0(Math.round(rides[ny.hour] / 100) * 100)} yellow taxi rides</strong> start in this hour.
                 </>
               ) : (
                 "Reading the clock and the sky…"
@@ -137,12 +140,12 @@ export default function TaxiNow() {
                   {/* Rain or snow in this hour: a taller drop means more water. */}
                   <div className="flex h-9 items-end justify-center">
                     {w && (k === "rain" || k === "snow") && (
-                      <span className={`block w-full max-w-2.5 ${k === "snow" ? "rounded-full border-2 border-starlight" : "rounded-full bg-dune"}`} style={{ height: `${Math.min(100, 28 + w.rain[h] * 18)}%` }} />
+                      <span className={`block w-full max-w-2.5 ${k === "snow" ? "rounded-full border-2 border-starlight bg-[#ffffff]" : "rounded-full bg-(--rain)"}`} style={{ height: `${Math.min(100, 28 + w.rain[h] * 18)}%` }} />
                     )}
                   </div>
                   <div className="mt-1 flex h-36 items-end sm:h-44">
                     <span
-                      className={`block w-full rounded-t-[4px] transition-[height] duration-700 ease-out ${on ? "bg-feather" : "bg-dust/60"}`}
+                      className={`block w-full rounded-t-[4px] transition-[height] duration-700 ease-out ${on ? "bg-feather" : "bg-dust/55"}`}
                       style={{ height: rides ? `${((rides[h] / top) * 100).toFixed(1)}%` : "4%" }}
                     />
                   </div>
@@ -157,16 +160,16 @@ export default function TaxiNow() {
                 <span aria-hidden className="h-3 w-2.5 rounded-t-[3px] bg-feather" /> Usual rides, this hour
               </span>
               <span className="flex items-center gap-2">
-                <span aria-hidden className="h-3 w-2.5 rounded-t-[3px] bg-dust/60" /> Usual rides, other hours
+                <span aria-hidden className="h-3 w-2.5 rounded-t-[3px] bg-dust/55" /> Usual rides, other hours
               </span>
               {wet?.includes("rain") && (
                 <span className="flex items-center gap-2">
-                  <span aria-hidden className="h-3.5 w-2 rounded-full bg-dune" /> Rain today, 0.5 mm an hour or more
+                  <span aria-hidden className="h-3.5 w-2 rounded-full bg-(--rain)" /> Rain today, 0.5 mm an hour or more
                 </span>
               )}
               {wet?.includes("snow") && (
                 <span className="flex items-center gap-2">
-                  <span aria-hidden className="h-3.5 w-2 rounded-full border-2 border-starlight" /> Snow today
+                  <span aria-hidden className="h-3.5 w-2 rounded-full border-2 border-starlight bg-[#ffffff]" /> Snow today
                 </span>
               )}
               {wet && !wet.includes("rain") && !wet.includes("snow") && <span>No rain or snow today</span>}
@@ -181,6 +184,7 @@ export default function TaxiNow() {
             </span>
           </figcaption>
         </figure>
+        </div>
       </div>
     </section>
   );

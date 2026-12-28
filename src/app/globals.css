@@ -141,36 +141,83 @@
   --bad: #c63d1f;
 }
 
-/* The taxi pipeline: a line joins the five stages, and rides travel along it. */
+/* The taxi project wears a New York cab's colours: yellow, black and the checker stripe. The look only, never the city's own logo. */
+.taxi {
+  --cab: #f7b500;
+  --night: #131312;
+  --night-deep: #0b0b0a;
+  --night-raised: #1e1e1c;
+  --line: #3b3a34;
+  --starlight: #fbf7ea;
+  --muted: #bdb8a7;
+  --dim: #a29d8c;
+  --dust: #6e6a5d;
+  --feather: #f7b500;
+  --feather-soft: #ffc938;
+}
+:root[data-theme="light"] .taxi {
+  --night: #fbfaf5;
+  --night-deep: #f3f0e4;
+  --night-raised: #ffffff;
+  --line: #dcd8c8;
+  --starlight: #161204;
+  --muted: #56513f;
+  --dim: #69634f;
+  --dust: #b8b29c;
+  --feather: #161204;
+  --feather-soft: #161204;
+}
+.checker {
+  height: 1rem;
+  background: conic-gradient(#161204 25%, var(--cab) 0 50%, #161204 0 75%, var(--cab) 0) 0 0 / 1rem 1rem;
+}
+/* Yellow in both themes, so everything on it is black. */
+.cab-card {
+  --line: #161204;
+  --starlight: #161204;
+  --muted: #3b3000;
+  --dim: #473a00;
+  --feather: #161204;
+  --feather-soft: #161204;
+  --dust: #a87b00;
+  --rain: #0b3a8f;
+  background: var(--cab);
+  color: var(--starlight);
+}
+
+/* The pipeline is a street: a broken yellow line joins the five stages, and a cab drives along it. */
 .taxi-flow::before {
   content: "";
   position: absolute;
-  background: var(--line);
-  inset: 1.5rem auto 3rem calc(1.5rem - 0.5px);
-  width: 1px;
+  inset: 1.5rem auto 7rem calc(1.5rem - 1.5px);
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, var(--cab) 0 14px, transparent 14px 26px);
 }
 .taxi-flow::after {
   content: "";
   position: absolute;
-  top: 1.5rem;
-  left: calc(1.5rem - 3px);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--starlight);
+  top: calc(1.5rem - 9px);
+  left: 0;
+  width: 34px;
+  height: 18px;
   opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 18'%3E%3Crect x='1' y='1' width='32' height='16' rx='5' fill='%23f7b500' stroke='%23161204' stroke-width='2'/%3E%3Crect x='7' y='4' width='4' height='10' rx='1.5' fill='%23161204'/%3E%3Crect x='21' y='4' width='5' height='10' rx='1.5' fill='%23161204'/%3E%3Crect x='14' y='6' width='4' height='6' rx='1' fill='%23fffbe9'/%3E%3C/svg%3E");
 }
 @media (min-width: 64rem) {
   .taxi-flow { container-type: inline-size; }
-  .taxi-flow::before { inset: calc(1.5rem - 0.5px) 17% auto 1.5rem; width: auto; height: 1px; }
-  .taxi-flow::after { top: calc(1.5rem - 3px); left: 1.5rem; }
+  .taxi-flow::before {
+    inset: calc(1.5rem - 1.5px) 17% auto 1.5rem;
+    width: auto;
+    height: 3px;
+    background: repeating-linear-gradient(to right, var(--cab) 0 14px, transparent 14px 26px);
+  }
 }
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .taxi-flow::after { animation: taxi-ride 7s linear infinite; }
+  .taxi-flow::after { animation: taxi-ride 9s linear infinite; }
 }
 @keyframes taxi-ride {
-  0% { transform: translateX(0); opacity: 0; }
-  6%, 92% { opacity: 1; }
+  0% { transform: translateX(8px); opacity: 0; }
+  6%, 94% { opacity: 1; }
   100% { transform: translateX(80cqw); opacity: 0; }
 }
 
