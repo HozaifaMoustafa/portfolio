@@ -23,7 +23,7 @@ export const EXAMPLES: Record<string, Example> = {
   "upheal-rag": {
     title: "UpHeal: clinical RAG planner",
     href: "/work/upheal-rag",
-    image: "/work/upheal-rag.png",
+    image: "/work/upheal-cover.png",
     needs: { ai: "A chain of AI agents that answers from 26,538 passages of clinical text.", collect: "24 clinical texts in PDF, turned into a tagged, searchable library." },
   },
   "nyc-taxi-weather": {

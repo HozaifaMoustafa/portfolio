@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GALLERY, type GalleryItem } from "./items";
@@ -30,7 +31,10 @@ function Doors({ item }: { item: GalleryItem }) {
 function Words({ item }: { item: GalleryItem }) {
   return (
     <div>
-      <p className="font-medium">{item.name}</p>
+      <p className="flex items-center gap-3 font-medium">
+        {item.mark && <Image src={item.mark} alt="" width={980} height={1010} unoptimized className="h-11 w-auto lg:h-16" />}
+        {item.name}
+      </p>
       <h3 className="mt-3 max-w-[16ch] text-balance font-serif text-[clamp(30px,4.4vw,62px)] font-semibold leading-[1.04] tracking-tight"><WithW text={item.question} /></h3>
       <p className="mt-4 flex items-baseline gap-3 lg:mt-8">
         <span className="shrink-0 text-3xl font-bold tracking-tight lg:text-5xl">{item.value}</span>

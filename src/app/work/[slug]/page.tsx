@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <>
       <Nav />
-      <main id="main" tabIndex={-1} className="bg-night outline-none">
+      <main id="main" tabIndex={-1} className={`${p.slug === "upheal-rag" ? "upheal text-starlight " : ""}bg-night outline-none`}>
         <article>
           <header className="px-[max(5vw,16px)] pt-36">
             <div className="mx-auto max-w-6xl">
@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               {p.logos && (
                 <div className="mt-8 flex w-fit items-center gap-6 rounded-xl border border-line bg-[#ffffff] px-4 py-3">
                   {p.logos.map((l) => (
-                    <Image key={l.src} src={l.src} alt={l.alt} width={l.width} height={l.height} unoptimized className="h-8 w-auto" />
+                    <Image key={l.src} src={l.src} alt={l.alt} width={l.width} height={l.height} unoptimized className={l.height > l.width * 0.6 ? "h-20 w-auto" : "h-8 w-auto"} />
                   ))}
                 </div>
               )}

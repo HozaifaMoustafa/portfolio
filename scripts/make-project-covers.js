@@ -301,10 +301,24 @@ function samsung() {
     </svg>`, 41);
 }
 
+/** UpHeal's cover wears its own logo's teal and mint, with the logo in the corner. */
+function inUpHealColours(html) {
+  const swap = {
+    [C.deep]: "#081d20", [C.night]: "#0e3034", [C.raised]: "#123438", [C.line]: "#28555a", [C.star]: "#eef7f6", [C.muted]: "#abc8c7",
+    [C.dim]: "#93b5b4", [C.dust]: "#4b7a7c", [C.feather]: "#39a9ad", [C.soft]: "#7fd0cc", "79,134,224": "57,169,173",
+  };
+  for (const [from, to] of Object.entries(swap)) html = html.replaceAll(from, to);
+  const logo = fs.readFileSync(path.join(outDir, "upheal-logo.svg"), "utf8").replace("<svg", '<svg width="262"');
+  return html.replace("</body>", `<div style="position:absolute;right:96px;top:84px;padding:26px 34px;border-radius:28px;background:#f6f6f6;line-height:0">${logo}</div></body>`);
+}
+
+// A cover that changes its look gets a new file name, so nobody sees the old one from a cache.
+const FILES = { "upheal-rag": "upheal-cover" };
+
 const COVERS = {
   "samsung-reviews": samsung,
   paytrack,
-  "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
+  "upheal-rag": () => inUpHealColours(upheal()), "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
@@ -318,7 +332,7 @@ const COVERS = {
     if (only && only !== slug) continue;
     await page_.setContent(make(), { waitUntil: "networkidle" });
     await page_.evaluate(() => document.fonts.ready);
-    await page_.screenshot({ path: path.join(outDir, `${slug}.png`) });
+    await page_.screenshot({ path: path.join(outDir, `${FILES[slug] ?? slug}.png`) });
     console.log("wrote", `public/work/${slug}.png`);
   }
   await browser.close();

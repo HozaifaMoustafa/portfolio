@@ -176,7 +176,7 @@ const upheal: Paint = (c, w, h, t) => {
     const x = x0 + ((d % columns) + 0.5) * cell;
     const y = y0 + (Math.floor(d / columns) + 0.5) * cell;
     const s = cell * 0.76;
-    c.strokeStyle = "rgba(244,239,226,.22)";
+    c.strokeStyle = "rgba(34,66,82,.25)";
     c.lineWidth = 1.5;
     c.beginPath();
     c.roundRect(x - s / 2, y - s / 2, s, s, 4);
@@ -184,14 +184,14 @@ const upheal: Paint = (c, w, h, t) => {
     if (!p) continue;
     // Each day starts as a small star at one of the answers and lands as a full square.
     const size = mix(6, s, p);
-    c.fillStyle = "#6f9bea";
+    c.fillStyle = "#1c8286";
     c.globalAlpha = mix(0.6, 1, p);
     c.beginPath();
     c.roundRect(mix(left / 2, x, p) - size / 2, mix(answerY(d % answers), y, p) - size / 2, size, size, mix(3, 4, p));
     c.fill();
     c.globalAlpha = 1;
   }
-  c.fillStyle = "#f4efe2";
+  c.fillStyle = "#224252";
   for (let i = 0; i < answers; i++) {
     const p = clamp((t - i * 0.05) / 0.3);
     c.globalAlpha = p;

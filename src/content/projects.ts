@@ -98,7 +98,8 @@ export const PROJECTS: Project[] = [
     disciplines: ["Data science & AI", "Data engineering"],
     stack: ["Python", "FastAPI", "ChromaDB", "sentence-transformers", "Supabase", "Docker"],
     repo: "Upheal1/Upheal-RAG-System",
-    image: "/work/upheal-rag.png",
+    image: "/work/upheal-cover.png",
+    logos: [{ src: "/work/upheal-logo.svg", alt: "UpHeal", width: 1740, height: 1580 }],
     caseStudy: {
       question:
         "Can an app turn someone's GAD-7 and PHQ-9 answers into a 90-day plan grounded in clinical literature, and flag risk, in English and Arabic?",
