@@ -12,7 +12,10 @@ export const ABOUT_INTRO = [
 export const COURSE_DESIGN =
   "Four tools, and each one ends in a capstone. Every team picks a business domain and keeps it for the whole course. Each domain is a fictional company with a client question, a messy dataset we built so every technique has real work to do, and an exact answer key. Designed with a co-instructor.";
 
-export type Role = { where: string; role: string; when: string; note?: string; href?: string };
+export type Role = { where: string; role: string; when: string; note?: string; href?: string;
+  /** Sent by Hozaifa for this role. */
+  photo?: { src: string; alt: string; caption: string; width: number; height: number };
+};
 
 export const EXPERIENCE: Role[] = [
   {
@@ -65,8 +68,21 @@ export const ALSO: Role[] = [
     role: "Chairman",
     when: "May 2024 – Dec 2025",
     note: "Grew the branch from 0 to 170+ members with 50+ core members, and ran 5 large events with 300+ attendees.",
+    photo: {
+      src: "/about/ieee-orientation-day.webp",
+      alt: "Hozaifa on stage with a microphone, in front of a red curtain.",
+      caption: "Orientation day: telling new students about IEEE, at the end of my year as chairman.",
+      width: 800,
+      height: 600,
+    },
   },
-  { where: "Pharos Foresight Magazine", role: "Founder", when: "Jan – Jun 2024" },
+  {
+    where: "Pharos Foresight Magazine",
+    role: "Founder",
+    when: "Jan 2024 – Jul 2025",
+    note: "A student magazine on AI, data science, computer science and cyber security, made with a team of writers, designers and reviewers. I presented its first issue, Recap, on stage at orientation day.",
+  },
+  { where: "Google Developer Student Clubs, Pharos University", role: "Core team member", when: "2023 – 2024" },
   { where: "Digital Egypt Pioneers Initiative (DEPI)", role: "Data analytics specialist, Google track", when: "Apr – Oct 2024" },
   {
     where: "Pharos University",

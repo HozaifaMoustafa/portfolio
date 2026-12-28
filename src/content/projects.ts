@@ -23,6 +23,8 @@ export type CaseStudy = {
   role: string[];
   /** Optional figures, drawn under one of the steps. Only numbers recorded in the project's own outputs. */
   figures?: Figure[];
+  /** Id from content/certificates.ts, shown under "My part". */
+  certificate?: string;
 };
 
 /** One bar: `value` sets the length, `display` is the exact text shown, `note` appears on hover or focus. */
@@ -196,13 +198,14 @@ export const PROJECTS: Project[] = [
     slug: "stc-tv",
     title: "STC TV viewing analytics",
     tier: "selected",
-    status: "Internship at STC · 2024, rebuilt 2026",
+    status: "Virtual work experience with STC, through Misk Skills · 2024, rebuilt 2026",
     oneLiner:
       "A million TV viewing sessions analysed and forecast, and a recommender tested against what was simply trending.",
     headline: { value: "71%", label: "of watch hours came from series" },
     disciplines: ["Analysis", "Data science & AI"],
     stack: ["Python", "pandas", "statsmodels", "scikit-learn", "Matplotlib"],
     repo: "HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System",
+    live: { url: "/work/stc-tv/dashboard", label: "Open the dashboard" },
     image: "/work/stc-tv.png",
     caseStudy: {
       question: "What do STC TV viewers actually watch, where is watch time heading, and what should each viewer see next?",
@@ -222,12 +225,14 @@ export const PROJECTS: Project[] = [
         "Movies reach 3× more viewers, but series viewers watch 7× more each (57.3 h vs. 7.9 h), so series carry 71% of all hours.",
         "What's trending beat my item-KNN recommender (45% vs. 28% of viewers found something). Adding the two together did best: 49%, from 30% of the catalogue instead of 2%.",
         "Watch time a week ahead is forecast with about 10% error. Viewing fell 23% from January to April 2018.",
+        "An interactive dashboard: filter by type, month and genre, and see what to watch next.",
         "A tested Python package with CI. The data is confidential, so only totals are published.",
       ],
       role: [
-        "A team project during my 2024 internship. The descriptive analysis and forecasting were mine, and I contributed to the recommender.",
+        "A team project during the 2024 STC and Misk Skills programme. The descriptive analysis and forecasting were mine, and I contributed to the recommender.",
         "In 2026 I rebuilt it, ran it again on the original files, and corrected what didn't hold, my own audit included.",
       ],
+      certificate: "stc-misk",
       // Every number below is from the repo's results/real_extract.json (aggregates of the Dec 2026 run on the original files).
       figures: [
         {
@@ -302,7 +307,7 @@ export const PROJECTS: Project[] = [
                 { label: "Same genre", value: 2.97, display: "3%", note: "The 2024 idea" },
                 { label: "Popular all year", value: 5.47, display: "5%" },
                 { label: "Item-KNN", value: 28.26, display: "28%", note: "Viewers with similar taste" },
-                { label: "Trending", value: 45.31, display: "45%", note: "Most viewers in the last 4 weeks" },
+                { label: "Trending", value: 45.28, display: "45%", note: "Most viewers in the last 4 weeks" },
                 { label: "Trending + KNN", value: 48.83, display: "49%", note: "Equal weights, not tuned" },
               ],
             },

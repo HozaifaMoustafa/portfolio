@@ -12,6 +12,7 @@ const PAGES: PaletteItem[] = [
   { title: "Notes", href: "/notes", hint: "Articles on data work" },
   { title: "Lab: data-quality checker", href: "/lab/data-quality", hint: "Check a CSV in your browser" },
   { title: "Lab", href: "/lab", hint: "Small tools you can use" },
+  { title: "STC TV dashboard", href: "/work/stc-tv/dashboard", hint: "Explore a year of TV viewing" },
   { title: "About", href: "/about", hint: "Experience, ventures, education" },
   { title: "Resume", href: "/about#resume", hint: "Technical and teaching PDFs" },
   { title: "Student showcase", href: "/showcase", hint: "Projects my students built" },

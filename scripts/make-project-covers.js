@@ -113,7 +113,7 @@ function stc() {
       ? `<text x="${96 + (value / max) * (w + 428) - 28}" y="${y + 60}" text-anchor="end" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="48" fill="${C.deep}">${value.toFixed(1)} h</text>`
       : `<text x="${96 + Math.max(60, (value / max) * (w + 428)) + 26}" y="${y + 60}" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="48" fill="${C.star}">${value.toFixed(1)} h</text>`}`;
   return page(`
-    <div class="eyebrow">STC TV · internship case study</div>
+    <div class="eyebrow">STC TV · case study</div>
     <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Hours watched<br>per viewer</div>
     <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
       ${bar(520, "Movies", 7.9, "9,529", false)}

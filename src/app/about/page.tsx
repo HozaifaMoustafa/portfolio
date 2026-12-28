@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
 import { ABOUT_INTRO, ALSO, EXPERIENCE, type Role } from "@/content/about";
+import CertificateCard from "@/components/CertificateCard";
+import { CERTIFICATES } from "@/content/certificates";
 import MarkStory from "@/components/about/MarkStory";
 
 /*
  * About: who Hozaifa is, the experience timeline and the resume downloads.
- * Every line comes from Hozaifa's resumes and LinkedIn (checked 2026-12-19). No photo until Hozaifa sends one.
+ * Every line comes from Hozaifa's resumes and LinkedIn (checked 2026-12-19). One photo (IEEE orientation day), sent by Hozaifa for that role; the other people on stage are cropped out.
  * Ventures (co-founder of Arcay and Paradox Academy) are listed but kept small: Hozaifa wants them present, not the focus.
  * The managerial resume isn't offered here (Hozaifa: skip it for now).
  */
@@ -34,6 +37,12 @@ function Timeline({ items }: { items: Role[] }) {
             <p className="font-serif text-xl font-semibold tracking-tight">{r.where}</p>
             <p className="mt-0.5 text-sm text-muted">{r.role}</p>
             {r.note && <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted">{r.note}</p>}
+            {r.photo && (
+              <figure className="mt-5 max-w-[440px]">
+                <Image src={r.photo.src} alt={r.photo.alt} width={r.photo.width} height={r.photo.height} sizes="(min-width: 640px) 440px, 90vw" className="h-auto w-full rounded-xl border border-line" />
+                <figcaption className="mt-2 text-sm leading-relaxed text-dim">{r.photo.caption}</figcaption>
+              </figure>
+            )}
             {r.href && (
               <Link href={r.href} className="mt-3 inline-block text-sm font-medium text-feather-soft hover:underline">
                 Read the case study <span aria-hidden>→</span>
@@ -87,6 +96,19 @@ export default function AboutPage() {
             <div className="mt-6">
               <Timeline items={ALSO} />
             </div>
+          </section>
+
+          <section id="certificates" aria-labelledby="certificates-title" className="mt-20 scroll-mt-28">
+            <h2 id="certificates-title" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight">
+              Certificates
+            </h2>
+            <ul className="mt-6 border-t border-line">
+              {CERTIFICATES.map((c) => (
+                <li key={c.id} className="border-b border-line py-8">
+                  <CertificateCard cert={c} caseLink />
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section id="resume" aria-labelledby="resume-title" className="mt-20 scroll-mt-28">

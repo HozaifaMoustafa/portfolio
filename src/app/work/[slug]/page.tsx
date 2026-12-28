@@ -6,6 +6,8 @@ import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
 import LiveEmbed from "@/components/LiveEmbed";
 import { SelectedCard } from "@/components/Work";
+import CertificateCard from "@/components/CertificateCard";
+import { CERTIFICATES } from "@/content/certificates";
 import CaseFigure from "@/components/figures/CaseFigure";
 import { askEnabled } from "@/lib/ask/config";
 import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
@@ -42,6 +44,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   if (!p?.caseStudy) notFound();
   const cs = p.caseStudy;
   const link = projectLink(p);
+  const certificate = CERTIFICATES.find((c) => c.id === cs.certificate);
   const others = SELECTED.filter((x) => x.slug !== p.slug).slice(0, 2);
 
   const steps = [
@@ -169,6 +172,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                       .map((f) => (
                         <CaseFigure key={f.title} figure={f} />
                       ))}
+                    {s.key === "role" && certificate && (
+                      <div className="mt-10">
+                        <CertificateCard cert={certificate} />
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}
