@@ -81,6 +81,13 @@ export const ALSO: Role[] = [
     role: "Founder",
     when: "Jan 2024 – Jul 2025",
     note: "A student magazine on AI, data science, computer science and cyber security, made with a team of writers, designers and reviewers. I presented its first issue, Recap, on stage at orientation day.",
+    photo: {
+      src: "/about/pharos-foresight-launch.webp",
+      alt: "Hozaifa on the university stage with a microphone, in front of a red curtain.",
+      caption: "Orientation day, a year earlier: presenting the first issue to new students.",
+      width: 364,
+      height: 273,
+    },
   },
   { where: "Google Developer Student Clubs, Pharos University", role: "Core team member", when: "2023 – 2024" },
   { where: "Digital Egypt Pioneers Initiative (DEPI)", role: "Data analytics specialist, Google track", when: "Apr – Oct 2024" },

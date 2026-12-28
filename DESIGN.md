@@ -21,6 +21,8 @@ A calm desert sky with warm lights below: scattered points of data joined into s
 | `dune` | `#d9c7a0` | Rare secondary detail (charts, second data series, the footer horizon) |
 | `alert` / `alert-soft` | `#f3a8a8` / `#f3c4c4` | **Status only**: errors and "fix first". Never decorative. |
 
+One exception: `/work/stc-tv/dashboard` uses STC's own colours through the `.stc` wrapper.
+
 Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). Night is the default; a **light theme** (nav button, "Light theme" in More on phones) is the visitor's choice.
 
 **Light theme** (`:root[data-theme="light"]` in `globals.css`): the token *names* stay and the values change, so components never ask which theme is on. `night` is the page (`#fdfcf9`), `night-deep` the brand's starlight paper (`#f4efe2`), `starlight` the ink (`#13162e`), `feather` `#2f62b8`. Use tokens, never hex, in components. Text on a filled `feather-deep` button is `text-on-accent` (same in both). `night-only` / `light-only` show an element in one theme. Covers, the taxi dashboard and the door to Halcyon stay dark on purpose; `/halcyon` ignores the theme.

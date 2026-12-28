@@ -33,7 +33,7 @@ const monthName = (m: string, long = false) =>
 function Panel({ title, note, children, className = "" }: { title: string; note?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`min-w-0 rounded-2xl border border-line bg-night-raised/40 p-5 sm:p-7 ${className}`}>
-      <h2 className="font-serif text-xl font-semibold tracking-tight">{title}</h2>
+      <h2 className="font-sans text-xl font-semibold tracking-tight">{title}</h2>
       {note && <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-muted">{note}</p>}
       <div className="mt-5">{children}</div>
     </section>
@@ -57,7 +57,7 @@ function Rows({ rows, onPick, max }: { rows: Row[]; onPick?: (key: string) => vo
             </span>
             <span
               aria-hidden
-              className={`mt-1.5 block h-2 rounded-r-[4px] ${anyOn && !r.on ? "bg-dust" : "bg-feather"}`}
+              className={`mt-1.5 block h-2 rounded-r-[4px] ${!anyOn ? "bg-feather" : r.on ? "bg-(--pick)" : "bg-dust"}`}
               style={{ width: `max(2px, ${((r.value / top) * 100).toFixed(2)}%)` }}
             />
           </>
@@ -82,6 +82,7 @@ function Rows({ rows, onPick, max }: { rows: Row[]; onPick?: (key: string) => vo
 function MonthPicker({ months, perDay, from, to, onChange }: { months: string[]; perDay: number[]; from: number; to: number; onChange: (a: number, b: number) => void }) {
   const drag = useRef<number | null>(null);
   const top = Math.max(...perDay);
+  const whole = from === 0 && to === months.length - 1;
   const at = (x: number, y: number) => {
     const el = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-month]");
     return el ? Number(el.dataset.month) : null;
@@ -117,7 +118,7 @@ function MonthPicker({ months, perDay, from, to, onChange }: { months: string[];
             <span className="block text-center font-mono text-[10px] tabular-nums text-muted max-sm:hidden">{n0(perDay[i])}</span>
             <span className="mt-1 flex h-28 items-end">
               <span
-                className={`block w-full rounded-t-[4px] transition-colors ${on ? "bg-feather group-hover:bg-feather-soft" : "bg-dust/50 group-hover:bg-dust"}`}
+                className={`block w-full rounded-t-[4px] transition-colors ${whole ? "bg-feather group-hover:bg-feather-soft" : on ? "bg-(--pick)" : "bg-dust/50 group-hover:bg-dust"}`}
                 style={{ height: `${((perDay[i] / top) * 100).toFixed(1)}%` }}
               />
             </span>
@@ -284,7 +285,7 @@ export default function Dashboard({ data: d }: { data: DashboardData }) {
         {kpis.map((k) => (
           <div key={k.label} className="flex flex-col-reverse">
             <dt className="mt-1 text-sm text-muted">{k.label}</dt>
-            <dd className="font-serif text-[clamp(30px,4vw,46px)] font-semibold leading-none tracking-tight">{k.value}</dd>
+            <dd className="font-sans text-[clamp(30px,4vw,46px)] font-semibold leading-none tracking-tight">{k.value}</dd>
           </div>
         ))}
       </dl>
@@ -353,7 +354,7 @@ export default function Dashboard({ data: d }: { data: DashboardData }) {
                 {!found.length && <li className="py-3 text-sm text-muted">Not found. Only titles with {d.minViewers} viewers or more are here.</li>}
               </ul>
             )}
-            <p className="mt-7 text-balance font-serif text-2xl font-semibold tracking-tight">{chosen.t}</p>
+            <p className="mt-7 text-balance font-sans text-2xl font-semibold tracking-tight">{chosen.t}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               {chosen.c === "series" ? "Series" : "Movie"}, {chosen.g.toLowerCase()}. {n0(chosen.v)} viewers watched {n0(chosen.h)} hours, {n1(chosen.h / chosen.v)} each.
             </p>

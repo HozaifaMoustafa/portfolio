@@ -38,7 +38,7 @@ function Timeline({ items }: { items: Role[] }) {
             <p className="mt-0.5 text-sm text-muted">{r.role}</p>
             {r.note && <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted">{r.note}</p>}
             {r.photo && (
-              <figure className="mt-5 max-w-[440px]">
+              <figure className="mt-5" style={{ maxWidth: Math.min(440, r.photo.width) }}>
                 <Image src={r.photo.src} alt={r.photo.alt} width={r.photo.width} height={r.photo.height} sizes="(min-width: 640px) 440px, 90vw" className="h-auto w-full rounded-xl border border-line" />
                 <figcaption className="mt-2 text-sm leading-relaxed text-dim">{r.photo.caption}</figcaption>
               </figure>

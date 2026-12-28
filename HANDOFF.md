@@ -399,6 +399,11 @@ Rules that apply throughout:
 - After pushing: Vercel commit status is `success`.
 - Phases 7–9 need real keys, so live checks happen once Hozaifa adds them. Locally I test the no-key fallback, plus mocked calls.
 
+## Starting a new chat
+1. Open a Claude Code session with this repo (and the profile repo) attached, and say: "Read HANDOFF.md and DESIGN.md, then continue."
+2. The design skills are plugins on Hozaifa's claude.ai account. The same account has them in every new session; another account has to add them again. A skill holds general know-how only: what we decided lives in this file and `DESIGN.md`.
+3. Skills this site was built with: `frontend-design` (pages), `impeccable` (critique and polish), `gsap-react` + `gsap-scrolltrigger` (motion), `threejs-react-three-fiber` (3D), `dataviz` (charts), `claude-api` (Ask my work). The last two come with Claude Code.
+
 ## Session log
 
 **2026-12-27 (cloud, Words, the right-to-left novel and its admin)**
@@ -575,10 +580,10 @@ Rules that apply throughout:
 **2026-12-28 (cloud, STC dashboard, certificates, IEEE photo)**
 - `/work/stc-tv/dashboard`: interactive (type, month range by click/drag or selects, genre, title search with item-KNN suggestions). Components in `src/components/stc/`. Data is `src/content/stc-dashboard.json`, a copy of `results/dashboard.json` in the STC repo (`src/stc_tv/dashboard.py`): totals only, titles need 100+ viewers, monthly cells 10+.
 - `src/content/certificates.ts` + `CertificateCard`: listed on /about#certificates; a case study shows one through `caseStudy.certificate`. Describe a certificate exactly as it describes itself. The STC one is a **7-hour virtual work experience** by Misk Skills and STC, so the case study says that. /about, both resumes and the STC repo README still say "intern"; Hozaifa has been asked.
-- The STC logo (`public/work/stc-logo.png`, sent by Hozaifa) sits on white, only on the dashboard, next to a line saying it isn't an STC product.
-- /about has its first photo: IEEE orientation day, with the two other people cropped out.
+- The dashboard wears STC's identity at Hozaifa's request (`.stc` tokens in `globals.css`: logo purple `#4f008c`, coral = selected, Inter headings), the one page outside Desert Night. The logo (`public/work/stc-logo.png`) sits on white, and the header says it is independent, not an STC product. Keep that line.
+- /about has two photos (IEEE orientation day, Pharos Foresight launch), both cropped so only Hozaifa shows.
 - The GDSC core-team certificate and the longer Pharos Foresight dates (from LinkedIn: to Jul 2025) are on /about; the teaching resume still says Jun 2024.
-- Waiting for: ECPC and TIEC certificates (the Drive links aren't open to the connected account), a full-size Pharos Foresight photo.
+- Waiting for: ECPC and TIEC certificates (the Drive links aren't open to the connected account).
 
 **2026-12-28 (cloud, STC rerun on the original files)**
 - Hozaifa found the original STC files. The STC repo's code now ran on them for the first time; its README, figures and `results/real_extract.json` are new. The files are confidential: they stay in a private place Hozaifa controls, never in this repo, the STC repo or the site. Only aggregates are published.

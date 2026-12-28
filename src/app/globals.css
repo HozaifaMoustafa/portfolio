@@ -60,6 +60,36 @@
   display: revert;
 }
 
+/* The STC dashboard wears STC's colours: the logo's purple, and coral for whatever is selected. */
+.stc {
+  --night: #170628;
+  --night-deep: #10031d;
+  --night-raised: #230c3d;
+  --line: #43236a;
+  --starlight: #f6f0fb;
+  --muted: #c3b0d9;
+  --dim: #ab97c6;
+  --dust: #66498c;
+  --feather: #a970ff;
+  --feather-soft: #c39bff;
+  --feather-deep: #6a1fc0;
+  --pick: #ff5a78;
+}
+:root[data-theme="light"] .stc {
+  --night: #ffffff;
+  --night-deep: #f5effa;
+  --night-raised: #ffffff;
+  --line: #e3d7ee;
+  --starlight: #1f0438;
+  --muted: #5b4674;
+  --dim: #6f5a88;
+  --dust: #c4afd9;
+  --feather: #4f008c;
+  --feather-soft: #4f008c;
+  --feather-deep: #4f008c;
+  --pick: #ff375e;
+}
+
 @theme inline {
   --color-night: var(--night);
   --color-night-deep: var(--night-deep);
