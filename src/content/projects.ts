@@ -428,9 +428,9 @@ export const PROJECTS: Project[] = [
     // A working title: more sources than EDEN ISS will be used, so the name may change (Hozaifa, 2026-12-28).
     title: "Eden ISS",
     tier: "side",
-    status: "Just started · research",
+    status: "In research · since Apr 2025",
     building: true,
-    oneLiner: "Early research on greenhouse sensor data. It starts with EDEN ISS, a test greenhouse for space in Antarctica, and will add more open sources.",
+    oneLiner: "Research on greenhouse sensor data. It starts with EDEN ISS, a test greenhouse for space in Antarctica, and will add more open sources.",
     disciplines: ["Data science & AI", "Data engineering"],
     stack: [],
     repo: "HozaifaMoustafa/eden-iss",
