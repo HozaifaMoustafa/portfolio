@@ -68,7 +68,12 @@ export type Project = {
   /** Where the outbound link goes when it isn't the repo's default branch (a branch, or a live app). */
   href?: string;
   /** Something to open and try, hosted on this site. Shown first on the project's page. */
-  live?: { url: string; label: string };
+  live?: {
+    url: string;
+    label: string;
+    /** Show it inside the project's page too, under this heading. Only for pages in public/. */
+    embed?: { title: string; intro: string };
+  };
   /** Label for the outbound link. Defaults to "GitHub". */
   hrefLabel?: string;
   license?: string;
@@ -126,7 +131,14 @@ export const PROJECTS: Project[] = [
     stack: ["Python", "SQL", "PostgreSQL", "dbt", "Airflow", "Databricks", "PySpark", "Docker", "GitHub Actions"],
     repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
     href: "https://github.com/HozaifaMoustafa/nyc-taxi-weather-pipeline/tree/hozaifa/main",
-    live: { url: "/dashboards/nyc-taxi.html", label: "Open the dashboard" },
+    live: {
+      url: "/dashboards/nyc-taxi.html",
+      label: "Try the dashboard",
+      embed: {
+        title: "The dashboard",
+        intro: "A year of yellow taxi rides, November 2025 to October 2026. Pick a month or a borough and the numbers change.",
+      },
+    },
     headline: { value: "43.6M", label: "taxi rides, a full year" },
     image: "/work/nyc-taxi-weather.png",
     // Facts from the repo's README and docs/progress.md (weeks 1-18). Update as weeks land.

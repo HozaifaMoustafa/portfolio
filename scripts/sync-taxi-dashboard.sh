@@ -13,4 +13,7 @@ grep -o '\.\./notes/pdf/design/[A-Za-z0-9_./-]*' <<<"$page" | sort -u | while re
   git -C "$repo" show "$ref:docs/${f#../}" > "$out/assets/$(basename "$f")"
 done
 for l in fraunces inter; do git -C "$repo" show "$ref:$design/fonts/LICENSE-$l" > "$out/assets/LICENSE-$l"; done
-sed -E 's#\.\./notes/pdf/design/(fonts/)?#assets/#g' <<<"$page" > "$out/nyc-taxi.html"
+# Inside the case study (src/components/LiveEmbed.tsx) the page hides its own title and margins.
+embed='<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>.embed{overflow:hidden}.embed body{display:flow-root;background:var(--night)}.embed header,.embed footer p:first-child{display:none}.embed .wrap{max-width:none;padding:0}.embed main>section:first-child{margin-top:0}.embed footer{margin-top:1.5rem;padding:0;background:none;font-size:.875rem}</style>'
+sed -E 's#\.\./notes/pdf/design/(fonts/)?#assets/#g' <<<"$page" | sed "s#^</head>#$embed\n</head>#" > "$out/nyc-taxi.html"
+grep -q 'classList.add("embed")' "$out/nyc-taxi.html"
