@@ -70,9 +70,9 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
         <div data-rise-group className="mt-[clamp(72px,9vw,120px)]">
           <div data-rise className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-dim">Side projects</p>
+              <p className="text-sm font-medium text-dim">More projects</p>
               <h3 className="mt-3 font-serif text-[clamp(26px,3vw,36px)] font-semibold leading-tight tracking-tight">
-                Built for fun, or because I needed it.
+                Client work, tools and experiments.
               </h3>
             </div>
             <Link

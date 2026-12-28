@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Case studies and side projects in data engineering, analysis, data science and AI, each following one process from raw data to a product.",
+    "Case studies and other projects in data engineering, analysis, data science and AI, each following one process from raw data to a product.",
   alternates: { canonical: "/work" },
 };
 
@@ -24,8 +24,8 @@ export default async function WorkPage() {
             Everything, sorted by what it shows.
           </h1>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted">
-            Case studies go through the whole process, from raw data to something people use. Side projects are smaller,
-            and some are still being built.
+            Case studies go through the whole process, from raw data to something people use. The rest is client
+            work, tools and experiments.
           </p>
           <WorkIndex stars={stars} />
           <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm">

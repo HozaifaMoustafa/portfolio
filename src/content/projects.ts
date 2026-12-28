@@ -4,7 +4,8 @@
  * Only real, approved work goes here (see "Content honesty" in DESIGN.md).
  * - tier "selected": a case study. Shown as a card on the home page and at /work/[slug].
  *   Keep it to three on the home page; each one needs a `caseStudy`.
- * - tier "side": a side project. One line on the home page shelf and on /work; links out.
+ * - tier "side": everything else (client work, tools, experiments). One line under "More projects" on the home page
+ *   and on /work; opens its own page if it has a `caseStudy`, otherwise links out.
  * Star counts are fetched from GitHub once a day (src/lib/github.ts); `stars` here is the fallback.
  */
 
@@ -114,34 +115,68 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: "media-monitoring",
-    title: "Arabic media-monitoring platform",
+    slug: "nyc-taxi-weather",
+    title: "NYC taxi × weather pipeline",
     tier: "selected",
-    status: "Client project · private",
+    status: "Building now · week 18 of 23",
+    building: true,
     oneLiner:
-      "Event-driven services that track how 800+ public figures are covered across Arabic news and social media, and how people react.",
-    headline: { value: "800+", label: "public figures tracked" },
-    disciplines: ["Data engineering", "Data science & AI", "Product"],
-    stack: ["Python", "FastAPI", "Redis/RQ", "PostgreSQL + pgvector", "GLiNER", "Arabic BERT", "Docker"],
-    image: "/work/media-monitoring.png",
+      "Does weather change how New York takes taxis? A monthly pipeline over a full year of rides, from raw files to a public dashboard, built in public week by week.",
+    disciplines: ["Data engineering", "Analysis"],
+    stack: ["Python", "SQL", "PostgreSQL", "dbt", "Airflow", "Databricks", "PySpark", "Docker", "GitHub Actions"],
+    repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
+    href: "https://github.com/HozaifaMoustafa/nyc-taxi-weather-pipeline/tree/hozaifa/main",
+    live: { url: "/dashboards/nyc-taxi.html", label: "Open the dashboard" },
+    headline: { value: "43.6M", label: "taxi rides, a full year" },
+    image: "/work/nyc-taxi-weather.png",
+    // Facts from the repo's README and docs/progress.md (weeks 1-18). Update as weeks land.
     caseStudy: {
-      question: "How is each of 800+ public figures covered in Arabic news and social media, and how do people react?",
+      question: "How do rain, temperature and wind change NYC taxi demand, trip length, fares and tips across zones and hours?",
       data: [
-        "News from RSS feeds, plus YouTube and Facebook, pulled by ingestion workers that scale out.",
-        "Articles and comments land in PostgreSQL with pgvector. A scheduler queues every job by priority.",
+        "NYC TLC yellow-taxi trips, the taxi zone lookup and hourly weather from Open-Meteo. All free, with no API keys.",
+        "November 2025 to October 2026: 46,431,943 source rows, 43,598,300 clean rides.",
+        "Profiling one month caught trips dated back to 2009, a 232,644-mile trip and fares from −$1,800 to $9,999.70.",
+        "194,489 clean trips in August and September were in the source twice, once as a flex fare and once as a meter trip. Each ride now counts once.",
       ],
       method: [
-        "Redis events trigger the NLP workers.",
-        "GLiNER entity linking, with role matching, connects each article to the people it mentions.",
-        "SetFit with e5 embeddings filters for relevance; Arabic BERT scores the sentiment of comments.",
+        "Raw files are never edited. A rerun replaces a whole month in one step, so a crash halfway changes nothing.",
+        "dbt builds the star schema, one row per ride, on Postgres and on Databricks. Trips, sums and all 9.9 million trip keys of three months matched on both.",
+        "Airflow runs it every month. A separate check step stops bad data before it reaches the star schema, and a failed run can open a GitHub issue.",
+        "A Spark job compares rainy and snowy hours with dry hours of the same month, weekday and hour, and gives each answer a 95% range.",
       ],
       shipped: [
-        "A FastAPI service with a Gemini co-pilot behind a Next.js dashboard, and PDF reports sent on WhatsApp.",
-        "Every service runs from one Docker image.",
+        "Rain brings about 4% more rides (95% range −0.5% to +8.7%) and snow about 18% fewer (−38% to +5%). Both ranges include zero, so neither is certain.",
+        "The first answer, from two months, was +10.6%. A full year of data and the range corrected it.",
+        "A public dashboard to filter by month and borough, and a second one inside Databricks.",
+        "Lint and tests run on GitHub at every push, and every week has its own pull request, notes and entry in a public log.",
       ],
       role: [
-        "I built the first engine and database schema, the entity linking with role matching, the YouTube and Facebook scrapers, social scheduling and duplicate merging.",
-        "53 of 157 backend commits, the second-largest share. The client, code and data stay private.",
+        "My build, week by week, on my own branch of a 23-week data engineering roadmap. Weeks 1 to 18 are merged.",
+        "Week 18 was a streaming side project with its own page: live Wikipedia edits.",
+      ],
+      figures: [
+        {
+          step: "method",
+          kind: "bars",
+          title: "One month of trips as CSV and as Parquet",
+          source: "Measured in week 14 on the September 2026 file (docs/progress.md).",
+          panels: [
+            {
+              title: "File size",
+              bars: [
+                { label: "CSV", value: 441, display: "441 MB" },
+                { label: "Parquet", value: 81, display: "81 MB", note: "5.4× smaller" },
+              ],
+            },
+            {
+              title: "Time to read one column",
+              bars: [
+                { label: "CSV", value: 279, display: "279 ms" },
+                { label: "Parquet", value: 13, display: "13 ms", note: "21× faster" },
+              ],
+            },
+          ],
+        },
       ],
     },
   },
@@ -243,68 +278,34 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: "nyc-taxi-weather",
-    title: "NYC taxi × weather pipeline",
+    slug: "media-monitoring",
+    title: "Arabic media-monitoring platform",
     tier: "side",
-    status: "Building now · week 18 of 23",
-    building: true,
+    status: "Client project · private",
     oneLiner:
-      "Does weather change how New York takes taxis? A monthly pipeline over a full year of rides, from raw files to a public dashboard, built in public week by week.",
-    disciplines: ["Data engineering", "Analysis"],
-    stack: ["Python", "SQL", "PostgreSQL", "dbt", "Airflow", "Databricks", "PySpark", "Docker", "GitHub Actions"],
-    repo: "HozaifaMoustafa/nyc-taxi-weather-pipeline",
-    href: "https://github.com/HozaifaMoustafa/nyc-taxi-weather-pipeline/tree/hozaifa/main",
-    live: { url: "/dashboards/nyc-taxi.html", label: "Open the dashboard" },
-    headline: { value: "43.6M", label: "taxi rides, a full year" },
-    image: "/work/nyc-taxi-weather.png",
-    // Facts from the repo's README and docs/progress.md (weeks 1-18). Update as weeks land.
+      "Event-driven services that track how 800+ public figures are covered across Arabic news and social media, and how people react.",
+    headline: { value: "800+", label: "public figures tracked" },
+    disciplines: ["Data engineering", "Data science & AI", "Product"],
+    stack: ["Python", "FastAPI", "Redis/RQ", "PostgreSQL + pgvector", "GLiNER", "Arabic BERT", "Docker"],
+    image: "/work/media-monitoring.png",
     caseStudy: {
-      question: "How do rain, temperature and wind change NYC taxi demand, trip length, fares and tips across zones and hours?",
+      question: "How is each of 800+ public figures covered in Arabic news and social media, and how do people react?",
       data: [
-        "NYC TLC yellow-taxi trips, the taxi zone lookup and hourly weather from Open-Meteo. All free, with no API keys.",
-        "November 2025 to October 2026: 46,431,943 source rows, 43,598,300 clean rides.",
-        "Profiling one month caught trips dated back to 2009, a 232,644-mile trip and fares from −$1,800 to $9,999.70.",
-        "194,489 clean trips in August and September were in the source twice, once as a flex fare and once as a meter trip. Each ride now counts once.",
+        "News from RSS feeds, plus YouTube and Facebook, pulled by ingestion workers that scale out.",
+        "Articles and comments land in PostgreSQL with pgvector. A scheduler queues every job by priority.",
       ],
       method: [
-        "Raw files are never edited. A rerun replaces a whole month in one step, so a crash halfway changes nothing.",
-        "dbt builds the star schema, one row per ride, on Postgres and on Databricks. Trips, sums and all 9.9 million trip keys of three months matched on both.",
-        "Airflow runs it every month. A separate check step stops bad data before it reaches the star schema, and a failed run can open a GitHub issue.",
-        "A Spark job compares rainy and snowy hours with dry hours of the same month, weekday and hour, and gives each answer a 95% range.",
+        "Redis events trigger the NLP workers.",
+        "GLiNER entity linking, with role matching, connects each article to the people it mentions.",
+        "SetFit with e5 embeddings filters for relevance; Arabic BERT scores the sentiment of comments.",
       ],
       shipped: [
-        "Rain brings about 4% more rides (95% range −0.5% to +8.7%) and snow about 18% fewer (−38% to +5%). Both ranges include zero, so neither is certain.",
-        "The first answer, from two months, was +10.6%. A full year of data and the range corrected it.",
-        "A public dashboard to filter by month and borough, and a second one inside Databricks.",
-        "Lint and tests run on GitHub at every push, and every week has its own pull request, notes and entry in a public log.",
+        "A FastAPI service with a Gemini co-pilot behind a Next.js dashboard, and PDF reports sent on WhatsApp.",
+        "Every service runs from one Docker image.",
       ],
       role: [
-        "My build, week by week, on my own branch of a 23-week data engineering roadmap. Weeks 1 to 18 are merged.",
-        "Week 18 was a streaming side project with its own page: live Wikipedia edits.",
-      ],
-      figures: [
-        {
-          step: "method",
-          kind: "bars",
-          title: "One month of trips as CSV and as Parquet",
-          source: "Measured in week 14 on the September 2026 file (docs/progress.md).",
-          panels: [
-            {
-              title: "File size",
-              bars: [
-                { label: "CSV", value: 441, display: "441 MB" },
-                { label: "Parquet", value: 81, display: "81 MB", note: "5.4× smaller" },
-              ],
-            },
-            {
-              title: "Time to read one column",
-              bars: [
-                { label: "CSV", value: 279, display: "279 ms" },
-                { label: "Parquet", value: 13, display: "13 ms", note: "21× faster" },
-              ],
-            },
-          ],
-        },
+        "I built the first engine and database schema, the entity linking with role matching, the YouTube and Facebook scrapers, social scheduling and duplicate merging.",
+        "53 of 157 backend commits, the second-largest share. The client, code and data stay private.",
       ],
     },
   },
@@ -409,7 +410,7 @@ export const PROJECTS: Project[] = [
 
 export const SELECTED = PROJECTS.filter((p) => p.tier === "selected");
 export const SIDE = PROJECTS.filter((p) => p.tier === "side");
-/** Every project with its own page at /work/[slug]: the case studies, plus side projects that have one. */
+/** Every project with its own page at /work/[slug]: the case studies, plus the other projects that have one. */
 export const WITH_PAGE = PROJECTS.filter((p) => p.caseStudy);
 
 /** The outbound link for a project, if it has one. */

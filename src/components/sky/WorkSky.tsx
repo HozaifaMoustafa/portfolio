@@ -255,7 +255,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
               onFocus={() => setFocus(p.slug)}
               aria-pressed={focus === p.slug}
               aria-controls="sky-detail"
-              aria-label={`${p.title}${p.tier === "selected" ? ", case study" : ", side project"}`}
+              aria-label={`${p.title}${p.tier === "selected" ? ", case study" : ""}`}
               className="sky-star group absolute left-[var(--mx)] top-[var(--my)] md:left-[var(--dx)] md:top-[var(--dy)] flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-feather"
               style={
                 {
@@ -287,7 +287,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
       >
         <div>
           <p className="text-sm text-dim">
-            {project.tier === "selected" ? "Case study" : "Side project"} · {project.status}
+            {project.tier === "selected" ? "Case study" : "Project"} · {project.status}
           </p>
           <p className="mt-1 font-serif text-xl font-semibold tracking-tight">{project.title}</p>
           <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-muted">{project.oneLiner}</p>

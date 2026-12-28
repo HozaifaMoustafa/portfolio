@@ -43,7 +43,7 @@ export async function siteContext(): Promise<string> {
     if (p.headline) lines.push(`Headline: ${p.headline.value} ${p.headline.label}.`);
     if (p.repo) lines.push(`Public code: https://github.com/${p.repo}`);
     else if (p.href) lines.push(`Link: ${p.href}`);
-    else if (p.tier === "selected") lines.push("The code is private.");
+    else if (p.caseStudy) lines.push("The code is private.");
     if (p.live) lines.push(`${p.live.label}: ${p.live.url}`);
     const cs = p.caseStudy;
     if (cs) {

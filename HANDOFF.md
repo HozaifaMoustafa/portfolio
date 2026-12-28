@@ -576,6 +576,7 @@ Rules that apply throughout:
 - Scanned both repos. Taxi: `hozaifa/main` has weeks 1-18 merged and CI is green; `main` is still at week 2, so the card keeps linking to `tree/hozaifa/main`. Weeks 19-23 are not described in the repo.
 - `/work/nyc-taxi-weather` rewritten from the README and `docs/progress.md` (43.6M rides, rain and snow with their 95% ranges, the correction from +10.6%). BigQuery, GCS and Looker Studio are gone: the project uses Databricks.
 - The dashboard is copied into this site: `/dashboards/nyc-taxi.html`, because the repo's GitHub Pages link is not switched on. **After it is rebuilt in the taxi repo, run `scripts/sync-taxi-dashboard.sh`.** Projects have a new optional `live` link, shown as the first button on their page.
+- Hozaifa swapped the home page case studies: **UpHeal, NYC taxi, STC TV**. Media monitoring moved to the list below them and keeps its page. That list is now called "More projects", because it holds client work too.
 - New side project `/work/live-wiki-edits` (Kafka, week 18 of the same roadmap). New covers for both, `/now` updated.
 
 **2026-12-19 (cloud, taxi gets its own page)**

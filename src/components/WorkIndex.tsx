@@ -6,7 +6,7 @@ import { SelectedCard, SideRow } from "@/components/Work";
 import WorkSky from "@/components/sky/WorkSky";
 
 /*
- * /work: every project, filterable by discipline. Case studies first, then side projects.
+ * /work: every project, filterable by discipline. Case studies first, then the rest.
  * The filter is plain state: no URL params, nothing to break.
  */
 
@@ -56,7 +56,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
 
       <section aria-labelledby="side-projects" className="mt-16">
         <h2 id="side-projects" className="text-sm font-medium text-dim">
-          Side projects <span className="tabular-nums">({side.length})</span>
+          More projects <span className="tabular-nums">({side.length})</span>
         </h2>
         {side.length > 0 ? (
           <ul className="mt-6 border-t border-line">
@@ -67,7 +67,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
             ))}
           </ul>
         ) : (
-          <p className="mt-6 text-muted">No side project in this discipline yet.</p>
+          <p className="mt-6 text-muted">No other project in this discipline yet.</p>
         )}
       </section>
     </>
