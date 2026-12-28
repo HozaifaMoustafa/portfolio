@@ -83,6 +83,8 @@ export type Project = {
   stars?: number;
   /** Cover image under /public/work, drawn by scripts/make-project-covers.js (1600 × 1000). */
   image?: string;
+  /** Logo of the organisation behind the project, shown on white at the top of its page. */
+  logo?: { src: string; alt: string };
   caseStudy?: CaseStudy;
 };
 
@@ -207,6 +209,7 @@ export const PROJECTS: Project[] = [
     repo: "HozaifaMoustafa/Enhance-User-Entanglement-STC-TV-Recommendation-System",
     live: { url: "/work/stc-tv/dashboard", label: "Open the dashboard" },
     image: "/work/stc-tv.png",
+    logo: { src: "/work/stc-logo.svg", alt: "stc" },
     caseStudy: {
       question: "What do STC TV viewers actually watch, where is watch time heading, and what should each viewer see next?",
       data: [

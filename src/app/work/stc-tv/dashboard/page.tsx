@@ -39,9 +39,7 @@ export default function StcDashboardPage() {
             <Link href="/work/stc-tv" className="text-sm text-[#e6d5f5] transition-colors hover:text-[#ffffff]">
               <span aria-hidden>←</span> The case study
             </Link>
-            <div className="mt-7 w-fit rounded-xl bg-[#ffffff] px-5 py-3.5">
-              <Image src="/work/stc-logo.png" alt="stc" width={400} height={200} sizes="96px" className="h-10 w-auto" />
-            </div>
+            <Image src="/work/stc-logo-white.svg" alt="stc" width={1000} height={500} unoptimized className="mt-8 h-12 w-auto" />
             <h1 className="mt-7 max-w-3xl text-balance font-sans text-[clamp(34px,4.6vw,58px)] font-bold leading-[1.05] tracking-tight">
               What did STC TV viewers watch?
             </h1>
