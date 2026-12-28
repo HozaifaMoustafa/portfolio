@@ -27,14 +27,14 @@ export const metadata: Metadata = {
   verification: { google: "SELOO6viJ6Z1v3A2N14NREqj2zPkhuSxBrvnis0k8RM" },
 };
 
-export const viewport: Viewport = { themeColor: "#13162e" };
+export const viewport: Viewport = { themeColor: "#fdfcf9" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body>
-        {/* A saved light theme, applied before the first paint (see src/lib/theme.ts). */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";if(!location.pathname.startsWith("/halcyon"))document.querySelector("meta[name=theme-color]")?.setAttribute("content","#fdfcf9")}}catch{}` }} />
+        {/* A saved night theme, applied before the first paint (see src/lib/theme.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="night"){delete document.documentElement.dataset.theme;if(!location.pathname.startsWith("/halcyon"))document.querySelector("meta[name=theme-color]")?.setAttribute("content","#13162e")}}catch{}` }} />
         {children}
         <SitePalette />
         <Suspense fallback={null}>

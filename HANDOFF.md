@@ -593,7 +593,7 @@ Rules that apply throughout:
 - The site now shows cleaned numbers (662,660 sessions): 9,529 / 3,259 viewers, 7.9 / 57.3 hours each. The 71% headline did not change. The resume needed no change.
 
 **2026-12-28 (cloud, light theme, taxi article draft)**
-- Light theme: `src/lib/theme.ts` (state, localStorage `theme`), `ThemeToggle.tsx` (nav, More on phones), tokens in `globals.css`, rules in DESIGN.md. Night stays the default. Both 3D skies have an ink-on-paper version.
+- Light theme: `src/lib/theme.ts` (state, localStorage `theme`), `ThemeToggle.tsx` (nav, More on phones), tokens in `globals.css`, rules in DESIGN.md. **Light is the default since 2026-12-28** (Hozaifa asked): `data-theme="light"` is on `<html>` from the server, and the script in `layout.tsx` only removes it for a saved `night`. Both 3D skies have an ink-on-paper version.
 - `drafts/rain-and-taxis.md` + `drafts/rain-effect.svg`: article about how the rain effect went from +10.6% to +4.1%. **Not published: waiting for Hozaifa's review.** Every number is from the taxi repo's `docs/progress.md` and `docs/notes/`. To publish: move the figure to `public/notes/rain-effect.svg`, then put the text in /admin/notes (or in `articles.ts` with `source` made optional).
 
 **2026-12-28 (cloud, taxi at week 18, new project: live Wikipedia edits)**
