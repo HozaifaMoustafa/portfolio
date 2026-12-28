@@ -101,9 +101,9 @@ function wiki() {
     </svg>`, 29);
 }
 
-// ---------- STC TV: the real recorded numbers ----------
+// ---------- STC TV: cleaned numbers from the original files (real_extract.json) ----------
 function stc() {
-  const max = 65.4, w = 980;
+  const max = 57.3, w = 980;
   const bar = (y, label, value, users, hi) => `
     <text x="96" y="${y - 22}" font-family="Inter" font-size="34" font-weight="500" fill="${C.star}">${label}</text>
     <text x="1504" y="${y - 22}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="28" fill="${C.muted}">${users} viewers</text>
@@ -116,9 +116,9 @@ function stc() {
     <div class="eyebrow">STC TV · internship case study</div>
     <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Hours watched<br>per viewer</div>
     <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
-      ${bar(520, "Movies", 9.1, "11,355", false)}
-      ${bar(720, "Series", 65.4, "3,901", true)}
-      <text x="96" y="930" font-family="Inter" font-size="27" fill="${C.dim}">1,048,575 sessions, Mar 2017 – Apr 2018 · from the saved 2024 notebook outputs</text>
+      ${bar(520, "Movies", 7.9, "9,529", false)}
+      ${bar(720, "Series", 57.3, "3,259", true)}
+      <text x="96" y="930" font-family="Inter" font-size="27" fill="${C.dim}">662,660 cleaned sessions, Mar 2017 – Apr 2018</text>
     </svg>`, 23);
 }
 

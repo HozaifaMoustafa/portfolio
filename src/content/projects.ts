@@ -198,7 +198,7 @@ export const PROJECTS: Project[] = [
     tier: "selected",
     status: "Internship at STC · 2024, rebuilt 2026",
     oneLiner:
-      "A million TV viewing sessions analysed and forecast, and a recommender built, then audited and rebuilt with proper baselines.",
+      "A million TV viewing sessions analysed and forecast, and a recommender tested against what was simply trending.",
     headline: { value: "71%", label: "of watch hours came from series" },
     disciplines: ["Analysis", "Data science & AI"],
     stack: ["Python", "pandas", "statsmodels", "scikit-learn", "Matplotlib"],
@@ -208,44 +208,47 @@ export const PROJECTS: Project[] = [
       question: "What do STC TV viewers actually watch, where is watch time heading, and what should each viewer see next?",
       data: [
         "Viewing sessions from March 2017 to April 2018.",
-        "The audit found the export stopped at Excel's row limit: 1,048,575 of 1,247,852 rows, about 16% missing.",
-        "The daily file had 86 of 120 days, and 471,589 episode views were labelled as movies.",
+        "The export was thinned to fit Excel's row limit: 1,048,575 of 1,247,852 rows. The gaps are spread evenly, so shares hold and totals run about 16% low.",
+        "The daily file had no Saturdays or Sundays. I rebuilt it from the sessions, and 4 months became 14.",
+        "The \"ratings\" file wasn't ratings: each score is the session length, cut into four equal groups.",
       ],
       method: [
+        "One set of cleaning rules. 0.5% of sessions ran over 6 hours and held a quarter of all hours, so they are set aside, with repeats and sessions under a minute.",
         "Descriptive analysis of viewers, hours and picture quality, by content type.",
         "Daily watch-time forecasts tested against baselines: naive, seasonal naive, 4-week mean, Holt-Winters and SARIMA.",
-        "A recommender (popularity vs. item-KNN) scored with precision and recall at k on a time split, counting only titles the viewer hadn't seen.",
+        "Five recommenders scored on three separate 4-week periods, counting only titles the viewer hadn't seen.",
       ],
       shipped: [
-        "Movies reach 3× more viewers, but series viewers watch 7× more each (65.4 h vs. 9.1 h), so series carry 71% of all hours.",
-        "Movies are mostly watched in HD (68%), series mostly in SD (13% HD).",
-        "A tested Python package with CI and an audit command. The raw data is gone, so every figure traces to the saved 2024 outputs.",
+        "Movies reach 3× more viewers, but series viewers watch 7× more each (57.3 h vs. 7.9 h), so series carry 71% of all hours.",
+        "What's trending beat my item-KNN recommender (45% vs. 28% of viewers found something). Adding the two together did best: 49%, from 30% of the catalogue instead of 2%.",
+        "Watch time a week ahead is forecast with about 10% error. Viewing fell 23% from January to April 2018.",
+        "A tested Python package with CI. The data is confidential, so only totals are published.",
       ],
       role: [
         "A team project during my 2024 internship. The descriptive analysis and forecasting were mine, and I contributed to the recommender.",
-        "In 2026 I rebuilt it with baselines and a proper evaluation.",
+        "In 2026 I rebuilt it, ran it again on the original files, and corrected what didn't hold, my own audit included.",
       ],
-      // Every number below is from the repo's results/recorded_2024.json (hand-copied 2024 notebook outputs).
+      // Every number below is from the repo's results/real_extract.json (aggregates of the Dec 2026 run on the original files).
       figures: [
         {
           step: "data",
           kind: "meters",
-          title: "How much of the data survived",
-          source: "Recorded 2024 notebook outputs (STC_T1, STC_T2), re-read in the 2026 audit.",
+          title: "How much of the data was there",
+          source: "The original extracts, checked in December 2026.",
           rows: [
             {
-              label: "Viewing sessions loaded",
+              label: "Viewing sessions in the file",
               part: 1048575,
               whole: 1247852,
               display: "1,048,575 of 1,247,852",
-              note: "The export stopped at Excel's row limit, so 199,277 sessions never reached the notebooks.",
+              note: "Thinned to fit Excel's row limit. The gaps are spread through the whole file.",
             },
             {
               label: "Days in the daily file, Jan–Apr 2018",
               part: 86,
               whole: 120,
               display: "86 of 120",
-              note: "34 days are missing, so monthly totals can't be compared fairly.",
+              note: "The 34 missing days are every Saturday and Sunday.",
             },
           ],
         },
@@ -253,35 +256,54 @@ export const PROJECTS: Project[] = [
           step: "shipped",
           kind: "bars",
           title: "Movies vs. series, four ways",
-          source: "Recorded 2024 notebook outputs (STC_T1), March 2017 to April 2018, 1,048,575 sessions.",
+          source: "662,660 cleaned sessions, March 2017 to April 2018.",
           panels: [
             {
               title: "Viewers",
               bars: [
-                { label: "Movies", value: 11355, display: "11,355", note: "2.9× as many viewers as series" },
-                { label: "Series", value: 3901, display: "3,901" },
+                { label: "Movies", value: 9529, display: "9,529", note: "2.9× as many viewers as series" },
+                { label: "Series", value: 3259, display: "3,259" },
               ],
             },
             {
               title: "Watch hours",
               bars: [
-                { label: "Movies", value: 103444.15, display: "103,444", note: "29% of all watch hours" },
-                { label: "Series", value: 255097.79, display: "255,098", note: "71% of all watch hours" },
+                { label: "Movies", value: 75044, display: "75,044", note: "29% of all watch hours" },
+                { label: "Series", value: 186813, display: "186,813", note: "71% of all watch hours" },
               ],
             },
             {
               title: "Hours per viewer",
               bars: [
-                { label: "Movies", value: 9.11, display: "9.1", note: "103,444 hours ÷ 11,355 viewers" },
-                { label: "Series", value: 65.39, display: "65.4", note: "255,098 hours ÷ 3,901 viewers: 7.2× movies" },
+                { label: "Movies", value: 7.88, display: "7.9", note: "75,044 hours ÷ 9,529 viewers" },
+                { label: "Series", value: 57.32, display: "57.3", note: "186,813 hours ÷ 3,259 viewers: 7.3× movies" },
               ],
             },
             {
               title: "Sessions watched in HD",
               max: 100,
               bars: [
-                { label: "Movies", value: 67.92, display: "68%", note: "331,746 of 488,401 sessions" },
-                { label: "Series", value: 13.08, display: "13%", note: "73,290 of 560,174 sessions" },
+                { label: "Movies", value: 65.26, display: "65%", note: "138,494 of 212,204 sessions" },
+                { label: "Series", value: 12.11, display: "12%", note: "54,530 of 450,456 sessions. Each episode exists in one quality only" },
+              ],
+            },
+          ],
+        },
+        {
+          step: "shipped",
+          kind: "bars",
+          title: "Which recommender finds something new?",
+          source: "Average of three 4-week tests, about 1,500 viewers each. Only titles new to the viewer count.",
+          panels: [
+            {
+              title: "Viewers who watched at least one of 10 suggestions",
+              max: 100,
+              bars: [
+                { label: "Same genre", value: 2.97, display: "3%", note: "The 2024 idea" },
+                { label: "Popular all year", value: 5.47, display: "5%" },
+                { label: "Item-KNN", value: 28.26, display: "28%", note: "Viewers with similar taste" },
+                { label: "Trending", value: 45.31, display: "45%", note: "Most viewers in the last 4 weeks" },
+                { label: "Trending + KNN", value: 48.83, display: "49%", note: "Equal weights, not tuned" },
               ],
             },
           ],

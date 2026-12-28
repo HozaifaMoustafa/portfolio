@@ -145,7 +145,7 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 
 A case study can carry `figures` in `src/content/projects.ts`; each names the step it sits under (`data`, `method` or `shipped`). `src/components/figures/CaseFigure.tsx` draws them as server-rendered HTML (no JavaScript): `kind: "bars"` is small multiples (one panel per measure, own scale, `max: 100` for percentages), `kind: "meters"` is part of a whole. Notes show on hover or keyboard/tap focus; every figure has a "Show as a table" view and a source line.
 
-- **Only numbers recorded in the project's own outputs.** STC uses `results/recorded_2024.json` from its repo (hand-copied 2024 notebook outputs): "How much of the data survived" under The data, "Movies vs. series, four ways" under What shipped.
+- **Only numbers recorded in the project's own outputs.** STC uses `results/real_extract.json` from its repo (aggregates of a real run on the original files, Dec 2026): "How much of the data was there" under The data; "Movies vs. series, four ways" and "Which recommender finds something new?" under What shipped.
 - No figure for UpHeal or media monitoring: no recorded series worth a chart yet. No line chart either: the only time series (STC Jan–Apr 2018) is missing 34 of 120 days, so monthly totals would mislead.
 - One hue (feather) on night, labels on the axis instead of a legend, values in text colours (dataviz skill).
 
@@ -571,6 +571,11 @@ Rules that apply throughout:
 - Reviews: Hozaifa is collecting them (friends, teachers, coworkers; one LinkedIn recommendation exists). Each needs: quote, full name, role + organisation, how they know Hozaifa, written OK to publish, optional photo/link. Build the Reviews section when the first 3 arrive.
 - **Student showcase (proposed; phase 1 built the same day, see above):** Hozaifa wants students (EraaSoft first) to publish their projects, and later a regional platform on a subdomain for anyone's data projects. Plan: phase 1 = curated showcase on this site (`/showcase`): a submission form → Hozaifa approves → entry in a content file; embeds from an allowlist (Tableau Public, Power BI "Publish to web", Looker Studio, GitHub, Kaggle, Streamlit, Hugging Face Spaces) inside sandboxed iframes, with a cover image fallback. Phase 2 = own app on a subdomain with accounts, uploads, moderation and a database. Needs: consent wording, a name, the domain.
 - Domain + email: Hozaifa wants a professional domain and email. Waiting on the domain choice (availability couldn't be checked from the cloud session). When the domain exists: point it at Vercel, change `SITE.url`, set up mail (Zoho free or Google Workspace, or Cloudflare Email Routing to Gmail), and Resend for a contact form.
+
+**2026-12-28 (cloud, STC rerun on the original files)**
+- Hozaifa found the original STC files. The STC repo's code now ran on them for the first time; its README, figures and `results/real_extract.json` are new. The files are confidential: they stay in a private place Hozaifa controls, never in this repo, the STC repo or the site. Only aggregates are published.
+- The 2024 recorded numbers matched the files exactly. What changed is the reading: the session file is a thinned sample (not cut off), the daily file lacks weekends only, the falling trend is real, the "ratings" are session length in quartiles, and recent popularity beats item-KNN (a blend of both beats it on average).
+- The site now shows cleaned numbers (662,660 sessions): 9,529 / 3,259 viewers, 7.9 / 57.3 hours each. The 71% headline did not change. The resume needed no change.
 
 **2026-12-28 (cloud, light theme, taxi article draft)**
 - Light theme: `src/lib/theme.ts` (state, localStorage `theme`), `ThemeToggle.tsx` (nav, More on phones), tokens in `globals.css`, rules in DESIGN.md. Night stays the default. Both 3D skies have an ink-on-paper version.

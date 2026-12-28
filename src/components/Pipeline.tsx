@@ -43,7 +43,7 @@ const STAGES = [
     name: "Model",
     text: "Questions turned into measures, forecasts or a trained model, tested on data it hasn't seen.",
     proof: [
-      { text: "Forecasts tested against five baselines", slug: "stc-tv" },
+      { text: "Five recommenders tested on three periods", slug: "stc-tv" },
       { text: "A Bayesian profiler and retrieval in ChromaDB", slug: "upheal-rag" },
     ],
   },

@@ -14,7 +14,7 @@ const pct = (n: number) => `${Math.round(n * 100)}%`;
 /** The hover/focus note above a row. Kept in the DOM so screen readers read it with the row. */
 function Note({ text }: { text: string }) {
   return (
-    <span className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-max max-w-[min(18rem,80vw)] rounded-md border border-line bg-night-deep px-3 py-2 text-xs leading-snug text-starlight opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100 sm:left-[4.5rem]">
+    <span className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-max max-w-[min(18rem,80vw)] rounded-md border border-line bg-night-deep px-3 py-2 text-xs leading-snug text-starlight opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100 sm:left-[var(--label,4.5rem)]">
       <span className="sr-only">. </span>
       {text}
     </span>
@@ -26,7 +26,7 @@ function BarRow({ bar, max }: { bar: FigureBar; max: number }) {
   return (
     <li
       tabIndex={bar.note ? 0 : undefined}
-      className="group relative grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-2 rounded-sm py-1.5 outline-offset-2"
+      className="group relative grid grid-cols-[var(--label,4.5rem)_minmax(0,1fr)] items-center gap-x-2 rounded-sm py-1.5 outline-offset-2"
     >
       <span className="text-sm text-muted">{bar.label}</span>
       <span className="flex items-center gap-2">
@@ -45,13 +45,14 @@ function BarRow({ bar, max }: { bar: FigureBar; max: number }) {
 
 function Bars({ figure }: { figure: Extract<Figure, { kind: "bars" }> }) {
   return (
-    <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+    <div className={`grid gap-x-10 gap-y-6 ${figure.panels.length > 1 ? "sm:grid-cols-2" : ""}`}>
       {figure.panels.map((panel) => {
         const max = panel.max ?? Math.max(...panel.bars.map((b) => b.value));
         return (
           <div key={panel.title}>
             <h3 className="text-xs font-medium uppercase tracking-wider text-dim">{panel.title}</h3>
-            <ul className="mt-2">
+            {/* Longer labels get a wider column. */}
+            <ul className="mt-2" style={panel.bars.some((b) => b.label.length > 9) ? ({ "--label": "7.5rem" } as React.CSSProperties) : undefined}>
               {panel.bars.map((b) => (
                 <BarRow key={b.label} bar={b} max={max} />
               ))}
