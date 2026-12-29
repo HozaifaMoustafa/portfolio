@@ -10,6 +10,7 @@ import { SelectedCard } from "@/components/Work";
 import CertificateCard from "@/components/CertificateCard";
 import { CERTIFICATES } from "@/content/certificates";
 import CaseFigure from "@/components/figures/CaseFigure";
+import EdenMap from "@/components/eden/EdenMap";
 import TaxiFlow from "@/components/taxi/TaxiFlow";
 import ThemeLogo from "@/components/ThemeLogo";
 import ToolIcon from "@/components/ToolIcon";
@@ -152,6 +153,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </section>
 
           {/* The pipeline wears the taxi project's own look, like its dashboard. */}
+          {p.slug === "eden-iss" && <EdenMap />}
           {p.slug === "nyc-taxi-weather" && (
             <div className="mt-[clamp(72px,9vw,120px)] bg-night pb-[clamp(72px,9vw,120px)] text-starlight">
               <TaxiFlow />

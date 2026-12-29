@@ -445,7 +445,7 @@ export const PROJECTS: Project[] = [
     stack: ["Python", "NumPy", "pandas", "PyArrow", "scikit-learn", "LightGBM", "PyTorch", "Matplotlib", "pytest", "Jupyter"],
     repo: "HozaifaMoustafa/eden-iss",
     image: "/work/eden-iss-cover.png",
-    // From PORTFOLIO.md, docs/project-plan.md and results/windows.csv at commit 6ab6a43. The file asks to keep result
+    // From PORTFOLIO.md, docs/project-plan.md and results/windows.csv at commit 06ad714. The file asks to keep result
     // charts and tables back until the week 4 decision, so the page says early results exist and links to them, no more.
     caseStudy: {
       question: "If a sensor fault detector learns on some greenhouses, does it still work in a greenhouse it has never seen?",
@@ -464,7 +464,7 @@ export const PROJECTS: Project[] = [
       shipped: [
         "An open benchmark: the data pipeline, the fault injection and the seven detectors, with 41 automatic tests.",
         "Early results for the first three weeks are in the repo. Four of the five gates pass.",
-        "The fifth gate, whether the idea is new, is still being checked. It decides if the project goes on to a paper.",
+        "The fifth gate asks whether the idea is new. A Google Scholar search found no paper that already does this, and four papers are still to be checked.",
       ],
       role: ["My own research project. It is independent, and not part of DLR's EDEN ISS or any of the other facilities."],
     },

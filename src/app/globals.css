@@ -309,6 +309,7 @@
   --feather: #ff9d5c;
   --feather-soft: #ffb888;
   --feather-deep: #1f6b45;
+  --land: #2c6446;
 }
 :root[data-theme="light"] .eden {
   --night: #f8fcf5;
@@ -322,6 +323,21 @@
   --feather: #a24a10;
   --feather-soft: #a24a10;
   --feather-deep: #1f6b45;
+  --land: #a9cda4;
+}
+
+/* The map of greenhouses: the detector (a round dash) flies each route once. At rest, or with reduced motion, only the dotted routes show. */
+.eden-flight { opacity: 0; }
+.eden-label { paint-order: stroke; stroke: var(--land); stroke-width: 5px; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .eden-route { animation: eden-route 500ms ease-out both; }
+  .eden-flight { animation: eden-flight 1900ms cubic-bezier(0.45, 0, 0.3, 1) 250ms both; }
+}
+@keyframes eden-route { from { opacity: 0; } }
+@keyframes eden-flight {
+  0% { opacity: 0; stroke-dashoffset: 0; }
+  8%, 90% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -1; }
 }
 
 /* The live Wikipedia dashboard: paper, ink and link blue. Blue is a person, grey is a bot. */
