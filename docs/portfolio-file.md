@@ -50,6 +50,18 @@ A project that already has a real logo (its own team's, or the company it is abo
 
 The site doesn't read these by itself. They are brought over on staging: the mark to `public/marks/`, the colours to `color` in `projects.ts`, the page's `look` and the cover's `LOOKS`. The night sky, type and layout stay the site's own, so colours are adjusted where contrast needs it.
 
+## Hozaifa's signature
+
+Each project keeps its own identity and is signed the same way at the end of its README, and once in the footer or about page of any app, dashboard or report it ships:
+
+```html
+<a href="https://hozaifamoustafa.vercel.app"><img src="https://hozaifamoustafa.vercel.app/app/bold-192.png" width="44" alt="Hozaifa Moustafa"></a>
+
+**Made by [Hozaifa Moustafa](https://hozaifamoustafa.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/hozaifamoustafa/) · [GitHub](https://github.com/HozaifaMoustafa)
+```
+
+Shared work names everyone who made it. Those READMEs load `/app/bold-192.png` from this site, so never remove or rename that file.
+
 ## Keeping it up to date
 
 So that sessions in that repo keep the file up to date, add this to its `CLAUDE.md`:
