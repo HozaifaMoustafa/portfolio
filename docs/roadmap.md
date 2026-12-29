@@ -19,7 +19,8 @@ Finished items are deleted from this list.
 
 ## Ready to build
 
-- [ ] **Eden ISS:** started in April 2025, listed as "in research" with a mark. The name will change to something playful about space. Once Hozaifa settles the idea and the name, write its question, give it a cover, a case study and an opening motion. Only results that exist.
+- [ ] **Eden ISS:** after its week 4 decision, add the result charts its repo then allows. The name will change; follow `title` in its `PORTFOLIO.md`.
+- [ ] **personal-os:** its new identity (teal and yellow P), cover, case study and screenshots, once its branch is merged into main.
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
 - [ ] Design review of the STC dashboard, like the Samsung one.
 - [ ] Work-card covers repeat a headline above the card title.

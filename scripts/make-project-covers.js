@@ -301,6 +301,29 @@ function samsung() {
     </svg>`, 41);
 }
 
+// ---------- Greenhouse research: each of the five facilities takes a turn as the unseen one (docs/project-plan.md) ----------
+function eden() {
+  const places = [["Bleiswijk", "Netherlands"], ["Álava", "Spain"], ["Navarra", "Spain"], ["Cartagena", "Spain"]];
+  const house = (x, y, s, fill, stroke, extra = "") => `<g transform="translate(${x} ${y}) scale(${s})">
+      <path d="M-68 72V0L0 -56 68 0V72H32V36a32 32 0 0 0 -64 0V72z" fill="${fill}" stroke="${stroke}" stroke-width="${4 / s}" stroke-linejoin="round"/>
+      <path d="M0 -52V2M-66 2H66" stroke="${stroke}" stroke-width="${4 / s}"/>${extra}</g>`;
+  const small = (x, y, t, sub) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter" font-size="27" font-weight="500" fill="${C.star}">${t}</text><text x="${x}" y="${y + 34}" text-anchor="middle" font-family="Inter" font-size="23" fill="${C.dim}">${sub}</text>`;
+  const at = (i) => [190 + (i % 2) * 230, 465 + Math.floor(i / 2) * 245];
+  return page(`
+    <div class="eyebrow">Research · sensor faults in greenhouses</div>
+    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Learned on four.<br>Tested on the fifth.</div>
+    <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
+      ${places.map(([t, sub], i) => { const [x, y] = at(i); return house(x, y, 0.95, C.raised, C.muted) + small(x, y + 112, t, sub); }).join("")}
+      <path d="M560 620H740" stroke="${C.dust}" stroke-width="4" stroke-dasharray="2 13" stroke-linecap="round"/>
+      <circle cx="812" cy="620" r="46" fill="${C.feather}"/>
+      <text x="812" y="722" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="36" fill="${C.star}">Detector</text>
+      <path d="M884 620H1064" stroke="${C.feather}" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/><path d="M1056 602l20 18-20 18" fill="none" stroke="${C.feather}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${house(1280, 610, 2.05, "rgba(79,134,224,.14)", C.feather)}
+      ${small(1280, 826, "Antarctica", "never seen before")}
+      <text x="96" y="950" font-family="Inter" font-size="27" fill="${C.muted}">Every greenhouse takes a turn as the unseen one.</text>
+    </svg>`, 83);
+}
+
 // Each cover is the same night sky in its project's own colours, with its logo in the corner. Order: deep, night, raised, line, star, muted, dim, dust, feather, soft.
 const LOOKS = {
   "nyc-taxi-weather": ["#0f0d06", "#1f1a08", "#2a240c", "#4d4216", "#fffbe9", "#cfc6a4", "#b3a87e", "#7d7350", "#f7b500", "#ffcf4d"],
@@ -309,6 +332,7 @@ const LOOKS = {
   "live-wiki-edits": ["#0c0f12", "#1a1f24", "#22272d", "#3c434b", "#f8f9fa", "#b5bac2", "#a2a9b1", "#6b737d", "#6f97f0", "#a9c1f8"],
   "upheal-rag": ["#081d20", "#0e3034", "#123438", "#28555a", "#eef7f6", "#abc8c7", "#93b5b4", "#4b7a7c", "#39a9ad", "#7fd0cc"],
   "media-monitoring": ["#150d20", "#2a1c3e", "#352549", "#53406b", "#f8f0fa", "#cdb9d8", "#ab96ba", "#7d688f", "#e58fb1", "#f3b5cb"],
+  "eden-iss": ["#0a1f15", "#143a28", "#17402c", "#2f5f46", "#f4faf1", "#bcd6c1", "#9fc0a9", "#62876f", "#ff9d5c", "#ffb888"],
   "personal-os": ["#10132f", "#222859", "#2a3168", "#454e92", "#f3f4ff", "#b8bfea", "#98a0d4", "#6b74b5", "#6f9bea", "#9dbdf6"],
   paytrack: ["#061a15", "#0e3128", "#143d33", "#2a6152", "#f1faf5", "#b0d3c6", "#8cb5a6", "#5b8a7b", "#f2c14e", "#f7d586"],
 };
@@ -322,6 +346,7 @@ const LOGOS = {
   "live-wiki-edits": [["logos/dark/wikipedia-w.webp", 230]],
   "upheal-rag": [["logos/dark/upheal-logo.svg", 290]],
   "media-monitoring": [["marks/media-monitoring.svg", 170]],
+  "eden-iss": [["marks/eden-iss.svg", 170]],
   "personal-os": [["marks/personal-os.svg", 170]],
   "resume-latex": [["marks/resume-latex.svg", 160]],
   paytrack: [["marks/paytrack.svg", 140]],
@@ -343,6 +368,7 @@ function dress(slug, html) {
 }
 
 const COVERS = {
+  "eden-iss": eden,
   "samsung-reviews": samsung,
   paytrack,
   "upheal-rag": upheal, "media-monitoring": media, "nyc-taxi-weather": taxi, "live-wiki-edits": wiki, "stc-tv": stc, "personal-os": personalOs, "resume-latex": resume };

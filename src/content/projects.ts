@@ -431,17 +431,43 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "eden-iss",
-    color: "#b5e853",
+    color: "#a9e39a",
+    look: "eden",
     mark: { src: "/marks/eden-iss.svg", width: 96, height: 96 },
-    // A working title: more sources than EDEN ISS will be used, so the name may change (Hozaifa, 2026-12-28).
+    // A working title: EDEN ISS is DLR's own project and only one of five facilities, so the name will change.
     title: "Eden ISS",
     tier: "side",
     status: "In research · since Apr 2025",
     building: true,
-    oneLiner: "Research on greenhouse sensor data. It starts with EDEN ISS, a test greenhouse for space in Antarctica, and will add more open sources.",
+    oneLiner:
+      "Greenhouse sensors drift, freeze and fail. If a fault detector learns on some greenhouses, does it still work in one it has never seen? This project tests that on public data from five facilities.",
     disciplines: ["Data science & AI", "Data engineering"],
-    stack: [],
+    stack: ["Python", "NumPy", "pandas", "PyArrow", "scikit-learn", "LightGBM", "PyTorch", "Matplotlib", "pytest", "Jupyter"],
     repo: "HozaifaMoustafa/eden-iss",
+    image: "/work/eden-iss-cover.png",
+    // From PORTFOLIO.md, docs/project-plan.md and results/windows.csv at commit 6ab6a43. The file asks to keep result
+    // charts and tables back until the week 4 decision, so the page says early results exist and links to them, no more.
+    caseStudy: {
+      question: "If a sensor fault detector learns on some greenhouses, does it still work in a greenhouse it has never seen?",
+      data: [
+        "Public records from five facilities: EDEN ISS in Antarctica, one in the Netherlands and three in Spain, all under CC BY 4.0.",
+        "Air temperature and humidity, the only two indoor channels that all five measure, on one 5-minute grid.",
+        "31 to 40 test windows of four days for each facility, always later in time than the data used for training.",
+        "The faults are injected, not real: bias, drift, stuck, almost stuck, spikes and noise, each at three strengths.",
+      ],
+      method: [
+        "Each greenhouse takes a turn as the unseen one: a detector learns on the other four and is tested there.",
+        "Seven detectors, from simple rules to gradient boosting and a neural network.",
+        "Five go/no-go gates were written down before any result was computed, so the results can't move the goalposts.",
+        "Changes made after seeing results are logged in the plan.",
+      ],
+      shipped: [
+        "An open benchmark: the data pipeline, the fault injection and the seven detectors, with 41 automatic tests.",
+        "Early results for the first three weeks are in the repo. Four of the five gates pass.",
+        "The fifth gate, whether the idea is new, is still being checked. It decides if the project goes on to a paper.",
+      ],
+      role: ["My own research project. It is independent, and not part of DLR's EDEN ISS or any of the other facilities."],
+    },
   },
   {
     slug: "personal-os",

@@ -256,7 +256,60 @@ const media: Paint = (c, w, h, p, from) => {
   c.globalAlpha = 1;
 };
 
+/** A greenhouse is glazed pane by pane; then its door opens, and the detector walks into the next page. */
+const eden: Paint = (c, w, h, p) => {
+  const columns = Math.max(5, Math.round(w / 150));
+  const pane = w / columns;
+  const rows = Math.ceil(h / pane);
+  for (let y = 0; y < rows; y++)
+    for (let x = 0; x < columns; x++) {
+      // From the ground up, with the odd pane a little late.
+      const late = ((rows - 1 - y) / rows) * 0.45 + noise(y * columns + x, 7) * 0.2;
+      const q = ease(clamp((p - late) / 0.35));
+      if (!q) continue;
+      c.fillStyle = "#123524";
+      c.fillRect(x * pane - 0.5, (y + 1 - q) * pane - 0.5, pane + 1, pane * q + 1);
+      c.strokeStyle = `rgba(223,240,216,${0.55 * q})`;
+      c.lineWidth = 3;
+      c.strokeRect(x * pane, (y + 1 - q) * pane, pane, pane * q);
+    }
+  const open = ease(clamp((p - 1.05) / 0.95));
+  const wide = Math.min(w, h) * 0.16 + open * Math.hypot(w, h) * 0.62;
+  const tall = Math.min(w, h) * 0.24 + open * h * 1.5;
+  const ground = h * 0.72 + open * h * 0.5;
+  const door = () => {
+    c.beginPath();
+    c.moveTo(w / 2 - wide, ground);
+    c.lineTo(w / 2 - wide, ground - tall);
+    c.arc(w / 2, ground - tall, wide, Math.PI, 0);
+    c.lineTo(w / 2 + wide, ground);
+    c.closePath();
+  };
+  const seen = clamp((p - 0.72) / 0.25);
+  if (seen) {
+    c.globalAlpha = seen;
+    c.fillStyle = "#dff0d8";
+    door();
+    c.fill();
+    c.globalAlpha = 1;
+  }
+  if (open > 0)
+    cut(c, () => {
+      c.globalAlpha = clamp(open * 4);
+      door();
+      c.fill();
+    });
+  const dot = Math.min(w, h) * 0.085 * seen * (1 - clamp((p - 1.55) / 0.35));
+  if (dot > 0.5) {
+    c.fillStyle = "#ff9d5c";
+    c.beginPath();
+    disc(c, w / 2, h * 0.72 - dot * 1.15, dot);
+    c.fill();
+  }
+};
+
 export const OPENINGS: Record<string, Paint> = {
+  "eden-iss": eden,
   "nyc-taxi-weather": taxi,
   "samsung-reviews": samsung,
   "stc-tv": stc,

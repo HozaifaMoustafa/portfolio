@@ -84,6 +84,7 @@
 .wiki .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #1a1f24 0%, #0c0f12 85%); }
 .upheal .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #0e3034 0%, #081d20 85%); }
 .media .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #2a1c3e 0%, #150d20 85%); }
+.eden .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #143a28 0%, #0a1f15 85%); }
 .paytrack .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #0e3128 0%, #061a15 85%); }
 .cover-fade { mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
 
@@ -293,6 +294,34 @@
   --feather: #12705a;
   --feather-soft: #12705a;
   --feather-deep: #12705a;
+}
+
+/* The greenhouse research: leaf greens, and apricot for the detector at the door, from its own mark. */
+.eden {
+  --night: #0e2a1d;
+  --night-deep: #0a1f15;
+  --night-raised: #17402c;
+  --line: #2f5f46;
+  --starlight: #f4faf1;
+  --muted: #bcd6c1;
+  --dim: #9fc0a9;
+  --dust: #62876f;
+  --feather: #ff9d5c;
+  --feather-soft: #ffb888;
+  --feather-deep: #1f6b45;
+}
+:root[data-theme="light"] .eden {
+  --night: #f8fcf5;
+  --night-deep: #e8f3e2;
+  --night-raised: #ffffff;
+  --line: #c9dfc6;
+  --starlight: #123524;
+  --muted: #3f5d49;
+  --dim: #4c6b56;
+  --dust: #a7c6a9;
+  --feather: #a24a10;
+  --feather-soft: #a24a10;
+  --feather-deep: #1f6b45;
 }
 
 /* The live Wikipedia dashboard: paper, ink and link blue. Blue is a person, grey is a bot. */
