@@ -20,7 +20,7 @@ Finished items are deleted from this list.
 ## Ready to build
 
 - [ ] **Eden ISS:** after its week 4 decision, add the result charts its repo then allows. The name will change; follow `title` in its `PORTFOLIO.md`.
-- [ ] **personal-os:** its new identity (teal and yellow P), cover, case study and screenshots, once its branch is merged into main.
+- [ ] **personal-os:** its `PORTFOLIO.md` still says TO CONFIRM under Now and Next. When the website trial opens to everyone, link it (`live`).
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
 - [ ] Design review of the STC dashboard, like the Samsung one.
 - [ ] Work-card covers repeat a headline above the card title.

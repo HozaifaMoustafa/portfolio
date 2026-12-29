@@ -122,46 +122,25 @@ function stc() {
     </svg>`, 23);
 }
 
-// ---------- personal-os: the real flow ----------
+// ---------- personal-os: what arrives, the one thing being decided, and the app's four answers (its own colours, demo items) ----------
 function personalOs() {
-  const lanes = ["Courses", "Exams", "Projects", "Job pipeline"];
-  const decisions = [["do", true], ["schedule", true], ["park", false], ["drop", false]];
+  const items = ["Hackathon sign-up", "Guest lecture", "Documentation sprint", "Committee elections"];
+  const answers = [["Do", "Take it on now", "#14794f", "#ffffff"], ["Schedule", "Put it in this week", "#2a60d6", "#ffffff"], ["Park", "Look again later", "#f5bd12", "#15323a"], ["Drop", "Not doing it, on purpose", "#d5e1e1", "#15323a"]];
+  const lanes = ["#bcd6ff", "#dfcbff", "#b6e8c6", "#ffcdb8"];
   return page(`
-    <div class="eyebrow">personal-os · runs in Claude Code</div>
-    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">One inbox.<br>Fewer yeses.</div>
+    <div class="eyebrow">In English and Arabic · open source</div>
+    <div class="serif" style="position:absolute;left:96px;top:136px;font-size:84px;line-height:1.05">Decide what to do,<br>and what to let go.</div>
     <svg viewBox="0 0 1600 1000" style="position:absolute;inset:0">
-      <!-- inbox -->
-      <rect x="96" y="470" width="300" height="300" rx="44" fill="rgba(79,134,224,.14)" stroke="${C.feather}" stroke-width="4"/>
-      <text x="246" y="610" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="48" fill="${C.star}">Inbox</text>
-      <text x="246" y="660" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" fill="${C.soft}">/capture</text>
-      <line x1="396" y1="620" x2="500" y2="620" stroke="${C.feather}" stroke-width="4"/>
-      <!-- triage -->
-      ${decisions.map(([d, keep], i) => {
-        const y = 470 + i * 78;
-        return `<rect x="500" y="${y}" width="250" height="62" rx="31" fill="${keep ? C.raised : "transparent"}" stroke="${keep ? C.soft : C.dust}" stroke-width="3" ${keep ? "" : 'stroke-dasharray="6 8"'}/>
-          <text x="625" y="${y + 41}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" fill="${keep ? C.star : C.dim}">${d}</text>`;
-      }).join("")}
-      <text x="625" y="830" text-anchor="middle" font-family="Inter" font-size="26" fill="${C.dim}">/triage, 5 at a time</text>
-      <path d="M750 540 C820 540 820 560 880 560" stroke="${C.soft}" stroke-width="3" fill="none"/>
-      <path d="M750 580 C820 580 820 680 880 680" stroke="${C.soft}" stroke-width="3" fill="none"/>
-      <!-- lanes -->
-      ${lanes.map((l, i) => {
-        const y = 470 + i * 78;
-        return `<rect x="880" y="${y}" width="420" height="62" rx="14" fill="${C.raised}" stroke="${C.line}" stroke-width="2"/>
-          <circle cx="912" cy="${y + 31}" r="8" fill="${C.feather}"/>
-          <text x="940" y="${y + 41}" font-family="Inter" font-size="30" font-weight="500" fill="${C.star}">${l}</text>`;
-      }).join("")}
-      <text x="1090" y="830" text-anchor="middle" font-family="Inter" font-size="26" fill="${C.dim}">lanes, each with its own agent</text>
-      <!-- cap -->
-      <g transform="translate(1360 470)">
-        <rect width="150" height="296" rx="24" fill="none" stroke="${C.dune}" stroke-width="3"/>
-        <text x="75" y="130" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="88" fill="${C.dune}">5</text>
-        <text x="75" y="186" text-anchor="middle" font-family="Inter" font-size="24" fill="${C.muted}">active</text>
-        <text x="75" y="216" text-anchor="middle" font-family="Inter" font-size="24" fill="${C.muted}">at most</text>
-      </g>
-      <!-- weekly loop -->
-      <path d="M1300 800 C1300 900 246 900 246 790" stroke="${C.line}" stroke-width="3" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>
-      <text x="773" y="925" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="${C.dim}">weekly review</text>
+      <defs><clipPath id="four"><rect x="860" y="430" width="644" height="400" rx="52"/></clipPath></defs>
+      ${items.map((t, i) => `<rect x="96" y="${430 + i * 104}" width="${430 - (i % 2) * 40}" height="80" rx="40" fill="${lanes[i]}"/><text x="132" y="${481 + i * 104}" font-family="Inter" font-size="30" font-weight="600" fill="#15323a">${t}</text>`).join("")}
+      <path d="M560 630H640" stroke="${C.dust}" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <circle cx="700" cy="630" r="38" fill="${C.feather}"/>
+      <path d="M760 630H824M810 614l18 16-18 16" fill="none" stroke="${C.feather}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g clip-path="url(#four)">${answers.map(([t, sub, bg, ink], i) => {
+        const x = 860 + (i % 2) * 322, y = 430 + Math.floor(i / 2) * 200;
+        return `<rect x="${x}" y="${y}" width="323" height="201" fill="${bg}"/><text x="${x + 38}" y="${y + 92}" font-family="Inter" font-size="42" font-weight="600" fill="${ink}">${t}</text><text x="${x + 38}" y="${y + 134}" font-family="Inter" font-size="23" fill="${ink}">${sub}</text>`;
+      }).join("")}</g>
+      <text x="96" y="930" font-family="Inter" font-size="28" fill="${C.muted}">Five commitments at most. A sixth yes asks what you pause.</text>
     </svg>`, 37);
 }
 
@@ -333,7 +312,7 @@ const LOOKS = {
   "upheal-rag": ["#081d20", "#0e3034", "#123438", "#28555a", "#eef7f6", "#abc8c7", "#93b5b4", "#4b7a7c", "#39a9ad", "#7fd0cc"],
   "media-monitoring": ["#150d20", "#2a1c3e", "#352549", "#53406b", "#f8f0fa", "#cdb9d8", "#ab96ba", "#7d688f", "#e58fb1", "#f3b5cb"],
   "eden-iss": ["#0a1f15", "#143a28", "#17402c", "#2f5f46", "#f4faf1", "#bcd6c1", "#9fc0a9", "#62876f", "#ff9d5c", "#ffb888"],
-  "personal-os": ["#10132f", "#222859", "#2a3168", "#454e92", "#f3f4ff", "#b8bfea", "#98a0d4", "#6b74b5", "#6f9bea", "#9dbdf6"],
+  "personal-os": ["#06282d", "#0d474e", "#0f464d", "#2b6970", "#f4f8f7", "#bcd8d8", "#a3c8c9", "#5f9599", "#ffd84a", "#ffe27a"],
   paytrack: ["#061a15", "#0e3128", "#143d33", "#2a6152", "#f1faf5", "#b0d3c6", "#8cb5a6", "#5b8a7b", "#f2c14e", "#f7d586"],
 };
 const KEYS = ["deep", "night", "raised", "line", "star", "muted", "dim", "dust", "feather", "soft"];

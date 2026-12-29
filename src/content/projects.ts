@@ -471,17 +471,47 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "personal-os",
-    color: "#8f9bff",
+    color: "#ffe04f",
+    look: "personal",
     mark: { src: "/marks/personal-os.svg", width: 96, height: 96 },
     title: "personal-os",
     tier: "side",
-    status: "Building now · v0.1",
+    status: "Version 0.3.0. Newest: a web page in English and Arabic, with optional phone access",
     building: true,
-    oneLiner: "A planning system for CS students and new graduates that runs inside Claude Code, in English and Arabic.",
+    oneLiner:
+      "More arrives than a student can decide about: courses, deadlines, events, trends. personal-os collects it in one place and helps you do, schedule, park or drop each item, in plain files on your own computer. Works in English and Arabic.",
     disciplines: ["Product"],
-    stack: ["Python", "Claude Code", "YAML"],
+    stack: ["Python", "JavaScript", "HTML", "CSS", "Markdown", "YAML", "Claude Code", "Git", "GitHub Actions", "pytest"],
     repo: "HozaifaMoustafa/personal-os",
     license: "MIT",
+    image: "/work/personal-os-cover.png",
+    // From PORTFOLIO.md at commit 8f138f2. The 640 tests, 15 tools and 15 skills were counted again there.
+    caseStudy: {
+      question: "When more arrives than you can decide about, how do you choose what to skip on purpose and stop worrying about it?",
+      data: [
+        "It stores what you capture, your decisions with their reasons, the open work in each lane, and your weekly reviews.",
+        "Everything is plain Markdown and YAML in one folder on your computer. No database and no account.",
+        "Your notes stay out of git by default, and the tools make no outside network calls.",
+      ],
+      method: [
+        "Capture: one line and no decision, so nothing is lost while you are busy.",
+        "Triage: each item gets one answer, do, schedule, park or drop. The worry comes from not having decided.",
+        "Cap: five commitments by default, enforced in code. Above it, saying yes means choosing what to pause or drop.",
+        "Radar: what is due soon. An undecided item whose deadline passes is recorded as missed, without blame.",
+        "Weekly loop: compares the plan with what happened, and lists what was let go.",
+      ],
+      shipped: [
+        "15 command-line tools that work without Claude, and 15 Claude Code skills that guide the same steps.",
+        "A web page to see the week, decide on five items at a time and review what was let go, in English and Arabic.",
+        "One set of rules for every way in: the command line, Claude Code and the web page call the same Python functions.",
+        "640 automatic tests, run on Linux, macOS and Windows.",
+        "In trial, by invitation: a website version for people who only have a phone.",
+      ],
+      role: [
+        "I designed it: the problem, the rules (one inbox, four choices, a cap on commitments, nothing sent without my word), the lanes and how the web page should feel.",
+        "I built it with Claude Code: I decide, review and test, and it writes code with me.",
+      ],
+    },
   },
   {
     slug: "resume-latex",

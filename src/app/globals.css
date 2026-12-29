@@ -84,6 +84,7 @@
 .wiki .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #1a1f24 0%, #0c0f12 85%); }
 .upheal .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #0e3034 0%, #081d20 85%); }
 .media .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #2a1c3e 0%, #150d20 85%); }
+.personal .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #0d474e 0%, #06282d 85%); }
 .eden .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #143a28 0%, #0a1f15 85%); }
 .paytrack .cover-stage { background: radial-gradient(110% 90% at 60% 40%, #0e3128 0%, #061a15 85%); }
 .cover-fade { mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
@@ -325,6 +326,40 @@
   --feather-deep: #1f6b45;
   --land: #a9cda4;
 }
+
+/* personal-os: its own teal, with the yellow dot of the thing you are deciding on. */
+.personal {
+  --night: #0a343a;
+  --night-deep: #06282d;
+  --night-raised: #0f464d;
+  --line: #2b6970;
+  --starlight: #f4f8f7;
+  --muted: #bcd8d8;
+  --dim: #a3c8c9;
+  --dust: #5f9599;
+  --feather: #ffd84a;
+  --feather-soft: #ffe27a;
+  --feather-deep: #14747c;
+}
+:root[data-theme="light"] .personal {
+  --night: #f4f8f7;
+  --night-deep: #e6efed;
+  --night-raised: #ffffff;
+  --line: #c6d9d7;
+  --starlight: #15323a;
+  --muted: #4b666d;
+  --dim: #526d74;
+  --dust: #a9bfc0;
+  --feather: #0c5c63;
+  --feather-soft: #0c5c63;
+  --feather-deep: #0c5c63;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .os-in { animation: os-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .os-bar { animation: os-bar 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: left; }
+}
+@keyframes os-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes os-bar { from { opacity: 0; transform: scaleX(0.6); } }
 
 /* The map of greenhouses: the detector (a round dash) flies each route once. At rest, or with reduced motion, only the dotted routes show. */
 .eden-flight { opacity: 0; }

@@ -11,6 +11,8 @@ import CertificateCard from "@/components/CertificateCard";
 import { CERTIFICATES } from "@/content/certificates";
 import CaseFigure from "@/components/figures/CaseFigure";
 import EdenMap from "@/components/eden/EdenMap";
+import DecideFive from "@/components/personal/DecideFive";
+import Screens from "@/components/personal/Screens";
 import TaxiFlow from "@/components/taxi/TaxiFlow";
 import ThemeLogo from "@/components/ThemeLogo";
 import ToolIcon from "@/components/ToolIcon";
@@ -154,6 +156,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
           {/* The pipeline wears the taxi project's own look, like its dashboard. */}
           {p.slug === "eden-iss" && <EdenMap />}
+          {p.slug === "personal-os" && (
+            <>
+              <DecideFive />
+              <Screens />
+            </>
+          )}
           {p.slug === "nyc-taxi-weather" && (
             <div className="mt-[clamp(72px,9vw,120px)] bg-night pb-[clamp(72px,9vw,120px)] text-starlight">
               <TaxiFlow />

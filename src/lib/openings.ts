@@ -308,7 +308,38 @@ const eden: Paint = (c, w, h, p) => {
   }
 };
 
+/** The week fills up, one bar a row in the app's lane colours; then every bar is done and leaves. */
+const personal: Paint = (c, w, h, p) => {
+  const colours = ["#bcd6ff", "#dfcbff", "#b6e8c6", "#ffe88f", "#ffcdb8", "#b2e5ea", "#ffc9dc", "#d3dfae"];
+  const rows = Math.max(7, Math.round(h / 96));
+  const row = h / rows;
+  const r = row / 2;
+  for (let i = 0; i < rows; i++) {
+    const late = noise(i, 5) * 0.38;
+    const front = ease(clamp((p - late) / 0.62)) * (w + r * 2.4) - r * 1.2;
+    const back = ease(clamp((p - 1 - late) / 0.62)) * (w + r * 2.4) - r * 1.2;
+    if (front - back < 1) continue;
+    const y = i * row;
+    // The teal behind keeps the round ends from showing the old page once a bar has crossed.
+    c.fillStyle = "#0c5c63";
+    if (p >= late + 0.6 && p <= 1 + late) c.fillRect(0, y - 0.5, w, row + 1);
+    c.fillStyle = colours[i % colours.length];
+    c.beginPath();
+    c.roundRect(back - (p <= 1 ? w : 0), y - 0.5, front - back + (p <= 1 ? w : 0), row + 1, r);
+    c.fill();
+  }
+  // The dot of the logo: the one thing you are deciding on.
+  const dot = Math.min(w, h) * 0.07 * ease(clamp((p - 0.6) / 0.3)) * (1 - ease(clamp((p - 1.15) / 0.4)));
+  if (dot > 0.5) {
+    c.fillStyle = "#f5bd12";
+    c.beginPath();
+    disc(c, w / 2, h / 2, dot);
+    c.fill();
+  }
+};
+
 export const OPENINGS: Record<string, Paint> = {
+  "personal-os": personal,
   "eden-iss": eden,
   "nyc-taxi-weather": taxi,
   "samsung-reviews": samsung,
