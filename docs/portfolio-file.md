@@ -39,6 +39,19 @@ A line that breaks a limit is ignored, and the Vercel log says which one.
 
 **Below them: read by a person or a Claude session**, never by the site. Results, charts and case studies are built from it on staging, for Hozaifa to approve.
 
+## The project's identity
+
+A project that has no logo of its own designs one in its own repo:
+
+- `brand/mark.svg`: the mark. `viewBox="0 0 96 96"`, on a rounded square (`rx="22"`) that fills it, plain shapes only (no text, scripts, filters, embedded images or outside links), and still clear at 24 px.
+- An `## Identity` section in `PORTFOLIO.md`: the idea in one sentence, then the colours as hex: background, main, second, text. Say where each one comes from in the project.
+
+A project that already has a real logo (its own team's, or the company it is about) puts that in `brand/` instead and says whose it is.
+
+The site doesn't read these by itself. They are brought over on staging: the mark to `public/marks/`, the colours to `color` in `projects.ts`, the page's `look` and the cover's `LOOKS`. The night sky, type and layout stay the site's own, so colours are adjusted where contrast needs it.
+
+## Keeping it up to date
+
 So that sessions in that repo keep the file up to date, add this to its `CLAUDE.md`:
 
 > When a piece of work is finished, update PORTFOLIO.md: status, Done, Now, Next and the date. Real results only.
