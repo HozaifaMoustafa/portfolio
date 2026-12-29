@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import WorkIndex from "@/components/WorkIndex";
 import { PROJECTS } from "@/content/projects";
 import { getRepoStars } from "@/lib/github";
+import { getProjectFacts } from "@/lib/portfolio-files";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const stars = await getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : [])));
+  const [stars, facts] = await Promise.all([getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : []))), getProjectFacts()]);
   return (
     <>
       <Nav />
@@ -27,7 +28,7 @@ export default async function WorkPage() {
             Case studies go through the whole process, from raw data to something people use. The rest is client
             work, tools and experiments.
           </p>
-          <WorkIndex stars={stars} />
+          <WorkIndex stars={stars} facts={facts} />
           <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm">
             <Link href="/" className="text-muted transition-colors hover:text-starlight">
               <span aria-hidden>←</span> Home

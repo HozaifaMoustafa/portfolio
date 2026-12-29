@@ -93,6 +93,14 @@ export type Project = {
   caseStudy?: CaseStudy;
 };
 
+/** What a project's own PORTFOLIO.md may replace (src/lib/portfolio-files.ts). */
+export type ProjectFacts = Partial<Pick<Project, "title" | "status" | "building" | "oneLiner" | "stack">>;
+
+/** The project with what its own file says on top. */
+export function withFacts(p: Project, facts?: Record<string, ProjectFacts>): Project {
+  return { ...p, ...facts?.[p.slug] };
+}
+
 export const PROJECTS: Project[] = [
   {
     slug: "upheal-rag",

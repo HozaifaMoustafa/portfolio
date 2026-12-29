@@ -1,5 +1,6 @@
 import CommandPalette, { type PaletteItem } from "@/components/CommandPalette";
-import { PROJECTS } from "@/content/projects";
+import { PROJECTS, withFacts } from "@/content/projects";
+import { getProjectFacts } from "@/lib/portfolio-files";
 import { askEnabled } from "@/lib/ask/config";
 
 /* Builds the palette's page list on the server, so the client gets titles and links only. */
@@ -28,8 +29,9 @@ const PAGES: PaletteItem[] = [
   { title: "The Halcyon Continent", href: "/halcyon", hint: "My other side: photos, books, chess, a novel" },
 ];
 
-export default function SitePalette() {
-  const work: PaletteItem[] = PROJECTS.filter((p) => p.caseStudy).map((p) => ({ title: p.title, href: `/work/${p.slug}`, hint: `Case study · ${p.oneLiner}` }));
+export default async function SitePalette() {
+  const facts = await getProjectFacts();
+  const work: PaletteItem[] = PROJECTS.filter((p) => p.caseStudy).map((x) => withFacts(x, facts)).map((p) => ({ title: p.title, href: `/work/${p.slug}`, hint: `Case study · ${p.oneLiner}` }));
   const askOn = askEnabled();
   const items = [...PAGES.slice(0, 2), ...work, ...PAGES.slice(2), ...(askOn ? [{ title: "Ask my work", href: "/ask", hint: "An AI answers from this site's pages" }] : [])];
   return <CommandPalette items={items} askOn={askOn} />;

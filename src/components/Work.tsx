@@ -10,7 +10,7 @@ import OpeningLink from "@/components/OpeningLink";
 import ThemeLogo from "@/components/ThemeLogo";
 import Gallery from "@/components/gallery/Gallery";
 import { GALLERY } from "@/components/gallery/items";
-import { SELECTED, SIDE, projectHome, projectLink, type Project } from "@/content/projects";
+import { SELECTED, SIDE, projectHome, projectLink, withFacts, type Project, type ProjectFacts } from "@/content/projects";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -21,7 +21,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const SHELF = [...SELECTED, ...SIDE].filter((p) => !GALLERY.some((g) => g.slug === p.slug));
 
-export default function Work({ stars = {} }: { stars?: Record<string, number> }) {
+export default function Work({ stars = {}, facts }: { stars?: Record<string, number>; facts?: Record<string, ProjectFacts> }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -81,7 +81,7 @@ export default function Work({ stars = {} }: { stars?: Record<string, number> })
           <ul className="mt-8 border-t border-line">
             {SHELF.map((p) => (
               <li key={p.slug} data-rise>
-                <SideRow project={p} stars={p.repo ? stars[p.repo] : undefined} />
+                <SideRow project={withFacts(p, facts)} stars={p.repo ? stars[p.repo] : undefined} />
               </li>
             ))}
           </ul>

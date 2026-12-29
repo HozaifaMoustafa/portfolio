@@ -1,5 +1,5 @@
 import "server-only";
-import { PROJECTS } from "@/content/projects";
+import { PROJECTS, withFacts } from "@/content/projects";
 import { ABOUT_INTRO, ALSO, COURSE_DESIGN, EXPERIENCE } from "@/content/about";
 import { LAB_TOOLS } from "@/content/lab";
 import { MODULES, TOOL_INFO, TRACKS } from "@/content/roadmaps";
@@ -8,6 +8,7 @@ import { DOMAINS, TOOLS } from "@/content/showcase";
 import { SITE } from "@/lib/site";
 import { getPublishedNotes } from "@/lib/notes-db";
 import { getShowcase } from "@/lib/showcase-db";
+import { getProjectFacts } from "@/lib/portfolio-files";
 import { getNow } from "@/lib/now-db";
 
 /*
@@ -19,7 +20,7 @@ import { getNow } from "@/lib/now-db";
 const MAX_NOTE_CHARS = 4000;
 
 export async function siteContext(): Promise<string> {
-  const [notes, showcase, now] = await Promise.all([getPublishedNotes(), getShowcase(), getNow()]);
+  const [notes, showcase, now, facts] = await Promise.all([getPublishedNotes(), getShowcase(), getNow(), getProjectFacts()]);
   const out: string[] = [];
 
   out.push(`# About Hozaifa Moustafa (page: /about)\n${ABOUT_INTRO.join("\n")}\n${SITE.description}`);
@@ -33,7 +34,7 @@ export async function siteContext(): Promise<string> {
     `## Teaching (page: / , section Teaching)\n400+ graduates taught. How my data analysis course is built (the same course across my classes): ${COURSE_DESIGN} Tools: ${TOOLS.join(", ")}. Domains: ${DOMAINS.join(", ")}.`,
   );
 
-  for (const p of PROJECTS) {
+  for (const p of PROJECTS.map((x) => withFacts(x, facts))) {
     const page = p.caseStudy ? `/work/${p.slug}` : "/work";
     const lines = [
       `## Project: ${p.title} (page: ${page})`,

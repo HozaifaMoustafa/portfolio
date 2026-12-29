@@ -13,8 +13,9 @@ import CaseFigure from "@/components/figures/CaseFigure";
 import TaxiFlow from "@/components/taxi/TaxiFlow";
 import ThemeLogo from "@/components/ThemeLogo";
 import ToolIcon from "@/components/ToolIcon";
+import { getProjectFacts } from "@/lib/portfolio-files";
 import { askEnabled } from "@/lib/ask/config";
-import { SELECTED, WITH_PAGE, projectLink } from "@/content/projects";
+import { SELECTED, WITH_PAGE, projectLink, withFacts } from "@/content/projects";
 
 // Slugs published after the build (or a page revalidated by a tag) render on request, blocking, instead of
 // failing the static-shell check: params are only known at runtime for them.
@@ -30,9 +31,15 @@ export function generateStaticParams() {
   return WITH_PAGE.map((p) => ({ slug: p.slug }));
 }
 
+async function projectBySlug(slug: string) {
+  const facts = await getProjectFacts();
+  const p = WITH_PAGE.find((x) => x.slug === slug);
+  return [p && withFacts(p, facts), facts] as const;
+}
+
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const p = WITH_PAGE.find((x) => x.slug === slug);
+  const [p] = await projectBySlug(slug);
   if (!p) return {};
   return {
     title: p.title,
@@ -44,12 +51,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const p = WITH_PAGE.find((x) => x.slug === slug);
+  const [p, facts] = await projectBySlug(slug);
   if (!p?.caseStudy) notFound();
   const cs = p.caseStudy;
   const link = projectLink(p);
   const certificate = CERTIFICATES.find((c) => c.id === cs.certificate);
-  const others = SELECTED.filter((x) => x.slug !== p.slug).slice(0, 2);
+  const others = SELECTED.filter((x) => x.slug !== p.slug).slice(0, 2).map((x) => withFacts(x, facts));
 
   const steps = [
     { n: 1, key: "data", title: "The data", stage: "Source and pipeline", items: cs.data },

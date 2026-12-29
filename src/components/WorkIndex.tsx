@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DISCIPLINES, SELECTED, SIDE, type Discipline } from "@/content/projects";
+import { DISCIPLINES, SELECTED, SIDE, withFacts, type Discipline, type ProjectFacts } from "@/content/projects";
 import { SelectedCard, SideRow } from "@/components/Work";
 import WorkSky from "@/components/sky/WorkSky";
 
@@ -10,7 +10,7 @@ import WorkSky from "@/components/sky/WorkSky";
  * The filter is plain state: no URL params, nothing to break.
  */
 
-export default function WorkIndex({ stars = {} }: { stars?: Record<string, number> }) {
+export default function WorkIndex({ stars = {}, facts }: { stars?: Record<string, number>; facts?: Record<string, ProjectFacts> }) {
   const [filter, setFilter] = useState<Discipline | "All">("All");
   const keep = (d: Discipline[]) => filter === "All" || d.includes(filter);
   const selected = SELECTED.filter((p) => keep(p.disciplines));
@@ -18,7 +18,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
 
   return (
     <>
-      <WorkSky filter={filter} />
+      <WorkSky filter={filter} facts={facts} />
       <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter by discipline">
         {(["All", ...DISCIPLINES] as const).map((d) => (
           <button
@@ -45,7 +45,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
           <ul className="mt-6 grid gap-6 lg:grid-cols-3">
             {selected.map((p) => (
               <li key={p.slug}>
-                <SelectedCard project={p} stars={p.repo ? stars[p.repo] : undefined} />
+                <SelectedCard project={withFacts(p, facts)} stars={p.repo ? stars[p.repo] : undefined} />
               </li>
             ))}
           </ul>
@@ -62,7 +62,7 @@ export default function WorkIndex({ stars = {} }: { stars?: Record<string, numbe
           <ul className="mt-6 border-t border-line">
             {side.map((p) => (
               <li key={p.slug}>
-                <SideRow project={p} stars={p.repo ? stars[p.repo] : undefined} />
+                <SideRow project={withFacts(p, facts)} stars={p.repo ? stars[p.repo] : undefined} />
               </li>
             ))}
           </ul>

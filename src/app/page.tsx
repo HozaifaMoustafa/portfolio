@@ -19,6 +19,7 @@ import AskTeaser from "@/components/home/AskTeaser";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/content/projects";
 import { getContributions, getRepoStars } from "@/lib/github";
+import { getProjectFacts } from "@/lib/portfolio-files";
 import { getRanks } from "@/lib/gitranks";
 import GitRanks from "@/components/GitRanks";
 
@@ -37,12 +38,13 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const [stars, showcase, notes, contributions, ranks] = await Promise.all([
+  const [stars, showcase, notes, contributions, ranks, facts] = await Promise.all([
     getRepoStars(PROJECTS.flatMap((p) => (p.repo ? [p.repo] : []))),
     getShowcase(),
     getPublishedNotes(),
     getContributions(),
     getRanks(),
+    getProjectFacts(),
   ]);
   return (
     <>
@@ -55,7 +57,7 @@ export default async function Home() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Pipeline />
-        <Work stars={stars} />
+        <Work stars={stars} facts={facts} />
         <StartTeaser />
         {askEnabled() && <AskTeaser />}
         <LabTeaser />

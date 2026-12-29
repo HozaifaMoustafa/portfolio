@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import OpeningLink from "@/components/OpeningLink";
 import ThemeLogo from "@/components/ThemeLogo";
-import { DISCIPLINES, PROJECTS, projectHome, projectLink, type Discipline, type Project } from "@/content/projects";
+import { DISCIPLINES, PROJECTS, projectHome, projectLink, withFacts, type Discipline, type Project, type ProjectFacts } from "@/content/projects";
 import { canRun3D } from "@/lib/canRun3D";
 import { skyPointer } from "./skyPointer";
 
@@ -57,6 +57,12 @@ const SHORT: Record<string, string> = {
   "resume-latex": "Resume LaTeX",
   paytrack: "PayTrack",
 };
+
+/** The short name, unless the project has renamed itself in its own file. */
+function starName(p: Project, facts?: Record<string, ProjectFacts>) {
+  const title = facts?.[p.slug]?.title;
+  return title && title !== p.title && title.length <= 22 ? title : SHORT[p.slug];
+}
 
 const SKY = PROJECTS.filter((p) => POS[p.slug]);
 const anchorIndex = (d: Discipline) => DISCIPLINES.indexOf(d);
@@ -178,13 +184,13 @@ function SkyMap({
   );
 }
 
-export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
+export default function WorkSky({ filter, facts }: { filter: Discipline | "All"; facts?: Record<string, ProjectFacts> }) {
   const root = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState("upheal-rag");
   const [mode, setMode] = useState<"wait" | "3d" | "still">("wait");
   const [inView, setInView] = useState(false);
   const firstTap = useRef(false);
-  const project = SKY.find((p) => p.slug === focus)!;
+  const project = withFacts(SKY.find((p) => p.slug === focus)!, facts);
   const link = projectLink(project);
 
   // Same rule as the hero: 3D only after idle, with a real GPU and motion allowed.
@@ -272,7 +278,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
             },
             onMouseEnter: () => setFocus(p.slug),
             onFocus: () => setFocus(p.slug),
-            "aria-label": `${p.title}${p.tier === "selected" ? ", case study" : ""}`,
+            "aria-label": `${withFacts(p, facts).title}${p.tier === "selected" ? ", case study" : ""}`,
             className:
               "sky-star group absolute left-[var(--mx)] top-[var(--my)] md:left-[var(--dx)] md:top-[var(--dy)] flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-feather",
             style: {
@@ -289,7 +295,7 @@ export default function WorkSky({ filter }: { filter: Discipline | "All" }) {
                 focus === p.slug ? "text-starlight" : on ? "text-muted group-hover:text-starlight" : "text-dim/60"
               }`}
             >
-              {SHORT[p.slug]}
+              {starName(p, facts)}
             </span>
           );
           if (!to) return <button key={p.slug} type="button" {...star}>{name}</button>;
