@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { SITE } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
 import FooterGate from "@/components/FooterGate";
+import Visits from "@/components/Visits";
 import SitePalette from "@/components/SitePalette";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", weight: ["500", "600", "700"] });
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";if(!location.pathname.startsWith("/halcyon"))document.querySelector("meta[name=theme-color]")?.setAttribute("content","#fdfcf9")}}catch{}` }} />
         {children}
         <SitePalette />
+        <Visits />
         <Suspense fallback={null}>
           <FooterGate>
             <SiteFooter />
