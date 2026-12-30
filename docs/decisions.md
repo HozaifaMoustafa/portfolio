@@ -59,7 +59,7 @@ Decided 2026-12-30.
 
 ## Email signature
 
-His title is written "Full-Stack Data Scientist", capitals included, everywhere (2026-12-30). `public/signature.md` is the one source: full, short and text versions with rules any assistant can follow. When the domain, title or links change, change it there.
+His title is written "Full-Stack Data Scientist", capitals included, everywhere (2026-12-30). The signature shows the thin H; the app icon keeps the bold one. `public/signature.md` is the one source: full, short and text versions with rules any assistant can follow. When the domain, title or links change, change it there.
 
 ## Students
 
