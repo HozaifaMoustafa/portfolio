@@ -17,6 +17,7 @@ const TABS = [
   { key: "novel", label: "Novel", href: "/admin/novel" },
   { key: "now", label: "Now", href: "/admin/now" },
   { key: "messages", label: "Messages", href: "/admin/messages" },
+  { key: "reviews", label: "Reviews", href: "/admin/reviews" },
   { key: "subscribers", label: "Subscribers", href: "/admin/subscribers" },
   { key: "questions", label: "Questions", href: "/admin/questions" },
   { key: "roadmaps", label: "Roadmaps", href: "/admin/roadmaps" },

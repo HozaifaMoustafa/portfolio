@@ -7,7 +7,7 @@ Finished items are deleted from this list.
 - [ ] **Test entries:** in `/admin`, approve then delete the project TEST-1228, and delete the message and subscriber from `forms-test-1228@example.com`.
 - [ ] **Domain:** buy one, then point it at Vercel, change `SITE.url` in `src/lib/site.ts`, verify it in Resend and set `EMAIL_FROM`, use Change of address in Search Console, run `scripts/make-student-qr.py` again, and change the links in `public/signature.md`. Until then the QR code should not be printed. `hozaifamoustafa.com` was free on 2026-12-30.
 - [ ] `GITHUB_TOKEN` (fine-grained, public, read-only) turns on the contribution stars. `ANTHROPIC_API_KEY` turns on Ask my work.
-- [ ] **Reviews:** more quotes with name, role and a yes to publish.
+- [ ] **Reviews:** send `/recommend` to people, then publish theirs at `/admin/reviews`.
 - [ ] **PayTrack:** the real app address.
 - [ ] **Arcay Booking:** repo access for the case study.
 - [ ] **Article:** review `drafts/rain-and-taxis.md`.

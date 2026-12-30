@@ -52,6 +52,7 @@ async function ensureIndexes(db: Db) {
     db.collection("chapters").createIndex({ number: 1 }),
     db.collection("images").createIndex({ noteId: 1 }, { sparse: true }),
     db.collection("messages").createIndex({ createdAt: -1 }),
+    db.collection("reviews").createIndex({ status: 1, createdAt: -1 }),
     db.collection("questions").createIndex({ createdAt: -1 }),
     db.collection("roadmaps").createIndex({ createdAt: -1 }),
     db.collection("subscribers").createIndex({ email: 1 }, { unique: true }),

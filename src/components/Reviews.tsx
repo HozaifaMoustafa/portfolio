@@ -1,8 +1,9 @@
-import { MIN_REVIEWS, REVIEWS, type Review } from "@/content/reviews";
+import { MIN_REVIEWS, type Review } from "@/content/reviews";
+import { getReviews } from "@/lib/reviews-db";
 
 /*
  * Reviews: what people who worked with, taught or learned from Hozaifa say.
- * Real, approved quotes only (src/content/reviews.ts). One review is a featured quote; more become a grid.
+ * Real, approved quotes only (src/content/reviews.ts, and /admin/reviews). One review is a featured quote; more become a grid.
  */
 
 function Attribution({ r, large = false }: { r: Review; large?: boolean }) {
@@ -10,12 +11,13 @@ function Attribution({ r, large = false }: { r: Review; large?: boolean }) {
     <figcaption className={large ? "mt-8" : "mt-6 border-t border-line pt-4"}>
       <p className={`font-serif font-semibold tracking-tight ${large ? "text-xl" : "text-lg"}`}>{r.name}</p>
       <p className="mt-1 text-sm text-muted">
-        {r.role} · {r.org}
+        <bdi>{r.role}</bdi>
+        {r.org && <> · <bdi>{r.org}</bdi></>}
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <span className="rounded-full border border-line px-3 py-1 font-mono text-xs text-dim">
           {r.relation}
-          {r.context ? ` · ${r.context}` : ""}
+          {r.context && <> · <bdi>{r.context}</bdi></>}
         </span>
         {r.source && (
           <a
@@ -33,9 +35,10 @@ function Attribution({ r, large = false }: { r: Review; large?: boolean }) {
   );
 }
 
-export default function Reviews() {
-  if (REVIEWS.length < MIN_REVIEWS) return null;
-  const single = REVIEWS.length === 1;
+export default async function Reviews() {
+  const reviews = await getReviews();
+  if (reviews.length < MIN_REVIEWS) return null;
+  const single = reviews.length === 1;
 
   return (
     <section
@@ -59,20 +62,20 @@ export default function Reviews() {
               &ldquo;
             </span>
             <blockquote className="pt-8 font-serif text-[clamp(21px,2.2vw,28px)] font-medium leading-snug tracking-tight text-starlight">
-              <p>{REVIEWS[0].quote}</p>
+              <p dir="auto">{reviews[0].quote}</p>
             </blockquote>
-            <Attribution r={REVIEWS[0]} large />
+            <Attribution r={reviews[0]} large />
           </figure>
         ) : (
           <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {REVIEWS.map((r) => (
-              <li key={r.name} className="flex">
+            {reviews.map((r, i) => (
+              <li key={i} className="flex">
                 <figure className="flex w-full flex-col rounded-2xl border border-line bg-night-deep/60 p-6 md:p-7">
                   <span aria-hidden className="font-serif text-5xl leading-none text-feather-soft/70">
                     &ldquo;
                   </span>
                   <blockquote className="mt-2 flex-1 text-base leading-relaxed text-starlight/90">
-                    <p>{r.quote}</p>
+                    <p dir="auto" className="whitespace-pre-line break-words">{r.quote}</p>
                   </blockquote>
                   <Attribution r={r} />
                 </figure>

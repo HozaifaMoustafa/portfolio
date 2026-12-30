@@ -1,15 +1,16 @@
 /*
- * Reviews (testimonials) shown on the home page.
+ * Reviews (testimonials) shown on the home page. The ones people send at /testimonial are in the database
+ * (src/lib/reviews-db.ts); this file holds those that came another way.
  *
  * Real, approved quotes only (see "Content honesty" in DESIGN.md). Record in `consent` when and how the
  * person agreed (or where they published it themselves, e.g. a LinkedIn recommendation). Keep the quote
- * in their words: trim with "…" if needed, never rewrite. Arabic quotes: ask the person to approve the
- * English translation.
+ * in their words: trim with "…" if needed, never rewrite. Arabic quotes stay in Arabic.
  *
  * One review shows as a single featured quote; two or more show as a grid of cards.
  */
 
-export type Relation = "Colleague" | "Manager" | "Teacher" | "Student" | "Client" | "Teammate";
+export const RELATIONS = ["Colleague", "Client", "Teammate", "Manager", "Teacher", "Student"] as const;
+export type Relation = (typeof RELATIONS)[number];
 
 export type Review = {
   /** Their words, 1 to 4 sentences. */
@@ -17,7 +18,7 @@ export type Review = {
   name: string;
   /** Job title, e.g. "Data Engineer". */
   role: string;
-  /** Where they work or study, e.g. "EraaSoft". */
+  /** Where they work or study, e.g. "EraaSoft". Empty when they gave none. */
   org: string;
   /** How they know Hozaifa. */
   relation: Relation;

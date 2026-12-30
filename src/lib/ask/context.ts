@@ -3,13 +3,13 @@ import { PROJECTS, withFacts } from "@/content/projects";
 import { ABOUT_INTRO, ALSO, COURSE_DESIGN, EXPERIENCE } from "@/content/about";
 import { LAB_TOOLS } from "@/content/lab";
 import { MODULES, TOOL_INFO, TRACKS } from "@/content/roadmaps";
-import { REVIEWS } from "@/content/reviews";
 import { DOMAINS, TOOLS } from "@/content/showcase";
 import { SITE } from "@/lib/site";
 import { getPublishedNotes } from "@/lib/notes-db";
 import { getShowcase } from "@/lib/showcase-db";
 import { getProjectFacts } from "@/lib/portfolio-files";
 import { getNow } from "@/lib/now-db";
+import { getReviews } from "@/lib/reviews-db";
 
 /*
  * Everything "Ask my work" knows: only text that is already published on this site, each part labelled
@@ -20,7 +20,7 @@ import { getNow } from "@/lib/now-db";
 const MAX_NOTE_CHARS = 4000;
 
 export async function siteContext(): Promise<string> {
-  const [notes, showcase, now, facts] = await Promise.all([getPublishedNotes(), getShowcase(), getNow(), getProjectFacts()]);
+  const [notes, showcase, now, facts, reviews] = await Promise.all([getPublishedNotes(), getShowcase(), getNow(), getProjectFacts(), getReviews()]);
   const out: string[] = [];
 
   out.push(`# About Hozaifa Moustafa (page: /about)\n${ABOUT_INTRO.join("\n")}\n${SITE.description}`);
@@ -75,8 +75,8 @@ export async function siteContext(): Promise<string> {
   );
   out.push("## Free slides (page: / , section Teaching)\nPersonal branding for data analysts: masterclass slides (PDF) at /teaching/personal-branding-for-data-analysts.pdf.");
 
-  if (REVIEWS.length) {
-    out.push(`## Reviews (page: / , section Reviews)\n${REVIEWS.map((r) => `- "${r.quote}" — ${r.name}, ${r.role} at ${r.org} (${r.relation})`).join("\n")}`);
+  if (reviews.length) {
+    out.push(`## Reviews (page: / , section Reviews)\n${reviews.map((r) => `- "${r.quote}" — ${r.name}, ${r.role}${r.org ? ` at ${r.org}` : ""} (${r.relation})`).join("\n")}`);
   }
   if (now) out.push(`## What Hozaifa is doing now (page: /now, updated ${now.updated.slice(0, 10)})\n${now.body}`);
   if (showcase.length) {

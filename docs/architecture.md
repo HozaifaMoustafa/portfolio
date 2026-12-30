@@ -101,7 +101,9 @@ scripts/make-og-image.js         draws src/app/opengraph-image.png from the bran
 
 First review (2026-12-19): **Sara Beshir, PhD**, Lecturer at MCIT Egypt, Hozaifa's teacher in the Data Analytics track (LinkedIn recommendation, 13 Dec 2024). The site shows a trimmed excerpt (her words, "…" for the cut) that avoids her misspelling of Hozaifa's name, and links to the full recommendation on LinkedIn. No photo.
 
-To add one: `quote` (their words; trim with "…", never rewrite), `name`, `role`, `org`, `relation` (Colleague, Manager, Teacher, Student, Client, Teammate), optional `context` (e.g. "Data Analytics track, 2024") and `source` (link to the full text), and `consent: { date, via }`: when and how they agreed, or where they published it themselves (never shown). An Arabic quote needs the person to approve the English translation. Hozaifa has the request message in Arabic and English (in the chat of 2026-12-19); people should send a quote, name as it should appear, role and organisation, how they know Hozaifa, and a clear yes to publishing.
+**Asking for one:** Hozaifa sends **`/recommend`**, which opens `/ar/testimonial` on a phone set to Arabic and `/testimonial` otherwise (noindex, in no menu). The form (`TestimonialForm.tsx`, action `src/app/testimonial/actions.ts`) takes their words (30 to 700 characters), name, job, company, relation, LinkedIn and a private email, and needs a yes to publishing. It is saved to `reviews` as pending and emailed to Hozaifa. At **`/admin/reviews`** he publishes, hides or deletes it; the words can't be edited there. `getReviews()` in `src/lib/reviews-db.ts` joins them with `src/content/reviews.ts`. Arabic words are shown in Arabic.
+
+A review that came another way goes in `src/content/reviews.ts`, with `consent: { date, via }`: when and how they agreed (never shown). Trim with "…", never rewrite.
 
 Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews of a person and can flag them.
 

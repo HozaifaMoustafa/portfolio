@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     { source: "/lab/data-quality", destination: "/lab/clean-file", permanent: true },
     { source: "/students", has: [{ type: "header", key: "accept-language", value: "ar.*" }], destination: "/ar/showcase/submit", permanent: false },
     { source: "/students", destination: "/showcase/submit", permanent: false },
+    // The link Hozaifa sends to people whose words he wants.
+    { source: "/recommend", has: [{ type: "header", key: "accept-language", value: "ar.*" }], destination: "/ar/testimonial", permanent: false },
+    { source: "/recommend", destination: "/testimonial", permanent: false },
   ],
   turbopack: {
     rules: {

@@ -10,6 +10,7 @@ const mark = fs.readFileSync(path.join(__dirname, "../public/brand/mark-night-tr
 const CARDS = [
   { page: "lab/resume-check", title: "ما أول شيء تصلحه في سيرتك؟", text: "افتح ملف PDF أو Word. يُقرأ على جهازك ولا يُرسل إلى أي مكان." },
   { page: "lab/clean-file", title: "ملف فوضوي يدخل، وملف نظيف يخرج", text: "Excel أو CSV. ترى كل تغيير، والملف يبقى على جهازك." },
+  { page: "testimonial", title: "كيف كانت تجربتك معي؟", text: "جملتان أو ثلاث تكفي، بالعربية أو بالإنجليزية. نحو دقيقتين." },
   { page: "showcase/submit", title: "أضف مشروعك إلى معرض الطلاب", text: "لوحتكم وأسماء الفريق وسيركم الذاتية في صفحة واحدة تشاركونها." },
 ];
 (async () => {
