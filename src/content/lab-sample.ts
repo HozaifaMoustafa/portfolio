@@ -1,5 +1,5 @@
 /*
- * Fictional sample file for the CSV checker ("Try a sample"), served at /lab/sample-orders.csv.
+ * Fictional sample file for "Clean my file" (its example), served at /lab/sample-orders.csv.
  * Made for the tool with planted problems (NA cells, mixed date formats, numbers with commas, duplicates,
  * stray spaces, casing variants, an extreme value, a constant column). Not real orders.
  */

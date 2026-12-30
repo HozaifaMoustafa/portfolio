@@ -20,7 +20,7 @@ The [NYC taxi × weather pipeline](/work/nyc-taxi-weather), in public, on a 23-w
 
 ## On this site
 
-Writing [notes](/notes) and building the [Lab](/lab): small data tools that run in your browser, starting with a CSV data-quality checker.
+Writing [notes](/notes) and building the [Lab](/lab): small data tools that run in your browser, such as a CV checker and a cleaner for messy Excel files.
 
 ## Where
 

@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   // The short address for students, on slides and in the QR code (scripts/make-student-qr.py).
   // A phone set to Arabic gets the Arabic form.
   redirects: async () => [
+    // The CSV report became a tool that hands back a clean file.
+    { source: "/lab/data-quality", destination: "/lab/clean-file", permanent: true },
     { source: "/students", has: [{ type: "header", key: "accept-language", value: "ar.*" }], destination: "/ar/showcase/submit", permanent: false },
     { source: "/students", destination: "/showcase/submit", permanent: false },
   ],

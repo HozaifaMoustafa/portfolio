@@ -19,11 +19,11 @@ export const LAB_TOOLS: LabTool[] = [
     status: "live",
   },
   {
-    slug: "data-quality",
-    title: "CSV data-quality checker",
+    slug: "clean-file",
+    title: "Clean my file",
     summary:
-      "Drop a CSV and get a score plus a list of what to fix first: blanks hiding as \"NA\", dates in mixed formats, numbers stored as text, duplicates, stray spaces.",
-    forWho: "For analysts and students, before a file goes into Excel, Power BI or pandas. Runs in your browser.",
+      "Open a messy Excel or CSV file and download a clean one: real dates and numbers, one spelling for each value, no repeated rows. You see every change and can undo it.",
+    forWho: "For students and analysts, before a file goes into Power BI, Excel or pandas. It reads Arabic files too.",
     status: "live",
   },
   {

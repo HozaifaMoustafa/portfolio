@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE.url}/roadmaps/data-analysis`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/lab`, changeFrequency: "monthly", priority: 0.7 },
     ...LAB_TOOLS.map((t) => ({ url: `${SITE.url}/lab/${t.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
-    ...["/ar/lab/resume-check", "/ar/showcase/submit"].map((p) => ({ url: `${SITE.url}${p}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...["/ar/lab/resume-check", "/ar/lab/clean-file", "/ar/showcase/submit"].map((p) => ({ url: `${SITE.url}${p}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE.url}/showcase`, changeFrequency: "weekly", priority: 0.6 },
     ...showcase.map((e) => ({ url: `${SITE.url}/showcase/${e.slug}`, changeFrequency: "monthly" as const, priority: 0.5 })),
     { url: `${SITE.url}/halcyon`, changeFrequency: "monthly", priority: 0.6 },

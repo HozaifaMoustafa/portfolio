@@ -13,7 +13,7 @@ const PAGES: PaletteItem[] = [
   { title: "Roadmaps", href: "/roadmaps", hint: "Data analysis, data science, data engineering" },
   { title: "Notes", href: "/notes", hint: "Articles on data work" },
   { title: "Lab: CV checker", href: "/lab/resume-check", hint: "What to fix in your resume first" },
-  { title: "Lab: data-quality checker", href: "/lab/data-quality", hint: "Check a CSV in your browser" },
+  { title: "Lab: clean my file", href: "/lab/clean-file", hint: "A messy Excel or CSV in, a clean one out" },
   { title: "Lab: inbox triage", href: "/lab/inbox-triage", hint: "Do, park or drop what is on your mind" },
   { title: "Lab", href: "/lab", hint: "Small tools you can use" },
   { title: "NYC taxi dashboard", href: "/work/nyc-taxi-weather/dashboard", hint: "Play a day of New York taxis" },
