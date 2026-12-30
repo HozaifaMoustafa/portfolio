@@ -56,6 +56,10 @@ Decided 2026-12-30.
 - Arabic starts with the pages students use: the project form and the CV checker.
 - He shares on LinkedIn. WhatsApp stories now and then.
 
+## Email signature
+
+`public/signature.md` is the one source: full, short and text versions with rules any assistant can follow. When the domain, title or links change, change it there.
+
 ## Students
 
 - The first five teams (Power BI) send their projects through the form.
