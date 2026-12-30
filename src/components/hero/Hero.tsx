@@ -155,7 +155,7 @@ export default function Hero() {
             Data, from pipeline to production.
           </p>
           <p style={rise(3)} className="hero-rise mt-4 max-w-md text-base leading-relaxed text-muted md:text-lg">
-            Full-stack data scientist in Alexandria, raised in KSA. I build data pipelines and machine-learning models,
+            Full-Stack Data Scientist in Alexandria, raised in KSA. I build data pipelines and machine-learning models,
             ship them as real products, and teach students to do the same.
           </p>
           <div style={rise(4)} className="hero-rise mt-8 flex flex-wrap items-center gap-3">

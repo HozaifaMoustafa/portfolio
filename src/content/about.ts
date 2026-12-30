@@ -6,7 +6,7 @@
 import type { LogoFile } from "@/components/ThemeLogo";
 
 export const ABOUT_INTRO = [
-  "I'm Hozaifa, a full-stack data scientist. Full-stack means I don't stop at a notebook: I collect the data, build the pipeline, model it, and ship something people use. Right now that's AI-agent products at Arcay.",
+  "I'm Hozaifa, a Full-Stack Data Scientist. Full-stack means I don't stop at a notebook: I collect the data, build the pipeline, model it, and ship something people use. Right now that's AI-agent products at Arcay.",
   "I also teach. More than 400 graduates have learned data analysis with me, and I teach the same process I use at work, in Arabic and English.",
 ];
 

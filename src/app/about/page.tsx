@@ -18,7 +18,7 @@ import MarkStory from "@/components/about/MarkStory";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Hozaifa Moustafa: full-stack data scientist and data analysis instructor, raised in KSA and based in Alexandria. Experience, teaching and resumes.",
+    "Hozaifa Moustafa: Full-Stack Data Scientist and data analysis instructor, raised in KSA and based in Alexandria. Experience, teaching and resumes.",
   alternates: { canonical: "/about" },
 };
 

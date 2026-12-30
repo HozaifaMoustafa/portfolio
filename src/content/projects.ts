@@ -14,7 +14,7 @@ import type { LogoFile } from "@/components/ThemeLogo";
 export const DISCIPLINES = ["Data engineering", "Analysis", "Data science & AI", "Product"] as const;
 export type Discipline = (typeof DISCIPLINES)[number];
 
-/** The path from raw data to AI. Together the projects cover all of it, which is what "full-stack data scientist" means here. */
+/** The path from raw data to AI. Together the projects cover all of it, which is what "Full-Stack Data Scientist" means here. */
 export const FIELDS = ["Data engineering", "Data analysis", "Data science", "AI"] as const;
 export type Field = (typeof FIELDS)[number];
 
