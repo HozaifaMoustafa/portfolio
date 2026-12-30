@@ -55,9 +55,9 @@ The site doesn't read these by itself. They are brought over on staging: the mar
 Each project keeps its own identity and is signed the same way at the end of its README, and once in the footer or about page of any app, dashboard or report it ships:
 
 ```html
-<a href="https://hozaifamoustafa.vercel.app"><img src="https://hozaifamoustafa.vercel.app/app/bold-192.png" width="44" alt="Hozaifa Moustafa"></a>
+<a href="https://hozaifamoustafa.com"><img src="https://hozaifamoustafa.com/app/bold-192.png" width="44" alt="Hozaifa Moustafa"></a>
 
-**Made by [Hozaifa Moustafa](https://hozaifamoustafa.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/hozaifamoustafa/) · [GitHub](https://github.com/HozaifaMoustafa)
+**Made by [Hozaifa Moustafa](https://hozaifamoustafa.com)** · [LinkedIn](https://www.linkedin.com/in/hozaifamoustafa/) · [GitHub](https://github.com/HozaifaMoustafa)
 ```
 
 Shared work names everyone who made it. Those READMEs load `/app/bold-192.png` from this site, so never remove or rename that file.

@@ -1,6 +1,6 @@
 # Hozaifa Moustafa: portfolio
 
-**[hozaifamoustafa.vercel.app](https://hozaifamoustafa.vercel.app)**: case studies in data engineering, analysis and AI, two interactive dashboards, a Lab of free tools (a CV checker first), a student showcase and a data analysis roadmap.
+**[hozaifamoustafa.com](https://hozaifamoustafa.com)**: case studies in data engineering, analysis and AI, two interactive dashboards, a Lab of free tools (a CV checker first), a student showcase and a data analysis roadmap.
 
 Built with Next.js, TypeScript, Tailwind CSS, GSAP, React Three Fiber and MongoDB, on Vercel.
 

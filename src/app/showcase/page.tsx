@@ -25,7 +25,7 @@ Link (Power BI "Publish to web", Tableau Public, GitHub or Kaggle):
 Two or three sentences: the business question and what you found:
 A screenshot (attach it):
 
-We agree that this project, our names and the screenshot can be published on hozaifamoustafa.vercel.app: yes / no
+We agree that this project, our names and the screenshot can be published on hozaifamoustafa.com: yes / no
 `;
 
 const STEPS = [

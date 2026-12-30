@@ -16,7 +16,7 @@ function createShowcaseForm() {
   var form = FormApp.create('Student showcase submission · Hozaifa Moustafa');
   form
     .setDescription(
-      'Send your capstone project for the student showcase at hozaifamoustafa.vercel.app/showcase.\n' +
+      'Send your capstone project for the student showcase at hozaifamoustafa.com/showcase.\n' +
         'One submission per team. Hozaifa reviews every project before it goes up, and approved projects get their own page you can share.\n\n' +
         'أرسل مشروع التخرج الخاص بفريقك ليُعرض في معرض مشاريع الطلاب. إرسال واحد لكل فريق، وكل مشروع تتم مراجعته قبل النشر.'
     )
@@ -126,7 +126,7 @@ function createShowcaseForm() {
     .addCheckboxItem()
     .setTitle('Permission to publish')
     .setChoiceValues([
-      'Every team member agrees to publish this project, and our names as chosen above, on hozaifamoustafa.vercel.app/showcase. We can ask for it to be taken down at any time. · كل أعضاء الفريق موافقون على النشر، ويمكننا طلب الحذف في أي وقت.',
+      'Every team member agrees to publish this project, and our names as chosen above, on hozaifamoustafa.com/showcase. We can ask for it to be taken down at any time. · كل أعضاء الفريق موافقون على النشر، ويمكننا طلب الحذف في أي وقت.',
     ])
     .setRequired(true);
 

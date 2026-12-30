@@ -4,7 +4,7 @@ Nothing reaches the live site without being seen on staging first.
 
 | Branch | What it is | Link |
 |---|---|---|
-| `master` | The live site. Changes only by a release from `staging`. | https://hozaifamoustafa.vercel.app |
+| `master` | The live site. Changes only by a release from `staging`. | https://hozaifamoustafa.com |
 | `staging` | The next version, for review before it goes live. | https://hozaifamoustafa-staging.vercel.app |
 | `feat/…`, `fix/…`, `content/…`, `chore/…` | One change each, short-lived. | Vercel makes a preview link for every push |
 

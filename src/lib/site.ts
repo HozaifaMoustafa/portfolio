@@ -1,7 +1,7 @@
 // One place for the site's address and identity.
 // When a custom domain is connected, change SITE.url here and nothing else.
 export const SITE = {
-  url: "https://hozaifamoustafa.vercel.app",
+  url: "https://hozaifamoustafa.com",
   name: "Hozaifa Moustafa",
   tagline: "Data, from pipeline to production.",
   description:
