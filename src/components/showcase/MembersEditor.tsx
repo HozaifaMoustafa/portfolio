@@ -74,6 +74,12 @@ export default function MembersEditor({ start, error, fullNames, onBusy }: { sta
               <p className="text-sm font-medium">
                 CV <span className="font-normal text-dim">(optional, PDF, up to 2 MB)</span>
               </p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
+                Not sure it is ready?{" "}
+                <a href="/lab/resume-check" target="_blank" className="text-feather-soft underline underline-offset-[3px]">
+                  Check it first<span className="sr-only"> (opens a new tab)</span>
+                </a>
+              </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <label className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line px-5 text-sm font-medium transition-colors focus-within:outline-2 focus-within:outline-feather-soft hover:border-feather">
                   {r.busy ? "Uploading…" : r.cv ? "Replace it" : "Choose the PDF"}

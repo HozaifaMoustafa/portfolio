@@ -114,11 +114,15 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 - The answers go above the message (`context` in `ContactForm.tsx`) and arrive in /admin → Messages like any other message.
 - `ContactForm` submits with `onSubmit`, not `action`: React empties a form after its action, so one wrong field used to wipe the whole message.
 
+## Visits
+
+Vercel Web Analytics (on since 2026-12-30, no cookies), through `src/components/Visits.tsx`. `/admin`, the student edit page and the email confirmation pages are not counted, and everything after `?` or `#` is removed except `utm_` tags. Counts are on the Analytics tab in Vercel.
+
 ## How the Lab works
 
 **`/lab`** lists practical tools (`src/content/lab.ts`); each has a page under `src/app/lab/<slug>/`. Everything runs in the visitor's browser: no uploads, no logging.
 
-- **Resume bullet checker** (`/lab/resume-check`): rules from `RESUME_GUIDE.md` sections 5 and 10 in the resume repo (`src/lib/lab/resume.ts`), plus the skills a pasted posting names. It never rewrites a bullet or guesses a number.
+- **CV checker** (`/lab/resume-check`, also the Lab section on the home page): opens a PDF (pdf.js), a .docx (mammoth) or pasted text on the visitor's device and shows the three most urgent fixes, what is in the file, the match with a posting, and each bullet. `src/lib/lab/read-cv.ts` turns the file into lines (columns, bullets, wrapped lines), `cv.ts` holds the checks and their `weight` (the order), `resume.ts` the bullet and posting rules. Rules come from `RESUME_GUIDE.md` in the resume repo. It never rewrites a bullet, guesses a number or gives a score, and never says a certain hiring program will reject a file. Arabic CVs get only the contact and file checks.
 - **Inbox triage** (`/lab/inbox-triage`): the front door of personal-os. `src/lib/lab/capture.ts` is a port of `split_dictated()` and `parse_when()` in its `tools/_fomo.py`: change both together (992 test lines gave the same result on 2026-12-28). At most five commitments, saved in localStorage, and the Markdown download reads back with personal-os's own `parse_item()`.
 - **Tools you run yourself** (`INSTALL_TOOLS` in `src/content/lab.ts`): personal-os, the resume template and Steal this portfolio need a coding agent and your own files, so the Lab links to GitHub.
 - **CSV data-quality checker** (`/lab/data-quality`): drop a CSV (≤ 50 MB; the first 300,000 rows are checked) or "Try a sample" (`src/content/lab-sample.ts`, served at `/lab/sample-orders.csv`; fictional, made for the tool with planted problems). Shows a score out of 100, problems ordered "Fix first / Should fix / Worth a look", each with steps for Excel/Power Query and a pandas line, plus column-by-column details. Downloads the report as Markdown.

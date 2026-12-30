@@ -1,119 +1,259 @@
 "use client";
 
-import { useState } from "react";
-import { MAX_CHARS, SAMPLE_BULLETS, SAMPLE_POSTING, checkBullet, coverage, splitBullets } from "@/lib/lab/resume";
+import { useRef, useState } from "react";
+import { MAX_CHARS, SAMPLE_CV, SAMPLE_POSTING } from "@/lib/lab/resume";
+import { asList, reviewCv, type Cv } from "@/lib/lab/cv";
+import { readCv, readText } from "@/lib/lab/read-cv";
 
-/* The resume bullet checker on /lab/resume-check. Checks as you type; nothing is sent or saved. Rules: src/lib/lab/resume.ts. */
+/* The CV checker on /lab/resume-check. The file is read in the browser: nothing is sent or saved. Rules: src/lib/lab/cv.ts and resume.ts. */
 
 const area =
   "mt-3 w-full resize-y rounded-xl border border-line bg-night-deep px-4 py-3 text-base leading-relaxed text-starlight outline-none transition-colors placeholder:text-dim focus:border-feather";
+const h2 = "font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight";
+const linkBtn = "min-h-11 text-base font-medium text-feather-soft underline-offset-4 hover:underline";
 
 export default function ResumeChecker() {
+  const [file, setFile] = useState<Cv | null>(null);
+  const [pasting, setPasting] = useState(false);
   const [text, setText] = useState("");
   const [posting, setPosting] = useState("");
-  const bullets = splitBullets(text).map(checkBullet);
-  const ready = bullets.filter((b) => !b.flags.length).length;
-  const cover = posting.trim() ? coverage(text, posting) : null;
-  const named = cover ? cover.have.length + cover.respell.length + cover.missing.length : 0;
+  const [state, setState] = useState<{ busy?: boolean; error?: string; over?: boolean; copied?: boolean }>({});
+  const input = useRef<HTMLInputElement>(null);
+  const result = useRef<HTMLElement>(null);
+
+  const cv = pasting ? (text.trim() ? readText(text) : null) : file;
+  const report = cv && reviewCv(cv, posting);
+  const good = report?.checks.filter((c) => c.ok) ?? [];
+  const rest = report?.checks.filter((c) => !c.ok && !report.first.includes(c)).sort((a, b) => b.weight - a.weight) ?? [];
+  const toFix = report?.bullets.filter((b) => b.flags.length) ?? [];
+  const ready = report?.bullets.filter((b) => !b.flags.length) ?? [];
+
+  const take = async (f?: File) => {
+    if (!f) return;
+    setState({ busy: true });
+    try {
+      const got = await readCv(f);
+      setFile(got);
+      setPasting(false);
+      setState({});
+      requestAnimationFrame(() => result.current?.focus({ preventScroll: false }));
+    } catch (e) {
+      setFile(null);
+      setState({ error: e instanceof Error ? e.message : "This file couldn't be read." });
+    }
+  };
+  const example = () => {
+    setPasting(true);
+    setText(SAMPLE_CV);
+    setPosting(SAMPLE_POSTING);
+    setState({});
+  };
 
   return (
     <div className="mt-12">
       <div className="grid gap-8 md:grid-cols-2">
-        <label className="block font-serif text-xl font-semibold tracking-tight">
-          Your bullets, one per line
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            rows={9}
-            maxLength={12000}
-            placeholder={"Automated weekly reports with Python, saving 6 hours per week"}
-            className={`${area} font-sans font-normal tracking-normal`}
-          />
-        </label>
-        <label className="block font-serif text-xl font-semibold tracking-tight">
-          The job posting, if you have one
-          <textarea
-            value={posting}
-            onChange={(e) => setPosting(e.target.value)}
-            rows={9}
-            maxLength={20000}
-            placeholder="Paste the whole posting to compare its keywords with your bullets and skills."
-            className={`${area} font-sans font-normal tracking-normal`}
-          />
-        </label>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
-        <p className="text-muted">Runs in your browser. Your text is never sent or saved. A line that starts with “Skills:” counts for the posting only.</p>
-        {text || posting ? (
-          <button type="button" onClick={() => (setText(""), setPosting(""))} className="min-h-11 font-medium text-feather-soft hover:underline">
-            Clear both
-          </button>
+        {pasting ? (
+          <div>
+            <label htmlFor="cv-text" className="block font-serif text-xl font-semibold tracking-tight">
+              Your CV, or only its bullets
+            </label>
+            <textarea id="cv-text" value={text} onChange={(e) => setText(e.target.value)} rows={9} maxLength={20000} dir="auto" placeholder="Automated weekly reports with Python, saving 6 hours per week" className={area} />
+            <button type="button" onClick={() => setPasting(false)} className={linkBtn}>
+              Use a file instead
+            </button>
+          </div>
         ) : (
-          <button type="button" onClick={() => (setText(SAMPLE_BULLETS), setPosting(SAMPLE_POSTING))} className="min-h-11 font-medium text-feather-soft hover:underline">
-            Try an example
-          </button>
+          <div>
+            <p className="font-serif text-xl font-semibold tracking-tight">Your CV</p>
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                if (!state.over) setState({ ...state, over: true });
+              }}
+              onDragLeave={() => setState({ ...state, over: false })}
+              onDrop={(e) => {
+                e.preventDefault();
+                void take(e.dataTransfer.files[0]);
+              }}
+              className={`mt-3 flex min-h-[15.5rem] flex-col items-center justify-center rounded-xl border border-dashed p-6 text-center transition-colors ${state.over ? "border-feather bg-feather/10" : "border-line bg-night-deep"}`}
+            >
+              {file && !state.busy && <p className="mb-4 max-w-full break-words text-base font-medium">{file.fileName}</p>}
+              <button type="button" disabled={state.busy} onClick={() => input.current?.click()} className="min-h-12 rounded-full bg-feather-deep px-7 text-base font-medium text-on-accent transition-colors hover:bg-feather disabled:opacity-60">
+                {state.busy ? "Reading it…" : file ? "Check another file" : "Choose your CV"}
+              </button>
+              <p className="mt-3 text-base text-muted">PDF or Word (.docx). You can also drop it here.</p>
+              <input
+                ref={input}
+                type="file"
+                accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                className="hidden"
+                aria-label="Your CV file"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  e.target.value = "";
+                  void take(f);
+                }}
+              />
+            </div>
+            {state.error && (
+              <p role="alert" className="mt-3 text-base text-alert">
+                {state.error}
+              </p>
+            )}
+            <button type="button" onClick={() => (setPasting(true), setState({}))} className={linkBtn}>
+              Paste the text instead
+            </button>
+          </div>
         )}
+        <div>
+          <label htmlFor="cv-posting" className="block font-serif text-xl font-semibold tracking-tight">
+            The job posting, if you have one
+          </label>
+          <textarea id="cv-posting" value={posting} onChange={(e) => setPosting(e.target.value)} rows={9} maxLength={20000} dir="auto" placeholder="Paste the whole posting to see which of its skills your CV shows." className={area} />
+          {!cv && (
+            <button type="button" onClick={example} className={linkBtn}>
+              No CV at hand? Try an example
+            </button>
+          )}
+        </div>
       </div>
+      <p className="mt-4 text-base text-muted">Your CV is read on your own device. It is never sent or saved.</p>
 
-      {bullets.length > 0 && (
-        <section aria-labelledby="bullets-title" className="mt-14">
-          <h2 id="bullets-title" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight" aria-live="polite">
-            {ready === bullets.length ? (bullets.length === 1 ? "That one is ready" : `All ${bullets.length} are ready`) : `${ready} of ${bullets.length} ready`}
-          </h2>
-          <p className="mt-2 max-w-[62ch] text-base text-muted">
-            Ready means it starts with an action, has a number, and fits in about two lines ({MAX_CHARS} characters). It can&apos;t tell
-            whether the number is a good one. You can.
-          </p>
-          <ol className="mt-6 divide-y divide-line border-y border-line">
-            {bullets.map((b, i) => (
-              <li key={i} className="grid gap-x-10 gap-y-3 py-6 md:grid-cols-[1fr_1.1fr]">
-                <p className="break-words text-base leading-relaxed text-starlight" dir="auto">
-                  {b.text}
-                </p>
-                {b.flags.length ? (
-                  <ul className="grid gap-3">
-                    {b.flags.map((f) => (
-                      <li key={f.rule} className="text-base leading-relaxed text-muted">
-                        <span className="font-medium text-dune">
-                          {f.title}
-                          {f.found && <> (“{f.found}”)</>}.
-                        </span>{" "}
-                        {f.fix}
+      {report && (
+        <>
+          <section ref={result} tabIndex={-1} aria-labelledby="first-title" className="mt-16 scroll-mt-28 outline-none!">
+            <h2 id="first-title" className={h2} aria-live="polite">
+              {report.first.length === 0 ? "Nothing urgent. Now read it once out loud." : report.first.length === 1 ? "Fix this first" : `Fix these ${report.first.length === 2 ? "two" : "three"} first`}
+            </h2>
+            {report.arabic && <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted">Your CV is mostly in Arabic. The writing rules here are for English, so only the contact details and the file itself are checked.</p>}
+            <ol className="mt-7 grid gap-7">
+              {report.first.map((c, i) => (
+                <li key={c.id} className="grid grid-cols-[2.25rem_1fr] gap-x-4 sm:grid-cols-[3rem_1fr]">
+                  <span aria-hidden className="font-serif text-4xl font-semibold leading-none text-feather-soft tabular-nums sm:text-5xl">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold sm:text-xl">{c.title}</h3>
+                    <p className="mt-1 max-w-[62ch] text-base leading-relaxed text-muted">{c.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {report.first.length + toFix.length > 0 && <button
+              type="button"
+              onClick={() => void navigator.clipboard.writeText(asList(report)).then(() => setState({ copied: true }), () => {})}
+              className="mt-8 min-h-11 rounded-full border border-line px-6 text-base font-medium transition-colors hover:border-feather"
+            >
+              <span aria-live="polite">{state.copied ? "Copied" : "Copy everything to fix"}</span>
+            </button>}
+          </section>
+
+          {rest.length + good.length > 0 && !report.bulletsOnly && (
+            <section aria-labelledby="seen-title" className="mt-16">
+              <h2 id="seen-title" className={h2}>
+                What software can read
+              </h2>
+              <p className="mt-2 max-w-[62ch] text-base leading-relaxed text-muted">Companies often read a CV with a program before a person does. Each program is different, so this shows what is in your file, not a score.</p>
+              <ul className="mt-6 grid gap-x-10 border-t border-line md:grid-cols-2">
+                {[...rest, ...good].map((c) => (
+                  <li key={c.id} className="flex gap-3 border-b border-line py-4 text-base">
+                    <span aria-hidden className={`font-semibold ${c.ok ? "text-feather-soft" : "text-dune"}`}>
+                      {c.ok ? "✓" : "!"}
+                    </span>
+                    <p className="min-w-0 break-words leading-relaxed">
+                      <span className="font-medium">
+                        <span className="sr-only">{c.ok ? "Good: " : "To fix: "}</span>
+                        {c.title}
+                      </span>
+                      {c.detail && <span className="block text-muted">{c.detail}</span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              {cv.source !== "text" && cv.text.trim() && (
+                <details className="mt-6">
+                  <summary className="min-h-11 cursor-pointer content-center text-base font-medium text-feather-soft">See your CV as plain text</summary>
+                  <p className="mt-2 max-w-[62ch] text-base leading-relaxed text-muted">The words in the order your file stores them. If a line is mixed up or missing here, a program may read it that way too.</p>
+                  <pre tabIndex={0} dir="auto" className="mt-4 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-night-deep p-5 font-mono text-sm leading-relaxed text-muted">
+                    {cv.text.trim()}
+                  </pre>
+                </details>
+              )}
+            </section>
+          )}
+
+          {report.posting && <Posting match={report.posting} />}
+
+          {report.bullets.length > 0 && (
+            <section aria-labelledby="bullets-title" className="mt-16">
+              <h2 id="bullets-title" className={h2}>
+                {toFix.length === 0 ? (report.bullets.length === 1 ? "That bullet is ready" : `All ${report.bullets.length} bullets are ready`) : `${ready.length} of ${report.bullets.length} bullets ready`}
+              </h2>
+              <p className="mt-2 max-w-[62ch] text-base leading-relaxed text-muted">
+                Ready means it starts with an action, has a number, and fits in about two lines ({MAX_CHARS} characters). Only you know whether the number is true and worth showing.
+              </p>
+              {toFix.length > 0 && (
+                <ol className="mt-6 divide-y divide-line border-y border-line">
+                  {toFix.map((b, i) => (
+                    <li key={i} className="grid gap-x-10 gap-y-3 py-6 md:grid-cols-[1fr_1.1fr]">
+                      <p className="break-words text-base leading-relaxed text-starlight" dir="auto">
+                        {b.text}
+                      </p>
+                      <ul className="grid gap-3">
+                        {b.flags.map((f) => (
+                          <li key={f.rule} className="text-base leading-relaxed text-muted">
+                            <span className="font-medium text-dune">
+                              {f.title}
+                              {f.found && <> (“{f.found}”)</>}.
+                            </span>{" "}
+                            {f.fix}
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {ready.length > 0 && toFix.length > 0 && (
+                <details className="mt-6">
+                  <summary className="min-h-11 cursor-pointer content-center text-base font-medium text-feather-soft">{ready.length === 1 ? "The one that is ready" : `The ${ready.length} that are ready`}</summary>
+                  <ul className="mt-2 grid gap-3">
+                    {ready.map((b, i) => (
+                      <li key={i} className="flex gap-3 text-base leading-relaxed text-muted">
+                        <span aria-hidden className="text-feather-soft">✓</span>
+                        <span className="min-w-0 break-words">{b.text}</span>
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <p className="text-base text-feather-soft">Ready.</p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {cover && (
-        <section aria-labelledby="cover-title" className="mt-14">
-          <h2 id="cover-title" className="font-serif text-[clamp(26px,3vw,36px)] font-semibold tracking-tight">
-            {named ? `You show ${cover.have.length} of the ${named} skills it names` : "No skills I know in that posting"}
-          </h2>
-          {named === 0 ? (
-            <p className="mt-2 max-w-[62ch] text-base text-muted">
-              The checker knows about 120 tools and skills, mostly for data and software work. Read this posting by hand.
-            </p>
-          ) : (
-            <dl className="mt-6 grid gap-6">
-              <Row name="Already there" items={cover.have} />
-              <Row
-                name="Use the posting’s spelling"
-                note="Some screening software only matches the exact word."
-                items={cover.respell.map((r) => `${r.yours} → ${r.theirs}`)}
-              />
-              <Row name="Not in your text" note="Add a skill only if you really have it. If you don’t, that is your gap to close." items={cover.missing} />
-            </dl>
+                </details>
+              )}
+            </section>
           )}
-        </section>
+        </>
       )}
     </div>
+  );
+}
+
+function Posting({ match }: { match: NonNullable<ReturnType<typeof reviewCv>["posting"]> }) {
+  const named = match.have.length + match.respell.length + match.missing.length;
+  const proven = match.have.filter((s) => !match.unproven.includes(s));
+  return (
+    <section aria-labelledby="cover-title" className="mt-16">
+      <h2 id="cover-title" className={h2}>
+        {named ? `You show ${match.have.length + match.respell.length} of the ${named} skills in the posting` : "No skills I know in that posting"}
+      </h2>
+      {named === 0 ? (
+        <p className="mt-2 max-w-[62ch] text-base text-muted">The checker knows about 120 tools and skills, mostly for data and software work. Read this posting by hand.</p>
+      ) : (
+        <dl className="mt-6 grid gap-6">
+          <Row name="Shown in your work" items={proven} />
+          <Row name="Listed, but not shown" note="You name it, but no bullet shows you using it. Add one that does." items={match.unproven} />
+          <Row name="Use the posting’s spelling" note="Some software only matches the exact word." items={match.respell.map((r) => `${r.yours} → ${r.theirs}`)} />
+          <Row name="Not in your CV" note="Add a skill only if you really have it. If you don’t, that is your gap to close." items={match.missing} />
+        </dl>
+      )}
+    </section>
   );
 }
 
@@ -123,12 +263,12 @@ function Row({ name, note, items }: { name: string; note?: string; items: string
     <div className="grid gap-x-10 gap-y-2 border-t border-line pt-5 md:grid-cols-[1fr_2fr]">
       <dt>
         <span className="font-medium">{name}</span>
-        {note && <span className="mt-1 block text-sm leading-relaxed text-muted">{note}</span>}
+        {note && <span className="mt-1 block text-base leading-relaxed text-muted">{note}</span>}
       </dt>
       <dd>
         <ul className="flex flex-wrap gap-2">
           {items.map((i) => (
-            <li key={i} className="rounded-full border border-line px-3.5 py-1.5 text-sm text-starlight">
+            <li key={i} className="rounded-full border border-line px-3.5 py-1.5 text-base text-starlight">
               {i}
             </li>
           ))}

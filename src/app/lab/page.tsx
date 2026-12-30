@@ -5,7 +5,7 @@ import { INSTALL_TOOLS, LAB_TOOLS } from "@/content/lab";
 
 export const metadata: Metadata = {
   title: "Lab",
-  description: "Free tools by Hozaifa Moustafa that run in your browser: a CSV data-quality checker, a resume bullet checker and an inbox triage.",
+  description: "Free tools by Hozaifa Moustafa that run in your browser: a CV checker, a CSV data-quality checker and an inbox triage.",
   alternates: { canonical: "/lab" },
 };
 

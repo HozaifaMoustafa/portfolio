@@ -1,5 +1,5 @@
 /*
- * Resume bullet checker (/lab/resume-check). Pure functions, no DOM.
+ * Bullets and posting keywords for the CV checker (/lab/resume-check; the rest is in cv.ts and read-cv.ts). Pure functions, no DOM.
  * The rules are section 5 (writing) and section 10 (tailoring) of RESUME_GUIDE.md in
  * HozaifaMoustafa/hozaifamoustafa-resume-latex. It points at a problem and asks a question;
  * it never writes the bullet or guesses a number, the same promise the template makes.
@@ -24,21 +24,6 @@ const isVerb = (w: string) => VERBS.has(w) || /[a-z]{2}ed$/.test(w) || VERBS.has
 
 /** About two printed lines in the template. */
 export const MAX_CHARS = 220;
-
-export function splitBullets(text: string): string[] {
-  return text
-    .split(/\r?\n/)
-    .map((l) =>
-      l
-        .replace(/^\s*\\resumeItem\{(.*)\}\s*$/, "$1")
-        .replace(/\\textbf\{([^}]*)\}/g, "$1")
-        .replace(/\\([%&$#_])/g, "$1")
-        .replace(/^\s*(?:[-*•▪◦–]|\d+[.)])\s+/, "")
-        .trim(),
-    )
-    .filter((l) => l.length > 2 && !/^[\p{L} &/]{0,30}(?:skills|tools|languages|technologies|frameworks|libraries)[\p{L} &/]{0,20}:/iu.test(l)) // a skills line isn't a bullet
-    .slice(0, 60);
-}
 
 export function checkBullet(text: string): Bullet {
   const flags: Flag[] = [];
@@ -98,10 +83,20 @@ export function coverage(resume: string, posting: string): Coverage {
   return out;
 }
 
-export const SAMPLE_BULLETS = `I was responsible for the weekly reports
-Helped with the migration to the cloud
-Reports were automated using Python
-Built an internal dashboard used by 200+ employees daily
-Automated weekly reports with Python, saving 6 hours per week
-Skills: Python, SQL, Postgres, Git`;
+/** A made-up student, written with the mistakes the checker looks for. */
+export const SAMPLE_CV = `Nour Example
+nour.example@example.com | Cairo, Egypt
+Education
+BSc Business Administration, Example University, 2026
+Experience
+Data Intern, Example Stores, 2025
+- I was responsible for the weekly reports
+- Helped with the migration to the cloud
+- Reports were automated using Python
+- Cleaned 12,000 rows of sales data with Python for the monthly report
+Projects
+- Built a sales dashboard for 3 branches
+- Dashboard for a class project
+Skills
+Python, SQL, Postgres, Git`;
 export const SAMPLE_POSTING = `Junior Data Analyst. You will build dashboards in Power BI and answer questions with SQL and Python. Experience with PostgreSQL, data modeling and Git is a plus. Good communication with stakeholders.`;

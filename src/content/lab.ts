@@ -11,19 +11,19 @@ export type LabTool = {
 
 export const LAB_TOOLS: LabTool[] = [
   {
+    slug: "resume-check",
+    title: "CV checker",
+    summary:
+      "Open your PDF or Word CV and get the three fixes that matter most, what hiring software can read in it, and which skills of a job posting you show.",
+    forWho: "For students and anyone applying for a job. The rules come from my open-source resume template.",
+    status: "live",
+  },
+  {
     slug: "data-quality",
     title: "CSV data-quality checker",
     summary:
       "Drop a CSV and get a score plus a list of what to fix first: blanks hiding as \"NA\", dates in mixed formats, numbers stored as text, duplicates, stray spaces.",
     forWho: "For analysts and students, before a file goes into Excel, Power BI or pandas. Runs in your browser.",
-    status: "live",
-  },
-  {
-    slug: "resume-check",
-    title: "Resume bullet checker",
-    summary:
-      "Paste your bullets to see which hide what you did, miss a number or run too long. Add a job posting to compare its skills with yours.",
-    forWho: "For anyone applying for a job. The rules come from my open-source resume template.",
     status: "live",
   },
   {
