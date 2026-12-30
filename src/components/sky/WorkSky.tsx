@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import OpeningLink from "@/components/OpeningLink";
 import ThemeLogo from "@/components/ThemeLogo";
-import { DISCIPLINES, PROJECTS, projectHome, projectLink, withFacts, type Discipline, type Project, type ProjectFacts } from "@/content/projects";
+import { DISCIPLINES, PROJECTS, projectHome, projectKind, projectLink, withFacts, type Discipline, type Project, type ProjectFacts } from "@/content/projects";
 import { canRun3D } from "@/lib/canRun3D";
 import { skyPointer } from "./skyPointer";
 
@@ -314,7 +314,7 @@ export default function WorkSky({ filter, facts }: { filter: Discipline | "All";
           <span className="hidden w-14 shrink-0 pt-1 md:block">{project.mark && <ThemeLogo logo={project.mark} className="h-auto max-h-14 w-auto max-w-full" />}</span>
           <div>
           <p className="text-sm text-dim">
-            {project.tier === "selected" ? "Case study" : "Project"} · {project.status}
+            <span className="font-semibold text-starlight">{projectKind(project)}</span> · {project.status}
           </p>
           <p className="mt-1 font-serif text-xl font-semibold tracking-tight">{project.title}</p>
           <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-muted">{project.oneLiner}</p>

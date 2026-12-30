@@ -10,7 +10,7 @@ import OpeningLink from "@/components/OpeningLink";
 import ThemeLogo from "@/components/ThemeLogo";
 import Gallery from "@/components/gallery/Gallery";
 import { GALLERY } from "@/components/gallery/items";
-import { SELECTED, SIDE, projectHome, projectLink, withFacts, type Project, type ProjectFacts } from "@/content/projects";
+import { SELECTED, SIDE, projectHome, projectKind, projectLink, withFacts, type Project, type ProjectFacts } from "@/content/projects";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -52,10 +52,10 @@ export default function Work({ stars = {}, facts }: { stars?: Record<string, num
             id="work-title"
             className="max-w-3xl text-balance font-serif text-[clamp(34px,4.4vw,56px)] font-semibold leading-[1.05] tracking-tight"
           >
-            Five questions, answered with data.
+            Six questions, answered with data.
           </h2>
           <p data-rise className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted">
-            Open any of them for the full answer, how it was built and the code.
+            Data engineering, analysis, data science and AI: I work on the whole path, and each project shows a part of it.
           </p>
         </div>
       </div>
@@ -100,7 +100,9 @@ export function StatusLine({ project }: { project: Project }) {
           <span className="relative inline-flex size-2 rounded-full bg-feather" />
         </span>
       )}
-      {project.status}
+      <span>
+        <span className="font-semibold text-starlight">{projectKind(project)}</span> · {project.status}
+      </span>
     </span>
   );
 }

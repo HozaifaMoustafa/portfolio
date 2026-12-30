@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { FIELDS } from "@/content/projects";
 import { GALLERY, type GalleryItem } from "./items";
 import OpeningLink from "@/components/OpeningLink";
 import SceneCanvas from "./SceneCanvas";
@@ -26,6 +27,32 @@ function Doors({ item }: { item: GalleryItem }) {
           </span>
         </a>
       )}
+    </div>
+  );
+}
+
+/**
+ * The path from raw data to AI, with this project's part of it lit. It sits in the same place on every panel,
+ * so while the panels slide over each other the light walks along the path.
+ */
+function DataPath({ item }: { item: GalleryItem }) {
+  return (
+    <div className="mx-auto w-full max-w-6xl">
+      <p className="sr-only">{item.fields.join(" and ")}</p>
+      <div aria-hidden className="grid grid-cols-[1.25fr_1fr_1fr_0.55fr] gap-2 sm:grid-cols-4 sm:gap-3">
+        {FIELDS.map((f) => {
+          const lit = item.fields.includes(f);
+          return (
+            <div key={f}>
+              <span className={`block h-1 rounded-full bg-current ${lit ? "" : "opacity-20"}`} />
+              <span className={`mt-2 block text-[13px] leading-tight sm:text-base ${lit ? "font-bold sm:text-lg" : "opacity-90"}`}>
+                <span className="max-sm:hidden">{f}</span>
+                <span className="sm:hidden">{f.replace("Data ", "").replace(/^./, (x) => x.toUpperCase())}</span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -73,8 +100,9 @@ export default function Gallery() {
   return (
     <div ref={box}>
       {GALLERY.map((item, i) => (
-        <article key={item.slug} className={`group/panel relative top-0 flex min-h-svh cursor-pointer items-stretch px-[max(5vw,16px)] pt-24 pb-6 [@media(min-height:640px)]:sticky ${item.look}`}>
-          <div className="mx-auto grid w-full max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:items-center">
+        <article key={item.slug} className={`group/panel relative top-0 flex min-h-svh cursor-pointer flex-col gap-5 px-[max(5vw,16px)] pt-24 pb-6 [@media(min-height:720px)]:sticky ${item.look}`}>
+          <DataPath item={item} />
+          <div className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-rows-[auto_minmax(0,1fr)] gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:items-center">
             <Words item={item} />
             <SceneCanvas kind={item.scene} active={active === i} className="h-full min-h-48 lg:h-[min(66svh,34rem)]" />
           </div>

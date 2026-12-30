@@ -1,4 +1,5 @@
 import gallery from "@/content/gallery.json";
+import globe from "@/content/eden-globe.json";
 import hours from "@/content/taxi-hours.json";
 import { drawCab } from "@/lib/draw-cab";
 
@@ -7,7 +8,7 @@ import { drawCab } from "@/lib/draw-cab";
  * paint(canvas, width, height, seconds), so it can play, stop anywhere, or show only its last frame.
  */
 
-export type SceneKind = "upheal" | "taxi" | "samsung" | "stc" | "wiki";
+export type SceneKind = "upheal" | "taxi" | "samsung" | "stc" | "wiki" | "eden";
 type Paint = (c: CanvasRenderingContext2D, w: number, h: number, t: number, font: string) => void;
 type Scene = { seconds: number; caption: string; describe: string; paint: Paint };
 
@@ -202,7 +203,62 @@ const upheal: Paint = (c, w, h, t) => {
   c.globalAlpha = 1;
 };
 
+let landShape: Path2D | undefined;
+/** The detector leaves the four greenhouses in Europe and lands in the one it has never seen. */
+const eden: Paint = (c, w, h, t, font) => {
+  landShape ??= new Path2D(globe.land);
+  const [cx, cy, r] = globe.disc;
+  const k = Math.min(w / (r * 2 + 40), h / (r * 2 + 40));
+  c.save();
+  c.translate(w / 2 - cx * k, h / 2 - cy * k);
+  c.scale(k, k);
+  c.fillStyle = "#0a1f15";
+  c.beginPath();
+  c.arc(cx, cy, r, 0, 7);
+  c.fill();
+  c.fillStyle = "#2f6b4b";
+  c.fill(landShape);
+  const dot = (x: number, y: number, size: number, fill: string) => {
+    c.fillStyle = fill;
+    c.beginPath();
+    c.arc(x, y, size, 0, 7);
+    c.fill();
+  };
+  let landed = 0;
+  globe.flights.forEach((way, i) => {
+    const p = ease(clamp((t - 0.5 - i * 0.55) / 3));
+    const at = p * (way.length - 1);
+    c.fillStyle = "rgba(255,157,92,.95)";
+    for (let j = 1; j < at; j++) {
+      c.beginPath();
+      c.arc(way[j][0], way[j][1], 2.2, 0, 7);
+      c.fill();
+    }
+    dot(way[0][0], way[0][1], 7, "#f4faf1");
+    const a = Math.min(way.length - 2, Math.floor(at));
+    if (p > 0 && p < 1) dot(mix(way[a][0], way[a + 1][0], at - a), mix(way[a][1], way[a + 1][1], at - a), 10, "#ff9d5c");
+    if (p === 1) landed++;
+  });
+  const [x, y] = globe.at;
+  dot(x, y, 11, landed ? "#ff9d5c" : "#f4faf1");
+  c.strokeStyle = "#ff9d5c";
+  c.lineWidth = 4;
+  c.globalAlpha = clamp((t - 3.4) / 0.4);
+  c.beginPath();
+  c.arc(x, y, 24, 0, 7);
+  c.stroke();
+  c.globalAlpha = 1;
+  c.fillStyle = "#f4faf1";
+  c.font = `600 ${Math.round(Math.max(19, 14 / k))}px ${font}`;
+  c.textBaseline = "alphabetic";
+  c.textAlign = "right";
+  c.fillText("Europe", globe.flights[0][0][0] - 26, globe.flights[0][0][1] - 14);
+  c.fillText("Antarctica", x - 26, y + 44);
+  c.restore();
+};
+
 export const SCENES: Record<SceneKind, Scene> = {
+  eden: { seconds: 5.6, caption: "Learned on four greenhouses, tested on the fifth", describe: "A globe. Four dots leave greenhouses in Europe and land at one in Antarctica.", paint: eden },
   upheal: { seconds: 6.2, caption: "16 answers in, a plan of 90 days out", describe: "Sixteen dots, one for each answer, turn into ninety squares, one for each day of the plan.", paint: upheal },
   taxi: { seconds: 10, caption: "A weekday from 4 in the morning to 7 in the evening", describe: "Yellow cabs fill a road as the clock moves from early morning to evening.", paint: taxi },
   samsung: { seconds: 4, caption: "2,626 reviews, one dot each. Orange is an unhappy buyer", describe: "Mixed dots sort into a large light block and a small orange one.", paint: samsung },

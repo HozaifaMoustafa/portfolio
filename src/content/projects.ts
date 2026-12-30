@@ -14,6 +14,10 @@ import type { LogoFile } from "@/components/ThemeLogo";
 export const DISCIPLINES = ["Data engineering", "Analysis", "Data science & AI", "Product"] as const;
 export type Discipline = (typeof DISCIPLINES)[number];
 
+/** The path from raw data to AI. Together the projects cover all of it, which is what "full-stack data scientist" means here. */
+export const FIELDS = ["Data engineering", "Data analysis", "Data science", "AI"] as const;
+export type Field = (typeof FIELDS)[number];
+
 export type CaseStudy = {
   /** The question the project answers, in one sentence. */
   question: string;
@@ -64,6 +68,8 @@ export type Project = {
   /** The one number a selected card leads with. */
   headline?: { value: string; label: string };
   disciplines: Discipline[];
+  /** Its place on the data path, shown on every card. Leave out for work outside it: the first discipline is shown then. */
+  fields?: Field[];
   /** Tools and stack, shown in mono. Planned tools go in `planned`. */
   stack: string[];
   planned?: string[];
@@ -104,6 +110,7 @@ export function withFacts(p: Project, facts?: Record<string, ProjectFacts>): Pro
 export const PROJECTS: Project[] = [
   {
     slug: "upheal-rag",
+    fields: ["AI"],
     color: "#5fd0c9",
     look: "upheal",
     mark: { src: "/work/upheal-mark.svg", dark: "/logos/dark/upheal-mark.svg", width: 980, height: 1010 },
@@ -142,6 +149,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "nyc-taxi-weather",
+    fields: ["Data engineering"],
     color: "#f7b500",
     look: "taxi",
     mark: { src: "/marks/nyc-taxi.svg", width: 96, height: 96 },
@@ -214,6 +222,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "stc-tv",
+    fields: ["Data analysis"],
     color: "#b56bff",
     look: "stc",
     mark: { src: "/work/stc-logo.svg", dark: "/work/stc-logo-white.svg", width: 1000, height: 500 },
@@ -375,6 +384,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "live-wiki-edits",
+    fields: ["Data engineering"],
     color: "#ffffff",
     look: "wiki",
     mark: { src: "/work/wikipedia-w.webp", dark: "/logos/dark/wikipedia-w.webp", width: 400, height: 253 },
@@ -431,6 +441,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "eden-iss",
+    fields: ["Data science", "AI"],
     color: "#a9e39a",
     look: "eden",
     mark: { src: "/marks/eden-iss.svg", width: 96, height: 96 },
@@ -571,6 +582,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "samsung-reviews",
+    fields: ["Data science"],
     color: "#4d9bff",
     look: "reviews",
     mark: { src: "/work/samsung-logo.webp", width: 723, height: 240 },
@@ -655,6 +667,11 @@ export const SELECTED = PROJECTS.filter((p) => p.tier === "selected");
 export const SIDE = PROJECTS.filter((p) => p.tier === "side");
 /** Every project with its own page at /work/[slug]: the case studies, plus the other projects that have one. */
 export const WITH_PAGE = PROJECTS.filter((p) => p.caseStudy);
+
+/** What kind of work it is, in words: "Data engineering", "Data science & AI". */
+export function projectKind(p: Project): string {
+  return p.fields?.join(" & ") ?? p.disciplines[0];
+}
 
 /** Where a click on the project goes: its dashboard when it has one, or its case study. */
 export function projectHome(p: Project): string {

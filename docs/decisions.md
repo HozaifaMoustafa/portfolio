@@ -43,7 +43,7 @@ This repo is public.
 - Every project wears its own colour (star, cover, case study, opening motion) inside the site's one night-sky identity. The rest of the site stays blue.
 - Real logos have no frame and blend into the page; the marks drawn for projects without a logo keep one. Marks chosen: Personal OS calendar, PayTrack clock-coin, Resume LaTeX braces, taxi raindrop.
 - Each dashboard is a full page on this site, not a separate website, and each gets one motion of its own that explains its data.
-- The home page shows projects as full-screen panels you scroll through. Hozaifa chose it over a grid and a sideways gallery.
+- The home page shows projects as full-screen panels you scroll through. Hozaifa chose it over a grid and a sideways gallery. Each panel shows the data path (engineering, analysis, science, AI) with its part lit, to show the full-stack data scientist; the panels follow that order. personal-os stays out of the gallery.
 - Night is the default theme. Light is the visitor's choice.
 - The STC and Samsung dashboards wear those companies' colours, and the taxi project a New York cab's. The TLC logo is a registered trademark: Hozaifa chose to publish without it. For Wikipedia he chose the W as a drop cap, like an old book, with a trademark line on the page. Everything else is Desert Night, and Halcyon keeps its own look.
 - In Halcyon: a red treasure map reached through the stars, flat black and white chess, Für Elise only, no hosted songs under copyright. The map shows games as decoration, with our own art.

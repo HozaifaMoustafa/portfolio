@@ -1,5 +1,5 @@
 // The map on the Eden ISS page: a globe that holds all five greenhouses, and a closer look at the four in Europe.
-// Writes src/content/eden-map.json. Coastlines: Natural Earth (public domain) through world-atlas.
+// Writes src/content/eden-map.json, and src/content/eden-globe.json for the home gallery. Coastlines: Natural Earth (public domain) through world-atlas.
 //
 // Usage: in an empty folder run `npm i world-atlas@2 topojson-client d3-geo`, then
 //        NODE_PATH=<that folder>/node_modules node scripts/make-eden-map.js
@@ -81,4 +81,12 @@ const out = {
 };
 const file = path.join(__dirname, "../src/content/eden-map.json");
 fs.writeFileSync(file, JSON.stringify(out) + "\n");
+// The home gallery's small globe: the land in whole pixels, and the four ways into Antarctica as points.
+const small = {
+  disc: out.globe.disc.map(Math.round),
+  land: draw(feature(land, land.objects.land)).replace(/-?\d+\.\d+/g, (v) => String(Math.round(+v))),
+  at: out.globe.at.eden,
+  flights: Object.values(out.globe.flights.eden).map((d) => d.slice(1).split("L").map((p) => p.split(" ").map((v) => Math.round(+v)))),
+};
+fs.writeFileSync(path.join(__dirname, "../src/content/eden-globe.json"), JSON.stringify(small) + "\n");
 console.log(fs.statSync(file).size, "bytes", out.nearestKm, out.globe.at, out.europe.at);
