@@ -5,7 +5,7 @@ Finished items are deleted from this list.
 ## Waiting on Hozaifa
 
 - [ ] **Test entries:** in `/admin`, approve then delete the project TEST-1228, and delete the message and subscriber from `forms-test-1228@example.com`.
-- [ ] **Domain:** buy one, then point it at Vercel, change `SITE.url` in `src/lib/site.ts`, verify it in Resend and set `EMAIL_FROM`, and use Change of address in Search Console.
+- [ ] **Domain:** buy one, then point it at Vercel, change `SITE.url` in `src/lib/site.ts`, verify it in Resend and set `EMAIL_FROM`, use Change of address in Search Console, and run `scripts/make-student-qr.py` again. Until then the QR code should not be printed. `hozaifamoustafa.com` was free on 2026-12-30.
 - [ ] `GITHUB_TOKEN` (fine-grained, public, read-only) turns on the contribution stars. `ANTHROPIC_API_KEY` turns on Ask my work.
 - [ ] **Reviews:** more quotes with name, role and a yes to publish.
 - [ ] **PayTrack:** the real app address.
@@ -29,4 +29,4 @@ Finished items are deleted from this list.
 
 ## Later
 
-- [ ] Arabic version of the site.
+- [ ] **Arabic:** the student showcase and its project pages, the Lab page, the roadmap, then the menu. The form and the CV checker are done.

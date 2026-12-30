@@ -118,6 +118,10 @@ Don't add Review structured data (JSON-LD): Google ignores self-hosted reviews o
 
 Vercel Web Analytics (on since 2026-12-30, no cookies), through `src/components/Visits.tsx`. `/admin`, the student edit page and the email confirmation pages are not counted, and everything after `?` or `#` is removed except `utm_` tags. Counts are on the Analytics tab in Vercel.
 
+## Arabic pages
+
+`/ar/lab/resume-check`, `/ar/showcase/submit` and `/ar/showcase/edit` use the same components as the English pages. A component gets `t` from `useT()` (`src/components/lang.tsx`) and writes `t("English sentence")`; `src/lib/ar.ts` holds the Arabic under that sentence, and TypeScript stops the build when one is missing. Server answers go through `t.any()` and `AR_ANSWERS`: add a line there when you add an answer. The menu, the footer and `/showcase` are in English. `/students` opens the Arabic form when the phone's first language is Arabic. Share cards: `scripts/make-arabic-cards.js`.
+
 ## How the Lab works
 
 **`/lab`** lists practical tools (`src/content/lab.ts`); each has a page under `src/app/lab/<slug>/`. Everything runs in the visitor's browser: no uploads, no logging.

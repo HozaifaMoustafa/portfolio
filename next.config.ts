@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
   // Staging and previews must never show up in search results.
   headers: async () => (process.env.VERCEL_ENV === "preview" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] : []),
   // The short address for students, on slides and in the QR code (scripts/make-student-qr.py).
-  redirects: async () => [{ source: "/students", destination: "/showcase/submit", permanent: false }],
+  // A phone set to Arabic gets the Arabic form.
+  redirects: async () => [
+    { source: "/students", has: [{ type: "header", key: "accept-language", value: "ar.*" }], destination: "/ar/showcase/submit", permanent: false },
+    { source: "/students", destination: "/showcase/submit", permanent: false },
+  ],
   turbopack: {
     rules: {
       "*.css": {

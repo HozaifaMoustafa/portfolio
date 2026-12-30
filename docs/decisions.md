@@ -48,8 +48,17 @@ This repo is public.
 - The STC and Samsung dashboards wear those companies' colours, and the taxi project a New York cab's. The TLC logo is a registered trademark: Hozaifa chose to publish without it. For Wikipedia he chose the W as a drop cap, like an old book, with a trademark line on the page. Everything else is Desert Night, and Halcyon keeps its own look.
 - In Halcyon: a red treasure map reached through the stars, flat black and white chess, Für Elise only, no hosted songs under copyright. The map shows games as decoration, with our own art.
 
+## Audience
+
+Decided 2026-12-30.
+
+- Students come first, then companies that may hire Hozaifa.
+- Arabic starts with the pages students use: the project form and the CV checker.
+- He shares on LinkedIn. WhatsApp stories now and then.
+
 ## Students
 
+- The first five teams (Power BI) send their projects through the form.
 - No accounts. A team gets a private link to change its project and CVs, and Hozaifa accepts each change to a published one. He wants it easy first.
 - Under each dashboard: every member's name with a CV and LinkedIn, so students are proud to share it and he can recommend them. Each student decides who can open the CV.
 

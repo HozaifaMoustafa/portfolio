@@ -3,6 +3,7 @@
  * They follow RESUME_GUIDE.md in HozaifaMoustafa/hozaifamoustafa-resume-latex: 2 length, 3 contact, 5 bullets, 7 skills, 9 ATS, 10 tailoring.
  * No score out of 100: hiring software differs, and a made-up number would say more than we know.
  */
+import { en, type T } from "@/lib/i18n";
 import { checkBullet, coverage, type Bullet, type Coverage } from "./resume";
 
 export type CvLine = { text: string; bullet: boolean };
@@ -67,7 +68,7 @@ export type Report = {
   arabic: boolean;
 };
 
-export function reviewCv(cv: Cv, posting: string): Report {
+export function reviewCv(cv: Cv, posting: string, t: T = en): Report {
   const checks: Check[] = [];
   const add = (id: string, ok: boolean, weight: number, title: string, good: string, bad: string) => checks.push({ id, ok, weight, title, detail: ok ? good : bad });
   const text = cv.text;
@@ -89,50 +90,50 @@ export function reviewCv(cv: Cv, posting: string): Report {
   const bulletsOnly = cv.source === "text" && !found.size && !email;
   const NOT_A_BULLET = /^[\p{L} &/]{0,30}(?:skills|tools|languages|technologies|frameworks|libraries)[\p{L} &/]{0,20}:/iu;
   const lines = arabic ? [] : bulletsOnly ? cv.lines.map((l) => l.text).filter((t) => t.length > 2 && !NOT_A_BULLET.test(t)) : work.filter((t) => !NOT_A_BULLET.test(t));
-  const bullets = lines.slice(0, 80).map(checkBullet);
+  const bullets = lines.slice(0, 80).map((l) => checkBullet(l, t));
 
   const empty = letters < 150 && cv.source !== "text";
   if (empty) {
-    add("readable", false, 100, "No text to read", "", "The file looks like a picture. Software and search see an empty page. Export it as a PDF from Word, Google Docs or LaTeX, not from a scan or an image.");
+    add("readable", false, 100, t("No text to read"), "", t("The file looks like a picture. Software and search see an empty page. Export it as a PDF from Word, Google Docs or LaTeX, not from a scan or an image."));
     return { checks, first: checks, bullets: [], posting: null, bulletsOnly: false, arabic };
   }
 
   if (!bulletsOnly) {
     if (cv.source !== "text") {
       const broken = (text.match(/[\ufffd\ue000-\uf0a6\uf0a8-\uf0b6\uf0b8-\uf8ff]|\(cid:\d+\)/g)?.length ?? 0) / Math.max(1, letters);
-      add("readable", broken < 0.03, 95, broken < 0.03 ? "Readable text" : "Some letters turn into symbols", "Every word can be read from the file.", "A font in your file hides its letters from software. Change the font to a common one, like Calibri or Arial, and export again.");
-      add("columns", !cv.columns, 80, cv.columns ? "Two columns" : "One column", "Read from top to bottom, in order.", "Some hiring software reads straight across and mixes the two sides. Move everything into one column, without tables or text boxes.");
+      add("readable", broken < 0.03, 95, broken < 0.03 ? t("Readable text") : t("Some letters turn into symbols"), t("Every word can be read from the file."), t("A font in your file hides its letters from software. Change the font to a common one, like Calibri or Arial, and export again."));
+      add("columns", !cv.columns, 80, cv.columns ? t("Two columns") : t("One column"), t("Read from top to bottom, in order."), t("Some hiring software reads straight across and mixes the two sides. Move everything into one column, without tables or text boxes."));
     }
     const mail = cv.links.some((l) => l.startsWith("mailto:"));
-    add("email", !!email, 90, email ? "Email" : "No email in the text", email ?? "", mail ? "Your email is hidden behind a clickable word. Write the address itself." : "Write your email address at the top, as text and not inside a picture or a page header.");
+    add("email", !!email, 90, email ? t("Email") : t("No email in the text"), email ?? "", mail ? t("Your email is hidden behind a clickable word. Write the address itself.") : t("Write your email address at the top, as text and not inside a picture or a page header."));
     const phone = [...text.matchAll(PHONE)].map((m) => m[0]).find(isPhone);
-    add("phone", !!phone, 50, phone ? "Phone number" : "No phone number", `${phone?.trim() ?? ""}${phone && !/^\s*(?:\+|00)/.test(phone) ? ". Add the country code if you apply abroad." : ""}`, "Add it at the top, with the country code if you apply abroad.");
+    add("phone", !!phone, 50, phone ? t("Phone number") : t("No phone number"), phone ? (/^\s*(?:\+|00)/.test(phone) ? phone.trim() : t("{0}. Add the country code if you apply abroad.", phone.trim())) : "", t("Add it at the top, with the country code if you apply abroad."));
     const inText = /linkedin\.com\/in\/[^\s|,]+/i.test(text);
     const behind = cv.links.some((l) => /linkedin\.com\/in\//i.test(l));
-    add("linkedin", inText || behind, 45, inText || behind ? "LinkedIn" : "No LinkedIn address", inText ? "The address is written out." : "The link works when clicked. On paper or in plain text only the word is left, so write the short address too.", "Add linkedin.com/in/your-name at the top.");
+    add("linkedin", inText || behind, 45, inText || behind ? t("LinkedIn") : t("No LinkedIn address"), inText ? t("The address is written out.") : t("The link works when clicked. On paper or in plain text only the word is left, so write the short address too."), t("Add linkedin.com/in/your-name at the top."));
     const proof = /github\.com|gitlab\.com|kaggle\.com|public\.tableau\.com|behance\.net|\.vercel\.app|\.github\.io|app\.powerbi\.com/i;
     const shown = proof.test(text) || cv.links.some((l) => proof.test(l));
-    add("proof", shown, 30, shown ? "A link to your work" : "No link to your work", "A reader can open something you built.", "For data and software jobs, link one thing they can open: a dashboard, GitHub or Kaggle.");
+    add("proof", shown, 30, shown ? t("A link to your work") : t("No link to your work"), t("A reader can open something you built."), t("For data and software jobs, link one thing they can open: a dashboard, GitHub or Kaggle."));
 
     // The headings below are English words.
     if (!arabic) {
       const work_ = found.has("experience") || found.has("projects");
-      add("work", work_, 72, work_ ? "Experience or Projects section" : "No Experience or Projects heading", [found.has("experience") && "Experience", found.has("projects") && "Projects"].filter(Boolean).join(" and ") + " found.", "Software looks for these exact words. No job yet? Projects count: name each one and say what it does.");
-      add("skills", found.has("skills"), 55, found.has("skills") ? "Skills section" : "No Skills heading", "Found.", "Add a heading that says Skills, with two or three short groups.");
-      add("education", found.has("education"), 42, found.has("education") ? "Education section" : "No Education heading", "Found.", "Add a heading that says Education, with your degree, university and year.");
+      add("work", work_, 72, work_ ? t("Experience or Projects section") : t("No Experience or Projects heading"), found.has("experience") && found.has("projects") ? t("Experience and Projects found.") : t("Found."), t("Software looks for these exact words. No job yet? Projects count: name each one and say what it does."));
+      add("skills", found.has("skills"), 55, found.has("skills") ? t("Skills section") : t("No Skills heading"), t("Found."), t("Add a heading that says Skills, with two or three short groups."));
+      add("education", found.has("education"), 42, found.has("education") ? t("Education section") : t("No Education heading"), t("Found."), t("Add a heading that says Education, with your degree, university and year."));
     }
     const wide = cv.lines.filter((l) => !l.bullet && l.text.length < 60 && spaced(l.text));
-    if (wide.length) add("spaced", false, 68, "Headings with spaces between letters", "", `Software reads “${wide[0].text}” as single letters. Write the word normally.`);
-    if (cv.pages) add("pages", cv.pages <= 2, 40, cv.pages === 1 ? "One page" : `${cv.pages} pages`, cv.pages === 1 ? "Right for up to three years of experience." : "Fine after three years of experience. Before that, cut it to one.", "Two pages is the most anyone needs. One is right for the first three years.");
+    if (wide.length) add("spaced", false, 68, t("Headings with spaces between letters"), "", t("Software reads “{0}” as single letters. Write the word normally.", wide[0].text));
+    if (cv.pages) add("pages", cv.pages <= 2, 40, cv.pages === 1 ? t("One page") : t("{0} pages", cv.pages), cv.pages === 1 ? t("Right for up to three years of experience.") : t("Fine after three years of experience. Before that, cut it to one."), t("Two pages is the most anyone needs. One is right for the first three years."));
     const personal = text.match(/\b(date of birth|birth ?date|marital status|religion|military status|national id|nationality|gender)\b/i)?.[0];
-    if (personal) add("private", false, 48, `Personal detail: ${personal.toLowerCase()}`, "", "Leave out birth date, marital status, religion and ID, unless the posting asks. They can only count against you.");
+    if (personal) add("private", false, 48, t("Personal detail: {0}", personal.toLowerCase()), "", t("Leave out birth date, marital status, religion and ID, unless the posting asks. They can only count against you."));
     const rated = /(?:[●○★☆⬤◯■□]\s?){4,}|\b(?:python|sql|excel|power ?bi|tableau|english|arabic|word|java)\b[^\n]{0,12}\b\d{2,3}\s?%/i.test(text);
-    if (rated) add("rated", false, 38, "Skills with stars, dots or percentages", "", "Nobody knows what 80% of Python means. List the skill, and show it in a project.");
-    if (/references? (?:are )?(?:available )?(?:up)?on request/i.test(text)) add("references", false, 20, "“References available on request”", "", "Everyone assumes it. Use the line for a result.");
+    if (rated) add("rated", false, 38, t("Skills with stars, dots or percentages"), "", t("Nobody knows what 80% of Python means. List the skill, and show it in a project."));
+    if (/references? (?:are )?(?:available )?(?:up)?on request/i.test(text)) add("references", false, 20, t("“References available on request”"), "", t("Everyone assumes it. Use the line for a result."));
     if (cv.fileName) {
       const words = cv.fileName.replace(/\.\w+$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").split(/[^\p{L}]+/u).filter((w) => w.length > 1 && !GENERIC.has(w.toLowerCase()));
       const plain = words.length < 2;
-      add("name", !plain, 12, plain ? `The file is called “${cv.fileName}”` : "File name", "It says whose CV it is.", "In a folder of two hundred files, yours should say your name: Mona-Ali-Data-Analyst.pdf.");
+      add("name", !plain, 12, plain ? t("The file is called “{0}”", cv.fileName) : t("File name"), t("It says whose CV it is."), t("In a folder of two hundred files, yours should say your name: Mona-Ali-Data-Analyst.pdf."));
     }
   }
 
@@ -140,16 +141,16 @@ export function reviewCv(cv: Cv, posting: string): Report {
     const count = (rule: string) => bullets.filter((b) => b.flags.some((f) => f.rule === rule)).length;
     const numbers = bullets.length - count("number");
     const half = numbers * 2 >= bullets.length;
-    add("numbers", half, 76, half ? "Numbers in your bullets" : "Few bullets have a number", `${numbers} of ${bullets.length} have one.`, `${numbers} of ${bullets.length} do. A number is what a quick reader remembers: rows, people, hours, percent. Start with your best three bullets.`);
+    add("numbers", half, 76, half ? t("Numbers in your bullets") : t("Few bullets have a number"), t("{0} of {1} have one.", numbers, bullets.length), t("{0} of {1} do. A number is what a quick reader remembers: rows, people, hours, percent. Start with your best three bullets.", numbers, bullets.length));
     const hidden = count("weak") + count("passive");
     const few = hidden * 6 <= bullets.length;
-    add("verbs", few, 66, few ? "Active bullets" : "Bullets that hide what you did", hidden ? `Only ${hidden} of ${bullets.length} to fix.` : "None starts with “responsible for” or “helped with”.", `${hidden} of ${bullets.length} say “responsible for”, “helped with” or “was done”. Say what you did yourself.`);
+    add("verbs", few, 66, few ? t("Active bullets") : t("Bullets that hide what you did"), hidden ? t("Only {0} of {1} to fix.", hidden, bullets.length) : t("None starts with “responsible for” or “helped with”."), t("{0} of {1} say “responsible for”, “helped with” or “was done”. Say what you did yourself.", hidden, bullets.length));
     const me = count("pronoun");
-    if (me) add("pronoun", false, 28, "“I” and “my”", "", `In ${me} of ${bullets.length} bullets. On your own CV they are understood, so start with the verb.`);
+    if (me) add("pronoun", false, 28, t("“I” and “my”"), "", t("In {0} of {1} bullets. On your own CV they are understood, so start with the verb.", me, bullets.length));
     const long = count("long");
-    if (long * 4 > bullets.length) add("long", false, 36, "Long bullets", "", `${long} of ${bullets.length} run past two lines. Keep one action and one result in each.`);
+    if (long * 4 > bullets.length) add("long", false, 36, t("Long bullets"), "", t("{0} of {1} run past two lines. Keep one action and one result in each.", long, bullets.length));
   } else if (!arabic && !bulletsOnly && (found.has("experience") || found.has("projects")))
-    add("bullets", false, 64, "No bullets found", "", "Describe each job or project in two to four bullets, not in a paragraph. If yours has bullets, the software may not see them either.");
+    add("bullets", false, 64, t("No bullets found"), "", t("Describe each job or project in two to four bullets, not in a paragraph. If yours has bullets, the software may not see them either."));
 
   let match: Report["posting"] = null;
   if (posting.trim()) {
@@ -159,8 +160,8 @@ export function reviewCv(cv: Cv, posting: string): Report {
     match = { ...c, unproven: lines.length ? c.have.filter((s) => !proven.has(s)) : [] };
     const named = c.have.length + c.respell.length + c.missing.length;
     if (named && c.missing.length)
-      add("missing", c.missing.length * 2 <= named, 78, c.missing.length * 2 <= named ? "Skills in the posting" : "Many skills from the posting are missing", `You show ${c.have.length + c.respell.length} of the ${named} it names.`, `The posting names ${named} and your CV shows ${c.have.length + c.respell.length}. Add the ones you really have: ${c.missing.slice(0, 5).join(", ")}.`);
-    if (c.respell.length) add("spelling", false, 62, "A skill spelled differently from the posting", "", c.respell.map((r) => `Write “${r.theirs}”, not “${r.yours}”.`).slice(0, 3).join(" ") + " Some software only matches the exact word.");
+      add("missing", c.missing.length * 2 <= named, 78, c.missing.length * 2 <= named ? t("Skills in the posting") : t("Many skills from the posting are missing"), t("You show {0} of the {1} it names.", c.have.length + c.respell.length, named), t("The posting names {0} and your CV shows {1}. Add the ones you really have: {2}.", named, c.have.length + c.respell.length, c.missing.slice(0, 5).join(", ")));
+    if (c.respell.length) add("spelling", false, 62, t("A skill spelled differently from the posting"), "", c.respell.map((r) => t("Write “{0}”, not “{1}”.", r.theirs, r.yours)).slice(0, 3).join(" ") + " " + t("Some software only matches the exact word."));
   }
 
   const first = checks.filter((c) => !c.ok).sort((a, b) => b.weight - a.weight).slice(0, 3);
@@ -168,13 +169,13 @@ export function reviewCv(cv: Cv, posting: string): Report {
 }
 
 /** The whole list as text, to paste into notes or send to a friend. */
-export function asList(r: Report): string {
+export function asList(r: Report, t: T = en): string {
   const todo = r.checks.filter((c) => !c.ok).sort((a, b) => b.weight - a.weight);
   const lines = r.bullets.filter((b) => b.flags.length);
   return [
-    "What to fix in my CV",
+    t("What to fix in my CV"),
     ...todo.map((c, i) => `${i + 1}. ${c.title}. ${c.detail}`),
-    ...(lines.length ? ["", "Bullets", ...lines.map((b) => `- ${b.text}\n  ${b.flags.map((f) => `${f.title}. ${f.fix}`).join("\n  ")}`)] : []),
-    ...(r.posting?.missing.length ? ["", `In the posting, not in my CV: ${r.posting.missing.join(", ")}`] : []),
+    ...(lines.length ? ["", t("Bullets"), ...lines.map((b) => `- ${b.text}\n  ${b.flags.map((f) => `${f.title}. ${f.fix}`).join("\n  ")}`)] : []),
+    ...(r.posting?.missing.length ? ["", t("In the posting, not in my CV: {0}", r.posting.missing.join(", "))] : []),
   ].join("\n");
 }

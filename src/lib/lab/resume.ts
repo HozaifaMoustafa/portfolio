@@ -5,6 +5,8 @@
  * it never writes the bullet or guesses a number, the same promise the template makes.
  */
 
+import { en, type T } from "@/lib/i18n";
+
 export type Flag = { rule: "pronoun" | "weak" | "passive" | "verb" | "number" | "long"; title: string; found?: string; fix: string };
 export type Bullet = { text: string; flags: Flag[] };
 
@@ -25,19 +27,19 @@ const isVerb = (w: string) => VERBS.has(w) || /[a-z]{2}ed$/.test(w) || VERBS.has
 /** About two printed lines in the template. */
 export const MAX_CHARS = 220;
 
-export function checkBullet(text: string): Bullet {
+export function checkBullet(text: string, t: T = en): Bullet {
   const flags: Flag[] = [];
   const pronoun = text.match(PRONOUN);
-  if (pronoun) flags.push({ rule: "pronoun", title: "Drop the pronoun", found: pronoun[1], fix: "On your own resume, “I” is already understood. Start with what you did." });
+  if (pronoun) flags.push({ rule: "pronoun", title: t("Drop the pronoun"), found: pronoun[1], fix: t("On your own resume, “I” is already understood. Start with what you did.") });
   const body = text.replace(/^(?:I|We)(?:'(?:m|ve|d))?\s+/, "");
   const weak = body.match(WEAK);
   const passive = weak ? null : body.match(PASSIVE);
-  if (weak) flags.push({ rule: "weak", title: "It hides what you did", found: weak[0], fix: "Which part was yours? Lead with that action: built, automated, led, cut." });
-  if (passive) flags.push({ rule: "passive", title: "Passive voice", found: passive[1], fix: "Who did it? If it was you, start with the verb: “Automated the reports”, not “Reports were automated”." });
+  if (weak) flags.push({ rule: "weak", title: t("It hides what you did"), found: weak[0], fix: t("Which part was yours? Lead with that action: built, automated, led, cut.") });
+  if (passive) flags.push({ rule: "passive", title: t("Passive voice"), found: passive[1], fix: t("Who did it? If it was you, start with the verb: “Automated the reports”, not “Reports were automated”.") });
   const first = body.split(/\s+/)[0]?.toLowerCase().replace(/[^a-z-]/g, "") ?? "";
-  if (!weak && !passive && first && !isVerb(first)) flags.push({ rule: "verb", title: "Start with the action", found: body.split(/\s+/)[0], fix: "Make the first word a verb, so a quick reader sees what you did." });
-  if (!NUMBER.test(text)) flags.push({ rule: "number", title: "No number", fix: "What changed, and by how much? If you never measured it, use size: how many people, rows, or times a week." });
-  if (text.length > MAX_CHARS) flags.push({ rule: "long", title: "Too long", fix: `It runs past two lines (${text.length} characters). Keep one action and one result, and split the rest.` });
+  if (!weak && !passive && first && !isVerb(first)) flags.push({ rule: "verb", title: t("Start with the action"), found: body.split(/\s+/)[0], fix: t("Make the first word a verb, so a quick reader sees what you did.") });
+  if (!NUMBER.test(text)) flags.push({ rule: "number", title: t("No number"), fix: t("What changed, and by how much? If you never measured it, use size: how many people, rows, or times a week.") });
+  if (text.length > MAX_CHARS) flags.push({ rule: "long", title: t("Too long"), fix: t("It runs past two lines ({0} characters). Keep one action and one result, and split the rest.", text.length) });
   return { text, flags };
 }
 
