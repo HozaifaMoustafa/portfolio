@@ -34,7 +34,8 @@ function body(m: Mail) {
     subject: m.subject,
     text: m.text,
     ...(m.html ? { html: m.html } : {}),
-    ...(m.replyTo ? { reply_to: m.replyTo } : {}),
+    // The domain sends mail but has no inbox, so answers go to Hozaifa's own address.
+    reply_to: m.replyTo ?? SITE.email,
     ...(m.headers ? { headers: m.headers } : {}),
   };
 }

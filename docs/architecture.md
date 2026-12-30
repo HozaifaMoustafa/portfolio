@@ -192,7 +192,7 @@ The Contact section shows GitHub contributions for the last year as stars: one p
 
 All email goes through Resend, called with `fetch` in `src/lib/email.ts` (no SDK). Env vars in Vercel:
 - `RESEND_API_KEY` turns email on (set for Production on 2026-12-28; alerts tested on the live site). Hozaifa signs up at resend.com with hozaifa.dev@gmail.com and creates a key.
-- `EMAIL_FROM` (later) is a sender on a domain verified in Resend, e.g. `Hozaifa Moustafa <notes@yourdomain>`. **Until it's set, mail goes from Resend's test sender, which only reaches the Resend account's own address:** alerts to Hozaifa work, emails to subscribers stay off.
+- `EMAIL_FROM` (later) is a sender on a domain verified in Resend, e.g. `Hozaifa Moustafa <notes@hozaifamoustafa.com>`. The domain only sends: replies go to Hozaifa's Gmail (`reply_to`). **Until it's set, mail goes from Resend's test sender, which only reaches the Resend account's own address:** alerts to Hozaifa work, emails to subscribers stay off.
 - `ALERT_EMAIL` (optional) changes where alerts go; default is the site email. `RESEND_API_URL` is only for local tests against a mock.
 
 Pieces:
