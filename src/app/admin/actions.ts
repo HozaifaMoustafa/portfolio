@@ -1,10 +1,11 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { ObjectId, type Collection } from "mongodb";
 import { refresh, updateTag } from "next/cache";
 import { getDb } from "@/lib/db";
 import { endSession, isAdmin, passwordMatches, startSession, underLimit } from "@/lib/admin-auth";
-import { SHOWCASE_TAG, slugify, type SubmissionDoc } from "@/lib/showcase-db";
+import { SHOWCASE_TAG, dropUnused, slugify, type SubmissionDoc } from "@/lib/showcase-db";
 import { SHOWCASE } from "@/content/showcase";
 
 export type LoginState = { error?: string };
@@ -23,7 +24,7 @@ export async function logout() {
 }
 
 // Paths under /showcase that a project slug must never take.
-const RESERVED = new Set(["submit", "media", "_"]);
+const RESERVED = new Set(["submit", "media", "edit", "cv", "qr", "_"]);
 
 async function uniqueSlug(title: string, col: Collection<SubmissionDoc>) {
   const base = slugify(title);
@@ -56,8 +57,20 @@ export async function review(form: FormData) {
   } else if (action === "pending") {
     await col.updateOne({ _id }, { $set: { status: "pending" }, $unset: { reviewedAt: "" } });
   } else if (action === "delete") {
-    if (doc.imageId) await db.collection("images").deleteOne({ _id: doc.imageId });
+    await dropUnused(db, [doc, doc.draft], []);
     await col.deleteOne({ _id });
+  } else if (action === "apply" && doc.draft) {
+    // The team's changes replace the published version. The address stays the same.
+    const { at: _at, ...next } = doc.draft;
+    void _at;
+    const gone = (["company", "teamName", "imageId"] as const).filter((k) => next[k] === undefined);
+    await col.updateOne({ _id }, { $set: { ...next, reviewedAt: doc.reviewedAt ?? new Date() }, $unset: { draft: "", ...Object.fromEntries(gone.map((k) => [k, ""])) } });
+    await dropUnused(db, [doc], [next]);
+  } else if (action === "discard" && doc.draft) {
+    await col.updateOne({ _id }, { $unset: { draft: "" } });
+    await dropUnused(db, [doc.draft], [doc]);
+  } else if (action === "newlink") {
+    await col.updateOne({ _id }, { $set: { editToken: randomBytes(24).toString("base64url") } });
   } else {
     return;
   }

@@ -33,6 +33,9 @@ export const STARTERS: Record<Domain, string> = {
   Sports: "What do winning teams do differently away from home?",
 };
 
+/** The largest CV a student can upload. */
+export const MAX_CV = 2 * 1024 * 1024;
+
 export type EmbedKind = "powerbi" | "tableau" | "looker" | "streamlit" | "hf";
 
 export type ShowcaseEntry = {
@@ -40,6 +43,8 @@ export type ShowcaseEntry = {
   title: string;
   /** Names as the students want them shown, or a team name. */
   team: string[];
+  /** Each member with what they chose to show. Only when the team is credited with full names. */
+  people?: { name: string; role?: string; linkedin?: string; cv?: string }[];
   /** e.g. "EraaSoft · Data analysis diploma · 2026" */
   cohort: string;
   domain: Domain;

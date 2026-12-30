@@ -19,6 +19,8 @@ Finished items are deleted from this list.
 
 ## Ready to build
 
+- [ ] **Visits are not measured:** Vercel Web Analytics is off and its component is not in the site. Turn it on once Hozaifa agrees.
+- [ ] **Lab:** make it something people come back to (Hozaifa, 2026-12-30: the CSV checker is not useful enough). Plan first, then build.
 - [ ] **Eden ISS:** after its week 4 decision, add the result charts its repo then allows. The name will change; follow `title` in its `PORTFOLIO.md`.
 - [ ] **personal-os:** its `PORTFOLIO.md` still says TO CONFIRM under Now and Next. When the website trial opens to everyone, link it (`live`).
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
@@ -29,4 +31,3 @@ Finished items are deleted from this list.
 ## Later
 
 - [ ] Arabic version of the site.
-- [ ] Showcase accounts for students, and submissions from across the region.

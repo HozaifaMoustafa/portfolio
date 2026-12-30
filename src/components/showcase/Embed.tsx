@@ -19,7 +19,7 @@ export default function Embed({ kind, src, title, cover }: { kind: EmbedKind; sr
           className="absolute inset-0 h-full w-full"
           loading="lazy"
           allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
           sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
         />
       ) : (

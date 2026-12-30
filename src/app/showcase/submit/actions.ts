@@ -1,17 +1,20 @@
 "use server";
 
-import { Binary } from "mongodb";
+import { randomBytes } from "node:crypto";
+import { updateTag } from "next/cache";
+import { Binary, type Db } from "mongodb";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 import { underLimit } from "@/lib/admin-auth";
 import { alertHozaifa } from "@/lib/email";
 import { SITE } from "@/lib/site";
-import type { SubmissionDoc } from "@/lib/showcase-db";
+import { SHOWCASE_TAG, dataOf, dropUnused, membersOf, sharedCv, type FileDoc, type Member, type ProjectFields, type SubmissionDoc } from "@/lib/showcase-db";
 import { DOMAINS, TOOLS, linkProblem, pastedLink } from "@/content/showcase";
 
 export type SubmitState =
   | { status: "idle" }
-  | { status: "ok" }
+  /** `token` opens the project again. `live`: it is published, so the changes wait for a review. */
+  | { status: "ok"; token?: string; edited?: boolean; live?: boolean }
   | { status: "error"; message: string; fields?: Record<string, string> };
 
 const MAX_IMAGE = 1.5 * 1024 * 1024;
@@ -36,6 +39,23 @@ const httpsLink = z
   .refine((u) => u.startsWith("https://"), "The link must start with https://")
   .max(500);
 
+/** "linkedin.com/in/name" and full links both work. */
+const linkedin = z
+  .string()
+  .trim()
+  .max(200)
+  .transform((s) => (s && !/^https?:/i.test(s) ? `https://${s}` : s).replace(/^http:/i, "https:"))
+  .refine((s) => !s || /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^\s/?#]+/i.test(s), "Use your LinkedIn profile link, like linkedin.com/in/your-name.")
+  .transform((s) => s.split(/[?#]/)[0]);
+
+const member = z.object({
+  name: z.string().trim().min(2, "Add every member's name.").max(80),
+  role: z.string().trim().max(120).optional(),
+  linkedin: linkedin.optional(),
+  email: z.union([z.literal(""), z.string().trim().email("Check the member's email.").max(120)]).optional(),
+  cv: z.object({ id: z.string().max(64), name: z.string().max(120), shared: z.boolean({ error: "Choose who can open the CV." }) }).optional(),
+});
+
 const schema = z
   .object({
     title: z.string().trim().min(3, "Add a title.").max(100, "Keep the title under 100 characters."),
@@ -48,7 +68,7 @@ const schema = z
     dataSource: z.string().trim().max(120, "Keep it under 120 characters.").optional(),
     dataUrl: z.union([z.literal(""), httpsLink]).optional(),
     link: z.union([z.literal(""), httpsLink]),
-    team: lines(600, 8).refine((t) => t.length >= 1, "Add at least one name."),
+    members: z.array(member).min(1, "Add at least one name.").max(8, "Eight members at most."),
     credit: z.enum(["full", "first", "team"], { error: "Choose how to credit your team." }),
     teamName: z.string().trim().max(60).optional(),
     cohort: z.string().trim().min(2).max(60),
@@ -70,6 +90,32 @@ const schema = z
     if (d.dataKind === "public" && !d.dataUrl) issue("dataUrl", "Add the link to the public dataset.");
   });
 
+function readMembers(raw: unknown): unknown {
+  try {
+    return JSON.parse(String(raw ?? "[]"));
+  } catch {
+    return [];
+  }
+}
+
+/** What the edit page needs to fill the form. Whoever has the team's link gets this, so it holds nothing else. */
+export type EditableProject = Omit<ProjectFields, "imageId" | "consent"> & { hasImage: boolean; status: SubmissionDoc["status"]; slug?: string; waiting: boolean };
+
+const findByToken = async (db: Db, token: string) => (/^[\w-]{32}$/.test(token) ? db.collection<SubmissionDoc>("submissions").findOne({ editToken: token }) : null);
+
+export async function openProject(token: string): Promise<EditableProject | null> {
+  const db = await getDb().catch(() => null);
+  const doc = db && (await findByToken(db, String(token)));
+  if (!doc) return null;
+  const d = doc.draft ?? doc;
+  return {
+    title: d.title, domain: d.domain, tool: d.tool, company: d.company, data: dataOf(d), summary: d.summary, findings: d.findings, link: d.link,
+    team: d.team, members: membersOf(d), credit: d.credit, teamName: d.teamName, cohort: d.cohort, email: d.email,
+    hasImage: !!d.imageId, status: doc.status, slug: doc.status === "approved" ? doc.slug : undefined, waiting: !!doc.draft,
+  };
+}
+
+/** Sends a new project, or, with the token from a team's edit link, changes one. */
 export async function submitProject(_prev: SubmitState, form: FormData): Promise<SubmitState> {
   // Bots fill every field (honeypot) or submit instantly.
   if (String(form.get("website") ?? "") !== "") return { status: "ok" };
@@ -80,6 +126,11 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
 
   const db = await getDb().catch(() => null);
   if (!db) return { status: "error", message: "Submissions are closed right now. Please use the email link instead." };
+
+  const token = String(form.get("token") ?? "");
+  const old = token ? await findByToken(db, token) : null;
+  if (token && !old) return { status: "error", message: "This edit link no longer works. Ask Hozaifa for a new one." };
+  const before = old?.draft ?? old;
 
   const cohortChoice = String(form.get("cohort") ?? "");
   const raw = {
@@ -93,7 +144,7 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     summary: form.get("summary"),
     findings: form.get("findings") ?? "",
     link: pastedLink(String(form.get("link") ?? "")),
-    team: form.get("team"),
+    members: readMembers(form.get("members")),
     credit: form.get("credit"),
     teamName: form.get("teamName") || undefined,
     cohort: cohortChoice === "other" ? form.get("cohortOther") : cohortChoice,
@@ -106,7 +157,8 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     const fields: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
       const k = String(issue.path[0] ?? "form");
-      fields[k] ??= issue.message;
+      const who = k === "members" && typeof issue.path[1] === "number" ? `Member ${issue.path[1] + 1}: ` : "";
+      fields[k] ??= who + issue.message;
     }
     return { status: "error", message: "Some answers need a fix.", fields };
   }
@@ -123,16 +175,35 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     image = { data: Buffer.from(await file.arrayBuffer()), type: file.type };
   }
 
-  if (parsed.data.dataKind === "course" && !image) {
+  if (parsed.data.dataKind === "course" && !image && !before?.imageId) {
     return { status: "error", message: "Some answers need a fix.", fields: { screenshot: "Add a screenshot: it's what the site shows for a project on the course files." } };
   }
 
-  if (!(await underLimit("submit", 5))) {
+  // A whole class shares one connection, so the limit is for a room, not for a person.
+  if (!(await underLimit(old ? "edit" : "submit", old ? 120 : 60))) {
     return { status: "error", message: "Too many submissions from this connection. Please try again in an hour." };
   }
 
   const d = parsed.data;
-  let imageId;
+  // A CV must be a fresh upload nobody has claimed, or one this project already has.
+  const mine = new Set([old, old?.draft].flatMap((x) => x?.members?.map((m) => m.cv?.id) ?? []));
+  const fresh = d.members.flatMap((m) => (m.cv && !mine.has(m.cv.id) ? [m.cv.id] : []));
+  const files = db.collection<FileDoc>("files");
+  if (fresh.length) {
+    const claimed = await files.updateMany({ _id: { $in: fresh }, expiresAt: { $exists: true } }, { $unset: { expiresAt: "" } });
+    if (claimed.matchedCount !== new Set(fresh).size) {
+      return { status: "error", message: "Some answers need a fix.", fields: { members: "A CV was uploaded too long ago. Please choose the file again." } };
+    }
+  }
+  const members: Member[] = d.members.map((m) => ({
+    name: m.name,
+    role: m.role || undefined,
+    linkedin: m.linkedin || undefined,
+    email: m.email?.toLowerCase() || undefined,
+    cv: m.cv,
+  }));
+
+  let imageId = before?.imageId;
   if (image) {
     const res = await db.collection("images").insertOne({
       data: new Binary(image.data),
@@ -143,9 +214,7 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     imageId = res.insertedId;
   }
 
-  const doc: Omit<SubmissionDoc, "_id"> = {
-    status: "pending",
-    createdAt: new Date(),
+  const fields: ProjectFields = {
     title: d.title,
     domain: d.domain,
     tool: d.tool,
@@ -154,7 +223,8 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     summary: d.summary,
     findings: d.findings,
     link: d.dataKind === "course" ? "" : d.link,
-    team: d.team,
+    team: members.map((m) => m.name),
+    members,
     credit: d.credit,
     teamName: d.teamName,
     cohort: d.cohort,
@@ -162,10 +232,39 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
     imageId,
     consent: { publish: true, dataOk: true, at: new Date() },
   };
-  await db.collection("submissions").insertOne(doc);
+  const col = db.collection<SubmissionDoc>("submissions");
+
+  if (old) {
+    const live = old.status === "approved";
+    if (live) {
+      await col.updateOne({ _id: old._id }, { $set: { draft: { ...fields, at: new Date() } } }, { ignoreUndefined: true });
+      await dropUnused(db, [old.draft], [old, fields]);
+      // Taking a CV down never waits for a review.
+      const still = new Set(members.filter((m) => sharedCv(fields, m)).map((m) => m.name));
+      const kept = old.members?.map((m) => (m.cv?.shared && !still.has(m.name) ? { ...m, cv: { ...m.cv, shared: false } } : m));
+      if (kept?.some((m, i) => m !== old.members![i])) {
+        await col.updateOne({ _id: old._id }, { $set: { members: kept } }, { ignoreUndefined: true });
+        updateTag(SHOWCASE_TAG);
+      }
+    } else {
+      // Every field is replaced, so one the team emptied has to go too.
+      const gone = (["company", "teamName", "imageId"] as const).filter((k) => fields[k] === undefined);
+      await col.updateOne(
+        { _id: old._id },
+        { $set: { ...fields, status: "pending" }, $unset: { draft: "", ...Object.fromEntries(gone.map((k) => [k, ""])) } },
+        { ignoreUndefined: true },
+      );
+      await dropUnused(db, [old, old.draft], [fields]);
+    }
+    await alertHozaifa(`Showcase project changed: ${d.title}`, `The team changed ${d.title}.${live ? " The page keeps the old version until you accept." : ""}\n\nReview it: ${SITE.url}/admin`);
+    return { status: "ok", token, edited: true, live };
+  }
+
+  const editToken = randomBytes(24).toString("base64url");
+  await col.insertOne({ ...fields, status: "pending", createdAt: new Date(), editToken } as SubmissionDoc, { ignoreUndefined: true });
   await alertHozaifa(
     `New showcase submission: ${d.title}`,
     `${d.title} (${d.domain}, ${d.tool}, ${d.cohort})\n\n${d.summary}\n\nReview it: ${SITE.url}/admin`,
   );
-  return { status: "ok" };
+  return { status: "ok", token: editToken };
 }

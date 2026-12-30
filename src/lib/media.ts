@@ -28,9 +28,9 @@ export async function serveImage(id: string): Promise<Response> {
     const note = await db.collection("notes").findOne({ _id: img.noteId }, { projection: { status: 1 } });
     isPublic = note?.status === "published";
   } else {
-    const owner = await db.collection("submissions").findOne({ imageId: _id }, { projection: { status: 1 } });
+    const owner = await db.collection("submissions").findOne({ $or: [{ imageId: _id }, { "draft.imageId": _id }] }, { projection: { status: 1, imageId: 1 } });
     if (!owner) return notFound();
-    isPublic = owner.status === "approved";
+    isPublic = owner.status === "approved" && _id.equals(owner.imageId); // a waiting change is not public yet
   }
   if (!isPublic && !(await isAdmin())) return notFound();
 

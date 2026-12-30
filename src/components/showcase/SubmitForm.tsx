@@ -2,8 +2,10 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { submitProject, type SubmitState } from "@/app/showcase/submit/actions";
+import { submitProject, type EditableProject, type SubmitState } from "@/app/showcase/submit/actions";
+import EditLink from "@/components/showcase/EditLink";
 import Embed from "@/components/showcase/Embed";
+import MembersEditor from "@/components/showcase/MembersEditor";
 import { DATA_KINDS, DOMAINS, TOOLS, linkProblem, pastedLink, type DataKind } from "@/content/showcase";
 import { detectEmbed } from "@/lib/showcase-link";
 import { toWebp } from "@/lib/to-webp";
@@ -83,13 +85,19 @@ function Choices({
 
 const initial: SubmitState = { status: "idle" };
 
-export default function SubmitForm({ formUrl }: { formUrl: string }) {
+const COHORTS = ["EraaSoft, 2026", "Arabian Academy", "Independent"];
+
+/** `edit`: a project opened from its team's private link. */
+export default function SubmitForm({ formUrl, edit }: { formUrl: string; edit?: { token: string; project: EditableProject } }) {
+  const p = edit?.project;
   const [state, action, pending] = useActionState(submitProject, initial);
-  const [credit, setCredit] = useState("full");
-  const [cohort, setCohort] = useState("EraaSoft, 2026");
+  const [credit, setCredit] = useState<string>(p?.credit ?? "full");
+  const [cohort, setCohort] = useState(p ? (COHORTS.includes(p.cohort) ? p.cohort : "other") : COHORTS[0]);
   const [shot, setShot] = useState<{ url: string; kb: number } | null>(null);
-  const [dataKind, setDataKind] = useState<DataKind>("public");
-  const [link, setLink] = useState("");
+  const [dataKind, setDataKind] = useState<DataKind>(p?.data?.kind ?? "public");
+  const [link, setLink] = useState(p?.link ?? "");
+  const [uploading, setUploading] = useState(0);
+  const [title, setTitle] = useState(p?.title ?? "");
   const embed = detectEmbed(link);
   const problem = linkProblem(link);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -108,13 +116,16 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
   if (state.status === "ok") {
     return (
       <div ref={topRef} className="mt-10 scroll-mt-28 rounded-3xl border border-line bg-night-raised/40 p-8 md:p-12" role="status">
-        <p className="font-serif text-3xl font-semibold tracking-tight">Thank you. Your project is in.</p>
+        <p className="font-serif text-3xl font-semibold tracking-tight">{state.edited ? "Your changes are in." : "Thank you. Your project is in."}</p>
         <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted">
-          I&apos;ll review it and reply by email. Once it&apos;s approved, it gets its own page on the showcase that you can share.
+          {state.live
+            ? "The page keeps the version you see now until I accept the new one."
+            : "I'll review it and reply by email. Once it's approved, it gets its own page on the showcase that you can share."}
         </p>
         <p className="mt-2 text-base text-muted" dir="rtl" lang="ar">
           شكراً! تم استلام مشروعكم، وسيتم مراجعته والرد عليكم بالبريد.
         </p>
+        {state.token && <EditLink token={state.token} title={title} />}
         <Link href="/showcase" className="mt-8 inline-block text-sm font-medium text-feather-soft hover:underline">
           <span aria-hidden>←</span> Back to the showcase
         </Link>
@@ -139,6 +150,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           void (async () => {
             const fd = new FormData(formEl);
             fd.set("started", String(startedAt.current));
+            if (edit) fd.set("token", edit.token);
             const file = fileRef.current?.files?.[0];
             if (file && file.size > 0 && file.type !== "image/webp") {
               try {
@@ -163,12 +175,12 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
             The project
           </h2>
           <Field label="Project title" htmlFor="title" error={f.title}>
-            <input id="title" name="title" required maxLength={100} dir="auto" className={field} aria-invalid={!!f.title} />
+            <input id="title" name="title" value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={100} dir="auto" className={field} aria-invalid={!!f.title} />
           </Field>
-          <Choices name="domain" legend="Domain" options={DOMAINS.map((d) => ({ value: d, label: d }))} error={f.domain} />
-          <Choices name="tool" legend="Tool" options={TOOLS.map((t) => ({ value: t, label: t }))} error={f.tool} />
+          <Choices name="domain" legend="Domain" options={DOMAINS.map((d) => ({ value: d, label: d }))} error={f.domain} defaultValue={p?.domain} />
+          <Choices name="tool" legend="Tool" options={TOOLS.map((t) => ({ value: t, label: t }))} error={f.tool} defaultValue={p?.tool ?? "Power BI"} />
           <Field label="Who is it for? (optional)" hint="The company or client in your project, real or imagined." htmlFor="company" error={f.company}>
-            <input id="company" name="company" maxLength={80} dir="auto" className={field} aria-invalid={!!f.company} />
+            <input id="company" name="company" defaultValue={p?.company} maxLength={80} dir="auto" className={field} aria-invalid={!!f.company} />
           </Field>
           <Field
             label="Summary"
@@ -176,7 +188,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
             htmlFor="summary"
             error={f.summary}
           >
-            <textarea id="summary" name="summary" required minLength={40} maxLength={700} rows={4} dir="auto" className={field} aria-invalid={!!f.summary} />
+            <textarea id="summary" name="summary" defaultValue={p?.summary} required minLength={40} maxLength={700} rows={4} dir="auto" className={field} aria-invalid={!!f.summary} />
           </Field>
           <Field
             label="Key findings (optional)"
@@ -184,7 +196,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
             htmlFor="findings"
             error={f.findings}
           >
-            <textarea id="findings" name="findings" maxLength={900} rows={4} dir="auto" className={field} />
+            <textarea id="findings" name="findings" defaultValue={p?.findings.join("\n")} maxLength={900} rows={4} dir="auto" className={field} />
           </Field>
         </section>
 
@@ -225,11 +237,11 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
                 htmlFor="dataSource"
                 error={f.dataSource}
               >
-                <input id="dataSource" name="dataSource" required maxLength={120} dir="auto" className={field} aria-invalid={!!f.dataSource} />
+                <input id="dataSource" name="dataSource" defaultValue={p?.data?.source} required maxLength={120} dir="auto" className={field} aria-invalid={!!f.dataSource} />
               </Field>
               {dataKind === "public" && (
                 <Field label="Link to the dataset" hint="Kaggle, a government open data page, or wherever anyone can get it." htmlFor="dataUrl" error={f.dataUrl}>
-                  <input id="dataUrl" name="dataUrl" type="url" required placeholder="https://" className={field} aria-invalid={!!f.dataUrl} />
+                  <input id="dataUrl" name="dataUrl" defaultValue={p?.data?.url} type="url" required placeholder="https://" className={field} aria-invalid={!!f.dataUrl} />
                 </Field>
               )}
           <Field
@@ -263,7 +275,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           </Field>
             </>
           )}
-          <Field label={dataKind === "course" ? "Screenshot" : "Screenshot (optional)"} hint="One clear picture of your best page. PNG, JPG or WebP." htmlFor="screenshot" error={f.screenshot}>
+          <Field label={dataKind === "course" ? "Screenshot" : "Screenshot (optional)"} hint={p?.hasImage ? "Your current one stays unless you choose another. PNG, JPG or WebP." : "One clear picture of your best page. PNG, JPG or WebP."} htmlFor="screenshot" error={f.screenshot}>
             <input
               ref={fileRef}
               id="screenshot"
@@ -287,9 +299,6 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           <h2 id="s-team" className="font-serif text-2xl font-semibold tracking-tight">
             Your team
           </h2>
-          <Field label="Team members" hint="Full names, one per line, spelled the way you want them on the site." htmlFor="team" error={f.team}>
-            <textarea id="team" name="team" required rows={4} maxLength={600} dir="auto" className={field} aria-invalid={!!f.team} />
-          </Field>
           <fieldset>
             <legend className="text-sm font-medium text-starlight">How should we credit you on the site?</legend>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -314,13 +323,25 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
               ))}
             </div>
           </fieldset>
+          <div>
+            <h3 className="text-sm font-medium text-starlight">Who is in the team?</h3>
+            <p className="mt-1 mb-4 max-w-[62ch] text-sm leading-relaxed text-dim">
+              The names go under your dashboard, each with the CV and LinkedIn they choose to show. It also helps me recommend you when someone asks.
+            </p>
+            <MembersEditor
+              start={p?.members?.map((m) => ({ name: m.name, role: m.role ?? "", linkedin: m.linkedin ?? "", email: m.email ?? "", cv: m.cv }))}
+              error={f.members}
+              fullNames={credit === "full"}
+              onBusy={(busy) => setUploading((n) => n + (busy ? 1 : -1))}
+            />
+          </div>
           <Field label={credit === "team" ? "Team name" : "Team name (optional)"} htmlFor="teamName" error={f.teamName}>
-            <input id="teamName" name="teamName" maxLength={60} required={credit === "team"} dir="auto" className={field} />
+            <input id="teamName" name="teamName" defaultValue={p?.teamName} maxLength={60} required={credit === "team"} dir="auto" className={field} />
           </Field>
           <fieldset>
             <legend className="text-sm font-medium text-starlight">Which course are you from?</legend>
             <div className="mt-3 flex flex-wrap gap-2">
-              {["EraaSoft, 2026", "Arabian Academy", "Independent", "other"].map((v) => (
+              {[...COHORTS, "other"].map((v) => (
                 <label key={v} className="cursor-pointer">
                   <input type="radio" name="cohort" value={v} checked={cohort === v} onChange={() => setCohort(v)} className="peer sr-only" />
                   <span className="inline-block rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors peer-checked:border-feather peer-checked:bg-feather/15 peer-checked:text-starlight peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-feather-soft hover:border-feather">
@@ -330,12 +351,12 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
               ))}
             </div>
             {cohort === "other" && (
-              <input name="cohortOther" required maxLength={60} placeholder="Course and year" dir="auto" className={field} aria-label="Course and year" />
+              <input name="cohortOther" defaultValue={p && !COHORTS.includes(p.cohort) ? p.cohort : undefined} required maxLength={60} placeholder="Course and year" dir="auto" className={field} aria-label="Course and year" />
             )}
             {f.cohort && <p className="mt-2 text-sm text-alert">{f.cohort}</p>}
           </fieldset>
           <Field label="Contact email" hint="So I can reply. Never shown on the site." htmlFor="email" error={f.email}>
-            <input id="email" name="email" type="email" required autoComplete="email" maxLength={120} className={field} aria-invalid={!!f.email} />
+            <input id="email" name="email" defaultValue={p?.email} type="email" required autoComplete="email" maxLength={120} className={field} aria-invalid={!!f.email} />
           </Field>
         </section>
 
@@ -346,7 +367,7 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
           {[
             {
               name: "consentPublish",
-              text: "Every team member agrees to publish this project, and our names as chosen above, on this site. We can ask for it to be taken down at any time.",
+              text: "Every team member agrees to publish this project, with our names, links and CVs as chosen above, on this site. We can ask for it to be taken down at any time.",
             },
             {
               name: "consentData",
@@ -366,10 +387,10 @@ export default function SubmitForm({ formUrl }: { formUrl: string }) {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-10">
           <button
             type="submit"
-            disabled={pending}
+            disabled={pending || uploading > 0}
             className="rounded-full bg-feather-deep px-7 py-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-feather disabled:cursor-wait disabled:opacity-60"
           >
-            {pending ? "Sending…" : "Submit for review"}
+            {pending ? "Sending…" : uploading > 0 ? "Uploading a CV…" : edit ? "Send the changes" : "Submit for review"}
           </button>
           <p className="text-sm text-dim">
             Trouble with this form?{" "}

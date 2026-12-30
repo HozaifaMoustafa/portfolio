@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Embed from "@/components/showcase/Embed";
+import Team from "@/components/showcase/Team";
 import { embedSrc } from "@/content/showcase";
 import { getShowcase, getShowcaseEntry } from "@/lib/showcase-db";
 
@@ -66,6 +67,8 @@ export default async function ShowcaseEntryPage({ params }: PageProps<"/showcase
               </div>
             ) : null}
           </div>
+
+          {e.people && <Team people={e.people} />}
 
           <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr]">
             <div>

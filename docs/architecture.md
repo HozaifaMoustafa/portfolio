@@ -212,7 +212,7 @@ Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atl
 **Code:**
 - `src/lib/db.ts`: Mongo client singleton + indexes (`submissions` by status/date, unique `slug`; `ratelimits` with a 1-hour TTL).
 - `src/lib/showcase-db.ts`: `SubmissionDoc`, `toEntry()` (DB doc → `ShowcaseEntry`; credit choice → names; link → embed kind), `getShowcase()` = hand-added `SHOWCASE` + approved DB entries, cached with `"use cache"` + `cacheTag("showcase")`.
-- `src/app/showcase/submit/actions.ts`: server action with zod validation, honeypot field, 4-second minimum fill time, 5 submissions/hour per hashed IP, screenshot ≤ 1.5 MB (PNG/JPG/WebP; the browser shrinks it to WebP ≤ 1600 px first). `next.config.ts` raises the action body limit to 2 MB.
+- `src/app/showcase/submit/actions.ts`: server action with zod validation, honeypot field, 4-second minimum fill time, 60 submissions/hour per hashed IP (a class shares one), screenshot ≤ 1.5 MB (PNG/JPG/WebP; the browser shrinks it to WebP ≤ 1600 px first). `next.config.ts` raises the action body limit to 2 MB.
 - `src/components/showcase/SubmitForm.tsx`: the form (submits via `startTransition`, not `<form action>`, so answers survive a validation error). `dir="auto"` on text fields for Arabic.
 - `src/app/admin/`: password login (signed httpOnly cookie, 14 days, 10 tries/hour), queue of pending / live / rejected with Approve, Reject, Unpublish, Delete. Approving assigns a unique slug (never `submit`, `media` or `_`) and calls `updateTag("showcase")`, which refreshes `/showcase`, entry pages and the sitemap.
 - `src/app/showcase/media/[id]/route.ts`: serves screenshots from the `images` collection; public only when the project is approved, otherwise admin-only (404 for everyone else).
@@ -230,7 +230,14 @@ Students submit at **`/showcase/submit`** (our own form, stored in **MongoDB Atl
 
 Rules: never link the course repo (`roadmaps`, private, has answer keys), and don't name the co-instructor without asking (exception: Hozaifa asked on 2026-12-21 that the roadmaps credit **Asma Magdy** jointly). Embeds load only on click, in a sandboxed iframe. Every entry page says where its data is from.
 
-Phase 2 (later): accounts for students, open submissions from across the region, a subdomain. The submissions model and review flow here are the base for it.
+**Teams, CVs and the private link (2026-12-30, Hozaifa's idea; no accounts, on purpose):**
+- **Address for students:** `/students` (a redirect to the form, set in `next.config.ts`) and `/showcase/qr` for the classroom screen. The code is `public/showcase/students-qr.svg`; run `scripts/make-student-qr.py` again when the domain changes.
+- **Members:** name, part in the project, LinkedIn, private email, CV. They show under the dashboard (`Team.tsx`) only when the team is credited with full names. Each CV is "anyone" or "only Hozaifa" (`sharedCv()`); emails are for `/admin` only.
+- **CV files:** PDF, 2 MB, uploaded one by one to `POST /showcase/cv` into `files`. An unclaimed file deletes itself after a day (`expiresAt`, TTL index). `GET /showcase/cv/[id]` checks the owner's choice on every request, is never cached and is noindex.
+- **Editing:** sending a project gives the team `/showcase/edit#<token>`. The secret is after the `#`, so it stays out of logs and referrers. Before approval a change replaces the submission. After approval it waits in `draft`, the page keeps the old version, and `/admin` shows old and new with "Accept the changes". Hiding a CV applies at once. `/admin` can show or replace a team's link.
+- **Limits** are for a classroom on one connection: 60 projects, 120 edits and 200 CVs an hour, and at most 100 unclaimed files at a time.
+- **Email:** students get no mail (Resend has no verified domain yet), so the form shows the link with Copy and WhatsApp buttons.
+- **Tested** end to end on a local MongoDB 7: send, approve, edit, hide a CV, accept, bad link, bad file.
 
 ## How the Halcyon Continent works
 

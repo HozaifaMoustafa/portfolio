@@ -25,11 +25,11 @@ export default function SubmitPage() {
             Submit your project
           </h1>
           <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted">
-            Open to any student, from my courses or not. One submission per team. I review every project before it goes up, and approved projects get their own page you
-            can share.
+            Open to any student, from my courses or not. One submission per team. I review every project before it goes up. Approved projects get their own page with
+            your dashboard, your names and your CVs. You also get a private link to change it later, without an account.
           </p>
           <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-dim" dir="rtl" lang="ar">
-            متاح لأي طالب، من كورساتي أو من خارجها. إرسال واحد لكل فريق. كل مشروع تتم مراجعته قبل النشر، ويمكنكم الكتابة بالعربية أو الإنجليزية.
+            متاح لأي طالب، من كورساتي أو من خارجها. إرسال واحد لكل فريق. كل مشروع تتم مراجعته قبل النشر، ويمكنكم الكتابة بالعربية أو الإنجليزية. وبعد الإرسال تحصلون على رابط خاص للتعديل في أي وقت دون حساب.
           </p>
 
           {open ? (

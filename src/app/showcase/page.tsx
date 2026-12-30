@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import JoinProject from "@/components/showcase/JoinProject";
@@ -32,7 +33,8 @@ const STEPS = [
   "Build it on public data, or data you made yourself.",
   "Publish it: Power BI \"Publish to web\", Tableau Public, or a GitHub or Kaggle link for SQL and Python.",
   "Paste the link in the form. You see your dashboard the way the site will show it before you send it.",
-  "I review it. Approved projects get their own page, with the live dashboard inside, to share on LinkedIn.",
+  "Add your team: each name can carry a CV and a LinkedIn link, right under the dashboard.",
+  "I review it. Approved projects get their own page to share on LinkedIn, and a private link lets you change yours at any time.",
 ];
 
 export default async function ShowcasePage() {
@@ -88,6 +90,12 @@ export default async function ShowcasePage() {
                   or send it by email
                 </a>
               </div>
+              {hasDb() && (
+                <Link href="/showcase/qr" className="mt-10 hidden items-center gap-5 text-base leading-relaxed text-muted transition-colors hover:text-starlight md:flex">
+                  <Image src="/showcase/students-qr.svg" alt="" width={132} height={132} unoptimized className="rounded-xl" />
+                  <span className="max-w-[24ch]">Teaching or studying in a room? Open the code on the big screen and scan it.</span>
+                </Link>
+              )}
             </div>
             <ol className="grid gap-4">
               {STEPS.map((s, i) => (

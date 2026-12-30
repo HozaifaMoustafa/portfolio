@@ -41,6 +41,9 @@ async function ensureIndexes(db: Db) {
       { slug: 1 },
       { unique: true, partialFilterExpression: { slug: { $type: "string" } } },
     ),
+    db.collection("submissions").createIndex({ editToken: 1 }, { unique: true, sparse: true }),
+    // An uploaded CV that no project claimed deletes itself (see FileDoc).
+    db.collection("files").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
     db.collection("notes").createIndex({ status: 1, publishedAt: -1 }),
     db.collection("notes").createIndex(
       { slug: 1 },

@@ -2,7 +2,7 @@ import { getDb } from "@/lib/db";
 import Embed from "@/components/showcase/Embed";
 import { DATA_KINDS } from "@/content/showcase";
 import { detectEmbed } from "@/lib/showcase-link";
-import { creditNames, dataOf, type Status, type SubmissionDoc } from "@/lib/showcase-db";
+import { creditNames, dataOf, membersOf, sharedCv, type ProjectFields, type Status, type SubmissionDoc } from "@/lib/showcase-db";
 import { review } from "@/app/admin/actions";
 
 /* The showcase review queue on /admin: pending, live and rejected submissions. */
@@ -21,7 +21,7 @@ export default async function SubmissionsQueue() {
   return (
     <>
       {SECTIONS.map((s) => {
-        const list = docs.filter((d) => d.status === s.status);
+        const list = docs.filter((d) => d.status === s.status).sort((a, b) => Number(!!b.draft) - Number(!!a.draft)); // changes to accept come first
         return (
           <section key={s.status} className="mt-12" aria-labelledby={`h-${s.status}`}>
             <h2 id={`h-${s.status}`} className="font-serif text-2xl font-semibold tracking-tight">
@@ -109,10 +109,6 @@ function Card({ d }: { d: SubmissionDoc }) {
               </dd>
             </div>}
             <div className="flex gap-2">
-              <dt className="text-dim">Team</dt>
-              <dd dir="auto">{d.team.join(", ")}</dd>
-            </div>
-            <div className="flex gap-2">
               <dt className="text-dim">Email</dt>
               <dd>
                 <a href={`mailto:${d.email}`} className="hover:underline">
@@ -142,6 +138,16 @@ function Card({ d }: { d: SubmissionDoc }) {
           />
         )}
       </div>
+      <Members d={d} />
+      {d.draft && <Changes d={d} draft={d.draft} />}
+      {d.editToken && (
+        <p className="mt-5 break-all text-sm text-dim">
+          The team&apos;s private link:{" "}
+          <a href={`/showcase/edit#${d.editToken}`} className="font-mono text-feather-soft hover:underline">
+            /showcase/edit#{d.editToken}
+          </a>
+        </p>
+      )}
       {embed && d.status !== "rejected" && (
         <details className="mt-6 border-t border-line pt-5">
           <summary className="cursor-pointer text-sm font-medium text-feather-soft">Check the live dashboard here</summary>
@@ -156,7 +162,16 @@ function Card({ d }: { d: SubmissionDoc }) {
             Approve and publish
           </Btn>
         )}
+        {d.draft && d.status === "approved" && (
+          <>
+            <Btn id={id} action="apply" tone="go">
+              Accept the changes
+            </Btn>
+            <Btn id={id} action="discard">Discard them</Btn>
+          </>
+        )}
         {d.status === "approved" && <Btn id={id} action="pending">Unpublish</Btn>}
+        <Btn id={id} action="newlink">{d.editToken ? "Replace the team's link" : "Make a link for the team"}</Btn>
         {d.status === "pending" && <Btn id={id} action="reject">Reject</Btn>}
         {d.status === "rejected" && (
           <>
@@ -168,5 +183,75 @@ function Card({ d }: { d: SubmissionDoc }) {
         )}
       </div>
     </li>
+  );
+}
+
+/** Everyone in the team, with what a recommendation needs. */
+function Members({ d }: { d: ProjectFields }) {
+  return (
+    <ul className="mt-5 divide-y divide-line border-y border-line text-sm">
+      {membersOf(d).map((m, i) => (
+        <li key={i} className="flex flex-wrap items-center gap-x-5 gap-y-1 py-3">
+          <span className="font-medium text-starlight" dir="auto">
+            {m.name}
+          </span>
+          {m.role && <span className="text-muted" dir="auto">{m.role}</span>}
+          {m.email && <a href={`mailto:${m.email}`} className="text-muted hover:underline">{m.email}</a>}
+          {m.linkedin && <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="text-feather-soft hover:underline">LinkedIn</a>}
+          {m.cv && (
+            <a href={`/showcase/cv/${m.cv.id}`} target="_blank" rel="noopener" className="text-feather-soft hover:underline">
+              CV {sharedCv(d, m) ? "(public)" : "(only you)"}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** What a published team wants to change, next to what is live. */
+function Changes({ d, draft }: { d: SubmissionDoc; draft: NonNullable<SubmissionDoc["draft"]> }) {
+  const text = (x: ProjectFields): [string, string][] => [
+    ["Title", x.title],
+    ["Domain", x.domain],
+    ["Tool", x.tool],
+    ["For", x.company ?? ""],
+    ["Summary", x.summary],
+    ["Findings", x.findings.join("\n")],
+    ["Link", x.link],
+    ["Data", [dataOf(x).kind, dataOf(x).source, dataOf(x).url].filter(Boolean).join(" · ")],
+    ["Shown as", creditNames(x).join(", ")],
+    ["Course", x.cohort],
+    ["Email", x.email],
+  ];
+  const now = text(d);
+  const changed = text(draft).flatMap(([k, v], i) => (v === now[i][1] ? [] : [{ k, v, old: now[i][1] }]));
+  const team = JSON.stringify(membersOf(d)) !== JSON.stringify(membersOf(draft));
+  const image = draft.imageId && !d.imageId?.equals(draft.imageId);
+  const embed = detectEmbed(draft.link);
+  return (
+    <section aria-label="Changes to accept" className="mt-5 rounded-2xl border border-feather p-5">
+      <h4 className="font-medium text-starlight">The team sent changes. The page still shows the old version.</h4>
+      <dl className="mt-3 grid gap-3 text-sm leading-relaxed">
+        {changed.map((c) => (
+          <div key={c.k}>
+            <dt className="text-dim">{c.k}</dt>
+            {c.old && <dd className="whitespace-pre-line break-words text-dim line-through" dir="auto">{c.old}</dd>}
+            <dd className="whitespace-pre-line break-words text-starlight" dir="auto">{c.v || "(removed)"}</dd>
+          </div>
+        ))}
+        {!changed.length && !team && !image && <p className="text-muted">Nothing looks different.</p>}
+      </dl>
+      {team && <Members d={draft} />}
+      {image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/media/${draft.imageId!.toHexString()}`} alt="The new screenshot" className="mt-4 max-h-56 rounded-xl border border-line" loading="lazy" />
+      )}
+      {embed && draft.link !== d.link && (
+        <div className="mt-4">
+          <Embed kind={embed.kind} src={embed.src} title={draft.title} />
+        </div>
+      )}
+    </section>
   );
 }

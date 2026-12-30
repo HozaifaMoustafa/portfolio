@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { ObjectId } from "mongodb";
+import { ObjectId, type Binary, type Db } from "mongodb";
 import { getDb } from "@/lib/db";
 import { SHOWCASE, type DataKind, type Domain, type ShowcaseEntry, type Tool } from "@/content/showcase";
 import { detectEmbed } from "@/lib/showcase-link";
@@ -14,8 +14,29 @@ import { detectEmbed } from "@/lib/showcase-link";
 export type Credit = "full" | "first" | "team";
 export type Status = "pending" | "approved" | "rejected";
 
+export type Member = {
+  name: string;
+  /** What this person did in the project. */
+  role?: string;
+  linkedin?: string;
+  /** Private: only shown on /admin, for recommendations. */
+  email?: string;
+  /** The CV, a PDF in "files". */
+  cv?: { id: string; name: string; /** False: only Hozaifa can open it. */ shared: boolean };
+};
+
+/** What a team fills in, and can change later with its private link. */
+export type ProjectFields = Pick<
+  SubmissionDoc,
+  "title" | "domain" | "tool" | "company" | "data" | "summary" | "findings" | "link" | "team" | "members" | "credit" | "teamName" | "cohort" | "email" | "imageId" | "consent"
+>;
+
 export type SubmissionDoc = {
   _id: ObjectId;
+  /** The secret in the team's edit link (/showcase/edit#token). Whoever has the link can edit; there are no accounts. */
+  editToken?: string;
+  /** Changes to a published project, waiting for Hozaifa. The page keeps the approved version until then. */
+  draft?: ProjectFields & { at: Date };
   status: Status;
   createdAt: Date;
   reviewedAt?: Date;
@@ -30,7 +51,10 @@ export type SubmissionDoc = {
   findings: string[];
   /** Empty for a project on the course files (screenshot only). */
   link: string;
+  /** The members' names. */
   team: string[];
+  /** Missing on submissions from before 2026-12-30; read it with membersOf(). */
+  members?: Member[];
   credit: Credit;
   teamName?: string;
   cohort: string;
@@ -44,6 +68,26 @@ export const SHOWCASE_TAG = "showcase";
 
 /** Early submissions were all course capstones. */
 export const dataOf = (doc: Pick<SubmissionDoc, "data">) => doc.data ?? { kind: "course" as const };
+
+export const membersOf = (doc: Pick<SubmissionDoc, "team" | "members">): Member[] => doc.members ?? doc.team.map((name) => ({ name }));
+
+/** A CV is public only if its owner shared it and the team is credited with full names. */
+export const sharedCv = (doc: Pick<SubmissionDoc, "credit">, m: Member) => (doc.credit === "full" && m.cv?.shared ? m.cv : undefined);
+
+/** Deletes the screenshots and CVs that `before` used and `after` no longer does. */
+export async function dropUnused(db: Db, before: (ProjectFields | undefined)[], after: (ProjectFields | undefined)[]) {
+  const cvs = (x: (ProjectFields | undefined)[]) => x.flatMap((d) => d?.members?.flatMap((m) => (m.cv ? [m.cv.id] : [])) ?? []);
+  const images = (x: (ProjectFields | undefined)[]) => x.flatMap((d) => (d?.imageId ? [d.imageId.toHexString()] : []));
+  const keepCvs = new Set(cvs(after));
+  const keepImages = new Set(images(after));
+  const oldCvs = cvs(before).filter((id) => !keepCvs.has(id));
+  const oldImages = images(before).filter((id) => !keepImages.has(id));
+  if (oldCvs.length) await db.collection<FileDoc>("files").deleteMany({ _id: { $in: oldCvs } });
+  if (oldImages.length) await db.collection("images").deleteMany({ _id: { $in: oldImages.map((id) => new ObjectId(id)) } });
+}
+
+/** A CV. Until a project claims it, `expiresAt` is set and MongoDB deletes it after that time. */
+export type FileDoc = { _id: string; data: Binary; name: string; size: number; createdAt: Date; expiresAt?: Date };
 
 export function creditNames(doc: Pick<SubmissionDoc, "team" | "credit" | "teamName">): string[] {
   if (doc.credit === "team" && doc.teamName) return [doc.teamName];
@@ -75,6 +119,10 @@ export function toEntry(doc: SubmissionDoc): ShowcaseEntry {
     slug: doc.slug!,
     title: doc.title,
     team: names,
+    people:
+      doc.credit === "full" && doc.members
+        ? doc.members.map((m) => ({ name: m.name, role: m.role, linkedin: m.linkedin, cv: sharedCv(doc, m) && `/showcase/cv/${m.cv!.id}` }))
+        : undefined,
     cohort: doc.cohort,
     domain: doc.domain,
     tool: doc.tool,
