@@ -16,6 +16,6 @@ const PICKS: { slug: string; scene: SceneKind; question: string; value: string; 
 export const GALLERY = PICKS.map((x) => {
   const p = PROJECTS.find((q) => q.slug === x.slug);
   if (!p) throw new Error(`The gallery names a project that doesn't exist: ${x.slug}`);
-  return { ...x, title: p.title, fields: p.fields ?? [], href: projectHome(p), open: p.live ? "Open the dashboard" : "Read the case study", code: projectLink(p) };
+  return { ...x, title: p.title, fields: p.fields ?? [], href: projectHome(p), live: !!p.live, open: p.live ? "Open the dashboard" : "Read the case study", code: projectLink(p) };
 });
 export type GalleryItem = (typeof GALLERY)[number];

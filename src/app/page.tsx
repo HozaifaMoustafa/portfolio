@@ -24,7 +24,7 @@ import { getRanks } from "@/lib/gitranks";
 import GitRanks from "@/components/GitRanks";
 
 // Every copy of the site (Vercel's extra addresses, previews) points search engines to the live address.
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: "/", languages: { en: "/", de: "/de" } } };
 
 // Tells search engines who this site is about.
 const personJsonLd = {

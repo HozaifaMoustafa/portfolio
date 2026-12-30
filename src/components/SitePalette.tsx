@@ -25,6 +25,7 @@ const PAGES: PaletteItem[] = [
   { title: "Student showcase", href: "/showcase", hint: "Projects my students built" },
   { title: "Teaching", href: "/#teaching", hint: "Courses and free materials" },
   { title: "Contact", href: "/#contact", hint: "Email or send a message" },
+  { title: "Auf Deutsch", href: "/de", hint: "German: the work and experience on one page" },
   { title: "Now", href: "/now", hint: "What I'm doing this month" },
   { title: "The Halcyon Continent", href: "/halcyon", hint: "My other side: photos, books, chess, a novel" },
 ];

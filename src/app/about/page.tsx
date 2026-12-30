@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { SITE } from "@/lib/site";
-import { ABOUT_INTRO, ALSO, EXPERIENCE, type Role } from "@/content/about";
-import ThemeLogo, { type LogoFile } from "@/components/ThemeLogo";
+import { ABOUT_INTRO, ALSO, EXPERIENCE } from "@/content/about";
+import Timeline from "@/components/about/Timeline";
 import CertificateCard from "@/components/CertificateCard";
 import { CERTIFICATES } from "@/content/certificates";
 import MarkStory from "@/components/about/MarkStory";
@@ -27,55 +26,6 @@ const RESUMES = [
   { href: SITE.resumes.technical, title: "Technical resume", for: "Data science, data engineering and AI roles" },
   { href: SITE.resumes.teaching, title: "Teaching resume", for: "Instructor and training roles" },
 ];
-
-/** A logo next to its role; decorative, since the name is right beside it. A wide wordmark and a round seal get the same visual area. */
-function RoleLogo({ logo }: { logo: LogoFile }) {
-  const width = Math.min(112, Math.sqrt(3800 * (logo.width / logo.height)));
-  return (
-    <span className="flex h-[72px] w-28 items-center justify-center">
-      <ThemeLogo logo={logo} style={{ width: Math.round(width), height: "auto" }} className="light-blend" />
-    </span>
-  );
-}
-
-function Timeline({ items }: { items: Role[] }) {
-  return (
-    <ol className="border-t border-line">
-      {items.map((r) => (
-        <li key={r.where + r.when} className="grid gap-x-8 gap-y-1 border-b border-line py-6 md:grid-cols-[180px_1fr]">
-          <p className="text-sm text-dim md:pt-1">{r.when}</p>
-          <div>
-            <div className="flex items-start justify-between gap-5">
-              <div>
-                <p className="font-serif text-xl font-semibold tracking-tight">{r.where}</p>
-                <p className="mt-0.5 text-sm text-muted">{r.role}</p>
-              </div>
-              {r.logos && (
-                <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-                  {r.logos.map((l) => (
-                    <RoleLogo key={l.src} logo={l} />
-                  ))}
-                </div>
-              )}
-            </div>
-            {r.note && <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted">{r.note}</p>}
-            {r.photo && (
-              <figure className="mt-5" style={{ maxWidth: Math.min(440, r.photo.width) }}>
-                <Image src={r.photo.src} alt={r.photo.alt} width={r.photo.width} height={r.photo.height} sizes="(min-width: 640px) 440px, 90vw" className="h-auto w-full rounded-xl border border-line" />
-                <figcaption className="mt-2 text-sm leading-relaxed text-dim">{r.photo.caption}</figcaption>
-              </figure>
-            )}
-            {r.href && (
-              <Link href={r.href} className="mt-3 inline-block text-sm font-medium text-feather-soft hover:underline">
-                Read the case study <span aria-hidden>→</span>
-              </Link>
-            )}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 export default function AboutPage() {
   return (

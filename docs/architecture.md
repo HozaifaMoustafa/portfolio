@@ -122,6 +122,10 @@ Vercel Web Analytics (on since 2026-12-30, no cookies), through `src/components/
 
 `/ar/lab/resume-check`, `/ar/showcase/submit` and `/ar/showcase/edit` use the same components as the English pages. A component gets `t` from `useT()` (`src/components/lang.tsx`) and writes `t("English sentence")`; `src/lib/ar.ts` holds the Arabic under that sentence, and TypeScript stops the build when one is missing. Server answers go through `t.any()` and `AR_ANSWERS`: add a line there when you add an answer. The menu, the footer and `/showcase` are in English. `/students` opens the Arabic form when the phone's first language is Arabic. Share cards: `scripts/make-arabic-cards.js`.
 
+## German page
+
+`/de` is one page for companies in Germany: intro, the gallery, experience, degree, contact. Its words are in `src/content/de.ts` and `src/app/de/page.tsx`; the gallery takes them through its `words` prop. When a role in `about.ts` or a panel in `gallery/items.ts` changes, change its German too (a role with no German stops the build). The links lead to the English pages and say so.
+
 ## How the Lab works
 
 **`/lab`** lists practical tools (`src/content/lab.ts`); each has a page under `src/app/lab/<slug>/`. Everything runs in the visitor's browser: no uploads, no logging.

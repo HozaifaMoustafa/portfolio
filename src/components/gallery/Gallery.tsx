@@ -2,12 +2,21 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { FIELDS } from "@/content/projects";
+import { FIELDS, type Field } from "@/content/projects";
 import { GALLERY, type GalleryItem } from "./items";
 import OpeningLink from "@/components/OpeningLink";
 import SceneCanvas from "./SceneCanvas";
 import WithW from "@/components/wiki/WithW";
 
+
+/** The gallery in another language: the interface words, and each project's own by slug. English when left out. */
+export type GalleryWords = {
+  open: { live: string; study: string };
+  /** The path's names, long and short (for phones). */
+  fields: Record<Field, [string, string]>;
+  items: Record<string, { name: string; question: string; value: string; label: string; caption: string; describe: string }>;
+  controls: { play: string; pause: string; replay: string };
+};
 
 /** The first link covers the whole panel, so a click anywhere opens the project. Code and the scene's button sit above it. */
 function Doors({ item }: { item: GalleryItem }) {
@@ -35,10 +44,12 @@ function Doors({ item }: { item: GalleryItem }) {
  * The path from raw data to AI, with this project's part of it lit. It sits in the same place on every panel,
  * so while the panels slide over each other the light walks along the path.
  */
-function DataPath({ item }: { item: GalleryItem }) {
+function DataPath({ item, names }: { item: GalleryItem; names?: GalleryWords["fields"] }) {
+  const long = (f: Field) => names?.[f][0] ?? f;
+  const short = (f: Field) => names?.[f][1] ?? f.replace("Data ", "").replace(/^./, (x) => x.toUpperCase());
   return (
     <div className="mx-auto w-full max-w-6xl">
-      <p className="sr-only">{item.fields.join(" and ")}</p>
+      <p className="sr-only">{item.fields.map(long).join(names ? ", " : " and ")}</p>
       <div aria-hidden className="grid grid-cols-[1.25fr_1fr_1fr_0.55fr] gap-2 sm:grid-cols-4 sm:gap-3">
         {FIELDS.map((f) => {
           const lit = item.fields.includes(f);
@@ -46,8 +57,8 @@ function DataPath({ item }: { item: GalleryItem }) {
             <div key={f}>
               <span className={`block h-1 rounded-full bg-current ${lit ? "" : "opacity-20"}`} />
               <span className={`mt-2 block text-[13px] leading-tight sm:text-base ${lit ? "font-bold sm:text-lg" : "opacity-90"}`}>
-                <span className="max-sm:hidden">{f}</span>
-                <span className="sm:hidden">{f.replace("Data ", "").replace(/^./, (x) => x.toUpperCase())}</span>
+                <span className="max-sm:hidden">{long(f)}</span>
+                <span className="sm:hidden">{short(f)}</span>
               </span>
             </div>
           );
@@ -77,7 +88,8 @@ function Words({ item }: { item: GalleryItem }) {
 }
 
 /** Each project fills the screen, and the next one slides over it. Only the one on screen plays. */
-export default function Gallery() {
+export default function Gallery({ words }: { words?: GalleryWords }) {
+  const items = words ? GALLERY.map((g) => ({ ...g, ...words.items[g.slug], open: g.live ? words.open.live : words.open.study })) : GALLERY;
   const box = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(-1);
   useEffect(() => {
@@ -99,12 +111,12 @@ export default function Gallery() {
   }, []);
   return (
     <div ref={box}>
-      {GALLERY.map((item, i) => (
+      {items.map((item, i) => (
         <article key={item.slug} className={`group/panel relative top-0 flex min-h-svh cursor-pointer flex-col gap-5 px-[max(5vw,16px)] pt-24 pb-6 [@media(min-height:720px)]:sticky ${item.look}`}>
-          <DataPath item={item} />
+          <DataPath item={item} names={words?.fields} />
           <div className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-rows-[auto_minmax(0,1fr)] gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:items-center">
             <Words item={item} />
-            <SceneCanvas kind={item.scene} active={active === i} className="h-full min-h-48 lg:h-[min(66svh,34rem)]" />
+            <SceneCanvas kind={item.scene} active={active === i} words={words && { ...words.items[item.slug], ...words.controls }} className="h-full min-h-48 lg:h-[min(66svh,34rem)]" />
           </div>
         </article>
       ))}

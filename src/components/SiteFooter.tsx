@@ -55,7 +55,7 @@ export default async function SiteFooter() {
 
   const groups: {
     title: string;
-    links: { href: string; label: string; external?: boolean }[];
+    links: { href: string; label: string; external?: boolean; lang?: string }[];
   }[] = [
     {
       title: "The work",
@@ -84,6 +84,7 @@ export default async function SiteFooter() {
         { href: SITE.linkedin, label: "LinkedIn", external: true },
         { href: SITE.github, label: "GitHub", external: true },
         { href: "/notes/rss.xml", label: "RSS feed" },
+        { href: "/de", label: "Deutsch", lang: "de" },
       ],
     },
   ];
@@ -188,6 +189,8 @@ export default async function SiteFooter() {
                         ) : (
                           <Link
                             href={l.href}
+                            lang={l.lang}
+                            hrefLang={l.lang}
                             className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-feather-soft sm:min-h-9"
                           >
                             {l.label}

@@ -54,6 +54,7 @@ Decided 2026-12-30.
 
 - Students come first, then companies that may hire Hozaifa.
 - Arabic starts with the pages students use: the project form and the CV checker.
+- German: Hozaifa asked for it on 2026-12-30. It starts as one page for companies, and it says that he works in English and Arabic.
 - He shares on LinkedIn. WhatsApp stories now and then.
 
 ## Email signature

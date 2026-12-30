@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [showcase, notes, now] = await Promise.all([getShowcase(), getPublishedNotes(), getNow()]);
   return [
     { url: SITE.url, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE.url}/de`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/work`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/work/nyc-taxi-weather/dashboard`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/work/live-wiki-edits/dashboard`, changeFrequency: "monthly", priority: 0.6 },
