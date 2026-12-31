@@ -6,6 +6,7 @@ Finished items are deleted from this list.
 
 - [ ] **Test entries:** in `/admin`, approve then delete the project TEST-1228, and delete the message and subscriber from `forms-test-1228@example.com`.
 - [ ] **Domain:** `hozaifamoustafa.com` (Hostinger) is on the Vercel project. The old `.vercel.app` address redirects to it. Left: use Change of address in Search Console.
+- [ ] **Mail to `me@hozaifamoustafa.com`:** the DNS records are in place. Hozaifa signs up at ImprovMX and adds the `me` alias to his Gmail, then we test it. Until then nothing sent to it arrives, so it stays off the CV and LinkedIn.
 - [ ] `GITHUB_TOKEN` (fine-grained, public, read-only) turns on the contribution stars. `ANTHROPIC_API_KEY` turns on Ask my work.
 - [ ] **Reviews:** send `/recommend` to people, then publish theirs at `/admin/reviews`.
 - [ ] **PayTrack:** the real app address.
