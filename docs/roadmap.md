@@ -20,7 +20,6 @@ Finished items are deleted from this list.
 
 ## Ready to build
 
-- [ ] **Lab, next tool:** a checklist for a student's dashboard before it is handed in. The CV checker and "Clean my file" are done.
 - [ ] **Eden ISS:** after its week 4 decision, add the result charts its repo then allows. The name will change; follow `title` in its `PORTFOLIO.md`.
 - [ ] **personal-os:** its `PORTFOLIO.md` still says TO CONFIRM under Now and Next. When the website trial opens to everyone, link it (`live`).
 - [ ] Dashboard filters in the page address, so a view can be shared (Samsung and STC).
@@ -30,4 +29,4 @@ Finished items are deleted from this list.
 
 ## Later
 
-- [ ] **Arabic:** the student showcase and its project pages, the Lab page, the roadmap, then the menu. The form, the CV checker and "Clean my file" are done.
+- [ ] **Arabic:** the student showcase and its project pages, the Lab page, the roadmap, then the menu. The form, the CV checker, "Clean my file" and the dashboard checker are done.

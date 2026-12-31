@@ -27,6 +27,13 @@ export default function SubmitPageArabic() {
           متاح لأي طالب، من كورساتي أو من خارجها. إرسال واحد لكل فريق. أراجع كل مشروع قبل النشر، ثم تصبح له صفحة خاصة فيها لوحتكم وأسماؤكم وسيركم الذاتية. وتحصلون على رابط خاص للتعديل في أي وقت دون حساب.
         </p>
         <p className="mt-2 max-w-[60ch] text-lg leading-relaxed text-muted">اكتبوا بالعربية أو بالإنجليزية. ما تكتبونه يظهر على الموقع كما هو.</p>
+        <p className="mt-2 max-w-[60ch] text-lg leading-relaxed text-muted">
+          قبل الإرسال،{" "}
+          <Link href="/ar/lab/dashboard-check" className="text-feather-soft underline underline-offset-[3px]">
+            راجعوا لوحتكم
+          </Link>{" "}
+          واعرفوا ما تصلحونه أولًا.
+        </p>
         {hasDb() ? (
           <SubmitForm formUrl={SITE.showcaseForm} />
         ) : (

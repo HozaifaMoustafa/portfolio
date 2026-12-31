@@ -32,6 +32,13 @@ export default function SubmitPage() {
             Open to any student, from my courses or not. One submission per team. I review every project before it goes up. Approved projects get their own page with
             your dashboard, your names and your CVs. You also get a private link to change it later, without an account.
           </p>
+          <p className="mt-2 max-w-[60ch] text-lg leading-relaxed text-muted">
+            Before you send it,{" "}
+            <Link href="/lab/dashboard-check" className="text-feather-soft underline underline-offset-[3px]">
+              check your dashboard
+            </Link>{" "}
+            and see what to fix first.
+          </p>
 
           {open ? (
             <SubmitForm formUrl={SITE.showcaseForm} />

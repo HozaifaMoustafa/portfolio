@@ -27,6 +27,14 @@ export const LAB_TOOLS: LabTool[] = [
     status: "live",
   },
   {
+    slug: "dashboard-check",
+    title: "Dashboard checker",
+    summary:
+      "Open your Power BI file or answer 15 questions, and see the three things to fix before you hand in your dashboard. Then copy the list for your team.",
+    forWho: "For students with a dashboard to deliver, in Power BI, Tableau or Excel. In English and Arabic.",
+    status: "live",
+  },
+  {
     slug: "inbox-triage",
     title: "Inbox triage",
     summary:
