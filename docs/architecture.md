@@ -192,7 +192,7 @@ The Contact section shows GitHub contributions for the last year as stars: one p
 
 All email goes through Resend, called with `fetch` in `src/lib/email.ts` (no SDK). Env vars in Vercel:
 - `RESEND_API_KEY` turns email on (set for Production on 2026-12-28; alerts tested on the live site). Hozaifa signs up at resend.com with hozaifa.dev@gmail.com and creates a key.
-- `EMAIL_FROM` is `Hozaifa Moustafa <me@hozaifamoustafa.com>` (set for Production on 2026-12-31). The domain is verified in Resend and its DNS records are in Hostinger. It only sends, it has no inbox: replies go to Hozaifa's Gmail (`reply_to`). Without it, mail goes from Resend's test sender, which only reaches the Resend account's own address, and emails to subscribers stay off.
+- `EMAIL_FROM` is `Hozaifa Moustafa <me@hozaifamoustafa.com>` (set for Production on 2026-12-31). The domain is verified in Resend and its DNS records are in Hostinger. Resend only sends: replies go to Hozaifa's Gmail (`reply_to`). Mail written to `me@` goes through ImprovMX (MX records in Hostinger), which forwards it to the same Gmail. When a mail record is added in Hostinger, it can delete the `_dmarc` record (`v=DMARC1; p=reject`): check it and add it back. Without it, mail goes from Resend's test sender, which only reaches the Resend account's own address, and emails to subscribers stay off.
 - `ALERT_EMAIL` (optional) changes where alerts go; default is the site email. `RESEND_API_URL` is only for local tests against a mock.
 
 Pieces:
