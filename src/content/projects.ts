@@ -456,7 +456,7 @@ export const PROJECTS: Project[] = [
     stack: ["Python", "NumPy", "pandas", "PyArrow", "scikit-learn", "LightGBM", "PyTorch", "Matplotlib", "pytest", "Jupyter"],
     repo: "HozaifaMoustafa/eden-iss",
     image: "/work/eden-iss-cover.png",
-    // From PORTFOLIO.md, docs/project-plan.md and results/windows.csv at commit cc3b00c. The file asks to keep result
+    // From PORTFOLIO.md, docs/project-plan.md and results/windows.csv at commit c6cd638, with the week 5 reports and docs/fault-statistics.md. The file asks to keep result
     // charts and tables back until the week 4 decision, so the page says early results exist and links to them, no more.
     caseStudy: {
       question: "If a sensor fault detector learns on some greenhouses, does it still work in a greenhouse it has never seen?",
@@ -470,12 +470,14 @@ export const PROJECTS: Project[] = [
         "Each greenhouse takes a turn as the unseen one: a detector learns on the other four and is tested there.",
         "Seven detectors, from simple rules to gradient boosting and a neural network.",
         "Five go/no-go gates were written down before any result was computed, so the results can't move the goalposts.",
-        "A follow-up separates two things: the greenhouse being new, and having more data to learn from. Its design was written down before it was run.",
+        "Three follow-ups ask what would help: more data from other greenhouses, a few days from the new one, or a pretrained forecasting model. Each design, with its rules for success, was written down before it was run.",
         "Changes made after seeing results are logged in the plan.",
       ],
       shipped: [
         "An open benchmark: the data pipeline, the fault injection and the seven detectors, with 41 automatic tests.",
-        "Early results are in the repo, and four of the five gates pass. The follow-up says a new greenhouse has a real cost, and that data from more greenhouses wins back less than half of it.",
+        "Early results are in the repo, and four of the five gates pass. A new greenhouse has a real cost, and more data from other greenhouses wins back less than half of it.",
+        "The other two follow-ups gave a no. With the planned method, 32 days of data from the new greenhouse were not enough, and the pretrained model (Chronos-2) barely helped.",
+        "A first comparison with published sensor failures shows a limit: the injected drift is much faster than real ageing. The results are about sudden failures, not slow wear.",
         "The fifth gate asks whether the idea is new. A Google Scholar search found no paper that already does this, and one is left to read in full. Its author has been asked.",
       ],
       role: ["My own research project. It is independent, and not part of DLR's EDEN ISS or any of the other facilities."],
