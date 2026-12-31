@@ -35,7 +35,7 @@ export default function Nav() {
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] print:hidden transition-[background-color,border-color] duration-300 ${
-          scrolled ? "border-b border-line bg-night/95" : "border-b border-transparent"
+          scrolled ? "border-b border-line bg-night" : "border-b border-transparent"
         }`}
       >
         <nav

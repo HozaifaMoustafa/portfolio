@@ -18,8 +18,8 @@ export default function WorkIndex({ stars = {}, facts }: { stars?: Record<string
 
   return (
     <>
-      <WorkSky filter={filter} facts={facts} />
-      <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter by discipline">
+      <WorkSky filter={filter} onFilter={setFilter} facts={facts}>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by discipline">
         {(["All", ...DISCIPLINES] as const).map((d) => (
           <button
             key={d}
@@ -36,6 +36,7 @@ export default function WorkIndex({ stars = {}, facts }: { stars?: Record<string
           </button>
         ))}
       </div>
+      </WorkSky>
 
       <section aria-labelledby="case-studies" className="mt-12">
         <h2 id="case-studies" className="text-sm font-medium text-dim">

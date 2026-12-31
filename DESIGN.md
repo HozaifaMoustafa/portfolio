@@ -39,6 +39,7 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - **A mark we drew has a frame** (`public/marks/`: rounded square, 96 grid). Every project has a `mark` in `projects.ts`.
 
 ## Layout rules
+- **The work map is a star wheel** (`src/components/sky/WorkSky.tsx`): the disciplines sit on the rim, the mark is the pole star, and each project is a constellation drawn from its own mark or subject, in its colour. Figures and names always stay upright. Phones see the top of a larger wheel over a horizon.
 - **The header is a small constellation** (`src/components/nav/`): each link has a star, the page you are on is the lit one, and pointing at another draws the thread to it. Phones get the same stars down a full-screen menu. The links are listed once, in `nav/links.ts`. The header button is quiet at the top of a page and turns into the primary button after scrolling.
 - **No eyebrow labels above headings.** The heading carries the section; a small grey label over it was the site's most repeated pattern, and it is gone (2026-12-21). Breadcrumbs and group headings are fine.
 - **One primary button:** `bg-feather-deep text-on-accent hover:bg-feather` (5.1:1). The hero's "See the work" is the one inverse button (starlight on night). Secondary: `border border-line`, hover feather.

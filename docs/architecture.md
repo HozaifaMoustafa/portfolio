@@ -42,7 +42,7 @@ src/app/lab/, src/lib/lab/, src/components/lab/, src/content/lab.ts   the Lab an
 src/components/admin/ AdminShell (tabs + login gate), SubmissionsQueue, NoteEditor, LoginForm
   Embed.tsx           click-to-load sandboxed iframe with optional cover image
 src/components/sky/
-  WorkSky.tsx         night sky of work (on /work): SVG + DOM star map along the 4 pipeline stages, detail panel, filter highlight
+  WorkSky.tsx         star wheel (on /work): a planisphere, disciplines on the rim, projects as constellations (figures.ts); turns by filter or by dragging
   SkyBackdrop.tsx     the 3D depth layer behind it (R3F star field, pointer parallax), lazy and GPU-gated like the hero
 src/lib/canRun3D.ts   shared check: real GPU, no data-saver (?3d=1 forces it)
   globals.css         Desert Night tokens, reduced-motion rules
@@ -289,7 +289,7 @@ Rules: never link the course repo (`roadmaps`, private, has answer keys), and do
 
 ## How project pages and covers work
 
-- `src/content/projects.ts` is the source for the home page, `/work`, the work map and `/work/[slug]`. A project with a `caseStudy` gets a page and a sitemap entry. To put one on the map, add it to `POS` and `SHORT` in `WorkSky.tsx`.
+- `src/content/projects.ts` is the source for the home page, `/work`, the work map and `/work/[slug]`. A project with a `caseStudy` gets a page and a sitemap entry. To put one on the map, draw its figure in `src/components/sky/figures.ts` and add it to `PLACE` and `SHORT` in `WorkSky.tsx`.
 - Covers (1600 × 1000) are drawn by `scripts/make-project-covers.js [slug]` and show something true about the project. Resume PDFs in `public/resume/` are copies from the resume repo.
 - Certificates: `src/content/certificates.ts`. Each is described exactly as it describes itself.
 - "Where I rank on GitHub" reads the public GitRanks badge once a day (`src/lib/gitranks.ts`) and hides if it is down.
