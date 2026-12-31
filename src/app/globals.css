@@ -529,6 +529,16 @@ blockquote {
   to { opacity: 1; }
 }
 
+/* The phone menu (nav/PhoneMenu.tsx): the thread is drawn down the stars while the links come in. */
+.nav-sheet[open] { animation: fade-in 0.2s ease-out; }
+.nav-sheet::backdrop { background: var(--color-night-deep); }
+.nav-row { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.nav-thread { stroke-dasharray: 1; animation: nav-thread 0.6s ease-out both; }
+@keyframes nav-thread { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-sheet[open], .nav-row, .nav-thread { animation: none; }
+}
+
 /* Hero text rise-in. Pure CSS so the text paints before JavaScript loads
    (it was a GSAP tween, which held the page's largest paint until hydration).
    Uses transform, not translate, so it composes with Tailwind translate utilities. */

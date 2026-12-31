@@ -25,7 +25,7 @@ Five exceptions: `/work/stc-tv/dashboard` uses STC's own colours through the `.s
 
 **One sky, each project in its colour.** The layout, type and night sky stay ours; the colour is the project's. `color` in `projects.ts` is its star on the work map, `look` the class on its case study, and `LOOKS` in `scripts/make-project-covers.js` its cover. The rest of the site keeps the feather blue.
 
-Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). **Night is the default** (Hozaifa tried light as the default on 2026-12-28 and went back the same day); a **light theme** (nav button, "Light theme" in More on phones) is the visitor's choice. The Halcyon Continent keeps its own dark look. The work map is a piece of night sky (`.night-panel`: navy, starlight stars) in **both** themes, like the covers; never tint it another colour.
+Rules: one accent. No orange or lantern star (retired). No gradients other than sky depth (night-deep to night). **Night is the default** (Hozaifa tried light as the default on 2026-12-28 and went back the same day); a **light theme** (nav button, "Light theme" in the phone menu) is the visitor's choice. The Halcyon Continent keeps its own dark look. The work map is a piece of night sky (`.night-panel`: navy, starlight stars) in **both** themes, like the covers; never tint it another colour.
 
 **Light theme** (`:root[data-theme="light"]` in `globals.css`): the token *names* stay and the values change, so components never ask which theme is on. `night` is the page (`#fdfcf9`), `night-deep` the brand's starlight paper (`#f4efe2`), `starlight` the ink (`#13162e`), `feather` `#2f62b8`. Use tokens, never hex, in components. Text on a filled `feather-deep` button is `text-on-accent` (same in both). `night-only` / `light-only` show an element in one theme. Covers, the work map and the door to Halcyon stay dark on purpose; the framed taxi dashboard follows the theme; `/halcyon` ignores the theme.
 
@@ -39,11 +39,12 @@ Rules: one accent. No orange or lantern star (retired). No gradients other than 
 - **A mark we drew has a frame** (`public/marks/`: rounded square, 96 grid). Every project has a `mark` in `projects.ts`.
 
 ## Layout rules
+- **The header is a small constellation** (`src/components/nav/`): each link has a star, the page you are on is the lit one, and pointing at another draws the thread to it. Phones get the same stars down a full-screen menu. The links are listed once, in `nav/links.ts`. The header button is quiet at the top of a page and turns into the primary button after scrolling.
 - **No eyebrow labels above headings.** The heading carries the section; a small grey label over it was the site's most repeated pattern, and it is gone (2026-12-21). Breadcrumbs and group headings are fine.
 - **One primary button:** `bg-feather-deep text-on-accent hover:bg-feather` (5.1:1). The hero's "See the work" is the one inverse button (starlight on night). Secondary: `border border-line`, hover feather.
 - **Tap targets:** 44px (`min-h-11`) for nav, chips and buttons on phones.
 - **Every page ends with the horizon footer** (`SiteFooter`, rendered once in the root layout, hidden on /admin).
-- **Search or ask from anywhere:** `/` or Ctrl/Cmd+K opens the palette (`CommandPalette`, list built on the server in `SitePalette`). The nav has a search button (desktop) and "Search or ask" in More (phone). New top-level pages go in `PAGES` there.
+- **Search or ask from anywhere:** `/` or Ctrl/Cmd+K opens the palette (`CommandPalette`, list built on the server in `SitePalette`). The nav has a search button (desktop) and "Search or ask" in the phone menu. New top-level pages go in `PAGES` there.
 - **The mark is drawn from geometry, never redrawn by hand:** `src/lib/markGeometry.ts` (brand grid: x = 305 + 100·x, y = 313 − 100·y). About uses it for the scroll story (`src/components/about/MarkStory.tsx`).
 - **As an app on a phone:** `src/app/manifest.ts` and `src/app/apple-icon.png`, both from `scripts/make-app-icons.js`: the bold mark with a larger feather under a faint glow. Each phone cuts the tile to its own shape.
 

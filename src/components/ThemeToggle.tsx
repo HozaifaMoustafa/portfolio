@@ -7,7 +7,7 @@ export default function ThemeToggle({ row = false }: { row?: boolean }) {
   const next = useTheme() === "light" ? "Dark theme" : "Light theme";
   if (row)
     return (
-      <button type="button" onClick={toggleTheme} className="block w-full rounded-xl px-4 py-3 text-left text-sm text-starlight hover:bg-night-raised">
+      <button type="button" onClick={toggleTheme} className="flex min-h-11 w-full items-center text-left text-base text-muted">
         {next}
       </button>
     );
@@ -17,7 +17,7 @@ export default function ThemeToggle({ row = false }: { row?: boolean }) {
       onClick={toggleTheme}
       aria-label={next}
       title={next}
-      className="hidden size-11 items-center justify-center rounded-full text-muted transition-colors hover:text-starlight sm:inline-flex"
+      className="hidden size-11 items-center justify-center rounded-full text-muted transition-colors hover:text-starlight md:inline-flex"
     >
       <svg aria-hidden viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         {/* Both icons are in the page and CSS shows one, so the right one paints before JavaScript runs. */}

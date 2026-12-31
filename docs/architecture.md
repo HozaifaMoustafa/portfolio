@@ -48,7 +48,7 @@ src/lib/canRun3D.ts   shared check: real GPU, no data-saver (?3d=1 forces it)
   globals.css         Desert Night tokens, reduced-motion rules
   icon.svg, apple-icon.png
 src/components/
-  Nav.tsx             client header: scroll background, section links, skip link; exports EMAIL
+  Nav.tsx             client header: scroll background, skip link; exports EMAIL. Links and phone menu in components/nav/
   SmoothScroll.tsx    Lenis + ScrollTrigger sync (off under reduced motion)
   Intro.tsx           word-by-word scrubbed sentence
   Pipeline.tsx        pinned scroll story: source → pipeline → model → product
