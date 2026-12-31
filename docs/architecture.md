@@ -192,7 +192,7 @@ The Contact section shows GitHub contributions for the last year as stars: one p
 
 All email goes through Resend, called with `fetch` in `src/lib/email.ts` (no SDK). Env vars in Vercel:
 - `RESEND_API_KEY` turns email on (set for Production on 2026-12-28; alerts tested on the live site). Hozaifa signs up at resend.com with hozaifa.dev@gmail.com and creates a key.
-- `EMAIL_FROM` (later) is a sender on a domain verified in Resend, e.g. `Hozaifa Moustafa <notes@hozaifamoustafa.com>`. The domain only sends: replies go to Hozaifa's Gmail (`reply_to`). **Until it's set, mail goes from Resend's test sender, which only reaches the Resend account's own address:** alerts to Hozaifa work, emails to subscribers stay off.
+- `EMAIL_FROM` is `Hozaifa Moustafa <notes@hozaifamoustafa.com>` (set for Production on 2026-12-31). The domain is verified in Resend and its DNS records are in Hostinger. It only sends, it has no inbox: replies go to Hozaifa's Gmail (`reply_to`). Without it, mail goes from Resend's test sender, which only reaches the Resend account's own address, and emails to subscribers stay off.
 - `ALERT_EMAIL` (optional) changes where alerts go; default is the site email. `RESEND_API_URL` is only for local tests against a mock.
 
 Pieces:
@@ -251,7 +251,7 @@ Rules: never link the course repo (`roadmaps`, private, has answer keys), and do
 - **CV files:** PDF, 2 MB, uploaded one by one to `POST /showcase/cv` into `files`. An unclaimed file deletes itself after a day (`expiresAt`, TTL index). `GET /showcase/cv/[id]` checks the owner's choice on every request, is never cached and is noindex.
 - **Editing:** sending a project gives the team `/showcase/edit#<token>`. The secret is after the `#`, so it stays out of logs and referrers. Before approval a change replaces the submission. After approval it waits in `draft`, the page keeps the old version, and `/admin` shows old and new with "Accept the changes". Hiding a CV applies at once. `/admin` can show or replace a team's link.
 - **Limits** are for a classroom on one connection: 60 projects, 120 edits and 200 CVs an hour, and at most 100 unclaimed files at a time.
-- **Email:** students get no mail (Resend has no verified domain yet), so the form shows the link with Copy and WhatsApp buttons.
+- **Email:** students get no mail (not built yet), so the form shows the link with Copy and WhatsApp buttons.
 - **Tested** end to end on a local MongoDB 7: send, approve, edit, hide a CV, accept, bad link, bad file.
 
 ## How the Halcyon Continent works
