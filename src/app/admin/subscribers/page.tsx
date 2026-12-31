@@ -40,7 +40,7 @@ async function List() {
       ) : (
         <p className="mt-5 max-w-[65ch] rounded-xl border border-line bg-night-raised/40 px-4 py-3 text-sm leading-relaxed text-muted">
           Emails to subscribers are off until a domain is verified in Resend and{" "}
-          <code className="font-mono text-feather-soft">EMAIL_FROM</code> is set in Vercel (e.g. <code className="font-mono">Hozaifa Moustafa &lt;notes@yourdomain&gt;</code>
+          <code className="font-mono text-feather-soft">EMAIL_FROM</code> is set in Vercel (e.g. <code className="font-mono">Hozaifa Moustafa &lt;me@yourdomain&gt;</code>
           ). Sign-ups wait here as pending; then a button appears to send each one the confirmation email.
         </p>
       )}
