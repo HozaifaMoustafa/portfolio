@@ -1,7 +1,7 @@
 import gallery from "@/content/gallery.json";
-import globe from "@/content/eden-globe.json";
 import hours from "@/content/taxi-hours.json";
 import { drawCab } from "@/lib/draw-cab";
+import { drawLand, flight, HOME, PLACES, spot } from "@/lib/globe";
 
 /*
  * The gallery's scenes: a small version of each project's own motion. Every scene is a picture of one moment,
@@ -203,21 +203,33 @@ const upheal: Paint = (c, w, h, t) => {
   c.globalAlpha = 1;
 };
 
-let landShape: Path2D | undefined;
-/** The detector leaves the four greenhouses in Europe and lands in the one it has never seen. */
+const [GX, GY, GR] = [318, 300, 250];
+const onGlobe = ({ x, y }: { x: number; y: number }): [number, number] => [GX + GR * x, GY - GR * y];
+const SPIN = 1.9;
+const WAYS = (["bleiswijk", "alava", "navarra", "cartagena"] as const).map((id) => flight(PLACES[id], PLACES.eden, HOME).map(onGlobe));
+const LANDING = onGlobe(spot(PLACES.eden, HOME));
+let landAtHome: Path2D | undefined;
+/** The Earth turns once, then the detector leaves the four greenhouses in Europe and lands in the one it has never seen. */
 const eden: Paint = (c, w, h, t, font) => {
-  landShape ??= new Path2D(globe.land);
-  const [cx, cy, r] = globe.disc;
-  const k = Math.min(w / (r * 2 + 40), h / (r * 2 + 40));
+  const k = Math.min(w / (GR * 2 + 40), h / (GR * 2 + 40));
   c.save();
-  c.translate(w / 2 - cx * k, h / 2 - cy * k);
+  c.translate(w / 2 - GX * k, h / 2 - GY * k);
   c.scale(k, k);
   c.fillStyle = "#0a1f15";
   c.beginPath();
-  c.arc(cx, cy, r, 0, 7);
+  c.arc(GX, GY, GR, 0, 7);
   c.fill();
+  const left = 1 - ease(clamp(t / SPIN));
+  let land = left ? undefined : landAtHome;
+  if (!land) {
+    land = new Path2D();
+    drawLand([HOME[0] + 360 * left, HOME[1]], GX, GY, GR, land);
+    if (!left) landAtHome = land;
+  }
   c.fillStyle = "#2f6b4b";
-  c.fill(landShape);
+  c.fill(land, "evenodd");
+  // Nothing is marked until the Earth stands still.
+  const shown = clamp((t - SPIN + 0.1) / 0.3);
   const dot = (x: number, y: number, size: number, fill: string) => {
     c.fillStyle = fill;
     c.beginPath();
@@ -225,8 +237,9 @@ const eden: Paint = (c, w, h, t, font) => {
     c.fill();
   };
   let landed = 0;
-  globe.flights.forEach((way, i) => {
-    const p = ease(clamp((t - 0.5 - i * 0.55) / 3));
+  c.globalAlpha = shown;
+  WAYS.forEach((way, i) => {
+    const p = ease(clamp((t - SPIN - 0.3 - i * 0.55) / 3));
     const at = p * (way.length - 1);
     c.fillStyle = "rgba(255,157,92,.95)";
     for (let j = 1; j < at; j++) {
@@ -239,26 +252,26 @@ const eden: Paint = (c, w, h, t, font) => {
     if (p > 0 && p < 1) dot(mix(way[a][0], way[a + 1][0], at - a), mix(way[a][1], way[a + 1][1], at - a), 10, "#ff9d5c");
     if (p === 1) landed++;
   });
-  const [x, y] = globe.at;
+  const [x, y] = LANDING;
   dot(x, y, 11, landed ? "#ff9d5c" : "#f4faf1");
   c.strokeStyle = "#ff9d5c";
   c.lineWidth = 4;
-  c.globalAlpha = clamp((t - 3.4) / 0.4);
+  c.globalAlpha = clamp((t - SPIN - 3.2) / 0.4);
   c.beginPath();
   c.arc(x, y, 24, 0, 7);
   c.stroke();
-  c.globalAlpha = 1;
+  c.globalAlpha = shown;
   c.fillStyle = "#f4faf1";
   c.font = `600 ${Math.round(Math.max(19, 14 / k))}px ${font}`;
   c.textBaseline = "alphabetic";
   c.textAlign = "right";
-  c.fillText("Europe", globe.flights[0][0][0] - 26, globe.flights[0][0][1] - 14);
+  c.fillText("Europe", WAYS[0][0][0] - 26, WAYS[0][0][1] - 14);
   c.fillText("Antarctica", x - 26, y + 44);
   c.restore();
 };
 
 export const SCENES: Record<SceneKind, Scene> = {
-  eden: { seconds: 5.6, caption: "Learned on four greenhouses, tested on the fifth", describe: "A globe. Four dots leave greenhouses in Europe and land at one in Antarctica.", paint: eden },
+  eden: { seconds: 7.2, caption: "Learned on four greenhouses, tested on the fifth", describe: "A globe turns once. Four dots leave greenhouses in Europe and land at one in Antarctica.", paint: eden },
   upheal: { seconds: 6.2, caption: "16 answers in, a plan of 90 days out", describe: "Sixteen dots, one for each answer, turn into ninety squares, one for each day of the plan.", paint: upheal },
   taxi: { seconds: 10, caption: "A weekday from 4 in the morning to 7 in the evening", describe: "Yellow cabs fill a road as the clock moves from early morning to evening.", paint: taxi },
   samsung: { seconds: 4, caption: "2,626 reviews, one dot each. Orange is an unhappy buyer", describe: "Mixed dots sort into a large light block and a small orange one.", paint: samsung },

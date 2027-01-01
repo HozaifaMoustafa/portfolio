@@ -1,5 +1,5 @@
 // The map on the Eden ISS page: a globe that holds all five greenhouses, and a closer look at the four in Europe.
-// Writes src/content/eden-map.json, and src/content/eden-globe.json for the home gallery. Coastlines: Natural Earth (public domain) through world-atlas.
+// Writes src/content/eden-map.json, and src/content/globe.json for the globe that turns. Coastlines: Natural Earth (public domain) through world-atlas.
 //
 // Usage: in an empty folder run `npm i world-atlas@2 topojson-client d3-geo`, then
 //        NODE_PATH=<that folder>/node_modules node scripts/make-eden-map.js
@@ -81,12 +81,17 @@ const out = {
 };
 const file = path.join(__dirname, "../src/content/eden-map.json");
 fs.writeFileSync(file, JSON.stringify(out) + "\n");
-// The home gallery's small globe: the land in whole pixels, and the four ways into Antarctica as points.
-const small = {
-  disc: out.globe.disc.map(Math.round),
-  land: draw(feature(land, land.objects.land)).replace(/-?\d+\.\d+/g, (v) => String(Math.round(+v))),
-  at: out.globe.at.eden,
-  flights: Object.values(out.globe.flights.eden).map((d) => d.slice(1).split("L").map((p) => p.split(" ").map((v) => Math.round(+v)))),
-};
-fs.writeFileSync(path.join(__dirname, "../src/content/eden-globe.json"), JSON.stringify(small) + "\n");
+// The turning globe (src/lib/globe.ts) draws the land itself, so it gets longitudes and latitudes, in tenths of a degree.
+// Every ring runs counter-clockwise, and after its first point only the steps to the next point are kept.
+const shapes = feature(land, land.objects.land);
+const rings = (shapes.features ?? [shapes])
+  .flatMap(({ geometry: g }) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates))
+  .flat()
+  .map((ring) => {
+    const area = ring.reduce((sum, [x, y], i) => sum + (i ? ring[i - 1][0] * y - x * ring[i - 1][1] : 0), 0);
+    const points = (area < 0 ? [...ring].reverse() : ring).map((p) => p.map((v) => Math.round(v * 10)));
+    return points.flatMap(([x, y], i) => (i ? [x - points[i - 1][0], y - points[i - 1][1]] : [x, y]));
+  });
+const world110 = path.join(__dirname, "../src/content/globe.json");
+fs.writeFileSync(world110, JSON.stringify({ places: PLACES, rings }) + "\n");
 console.log(fs.statSync(file).size, "bytes", out.nearestKm, out.globe.at, out.europe.at);

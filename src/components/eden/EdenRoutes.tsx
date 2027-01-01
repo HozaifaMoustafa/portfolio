@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Globe from "./Globe";
 
 export type Place = { id: string; name: string; where: string; swing: number; near: string };
-type Flights = Record<string, Record<string, string>>;
-type Spots = Record<string, number[]>;
+export type Flights = Record<string, Record<string, string>>;
+export type Spots = Record<string, number[]>;
 
 const TURN_MS = 3200;
 /** Where each name sits beside its dot on the Europe map. */
@@ -16,7 +17,7 @@ const LABEL: Record<string, { dx: number; anchor: "start" | "end" }> = {
 };
 
 /** Every flight into the chosen greenhouse: a dotted line, and the detector travelling along it once. */
-function Routes({ flights, run }: { flights: Record<string, string>; run: string }) {
+export function Routes({ flights, run }: { flights: Record<string, string>; run: string }) {
   return Object.entries(flights).map(([from, d]) => (
     <g key={from + run} fill="none" stroke="var(--feather)" strokeLinecap="round">
       <path d={d} strokeWidth="2.5" strokeDasharray="1 9" className="eden-route" />
@@ -25,7 +26,7 @@ function Routes({ flights, run }: { flights: Record<string, string>; run: string
   ));
 }
 
-function Spot({ at, unseen, r }: { at: number[]; unseen: boolean; r: number }) {
+export function Spot({ at, unseen, r }: { at: number[]; unseen: boolean; r: number }) {
   return (
     <g>
       {unseen && <circle cx={at[0]} cy={at[1]} r={r * 2.1} fill="none" stroke="var(--feather)" strokeWidth="3" />}
@@ -40,27 +41,22 @@ export default function EdenRoutes({ places, globe, europe, globeLand, europeLan
   const [turns, setTurns] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [seen, setSeen] = useState(false);
   const place = places[at];
   const most = Math.max(...places.map((p) => p.swing));
 
-  // Every greenhouse takes its turn once, the first time the map is on screen. Not with reduced motion.
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    let first = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seen = new IntersectionObserver(
+    const watch = new IntersectionObserver(
       ([e]) => {
         setVisible(e.isIntersecting);
-        if (e.isIntersecting && first) {
-          first = false;
-          setTurns(1);
-          setPlaying(true);
-        }
+        if (e.isIntersecting) setSeen(true);
       },
       { threshold: 0.45 },
     );
-    seen.observe(el);
-    return () => seen.disconnect();
+    watch.observe(el);
+    return () => watch.disconnect();
   }, []);
 
   useEffect(() => {
@@ -130,24 +126,20 @@ export default function EdenRoutes({ places, globe, europe, globeLand, europeLan
         </div>
 
         <div ref={box} className="eden-map mt-6 grid items-stretch gap-4 lg:grid-cols-[1.36fr_1fr]">
-          <div className="overflow-hidden rounded-3xl border border-line bg-night-raised">
-            <svg viewBox="0 0 600 600" className="block h-auto w-full" role="img" aria-label={`A globe. Flights lead from the other greenhouses to ${place.name}, ${place.where}.`}>
-              {globeLand}
-              <Routes flights={globe.flights[place.id]} run={run} />
-              {europeans.map((p) => (
-                <Spot key={p.id} at={globe.at[p.id]} unseen={p.id === place.id} r={6} />
-              ))}
-              <Spot at={globe.at.eden} unseen={place.id === "eden"} r={10} />
-              <g className="fill-starlight font-sans text-[21px] font-semibold">
-                <text x={globe.at.bleiswijk[0] - 24} y={globe.at.bleiswijk[1] - 16} textAnchor="end">
-                  Europe
-                </text>
-                <text x={globe.at.eden[0] - 26} y={globe.at.eden[1] + 42} textAnchor="end">
-                  Antarctica
-                </text>
-              </g>
-            </svg>
-          </div>
+          {/* The first time it is on screen the globe turns once, then every greenhouse takes its turn. Not with reduced motion. */}
+          <Globe
+            place={place}
+            run={run}
+            seen={seen}
+            still={globe}
+            onArrive={() => {
+              setTurns((t) => t + 1);
+              setPlaying(true);
+            }}
+            onGrab={() => setPlaying(false)}
+          >
+            {globeLand}
+          </Globe>
           <div className="overflow-hidden rounded-3xl border border-line bg-night-deep">
             <svg viewBox={`0 0 ${europe.size[0]} ${europe.size[1]}`} preserveAspectRatio="xMidYMid slice" className="block h-full max-h-[34rem] w-full lg:max-h-none" role="img" aria-label="A closer map of Spain, France and the Netherlands, with the four European greenhouses.">
               {europeLand}
@@ -164,7 +156,7 @@ export default function EdenRoutes({ places, globe, europe, globeLand, europeLan
           </div>
         </div>
         <p className="mt-4 max-w-[78ch] text-sm leading-relaxed text-dim">
-          The bars show how far the temperature inside usually is from its own average over two days. The source doesn&apos;t name the Spanish growers, so those three dots mark the area, not the address. Coastlines: Natural Earth.
+          Drag the globe to turn it. The bars show how far the temperature inside usually is from its own average over two days. The source doesn&apos;t name the Spanish growers, so those three dots mark the area, not the address. Coastlines: Natural Earth.
         </p>
       </div>
     </section>
